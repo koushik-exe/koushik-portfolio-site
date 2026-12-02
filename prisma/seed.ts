@@ -5,6 +5,7 @@
  */
 import { prisma } from "../src/lib/db";
 import { projects, featuredProjects } from "../src/lib/projects";
+import { DEFAULT_SITE_STATUS } from "../src/lib/status";
 
 const featuredSlugs = new Set(
   featuredProjects.filter((f) => f.home).map((f) => f.slug),
@@ -46,6 +47,14 @@ async function main(): Promise<void> {
 
   const postCount = await prisma.post.count();
   console.log(`Seed: post count after = ${postCount}`);
+
+  // The status row is seeded once; re-seeding never overwrites an admin edit.
+  await prisma.siteStatus.upsert({
+    where: { id: 1 },
+    create: { id: 1, ...DEFAULT_SITE_STATUS },
+    update: {},
+  });
+  console.log("Seed: site status ready");
 }
 
 void main().catch((error) => {

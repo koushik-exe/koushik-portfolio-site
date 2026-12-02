@@ -71,3 +71,14 @@ model Testimonial {
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
 }
+
+// Admin-controlled availability line for the home identity card (DESIGN 25.4).
+// One row, id = 1. `tone` is "available", "working" or "closed"; the public
+// page normalises unknown values back to "available".
+model SiteStatus {
+  id        Int      @id @default(1)
+  label     String   @db.VarChar(60)
+  tone      String   @default("available")
+  visible   Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+}

@@ -12,8 +12,15 @@ import { siteConfig } from "@/lib/site";
 
 /** PROFILE.md lines 8–12 and 18–24. */
 export const homeIdentity = {
-  eyebrow: "Open to entry-level analyst roles",
   statement: "I turn raw data into clear business insight.",
+  /** The phrase inside `statement` that carries the signal colour. */
+  statementAccent: "clear business insight.",
+  /** PROFILE.md line 9, split for the cover line under the name. */
+  coverLine: [
+    "Data Analyst",
+    "SQL · Excel · Python",
+    "MBA, Business Analytics",
+  ],
   summary:
     "Junior Analyst at ObjectWays, Karur, working on AI data annotation and quality for egocentric image and video and NLP text projects. MBA graduate specializing in Business Analytics, skilled in SQL, Python and Microsoft Excel for turning raw data into business insights.",
   targetRoles: ["Data Analyst", "Business Analyst", "MIS Analyst"],

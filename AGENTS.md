@@ -31,12 +31,12 @@ Design system (tokens, type, spacing, radius, motion): see DESIGN.md. It is the 
 - Zod + React Hook Form
 - MDX (@next/mdx) for blog and case studies
 - Resend (email), Upstash Ratelimit (spam protection)
-- ESLint (jsx-a11y), Prettier, Vitest (logic and Zod schemas only)
+- ESLint (jsx-a11y), Prettier, Vitest (logic and Zod schemas), Playwright (browser, accessibility and visual checks)
 - Deploy: GitHub + Vercel + Vercel Analytics
 
 ## Decisions already made (do not reverse)
 - Cache Components is NOT enabled. Ignore the next-cache-components-* and next-partial-prefetching-* skills. Do not add cacheComponents to next.config.ts.
-- No Playwright and no browser or visual-regression testing. Ignore test-driven-development. Write Vitest tests only for pure logic and Zod schemas.
+- Playwright is allowed for browser, accessibility and visual checks. Write Vitest tests for pure logic and Zod schemas.
 - Ignore skills unrelated to a portfolio site: slides, banner-design, brand.
 - No React Compiler.
 - Prisma 7.10.1 is pinned (exact version, not ^); do not upgrade to the Prisma 8 RC. Read prisma.config.ts and the Prisma skills before writing any schema or client code. Do not guess the setup.

@@ -572,6 +572,7 @@ The page composition for long pages:
 | Color and border change | 200ms | ease-out |
 | Entrance reveal | 300ms (300 to 400ms allowed, 6.5) | `cubic-bezier(0.22, 1, 0.36, 1)` |
 | Sheet slide | 250ms | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Availability signal | 1800ms, infinite, 250ms delay | `cubic-bezier(0, 0, 0.2, 1)` |
 
 ### 6.2 Lenis
 
@@ -1247,7 +1248,9 @@ development. A TODO must never ship.
 
 - Protected by Auth.js. Not linked from the public navigation. Not indexed (`noindex`).
 - Uses its own simple shell: a header with the site name, the signed-in state and sign out,
-  and a left list or top tabs for Projects, Posts, Testimonials and Messages.
+  and a left list or top tabs for Projects, Posts, Testimonials, Messages and Status. Five tabs
+  do not fit one row at 375px, so the tab list wraps with `gap-x-4 gap-y-1` and a `min-h-12`
+  bar rather than scrolling sideways.
 - Does not follow the editorial grid. It may use shadcn defaults for tables, dialogs and forms
   inside the same color, type and radius tokens.
 - Denser layout is allowed: 36px controls with 24px of space between targets, 14px text.
@@ -1256,6 +1259,26 @@ development. A TODO must never ship.
 - Success and error messages use the status tokens and include text.
 - The admin never displays or logs secrets. Environment values stay on the server.
 - Public pages never import admin components.
+
+### 17.1 Status editor
+
+`/admin/status` edits the single row that feeds the home cover header (25.4). One `SiteStatus`
+row (`id = 1`) holds `label`, `tone`, `visible` and `updatedAt`; `saveStatus` upserts it and
+revalidates `/`.
+
+- One column, capped at 672px, same 14px type and 44px inputs as the rest of the admin.
+- Preview block first: a `Preview` / `Home cover` label pair above a ruled line that reproduces
+  the real header, `Profile` and the live lamp, driven by the form values. It states that only
+  this header line changes, so the owner knows the card is not being rebuilt.
+- `Status line` input, `maxLength` 60, with a live `33/60` counter and a hint that gives two
+  real examples. Trimmed and required; the Zod schema is shared with the Server Action.
+- `Tone` as three radio cards (Available / Working / Closed), each with a 8px tone dot, the
+  tone name and a one-line description. The selected card takes a `--foreground` border and a
+  `--muted` wash; the group is a `fieldset` with a `legend`.
+- `Show this line on the home page` checkbox. Off leaves `Profile` alone in the header; the row
+  is kept.
+- One `Save status` button and a polite live region that reports success or the first error,
+  with focus moved to the first invalid field.
 
 ---
 
@@ -1388,6 +1411,9 @@ item by syncing the code and the file, then delete the row.
 | Phase 11 - toolkit chips | decided 2026-11-28 | 28px mono chips with a 1px border, no fill, non-interactive; the one exception to 7.4 (25.8) |
 | Phase 11 - home motion | decided 2026-11-28 | `Reveal` only, 8px/250ms below 640px and 12px/300ms above, three-sibling stagger; GSAP removed from `/` (25.11) |
 | Phase 11 - no chart | decided 2026-11-28 | PROFILE numbers do not form a series; no chart, no count-up, no hard-coded project count (25.13) |
+| Home cover status | decided 2026-12-02 | The availability line moves out of `src/lib/home.ts` into a `SiteStatus` row and is edited at `/admin/status` (17.1, 25.4); tone maps to `--link` / `--success` / `--muted-foreground` |
+| Home cover lamp | decided 2026-12-02 | Pulse repeats (`--animate-signal` 1.8s infinite, 250ms delay) instead of running once; core is 6px inside the 12px ring so it lands on whole pixels; a focus-only pause button covers WCAG 2.2.2 |
+| Home cover seal | decided 2026-12-02 | The `KC` initials seal is removed and the header corner is left empty; initials duplicated the `h1`, the blue square read as a period, and the registration ticks and clock tried afterwards added an object the band did not need |
 | Phase 4 â€” `/projects` | new | Page header (7.1), then filter bar (7.8), then ruled rows (15.1) with index, tool tags and arrow action. Filter bar renders only when 6+ projects; the count label reads `N projects`; all rows are in the HTML and hidden client-side on filter; no animation |
 | Phase 4 â€” `/projects/[slug]` | new | Breadcrumb (9.6), meta row (Type, Tools, Status, Links), sections in 15.2 order; null sections omitted except Result |
 | Phase 4 â€” project data | decided | `src/lib/projects.ts` owns data and copy; fields can be `null` until filled; results read "No measured result yet." until real |
@@ -1662,17 +1688,43 @@ large filled area on the site, and in dark mode the tokens invert it to light pa
 
 ### 25.4 Identity card
 
-- Eyebrow, mono 11px, 0.16em, with a 4px `--link` square: `Open to entry-level analyst roles`
-  (derived from line 12).
+The card is a dossier cover, not a text stack. It keeps the hairline surface and adds hierarchy
+without a shadow, gradient, image or fake data graphic.
+
+- Document header: a 1px rule under one wrapping row. At the left, `Profile` in mono 11px,
+  0.16em, `--muted-foreground`, then a `--border` slash and the status line in `--foreground`
+  with a status lamp: a 12px ring, tone colour at 40%, and a 6px tone core centred inside it.
+  The lamp carries one `signal` pulse (12px to 22.8px, 1.8s, 250ms delay, infinite, `both`),
+  defined as `--animate-signal` in `globals.css`; `motion-safe` applies it, so reduced motion
+  keeps the static ring and dot. The pulse repeats for as long as the page is open. A
+  focus-revealed `Pause pulse` / `Resume pulse` button sits after the label and is hidden from
+  sight until focused, which satisfies WCAG 2.2.2 without adding a control to the cover; it is
+  removed entirely under reduced motion, where there is nothing to pause. No colour-only
+  meaning: the text says the status. Below `sm` the slash is hidden and the status starts on its
+  own line, so the header reads `Profile` then the status.
+- Status line content and tone come from the `SiteStatus` row, edited at `/admin/status`
+  (17.1). Tone maps to existing tokens only: `available` to `--link`, `working` to `--success`,
+  `closed` to `--muted-foreground`. When `visible` is off, the header reads `Profile` alone.
+- The header has no corner mark. The `KC` initials seal, the registration ticks and a
+  status clock were all tried and removed: each one added an object to a band that only needs
+  `Profile` and the status line. The line now runs to the right edge, and the 1px rule under it
+  closes the band.
 - `h1`: the name (line 8) at 40/48/56.
-- Statement, serif 32px, 36px from `sm`: `I turn raw data into clear business insight.`
-  (derived from lines 20–22).
+- Cover line under the name, mono 11px, 0.14em, one wrapping row split by `/` separators:
+  `Data Analyst / SQL · Excel · Python / MBA, Business Analytics` (line 9). The first part is
+  `--foreground`; the rest is `--muted-foreground`. The separators are `--border` and
+  `aria-hidden`.
+- Statement, serif 32px, 36px from `sm`, 40px from `xl`, capped at 24ch:
+  `I turn raw data into clear business insight.` (derived from lines 20–22). Only
+  `clear business insight.` uses `--link`; the sentence remains one paragraph for assistive tech.
 - Summary from lines 19–24, capped at 58ch.
-- Target roles line: `Data Analyst · Business Analyst · MIS Analyst` (line 12).
+- Target roles ledger: the `Target roles` label in mono 11px, then the three roles from line 12
+  as `01 Data Analyst`, `02 Business Analyst`, `03 MIS Analyst`. The numbers use `--link`,
+  tabular, and the role names use 13px `--foreground`. It wraps as one row.
 - Actions: View projects (default), Contact (outline, `border-muted-foreground`), and the resume
   tertiary link only when `RESUME_URL` is set.
 - Meta row: Based in (line 11) and Open to relocate (line 11) in two columns, stacked below
-  `sm`. Languages are not shown here; they belong to the toolkit card (25.9).
+  `sm`, under a 1px rule. Languages are not shown here; they belong to the toolkit card (25.9).
 
 ### 25.5 Current card
 
@@ -1766,7 +1818,8 @@ and `[--ring:var(--primary-foreground)]` so the focus ring stays visible on the 
 | Element | Desktop | Mobile | Family |
 |---|---|---|---|
 | h1 name | 56px | 40px | serif |
-| Statement | 36px | 32px | serif |
+| Statement | 40px | 32px | serif |
+| Cover line | 11px | 11px | mono uppercase |
 | Section heading | 36px | 30px | serif |
 | Project title | 30px | 30px | serif |
 | Current role title | 24px | 24px | serif |

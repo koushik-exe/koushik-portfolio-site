@@ -12,6 +12,7 @@ import {
   parseCommaList,
   postSchema,
   projectSchema,
+  statusSchema,
   testimonialSchema,
 } from "@/lib/schemas/admin";
 
@@ -371,4 +372,36 @@ export async function deleteMessage(formData: FormData): Promise<AdminActionResu
   } catch {
     return { status: "error", message: GENERIC_ERROR };
   }
+}
+
+/* Site status ------------------------------------------------------------- */
+
+/**
+ * Saves the singleton availability line shown in the home identity card.
+ * The row is seeded by the migration; upsert also covers a fresh database.
+ */
+export async function saveStatus(formData: FormData): Promise<AdminActionResult> {
+  await requireAdmin();
+  const parsed = statusSchema.safeParse({
+    label: text(formData, "label"),
+    tone: text(formData, "tone"),
+    visible: check(formData, "visible"),
+  });
+  if (!parsed.success) {
+    return { status: "invalid", errors: fieldErrors(parsed.error) };
+  }
+
+  try {
+    await prisma.siteStatus.upsert({
+      where: { id: 1 },
+      create: { id: 1, ...parsed.data },
+      update: parsed.data,
+    });
+  } catch {
+    return { status: "error", message: GENERIC_ERROR };
+  }
+
+  revalidatePath("/");
+  revalidatePath("/admin/status");
+  return { status: "saved", message: "Status saved." };
 }

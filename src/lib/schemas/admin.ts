@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { STATUS_TONES } from "@/lib/status";
+
 /**
  * Shared Zod schemas for the admin CRUD forms (Phase 7, DESIGN 14). The client
  * forms use them through react-hook-form; every Server Action re-validates the
@@ -115,6 +117,18 @@ export const testimonialSchema = z.object({
 });
 
 export type TestimonialFormValues = z.infer<typeof testimonialSchema>;
+
+export const statusSchema = z.object({
+  label: z
+    .string()
+    .trim()
+    .min(1, { message: "Enter a status line." })
+    .max(60, { message: "Keep it under 60 characters." }),
+  tone: z.enum(STATUS_TONES, { message: "Choose a tone." }),
+  visible: z.boolean(),
+});
+
+export type StatusFormValues = z.infer<typeof statusSchema>;
 
 /** "SQL, Excel, Python" -> ["SQL", "Excel", "Python"] */
 export function parseCommaList(value: string): string[] {

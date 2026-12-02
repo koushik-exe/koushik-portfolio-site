@@ -6,6 +6,7 @@ import type {
 } from "@/generated/prisma/models";
 import { requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
+import { normalizeStatus, type SiteStatusValue } from "@/lib/status";
 
 /**
  * Phase 7: server-only admin reads. Every function calls `requireAdmin()`
@@ -53,4 +54,11 @@ export async function getAdminMessages(): Promise<MessageModel[]> {
 export async function getUnreadMessageCount(): Promise<number> {
   await requireAdmin();
   return prisma.message.count({ where: { read: false } });
+}
+
+/** The singleton availability row, with the same fallback as the public card. */
+export async function getAdminStatus(): Promise<SiteStatusValue> {
+  await requireAdmin();
+  const row = await prisma.siteStatus.findUnique({ where: { id: 1 } });
+  return normalizeStatus(row);
 }
