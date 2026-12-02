@@ -1,4 +1,4 @@
-# Design System: Koushik C Portfolio
+﻿# Design System: Koushik C Portfolio
 
 Source of truth for every phase of the build. If this file and the code disagree, stop and
 ask which one is right before changing either. Change a value here and in
@@ -101,10 +101,11 @@ Do not use any of the following anywhere on the site:
 - Dark patterns, fake urgency, fake scarcity
 - Invented metrics, invented testimonials, invented clients
 
-Two exceptions are sanctioned. The sticky header may use a backdrop blur (section 12.1). The
-home page may use a bento board of cards (section 25), but those cards carry no shadow, no
-ring, no gradient and no fill beyond `--card`; they are separated by 1px `--border` hairlines
-and space. Nothing else on the site may look like a card grid.
+Two exceptions are sanctioned. The sticky header may use a backdrop blur (section 12.1). The home
+page may use one bento board of hairline cards (section 25), plus one solid `--primary` contact
+surface. Those cards carry no shadow, no ring, no gradient and no fill beyond `--card`; they are
+separated by 1px `--border` hairlines and space. Nothing else on the site may look like a card
+grid.
 
 ### 1.4 Design principles
 
@@ -315,8 +316,8 @@ Rules from this research:
 7. Re-measure contrast after every color change. The current values are in section 2.4.
 
 Chart check method, so later measurements are comparable: simulate with the Machado 2009
-matrices at severity 1.0 in linear RGB, then compare pairs with ΔE76. Measured
-2026-11-23: dark `--chart-1` versus `--chart-4` is ΔE 0.5 under protanopia and 5.3 under
+matrices at severity 1.0 in linear RGB, then compare pairs with Î”E76. Measured
+2026-11-23: dark `--chart-1` versus `--chart-4` is Î”E 0.5 under protanopia and 5.3 under
 deuteranopia, which confirms the known issue. The closest light pair is `--chart-3` versus
 `--chart-5` at 11.1 under protanopia. See section 21 for the pending replacement.
 
@@ -335,7 +336,7 @@ Loaded with `next/font/google` and self-hosted by Next. Variables are set on `<h
 |---|---|---|---|
 | Headings and wordmark | Source Serif 4 | `font-heading` | h1 to h3, site name, editorial pull quotes |
 | Body and UI | Inter | `font-sans` | paragraphs, nav, buttons, forms |
-| Labels and numerals | JetBrains Mono | `font-mono` | eyebrows, dates, tags, metrics, table headers, code |
+| Labels and numerals | JetBrains Mono | `font-mono` | eyebrows, dates, tags, metrics, table headers, records, code |
 
 Never use more than three families. Do not add a fourth for one special case.
 
@@ -347,20 +348,27 @@ Never use more than three families. Do not add a fourth for one special case.
 | Page title (inner pages) | 48px | 36px | 600 | 1.1 | -0.02em | serif |
 | h2 | 36px | 30px | 600 | 1.15 | -0.015em | serif |
 | h3 | 30px | 24px | 600 | 1.3 | 0 | serif |
+| Project name (home) | 30px | 30px | 600 | 1.15 | -0.015em | serif |
+| Current role (home) | 24px | 24px | 600 | 1.2 | -0.01em | serif |
+| Home statement | 36px | 32px | 600 | 1.08 | -0.015em | serif |
 | Hero role line (home) | 24px | 20px | 400 | 1.375 | 0 | sans |
+| Target-roles line (home) | 13px | 13px | 400 | 1.4 | 0 | sans |
+| Proof number (home) | 36px | 24px | 500 | 1 | -0.04em | mono, tabular-nums |
 | Lead paragraph (inner pages) | 20px | 18px | 400 | 1.6 | 0 | sans |
 | Body | 18px | 16px | 400 | 1.65 | 0 | sans |
 | Body small | 16px | 16px | 400 | 1.6 | 0 | sans |
 | UI | 14px | 14px | 500 | 1.4 | 0 | sans |
 | Label | 11px | 11px | 500 | 1.3 | 0.14em | mono, uppercase |
 | Caption | 13px | 13px | 400 | 1.5 | 0 | sans |
+| Record text (home) | 13px | 12px | 400 | 1.6 | 0 | mono, tabular-nums |
 | Code inline | 0.9em | 0.9em | 400 | inherit | 0 | mono |
 | Code block | 14px | 13px | 400 | 1.6 | 0 | mono |
 
-Home page steps: h1 is 40px, then 48px at `md`, then 56px at `xl`; h2 is 30px then 36px
-at `sm`; h3 is 24px then 30px at `sm`, except the experience snapshot h3 which stays 24px.
-The hero role line is 20px then 24px at `sm`. Body small is used for section intros,
-project summaries, skill values and experience body copy; the hero summary uses Body.
+Home page steps: h1 is 40px, then 48px at `md`, then 56px at `xl`; the statement is 32px,
+then 36px at `sm`; section h2 is 30px then 36px at `sm`; project titles are 30px; the current
+role title is 24px. The hero role line is 20px then 24px at `sm`. Body small is used for
+section intros, project summaries, skill values and experience body copy; the identity summary
+uses Body small at 15px, then Body at `sm`.
 Section openers, the header role label and the hero eyebrow use 0.16em tracking; other
 labels use 0.14em. Where the home page and this table disagree, the home page code is the
 current truth and the difference belongs in section 21.
@@ -380,8 +388,8 @@ current truth and the difference belongs in section 21.
 7. Numbers in tables, metrics and dates use mono with `tabular-nums`.
 8. Do not use more than three weights on one page: 400, 500, 600.
 9. Do not use letter-spacing on body text. Tracking is only for display, headings and labels.
-10. Use curly quotes and apostrophes in all copy (I’m, Airtel’s). Straight quotes only in code.
-11. Use an en dash for ranges (2023–2025) and a real minus sign for negative numbers.
+10. Use curly quotes and apostrophes in all copy (Iâ€™m, Airtelâ€™s). Straight quotes only in code.
+11. Use an en dash for ranges (2023â€“2025) and a real minus sign for negative numbers.
 12. Do not use all caps for anything except labels.
 13. Never underline text that is not a link.
 14. Never use a text size under 11px. Avoid 11px outside mono labels.
@@ -395,8 +403,8 @@ level to get a size. If a size is wrong, fix it with a class, not with a differe
 
 | Item | Format | Example |
 |---|---|---|
-| Date range | Month Year – Month Year, en dash | Aug 2025 – Jan 2026 |
-| Year range | Year–Year | 2023–2025 |
+| Date range | Month Year â€“ Month Year, en dash | Aug 2025 â€“ Jan 2026 |
+| Year range | Yearâ€“Year | 2023â€“2025 |
 | Percentage | number and % sign, no space | 69.6% |
 | Score | label then number | CGPA 7.64 |
 | Counts | digits for 10 and up, words below 10 in prose | 30 to 100+ calls |
@@ -517,8 +525,8 @@ The page composition for long pages:
 - The home hero closes with a three-cell ledger: Based in, Open to relocate, Languages.
 - Cells are divided by hairlines and share equal width from `sm`.
 - Below `sm`, the cells stack, each a mono label over a value.
-- Phase 11 retires this band on `/`. The location and relocation facts move into the identity
-  card (section 25.4); languages move to the toolkit card (section 25.8). The pattern stays
+- Home 2.0 retires this band on `/`. The location and relocation facts move into the identity
+  card (section 25.4); languages move to the toolkit card (section 25.9). The pattern stays
   documented but is used on no page.
 
 ### 5.7 Contents index (home only)
@@ -529,8 +537,8 @@ The page composition for long pages:
 - One column in the hero's right margin from `lg`.
 - It is one component. If it feels like clutter on review, remove it. Do not add it to any
   other page.
-- Phase 11 retires the contents index on `/`. The terminal card (section 25.6) occupies the
-  hero's right column. The pattern is used on no page.
+- Home 2.0 retires the contents index on `/`. The current card and the proof ledger (sections
+  25.5 and 25.6) occupy the hero's right column. The pattern is used on no page.
 
 ### 5.8 Alignment rules
 
@@ -544,7 +552,7 @@ The page composition for long pages:
 
 | Template | Pages | Structure |
 |---|---|---|
-| Home | `/` | bento board: identity (7, two rows), terminal (5), record (5), then FileFlow and n8n (6 each), toolkit (12) and contact (12); see section 25 |
+| Home | `/` | working paper board: identity (7), current (5), proof ledger (12), then FileFlow (7) and n8n (5) with the GitHub row (12), toolkit (12), record (7 + 5) and the ink contact card (12); see section 25 |
 | Inner | `/about`, `/experience` | page header, sections on the spine |
 | Index | `/projects`, `/blog` | page header, filter bar, ruled list |
 | Detail | `/projects/[slug]`, `/blog/[slug]` | page header, meta row, article body, related |
@@ -605,14 +613,14 @@ Phase 9 implementation:
   the first paint, no-JS and reduced-motion views are complete.
 - Home Selected work rows used GSAP ScrollTrigger in `selected-work-motion.tsx`, dynamically
   imported on the home page only. `gsap.matchMedia` reverts under reduced motion; there is no
-  pinning or scroll-jacking. Phase 11 removes this import (see below).
+  pinning or scroll-jacking. Home 2.0 removes this import (see below).
 - The reading progress bar is 2px `--link` on public article pages only. Under reduced motion
   the spring is bypassed and the bar follows the scroll position directly.
 - Charts use one clip reveal per chart, 400ms: bars upward, lines left-to-right. The clip is
   applied only after mount and only when the chart starts below the fold; the server HTML,
   no-JS and reduced-motion views show the complete chart.
 
-Phase 11 implementation:
+Home 2.0 implementation:
 
 - The home page uses `Reveal` only. `SelectedWorkMotion` and the home GSAP import are removed.
 - Below 640px the reveal is 8px and 250ms; at 640px and up it stays 12px and 300ms. The
@@ -720,8 +728,8 @@ Used on the Skills section of the About page. There is no separate toolkit secti
 
 Structure, following the spine of section 5.4:
 
-- Each category is one row of the 12-column grid: the category label is an h3 in the 3-column margin (serif, 24–30px, weight 600); the item rows live in the 8-column content column.
-- Each item is a ruled row of a `dl`: the item name uses the Education section's margin-label style — Inter Mono 11px, uppercase, 0.14em tracking, `text-muted-foreground` — matching a line like "MBA, Business Analytics"; it sits in the left column. When the item has a qualifier, the qualifier sits on the right (2/3) of the row, in the style of the Education institution line: Inter 16px, `leading-relaxed`, `text-foreground`, for example "Rathinam Global University, Coimbatore, 2023–2025. CGPA 7.64." and "scripting, automation, file handling".
+- Each category is one row of the 12-column grid: the category label is an h3 in the 3-column margin (serif, 24â€“30px, weight 600); the item rows live in the 8-column content column.
+- Each item is a ruled row of a `dl`: the item name uses the Education section's margin-label style â€” Inter Mono 11px, uppercase, 0.14em tracking, `text-muted-foreground` â€” matching a line like "MBA, Business Analytics"; it sits in the left column. When the item has a qualifier, the qualifier sits on the right (2/3) of the row, in the style of the Education institution line: Inter 16px, `leading-relaxed`, `text-foreground`, for example "Rathinam Global University, Coimbatore, 2023â€“2025. CGPA 7.64." and "scripting, automation, file handling".
 - Rows are separated by a 1px `--border` hairline; rows carry 24px vertical padding (section 4.4).
 - Category order: Databases and querying, Programming, Data and spreadsheets, Analytics and automation (the analyst stack first), then Tools, Soft skills, Languages.
 - Below `lg` the h3s stack above their rows.
@@ -781,13 +789,13 @@ The home hero carries its actions as one aligned action group rather than separa
 - One wrapped row, everything vertically centered on the 44px baseline of section 8.2. Gap 12px.
 - Forward actions carry a 16px trailing icon (`ArrowRight`), `aria-hidden`, nudging 2px right
   in 150ms on hover.
-- A quiet tertiary action (resume download) sits in the same row after a 1px × 24px `--border`
+- A quiet tertiary action (resume download) sits in the same row after a 1px Ã— 24px `--border`
   hairline at `sm` and up. Below `sm` the divider is hidden and the action wraps onto its own
   line, left aligned.
 - The resume action renders only when `RESUME_URL` is set to a current copy; when it is unset,
   the link and its divider are omitted so no page links to a missing or outdated PDF. External
   URLs use `target="_blank"` and `rel="noopener noreferrer"` with "View resume (PDF)".
-- Hover on the tertiary: muted → foreground and a 1px underline.
+- Hover on the tertiary: muted â†’ foreground and a 1px underline.
 - No full-width slabs and no stacked groups; every target stays at 44px height.
 - The single 2px `--ring` focus ring comes from the global `:focus-visible` rule in
   `src/app/globals.css`; it appears once on every button, link and action.
@@ -1315,12 +1323,12 @@ development. A TODO must never ship.
 
 - Fonts: limit weights and subsets, `display: swap`, self-hosted by `next/font`.
 - Images: `next/image`, correct sizes, modern formats, lazy-load below the fold.
-- Client components only where interaction or animation needs them. Phase 11 keeps motion in
+- Client components only where interaction or animation needs them. Home 2.0 keeps motion in
   four small islands: `Reveal`, `ReadingProgress`, `BarDrawIn` and `LineDrawIn`. Phase 10 adds
   `RouteFocus` and `ThemeColorSync` (both render nothing) plus Vercel Analytics, which is
   mounted on the public layout only.
 - Load GSAP and ScrollTrigger only on pages that use them, and dynamically if possible. Phase 9
-  had one GSAP import, `selected-work-motion.tsx`, on the home page. Phase 11 removes it, so
+  had one GSAP import, `selected-work-motion.tsx`, on the home page. Home 2.0 removed it, so
   `/` ships no GSAP.
 - Do not ship unused shadcn components or unused icons.
 - Social images are generated at build time, so the font asset is read once at module scope and
@@ -1332,7 +1340,7 @@ development. A TODO must never ship.
 
 All copy comes from `PROFILE.md`. Design never adds claims.
 
-- First person, plain and confident. "I’m an MBA graduate in Business Analytics."
+- First person, plain and confident. "Iâ€™m an MBA graduate in Business Analytics."
 - Say "entry-level" honestly. Do not oversell. Do not apologize either.
 - Lead with analyst identity: SQL, Excel, Python and business insight. The site itself shows
   technical skill. Do not present Koushik as a full-stack engineer.
@@ -1380,34 +1388,34 @@ item by syncing the code and the file, then delete the row.
 | Phase 11 - toolkit chips | decided 2026-11-28 | 28px mono chips with a 1px border, no fill, non-interactive; the one exception to 7.4 (25.8) |
 | Phase 11 - home motion | decided 2026-11-28 | `Reveal` only, 8px/250ms below 640px and 12px/300ms above, three-sibling stagger; GSAP removed from `/` (25.11) |
 | Phase 11 - no chart | decided 2026-11-28 | PROFILE numbers do not form a series; no chart, no count-up, no hard-coded project count (25.13) |
-| Phase 4 — `/projects` | new | Page header (7.1), then filter bar (7.8), then ruled rows (15.1) with index, tool tags and arrow action. Filter bar renders only when 6+ projects; the count label reads `N projects`; all rows are in the HTML and hidden client-side on filter; no animation |
-| Phase 4 — `/projects/[slug]` | new | Breadcrumb (9.6), meta row (Type, Tools, Status, Links), sections in 15.2 order; null sections omitted except Result |
-| Phase 4 — project data | decided | `src/lib/projects.ts` owns data and copy; fields can be `null` until filled; results read "No measured result yet." until real |
-| Phase 4 — 404 | new | Custom `src/app/not-found.tsx` per 18.1 |
-| Phase 4 — links on project pages | decided | External links (e.g. dev site live link) use `ArrowUpRight` 16px + `rel="noopener noreferrer"` |
-| Phase 8 — blog nav | decided | Blog sits between Projects and Experience in `site.ts` now that `/blog` exists |
+| Phase 4 â€” `/projects` | new | Page header (7.1), then filter bar (7.8), then ruled rows (15.1) with index, tool tags and arrow action. Filter bar renders only when 6+ projects; the count label reads `N projects`; all rows are in the HTML and hidden client-side on filter; no animation |
+| Phase 4 â€” `/projects/[slug]` | new | Breadcrumb (9.6), meta row (Type, Tools, Status, Links), sections in 15.2 order; null sections omitted except Result |
+| Phase 4 â€” project data | decided | `src/lib/projects.ts` owns data and copy; fields can be `null` until filled; results read "No measured result yet." until real |
+| Phase 4 â€” 404 | new | Custom `src/app/not-found.tsx` per 18.1 |
+| Phase 4 â€” links on project pages | decided | External links (e.g. dev site live link) use `ArrowUpRight` 16px + `rel="noopener noreferrer"` |
+| Phase 8 â€” blog nav | decided | Blog sits between Projects and Experience in `site.ts` now that `/blog` exists |
 | Experience and education data | decided | Single source in `src/lib/profile.ts`; `src/lib/timeline.ts` removed |
 | `theme-color` meta | resolved 2026-11-25 | `viewport` media-scoped light/dark values from `src/lib/brand-colors.ts`; `ThemeColorSync` reads `--background` after mount and on theme change |
 | Focus after route change | resolved 2026-11-25 | `RouteFocus` focuses `#main` after client navigation, skipping first load and hash navigation |
 | Prisma version mismatch | resolved 2026-11-25 | `prisma` + `@prisma/client` both 7.10.1 (match); `@prisma/adapter-neon` for the app client (Vercel + Neon) |
-| Phase 6 — Prisma database (Neon) | new | `prisma/schema.prisma` (Project, Post, Testimonial, Message); `prisma/migrations/20261125044150_init/migration.sql` applied with `npx prisma migrate dev --name init`; `src/lib/db.ts` (server-only singleton, `@prisma/adapter-neon` + pooled `DATABASE_URL`); `src/lib/data/*.ts` read functions (public pages read published rows only); `prisma/seed.ts` (idempotent upsert by slug, never deletes) |
-| Phase 6 — /projects from the DB | new | `/projects`, `/projects/[slug]` and the home featured projects read from the DB; static with `revalidate = 300` and `generateStaticParams`; read-only comparison vs `src/lib/projects.ts`: identical rows |
-| Phase 6 — /contact saves messages | new | Server Action saves each message to the `Message` table (failed save doesn't block the email; failed email doesn't lose the saved message); privacy note updated in `src/components/contact/contact-form.tsx` |
-| Phase 6 — Vercel setup | added 2026-11-25 | Vercel env: `DATABASE_URL` (pooled), `DATABASE_URL_UNPOOLED` (direct); `prisma.config.ts` reads `DATABASE_URL_UNPOOLED`; `prebuild` runs `prisma generate`; `src/generated/` gitignored |
+| Phase 6 â€” Prisma database (Neon) | new | `prisma/schema.prisma` (Project, Post, Testimonial, Message); `prisma/migrations/20261125044150_init/migration.sql` applied with `npx prisma migrate dev --name init`; `src/lib/db.ts` (server-only singleton, `@prisma/adapter-neon` + pooled `DATABASE_URL`); `src/lib/data/*.ts` read functions (public pages read published rows only); `prisma/seed.ts` (idempotent upsert by slug, never deletes) |
+| Phase 6 â€” /projects from the DB | new | `/projects`, `/projects/[slug]` and the home featured projects read from the DB; static with `revalidate = 300` and `generateStaticParams`; read-only comparison vs `src/lib/projects.ts`: identical rows |
+| Phase 6 â€” /contact saves messages | new | Server Action saves each message to the `Message` table (failed save doesn't block the email; failed email doesn't lose the saved message); privacy note updated in `src/components/contact/contact-form.tsx` |
+| Phase 6 â€” Vercel setup | added 2026-11-25 | Vercel env: `DATABASE_URL` (pooled), `DATABASE_URL_UNPOOLED` (direct); `prisma.config.ts` reads `DATABASE_URL_UNPOOLED`; `prebuild` runs `prisma generate`; `src/generated/` gitignored |
 | Vitest setup | added 2026-11-24 | `vitest.config.ts`, `vitest run` script, schema tests in `src/lib/schemas/contact.test.ts` (12 passing) |
-| Phase 5 — /contact | new | /contact + ContactForm (src/components/contact/contact-form.tsx): per 14, labels above fields, 44px inputs, errors via ria-describedby + live region, focus to first invalid field, sending/success/failure states; honeypot hidden from people and AT; CONTACT_FROM is Resend default test sender (verified domain required before sending to anyone else) |
-| Home action group (§8.5) | decided | Button scale rebuilt, single focus ring, hero action group + closing CTA applied, new §8.5 |
-| Phase 7 — auth | new | `next-auth@beta` 5.0.0-beta.32: GitHub OAuth allow-listed on `ADMIN_GITHUB_ID`, JWT sessions, no adapter; `pages.signIn` and `pages.error` point to `/admin/signin`; `trustHost: true` because the site sits behind Vercel's trusted proxy; Next 16 `src/proxy.ts` (renamed from middleware) redirects logged-out `/admin/*`, and every admin Server Action/data function also calls `requireAdmin()` |
-| Phase 7 — admin shell | new | second root layout `src/app/admin/layout.tsx` (includes `<html>`/`<body>`), no public header/footer, `noindex`; header shows the signed-in GitHub name and sign out; top tabs are Projects, Posts, Testimonials, Messages; the sign-in page renders alone, without admin chrome |
-| Phase 7 — route groups | new | public routes moved under `src/app/(public)/`; URLs unchanged; that layout owns `<html>/<body>` and a 5-minute revalidate because the nav queries the database; `globalNotFound` experimental flag + `src/app/global-not-found.tsx` are required by multiple root layouts |
-| Phase 7 — CRUD | new | shared Zod schemas `src/lib/schemas/admin.ts`; Server Actions `src/lib/actions/admin.ts`; admin reads `src/lib/data/admin.ts`; delete uses a native `<dialog>` that names the item; `published` flags control public visibility |
-| Phase 7 — testimonial visibility | decided | `/testimonials` exists but is unlinked and `noindex` until at least one published testimonial with consent; header and mobile nav add the entry conditionally; testimonial mutations revalidate `"/", "layout"` |
-| Phase 8 — MDX pipeline | new | `@mdx-js/mdx` 3.1.1 `evaluate()` in `src/lib/blog/render-mdx.tsx`; `remark-gfm` 4 for tables and footnotes; `guardMdx` rejects imports/exports, raw HTML, unknown JSX, h1 and child expressions; h2-h4 ids via `rehypeHeadingIds`; fixed components `DataTable`, `BarChart`, `LineChart` |
-| Phase 8 — charts | new | Static server components: `BarChart` (HTML/CSS bars) and `LineChart` (SVG, 1-3 series with solid/dashed/dotted lines and circle/square/triangle markers); colors from `--chart-1` to `--chart-3`; hidden data table for screen readers; draw-in animation deferred to Phase 9 |
-| Phase 8 — code blocks | new | Hand-written SQL/Python tokenizer in `src/lib/blog/highlight.ts`; keyword `--link`, comment `--muted-foreground`, string `--chart-3`, plain `--foreground`; no copy button; unknown languages render plain |
-| Phase 8 — contrast | measured 2026-11-25 | Syntax on `--muted`: keyword 5.82 light / 8.94 dark, comment 6.00 / 7.24, string 4.65 / 11.00, plain 15.26 / 14.58. Dark `chart-4` `#A78BFA` on background 7.00, card 6.66, muted 6.28 |
-| Phase 8 — title template | resolved 2026-11-25 | Page-level titles no longer include `| Koushik C`; the public layout template adds it once. `global-not-found` keeps its own full title because it has no public layout |
-| Phase 8 — admin preview | new | `/admin/posts/[id]/preview` is admin-only and `noindex`; `savePost` runs `validateMdx`, which compiles with the same guard, GFM and heading-id plugins before writing; preview links on the posts table and edit page |
+| Phase 5 â€” /contact | new | /contact + ContactForm (src/components/contact/contact-form.tsx): per 14, labels above fields, 44px inputs, errors via ria-describedby + live region, focus to first invalid field, sending/success/failure states; honeypot hidden from people and AT; CONTACT_FROM is Resend default test sender (verified domain required before sending to anyone else) |
+| Home action group (Â§8.5) | decided | Button scale rebuilt, single focus ring, hero action group + closing CTA applied, new Â§8.5 |
+| Phase 7 â€” auth | new | `next-auth@beta` 5.0.0-beta.32: GitHub OAuth allow-listed on `ADMIN_GITHUB_ID`, JWT sessions, no adapter; `pages.signIn` and `pages.error` point to `/admin/signin`; `trustHost: true` because the site sits behind Vercel's trusted proxy; Next 16 `src/proxy.ts` (renamed from middleware) redirects logged-out `/admin/*`, and every admin Server Action/data function also calls `requireAdmin()` |
+| Phase 7 â€” admin shell | new | second root layout `src/app/admin/layout.tsx` (includes `<html>`/`<body>`), no public header/footer, `noindex`; header shows the signed-in GitHub name and sign out; top tabs are Projects, Posts, Testimonials, Messages; the sign-in page renders alone, without admin chrome |
+| Phase 7 â€” route groups | new | public routes moved under `src/app/(public)/`; URLs unchanged; that layout owns `<html>/<body>` and a 5-minute revalidate because the nav queries the database; `globalNotFound` experimental flag + `src/app/global-not-found.tsx` are required by multiple root layouts |
+| Phase 7 â€” CRUD | new | shared Zod schemas `src/lib/schemas/admin.ts`; Server Actions `src/lib/actions/admin.ts`; admin reads `src/lib/data/admin.ts`; delete uses a native `<dialog>` that names the item; `published` flags control public visibility |
+| Phase 7 â€” testimonial visibility | decided | `/testimonials` exists but is unlinked and `noindex` until at least one published testimonial with consent; header and mobile nav add the entry conditionally; testimonial mutations revalidate `"/", "layout"` |
+| Phase 8 â€” MDX pipeline | new | `@mdx-js/mdx` 3.1.1 `evaluate()` in `src/lib/blog/render-mdx.tsx`; `remark-gfm` 4 for tables and footnotes; `guardMdx` rejects imports/exports, raw HTML, unknown JSX, h1 and child expressions; h2-h4 ids via `rehypeHeadingIds`; fixed components `DataTable`, `BarChart`, `LineChart` |
+| Phase 8 â€” charts | new | Static server components: `BarChart` (HTML/CSS bars) and `LineChart` (SVG, 1-3 series with solid/dashed/dotted lines and circle/square/triangle markers); colors from `--chart-1` to `--chart-3`; hidden data table for screen readers; draw-in animation deferred to Phase 9 |
+| Phase 8 â€” code blocks | new | Hand-written SQL/Python tokenizer in `src/lib/blog/highlight.ts`; keyword `--link`, comment `--muted-foreground`, string `--chart-3`, plain `--foreground`; no copy button; unknown languages render plain |
+| Phase 8 â€” contrast | measured 2026-11-25 | Syntax on `--muted`: keyword 5.82 light / 8.94 dark, comment 6.00 / 7.24, string 4.65 / 11.00, plain 15.26 / 14.58. Dark `chart-4` `#A78BFA` on background 7.00, card 6.66, muted 6.28 |
+| Phase 8 â€” title template | resolved 2026-11-25 | Page-level titles no longer include `| Koushik C`; the public layout template adds it once. `global-not-found` keeps its own full title because it has no public layout |
+| Phase 8 â€” admin preview | new | `/admin/posts/[id]/preview` is admin-only and `noindex`; `savePost` runs `validateMdx`, which compiles with the same guard, GFM and heading-id plugins before writing; preview links on the posts table and edit page |
 | Phase 8 - sample draft | new | One unpublished draft `sample-tables-code-charts` seeded from `prisma/sample-post.mdx`; every number labelled synthetic; never published or listed |
 | Phase 9 - 404 landmark | resolved 2026-11-25 | `src/app/(public)/not-found.tsx` renders a div; the public layout owns the only `<main id="main">` |
 | Phase 9 - reveal | new | `src/lib/motion.ts` (12px, 300ms, 60ms stagger, 3 concurrent) and `src/components/motion/reveal.tsx`; only blocks below the fold are armed, focus reveals an armed block, reduced motion and no-JS keep the final state |
@@ -1423,6 +1431,10 @@ item by syncing the code and the file, then delete the row.
 | Phase 10 - resume | decided | `RESUME_URL` optional; both CTAs and their dividers are hidden when unset. The PDF stays gitignored and is never linked from a deploy that cannot serve it |
 | Phase 10 - MDX links | decided | `safeHref` rejects `mailto:` and `tel:`; only root-relative, hash and http(s) links render |
 | Phase 10 - Lighthouse | pending | Manual Chrome run on the deployed URL; not run yet, so 19.2 is unverified |
+| Home 2.0 - working paper board | decided 2026-12-02 | Section 25 rewritten for the built board: identity 7 + current 5 + proof ledger 12, project pair 7/5, GitHub row, toolkit, record and the ink contact card; `src/lib/identity.ts` removed in favour of `src/lib/home.ts` |
+| Home 2.0 - ink contact card | decided 2026-12-02 | The only `--primary` surface on `/`; dark mode inverts it to light paper; `[--ring:var(--primary-foreground)]` keeps the focus ring visible on the fill (25.11) |
+| Home 2.0 - derived stage notes | decided 2026-12-02 | FileFlow's four 11px stage notes are restatements of the published summary; n8n keeps verbatim stage names with no notes (25.7) |
+| Phase 9 - selected work | retired 2026-12-02 | The GSAP home reveal was removed with Home 2.0; `/` uses `Reveal` only (25.12) |
 
 ### 21.1 Recorded arbitrary values
 
@@ -1458,6 +1470,21 @@ Scale-aligned arbitrary values (`leading-[1.05]`, `leading-[1.15]`, `tracking-[-
 | `text-[2.5rem]` (40px) | home h1 below `md` |
 | `text-[3.5rem]` (56px) | home h1 at `xl` |
 | `rounded-2xl` (10.8px) | home bento card, section 25.2 |
+| `text-[1.25rem]` (20px) | proof ledger numbers at `md` |
+| `text-[1.5rem]` (24px) | proof ledger numbers from 360px |
+| `text-[2.25rem]` (36px) | proof ledger numbers at `lg`, identity statement from `sm` |
+| `text-[0.9375rem]` (15px) | home summary and section intros below `sm` |
+| `text-[0.875rem]` (14px) | project summaries |
+| `text-[0.75rem]` (12px) | pipeline stage names, record organization lines |
+| `max-w-[24ch]` | identity statement |
+| `max-w-[58ch]` | identity summary, section intros |
+| `max-w-[54ch]` | project summaries, contact line |
+| `max-w-[30ch]` | project footer detail |
+| `max-w-[70%]` | project card tool and status meta |
+| `grid-cols-[1.75rem_1fr]` | current-card duty numbers, vertical pipeline rows |
+| `min-[360px]:` | proof numbers and core stack step up at 360px |
+| `min-h-7` (28px) | toolkit chips |
+| `[--ring:var(--primary-foreground)]` | contact card focus ring |
 
 ---
 
@@ -1518,15 +1545,15 @@ Scale-aligned arbitrary values (`leading-[1.05]`, `leading-[1.15]`, `tracking-[-
 - [ ] Every nav link resolves, no TODO text left, no placeholder content
 - [x] Phone number and email absent from the repository and pages
 
-### 22.8 Phase 11 (Home bento)
+### 22.8 Home 2.0 (the working paper)
 
-- [ ] Section 25 added and 1.3, 3.2, 5.3, 5.6, 5.7, 5.9, 6.5, 15.1, 19.3, 21 and 21.1 updated
-- [ ] No shadow, ring, gradient or hard-coded hex in any home card
-- [ ] Rows total 12 at 1280px; no orphan card at any step
-- [ ] Terminal output, chips and project steps trace to PROFILE lines
-- [ ] No GSAP on `/`; reduced motion and no-JS show the final state
-- [ ] No email, mailto or phone number in the home tree
-- [ ] 375, 768, 1280 and 320 described in words; both themes checked
+- [x] Section 25 rewritten and 1.3, 3.2, 5.6, 5.7, 5.9, 6.5, 19.3, 21 and 21.1 updated
+- [x] No shadow, ring, gradient or hard-coded hex in any home card
+- [x] Rows total 12 at 1280px; no orphan card at any step
+- [x] Proof numbers, chips and project stages trace to PROFILE lines
+- [x] No GSAP on `/`; reduced motion and no-JS show the final state
+- [x] No email, mailto or phone number in the home tree
+- [x] 320, 375, 768, 1024, 1280 and 1920 checked in both themes
 
 ---
 
@@ -1575,32 +1602,35 @@ and report the changed files and a plain-words description of the result.
 | 2.1 | 2026-11-23 | Added section 2.8 color rationale with sources and chart-safety method; logged the dark chart-4 issue |
 | 2.2 | 2026-11-24 | Synced the type scale, section padding, grid and ledger breakpoints, tag spacing and home structure to the built home page; added `--primary-hover`; logged the Phase 2.5 items in section 21 |
 | 2.3 | 2026-11-24 | Header revision: availability line, Contact primary action, hover underline, richer mobile sheet with identity header and footer; Contact moved from the nav row to the action |
-| 2.4 | 2026-11-24 | Home hero action group (§8.5): one wrapped row with primary + outline + ruled tertiary, Button scale rebuilt (xs 28 / sm 36 / default 44 / lg 48) and duplicate focus ring removed |
+| 2.4 | 2026-11-24 | Home hero action group (Â§8.5): one wrapped row with primary + outline + ruled tertiary, Button scale rebuilt (xs 28 / sm 36 / default 44 / lg 48) and duplicate focus ring removed |
 | 2.5 | 2026-11-25 | Phase 8: blog index and article pages, MDX pipeline and guard, DataTable/BarChart/LineChart, SQL/Python code blocks, admin preview, sample draft; dark chart-4 synced to #A78BFA |
 | 2.6 | 2026-11-25 | Phase 9: shared Motion reveal, home GSAP ScrollTrigger rows, inner-page reveals, reading progress, chart draw-in, reduced-motion and no-JS rules; 404 landmark fixed |
 | 2.7 | 2026-11-25 | Phase 10: site URL and metadata helper, canonicals, OG/Twitter images, sitemap/robots, Person JSON-LD, favicon, theme-color sync, public-only analytics, conditional resume CTA, route focus, launch runbook; Lighthouse not run |
 | 2.8 | 2026-11-28 | Phase 11: home bento / data-room direction (section 25), home h1 40/48/56, hairline card primitive, single-anchor project cards, terminal, record, toolkit chips, contact card, GSAP removed from home; 1.3, 5.3, 5.6, 5.7, 5.9, 6.5, 15.1, 19.3, 21 and 21.1 updated |
+| 2.9 | 2026-12-02 | Home 2.0, "the working paper": section 25 rewritten for the built board (identity, current, proof ledger, project pair, GitHub row, toolkit, record, ink contact card); one solid `--primary` surface sanctioned in 1.3; new type steps in 3.2; `src/lib/identity.ts` replaced by `src/lib/home.ts`; GSAP home reveal retired |
 
 ---
 
-## 25. Home page, bento / data-room direction
+## 25. Home page, the working paper board
 
-The home page is the only page with a bento board. Inner pages keep sections 5.4, 5.9 and 7.
-The board carries facts in cards. It is not a dashboard, not a landing-page mosaic and not a
-place for invented data.
+Status: built 2026-12-02 (Home 2.0). This section replaces the retired Phase 11 bento / data-room
+spec. The home page is the only page with a card board. Inner pages keep sections 5.4, 5.9 and 7.
 
 ### 25.1 Why this does not break 1.3 or 5.3
 
 Section 1.3 bans card grids with drop shadows; section 5.3 bans shadows on cards. The board
-satisfies both by removing elevation entirely. Cards have no shadow, no ring, no gradient and
-no fill beyond `--card`. They are separated by a 1px `--border` hairline and 16px to 24px of
-space. Separation comes from the rule and the gap, not from a raised surface. This is the only
-sanctioned card pattern on the site and it exists on `/` only. If a card needs emphasis, use a
-mono label or a rule, never a shadow.
+satisfies both by removing elevation entirely. Cards have no shadow, no ring, no gradient and no
+fill beyond `--card`. They are separated by a 1px `--border` hairline and 16px to 24px of space.
+Separation comes from the rule and the gap, not from a raised surface. This is the only sanctioned
+card pattern on the site and it exists on `/` only. If a card needs emphasis, use a mono label or
+a rule, never a shadow.
+
+One filled surface is also sanctioned: the closing contact card uses `--primary`. It is the only
+large filled area on the site, and in dark mode the tokens invert it to light paper.
 
 ### 25.2 Card primitive
 
-`BentoCard` in `src/components/home/bento-card.tsx`.
+`BentoCard` and `CardLabel` in `src/components/home/bento-card.tsx`.
 
 - Surface: `bg-card`, 1px `border-border`, `rounded-2xl`.
 - No `shadow-*`, no `ring-*`, no gradient, no opacity trick, no hard-coded hex.
@@ -1611,116 +1641,169 @@ mono label or a rule, never a shadow.
   one focus ring. A linked card never contains another link or button.
 - `rounded-2xl` resolves to 10.8px at `--radius` 6px. This is the only second radius allowed.
 - Cards stretch to their grid row. No fixed pixel heights.
+- Hover on a linked card moves the border to `--muted-foreground` and the title to `--link` in
+  200ms. No lift, no scale, no shadow.
+- `CardLabel` opens most cards: mono 11px uppercase label at the left, an optional two-digit
+  index at the right, and a 1px rule beneath.
 
 ### 25.3 Board grid
 
 - One column below 768px, two columns from 768px, twelve columns from 1280px.
-- Spans allowed: 3, 4, 5, 6, 7, 12. No other span.
-- At 768px a span of 6 fills one of the two columns; spans of 5, 7 and 12 fill both. Only the
-  project pair sits side by side at 768px.
-- Hero board at 1280px: identity span 7 across two rows, terminal span 5 in row 1, record span
-  5 in row 2. Project row: FileFlow 6, n8n 6. Toolkit 12. Contact 12.
-- While only the identity card exists it spans 12. A row must total 12. Never leave an orphan
-  card alone in a row.
-- Gap 16px at 375, 24px at 1280.
+- Hero: identity span 7, current span 5, proof ledger span 12 beneath both. At 768 the identity
+  is full width and current and proof split the row.
+- Selected work: FileFlow span 7, n8n span 5, GitHub row span 12. At 768 the project pair splits
+  the row and the GitHub row spans both.
+- Record: experience span 7, education span 5. At 768 the two cards split the row.
+- Toolkit span 12. Contact span 12.
+- Gap 16px, 24px from 1280px.
+- Section rhythm: `py-14 sm:py-16 lg:py-20`; hero `pt-10 sm:pt-14 lg:pt-16` and `pb-6`.
+- Section opener: `01 / Selected work` in the left margin (3 of 12 columns), heading and intro in
+  columns 5 to 12, full-width 1px rule above. Numbers 01 to 04.
 
 ### 25.4 Identity card
 
-- Eyebrow: mono label `Junior Analyst at ObjectWays` (PROFILE line 10).
-- `h1`: the name (line 8), at the home size in 3.2.
-- Entry-level line near the top: `entry-level Data / Business / MIS Analyst`, derived from
-  line 12.
-- Two summary sentences quoted exactly from lines 19–22.
-- Facts row: Based in (line 11) and Open to relocate (line 11). Languages are not shown here;
-  they belong to the toolkit card (25.8).
-- Actions: View projects (default), Contact (secondary), resume (tertiary link, only when
-  `RESUME_URL` is set).
+- Eyebrow, mono 11px, 0.16em, with a 4px `--link` square: `Open to entry-level analyst roles`
+  (derived from line 12).
+- `h1`: the name (line 8) at 40/48/56.
+- Statement, serif 32px, 36px from `sm`: `I turn raw data into clear business insight.`
+  (derived from lines 20–22).
+- Summary from lines 19–24, capped at 58ch.
+- Target roles line: `Data Analyst · Business Analyst · MIS Analyst` (line 12).
+- Actions: View projects (default), Contact (outline, `border-muted-foreground`), and the resume
+  tertiary link only when `RESUME_URL` is set.
+- Meta row: Based in (line 11) and Open to relocate (line 11) in two columns, stacked below
+  `sm`. Languages are not shown here; they belong to the toolkit card (25.9).
 
-### 25.5 Project cards
+### 25.5 Current card
 
-One card per featured project, one anchor to `/projects/<slug>`. The `aria-label` names the
-project and says it opens the case study. Cards render only for rows returned by
-`getFeaturedProjects()`, so a card never links to a 404.
+- Label `Currently`, index 01.
+- Dates (line 10), title and organization.
+- Three duties condensed from lines 37–42, numbered 01 to 03 in mono.
+- Quality loop: `Annotate → Review → Correct → Report` in a 2x2 ruled grid, under a `Quality
+  loop` label with a rotate icon. Derived from the same duties; approved 2026-12-02.
+- Quiet link `Experience` to `/experience`, 44px target.
 
-- FileFlow, only these phrases from lines 53–56: organizes files by type and date; detects
-  duplicates using SHA-256 hashing; EXIF metadata reading for images; two-phase
-  organize-and-verify workflow; error handling; automated log and report generation.
-- n8n, the five stage names only, from lines 60–61: search parameter generation; job parsing;
-  deduplication; AI match scoring; Google Sheets logging.
+### 25.6 Proof ledger
 
-No metrics, no results, no client language, no chart.
+- Four facts only, each from one line: `5` stages (line 61), `30–100+` calls a day (line 46),
+  `4` service lines (line 48), `7.64` MBA CGPA (line 70).
+- Two columns below 1024px, four from 1024px. Cells sit on `bg-card` inside a `bg-border` grid
+  with `gap-px`, so the separators are 1px rules, not borders.
+- Numbers in mono tabular: 24px from 360px, 20px at `md`, 36px at `lg`. Labels 11px.
+- No arrows, no trend lines, no count-up, no chart. Footnote: `FROM THE RECORD / Actual figures,
+  not targets.`
 
-### 25.6 Terminal card
+### 25.7 Project cards
 
-- A `figure` with an `sr-only` `figcaption`.
-- Three commands only: `whoami`, `current`, `target`. The `$` glyph is `aria-hidden`.
-- Output is PROFILE text only: `whoami` gives the name and title (lines 8–9), `current` gives
-  line 10, `target` gives line 12.
-- No typing animation, no blinking cursor, no ASCII art, no fake errors, no invented commands.
-- Long output wraps. The figure never scrolls horizontally and is not focusable.
+One card per published featured project, one anchor to `/projects/<slug>`, `aria-labelledby` the
+project title. A card never links to a 404.
 
-### 25.7 Record card
+- Top row: two-digit index in `--link`, then the tools and status from the row in mono 11px
+  uppercase, right-aligned.
+- Title, serif 30px, moves to `--link` on hover.
+- Summary from the published row. FileFlow adds its four mechanics as a ruled list, one column
+  below 1024px and two from 1024px.
+- Pipeline figure: a caption row with the phase label and `N stages`, then the diagram.
+  - FileFlow: horizontal, two columns below 1024px and four from 1024px. Each stage is a
+    two-digit number, the name, and one 11px note.
+  - n8n: vertical numbered list with a 1px connector between the circles.
+  - Stage names are verbatim from lines 60–61. The notes are derived one-liners that restate the
+    summary; they add no claim. Approved 2026-12-02.
+- Footer row pinned to the card bottom: the `detail` line (`Error handling · automated log and
+  report`, `Prompt engineering · code-level filtering`) and `Read case study` with an arrow.
+- No metrics, no results, no client language, no chart, no screenshot.
 
-Experience, education and certification in one card, capped at 2 roles, 2 degrees and 1
-certification (lines 36–50, 69–71, 74–75). Dates in mono tabular numbers with en dashes. One
-line per entry; the full text stays on `/experience`. One quiet link to `/experience`.
+### 25.8 GitHub row
 
-### 25.8 Toolkit card and chips
+A slim 12-column card: label `More on GitHub`, the line `Additional Python practice projects`
+(line 66), and the handle from line 14 with `ArrowUpRight`, `rel="noopener noreferrer"`, an
+`sr-only` new-tab note and a 44px target.
 
-- Groups on the home page: Databases and querying, Programming, Data and spreadsheets,
-  Analytics and automation, Languages (lines 27–30, 33). Tools and Soft skills stay off home.
-- Chip: name only, mono 11px to 12px, 28px high, 1px `--border`, transparent fill,
-  `rounded-md`, 10px horizontal padding, wrapping. Chips are never interactive.
-- Qualifiers allowed verbatim, only these three: `Excel advanced` (line 29),
-  `English professional working` (line 33), `Tamil native` (line 33). Nothing outside
-  `PROFILE.md`.
-- This is the one exception to 7.4. No fill, no pill shape, no icon.
+### 25.9 Toolkit card
 
-### 25.9 Buttons on the home page
+- Core stack, four cells: SQL, Excel (`advanced`), Python (`scripting, automation, file
+  handling`), PostgreSQL. 2x2 below 640px, four across above.
+- Groups of chips: Data and spreadsheets, Analytics and automation, Languages (lines 27–30, 33).
+  Databases/querying and Programming are represented by the core stack and are filtered out.
+- Chip: 28px high, mono 11px, 1px `--border`, transparent fill, `rounded-md`, wrapping. Chips are
+  never interactive. Qualifiers allowed verbatim, only `Excel advanced`, `English professional
+  working` and `Tamil native`.
+- Secondary ruled row: Tools (MS Word, MS PowerPoint, Canva) and Working style (the soft skills
+  from line 32).
+- Quiet link `Full skills inventory` to `/about#about-skills-heading`.
 
-- Default is the only primary. Secondary is the second action in a group. Ghost is a quiet
-  action. At most one primary per section; the header action is chrome and does not count.
-- The home secondary adds `border border-muted-foreground` through `className`. The global
-  `Button` variants are not changed.
-- The resume stays the tertiary text link of 8.5, not a ghost Button.
-- 44px height, 150ms hover, 2px ring with 2px offset, no scale.
+### 25.10 Record section
 
-### 25.10 Shape accents
+- Experience card, span 7: two roles (lines 36–50), newest first. Dates in mono uppercase
+  tabular numbers with en dashes, title, organization, the first two bullets, and a quiet link
+  to `/experience`.
+- Education card, span 5: two degrees and the certification (lines 69–75), with the MBA CGPA
+  and the `Marketing (secondary)` note, and a quiet link to `/about#about-education-heading`.
+- The full text stays on `/experience` and `/about`.
 
-CSS or inline SVG only, drawn with `currentColor` or tokens (`--border`, `--link`,
-`--muted-foreground`). No blobs, no gradient fills, no images, no filters, no glow. 1px
-strokes, at most one bolder accent per section, chosen at build time. `aria-hidden`, outside
-the text measure, removed below `sm` if it crowds. Decoration never carries meaning.
+### 25.11 Contact card
 
-### 25.11 Motion
+The only filled surface on the page. `bg-primary text-primary-foreground`, transparent border,
+and `[--ring:var(--primary-foreground)]` so the focus ring stays visible on the fill.
 
-Only the existing Motion `Reveal` and `RevealGroup`. 12px and 300ms from 640px up; 8px and
-250ms below 640px. At most three siblings staggered, 60ms apart. No GSAP on `/`, no
-scroll-jacking, no parallax, no typing, no looping. The server HTML is complete before
-hydration. Reduced motion arms nothing and renders the final state.
+- Section opener `04 / Contact` in `primary-foreground/70`; heading 30/36px; the relocation line
+  built from line 11.
+- Actions: `Contact me` (primary-foreground button, `text-primary`), the resume tertiary link
+  when set, and GitHub and LinkedIn as primary-foreground links with `ArrowUpRight`.
+- Two columns from 1024px; stacked with a full-width button below.
+- Never an email address, a phone number or a `mailto:` link.
 
-### 25.12 Contact card
+### 25.12 Motion
 
-One card at the end of the board. A primary button to `/contact`, and the GitHub and LinkedIn
-links from line 14 with `ArrowUpRight`, `rel="noopener noreferrer"` and 44px targets. Never
-render an email address or a `mailto:` link. No phone number. The card may state location and
-relocation (line 11) and the target roles (line 12).
+- `Reveal` only, one per section block. No GSAP on `/`, no scroll-jacking, no parallax, no
+  typing, no count-up, no looping.
+- Blocks already inside the viewport at mount are not armed; reduced motion and no-JS render the
+  final state.
+- Hover: border and title colour in 200ms, arrow nudges 2px in 150ms. No lift, no scale.
 
-### 25.13 What the home page must not contain
+### 25.13 Type steps used on `/`
 
-- A chart or a fake dashboard. PROFILE numbers are single values, not a series: 30 to 100+
-  calls a day (line 46), CGPA 7.64 (line 70), 69.6% (line 71).
-- A hard-coded project count. Derive it from the rendered cards or omit it.
-- A count-up animation.
+| Element | Desktop | Mobile | Family |
+|---|---|---|---|
+| h1 name | 56px | 40px | serif |
+| Statement | 36px | 32px | serif |
+| Section heading | 36px | 30px | serif |
+| Project title | 30px | 30px | serif |
+| Current role title | 24px | 24px | serif |
+| Record title | 20px | 20px | serif |
+| Proof number | 36px | 24px | mono tabular |
+| Card label | 11px | 11px | mono uppercase |
+| Diagram note | 11px | 11px | sans |
+
+Arbitrary values in use are recorded in 21.1.
+
+### 25.14 What the home page must not contain
+
+- A chart or a fake dashboard. PROFILE numbers are single values, not a series.
+- A hard-coded project count. The cards render from published rows.
+- A count-up animation, a typing effect or a terminal costume.
 - Testimonials, logos, client names or invented metrics.
-- More than one primary action per section.
+- More than one primary action per section; the header action is chrome and does not count.
+- A blog section while no post is published, or a portrait image.
+- An email address, a phone number or a `mailto:` link.
 
-### 25.14 Content sources
+### 25.15 Components and content sources
 
-Copy comes from `PROFILE.md` lines 7–16, 18–24, 26–33, 35–50, 52–66 and 68–75.
-`src/lib/identity.ts` holds only home copy that is not already in `site.ts` or `profile.ts`; it
-imports the rest rather than duplicating it.
+Components, all under `src/components/home/`: `home-board`, `identity-card`, `current-card`,
+`proof-ledger`, `section-opener`, `selected-work`, `project-card`, `pipeline`, `more-on-github`,
+`toolkit-section`, `record-section`, `contact-section`, `resume-action`, plus the `bento-card`
+primitive.
+
+`src/lib/home.ts` holds the home copy and imports the facts from `site.ts`, `profile.ts` and
+`skills.ts`, so the page cannot drift from the inner pages. Project cards read the published
+database rows through `getFeaturedProjects()`; `homeProjectConfigs` adds only the pipeline and
+the card framing.
+
+Derived strings, approved 2026-12-02: the eyebrow, the statement, the three current duties, the
+quality loop, the project stage notes and the relocation line. Everything else is verbatim from
+`PROFILE.md`.
 
 ---
 
 End of file.
+

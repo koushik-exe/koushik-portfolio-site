@@ -1,0 +1,91 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+
+import { BentoCard } from "@/components/home/bento-card";
+import { ResumeAction } from "@/components/home/resume-action";
+import { Reveal } from "@/components/motion/reveal";
+import { Button } from "@/components/ui/button";
+import { relocationLine } from "@/lib/home";
+import { siteConfig } from "@/lib/site";
+
+const socials = [
+  { label: "GitHub", href: siteConfig.social.github },
+  { label: "LinkedIn", href: siteConfig.social.linkedin },
+];
+
+/**
+ * The only large filled surface on the page. In dark mode the primary token
+ * inverts, so the card becomes light paper with dark ink: the same hierarchy,
+ * not a different brand.
+ */
+export function ContactSection() {
+  return (
+    <section
+      aria-labelledby="contact-heading"
+      className="pb-14 sm:pb-20 lg:pb-24"
+    >
+      <Reveal>
+        <div className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12">
+          <BentoCard className="border-transparent bg-primary text-primary-foreground [--ring:var(--primary-foreground)]">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+              <div className="lg:col-span-7">
+                <p className="font-mono text-[0.6875rem] tracking-[0.16em] text-primary-foreground/70 uppercase">
+                  <span className="text-primary-foreground">04</span>
+                  <span aria-hidden="true"> / </span>
+                  Contact
+                </p>
+                <h2
+                  id="contact-heading"
+                  className="mt-4 font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.015em] text-balance sm:text-4xl"
+                >
+                  Hiring for an analyst role?
+                </h2>
+                <p className="mt-4 max-w-[54ch] text-[0.9375rem] leading-relaxed text-pretty text-primary-foreground/80 sm:text-base">
+                  {relocationLine}
+                </p>
+              </div>
+
+              <div className="border-t border-primary-foreground/20 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+                <p className="font-mono text-[0.6875rem] tracking-[0.14em] text-primary-foreground/70 uppercase">
+                  Next step
+                </p>
+                <div className="mt-4 flex flex-col gap-2.5">
+                  <Button
+                    asChild
+                    className="w-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 sm:w-auto lg:w-full"
+                  >
+                    <Link href="/contact">
+                      Contact me
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="transition-transform duration-150 ease-out group-hover/button:translate-x-0.5"
+                      />
+                    </Link>
+                  </Button>
+                  <ResumeAction inverse className="px-1.5" />
+                </div>
+
+                <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-primary-foreground/20 pt-4">
+                  {socials.map((social) => (
+                    <li key={social.label}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary-foreground/80 transition-colors duration-150 ease-out hover:text-primary-foreground"
+                      >
+                        {social.label}
+                        <ArrowUpRight aria-hidden="true" className="size-4" />
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </BentoCard>
+        </div>
+      </Reveal>
+    </section>
+  );
+}

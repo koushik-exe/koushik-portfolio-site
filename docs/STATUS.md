@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-11-28, after E2 (terminal card).
+Updated 2026-12-02, after Home 2.0 (the working paper board).
 
 ## Shipped
 
@@ -14,16 +14,11 @@ Updated 2026-11-28, after E2 (terminal card).
 - Phase 8: `/blog` and `/blog/[slug]` with guarded MDX, GFM, heading ids, DataTable/BarChart/LineChart and a `noindex` admin preview. One unpublished sample draft is seeded.
 - Phase 9: Motion `Reveal` islands, home GSAP ScrollTrigger rows, reading progress, 400ms chart draw-in; reduced motion and no-JS keep the final state.
 - Phase 10: `metadataBase` + canonicals + 120-160 character descriptions, OG/Twitter cards, `sitemap.ts`, `robots.ts`, Person JSON-LD, `icon.svg`, theme-color sync, public-only Vercel Analytics, conditional resume CTA, route-change focus, and `docs/LAUNCH.md`.
+- Home 2.0 (2026-12-02): `/` is the working paper board. Identity (7), current work (5) and a full-width proof ledger, then selected work (FileFlow 7, n8n 5, GitHub row 12), toolkit, record (7 + 5) and the ink contact card. `src/lib/home.ts` holds the home copy and imports `profile.ts`, `skills.ts` and `site.ts`; the old home components and `src/lib/identity.ts` are gone. `Reveal` only, no GSAP on `/`.
 
 ## In progress
 
-- Phase 11, home page bento / data-room direction: E1 and E2 built. `/` renders `BentoBoard`
-  with `IdentityCard` (span 7 at `xl`) and `TerminalCard` (span 5), using the local hairline
-  `BentoCard`; the home h1 is 40/48/56; `home-hero.tsx` is deleted. The identity card takes
-  `xl:row-span-2` with E3, so the hero board stays a single 12-column row for now.
-  Remaining: E7, E3, E4, E5, E6, E8, E9, E10.
-- The rest of `/` still uses the Phase 2/9 sections until E3-E10 land.
-- Build order: E1, E7, E2, E3, E4, E5, E6, E8, E9, E10. One element per session, then stop.
+- Nothing in flight. Home 2.0 is built and verified; it waits for Koushik's review and commit.
 
 ## Verification
 
@@ -32,11 +27,9 @@ Updated 2026-11-28, after E2 (terminal card).
 - Draft published temporarily for testing, then reverted: `published=false`, `publishedAt=null`.
 - Lighthouse: not run; manual Chrome run on the deployed URL is in `docs/LAUNCH.md`.
 - Not browser-tested locally: live contact send, manual theme toggle, keyboard route focus.
-- Phase 11 docs: `npx tsc --noEmit` passes and `git status` shows no `src/` change.
-- Phase 11 E1: tsc, lint, 87 tests and build pass; the board is complete with JavaScript off.
-- Phase 11 E2: tsc, lint, 87 tests and build pass. Terminal output matches PROFILE lines 8-10
-  and 12; `current` is byte-identical to line 10 including the en dash; no mojibake in the
-  changed files; the card is static with JavaScript off and adds no tab stop.
+- Home 2.0: full-page captures at 320, 375, 768, 1024, 1280 and 1920, light and dark, plus
+  reduced-motion emulation. No horizontal overflow at 320; one `h1`; both case-study links
+  align; every proof number and stage name traces to `PROFILE.md`.
 
 ## Vercel setup
 
@@ -54,7 +47,6 @@ Set `DATABASE_URL` (pooled), `DATABASE_URL_UNPOOLED` (direct), `AUTH_SECRET`, `A
 
 - Security headers/CSP, PWA manifest, Speed Insights.
 - Real content beyond the sample draft and `PROFILE.md` facts.
-- Phase 11 cards E3-E10: record, project pair, toolkit, contact.
 
 ## Rule
 

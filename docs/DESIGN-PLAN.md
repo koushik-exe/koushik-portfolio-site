@@ -1,5 +1,8 @@
 # Phase 11 - Home page bento / data-room direction
 
+> Superseded 2026-12-02 by `docs/HOME-REDESIGN-PLAN.md` and the Home 2.0 board
+> (`DESIGN.md` section 25). Kept as a historical record; do not build from this file.
+
 Plan of record for Phase 11. Docs only in Step 2; no source file changes until E1 starts.
 One element per session, then stop for review.
 
