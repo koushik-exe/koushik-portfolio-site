@@ -30,10 +30,20 @@ export const homeIdentity = {
   ],
 } as const;
 
-/** PROFILE.md lines 10, 36–42. The duties are condensed, not invented. */
+/**
+ * PROFILE.md lines 10, 36–42. The duties are condensed, not invented.
+ *
+ * `start` and `end` split the shared date range for the tenure rail on the
+ * home card; the full range stays available for the accessible label.
+ */
+const [currentStart = experience[0].dateRange, currentEnd = ""] =
+  experience[0].dateRange.split(" – ");
+
 export const homeCurrent = {
   label: "Currently",
   dateRange: experience[0].dateRange,
+  start: currentStart,
+  end: currentEnd,
   title: experience[0].title,
   organization: experience[0].organization,
   duties: [
@@ -41,29 +51,88 @@ export const homeCurrent = {
     "Run quality checks and keep accuracy and consistency high across assigned tasks.",
     "Work to daily quality and productivity targets with the team.",
   ],
+  /** Derived category labels for the three duties above. */
+  dutyLabels: ["Annotation", "Quality control", "Daily targets"],
   /** Derived from the three duties above. */
   loop: ["Annotate", "Review", "Correct", "Report"],
 } as const;
 
-/** PROFILE.md lines 46, 48, 60 and 70. Four real facts, no estimates. */
-export const homeProof = [
+/**
+ * One small evidence rail per fact. It restates the fact it sits under:
+ * a pipeline of nodes, a range, a set of service lines or a degree span.
+ * It is a diagram, not a chart: no axes, no series, no trend.
+ */
+export type HomeProofRail =
+  | {
+      kind: "pipeline";
+      count: number;
+      start: string;
+      end: string;
+    }
+  | { kind: "range"; start: string; end: string }
+  | { kind: "services"; items: readonly string[] }
+  | { kind: "span"; start: string; end: string };
+
+/**
+ * PROFILE.md lines 46, 48, 60 and 70. Four real facts, no estimates.
+ *
+ * `category` is a derived one-word classification. The rail labels are the
+ * real stage, service and degree names from the same lines; `Search` and
+ * `Log` are short forms of the first and last n8n stage.
+ */
+export const homeProof: readonly {
+  index: string;
+  category: string;
+  value: string;
+  label: string;
+  rail: HomeProofRail;
+}[] = [
   {
+    index: "01",
+    category: "Pipeline",
     value: "5",
     label: "stages in the n8n automation pipeline",
+    rail: { kind: "pipeline", count: 5, start: "Search", end: "Log" },
   },
   {
+    index: "02",
+    category: "Volume",
     value: "30–100+",
     label: "inbound calls a day at Airtel",
+    rail: { kind: "range", start: "30", end: "100+" },
   },
   {
+    index: "03",
+    category: "Scope",
     value: "4",
     label: "service lines handled",
+    rail: {
+      kind: "services",
+      items: ["Postpaid", "Prepaid", "DTH", "Wi-Fi"],
+    },
   },
   {
+    index: "04",
+    category: "Academic",
     value: "7.64",
     label: "MBA CGPA, Business Analytics",
+    rail: { kind: "span", start: "2023", end: "2025" },
   },
-] as const;
+];
+
+export type HomeProjectPhase = {
+  /** Derived from the published two-phase summary. */
+  label: string;
+  /** How many of the ordered stages belong to this phase. */
+  stageCount: number;
+};
+
+export type HomeProjectSpec = {
+  /** A derived one-word label for the mechanic. */
+  label: string;
+  /** The real technique or output, kept short for the spec rail. */
+  value: string;
+};
 
 export type HomeProjectConfig = {
   slug: string;
@@ -72,16 +141,20 @@ export type HomeProjectConfig = {
   stages: readonly string[];
   stageLabel: string;
   detail: string;
-  details?: readonly string[];
   /** One plain line per stage, restating the summary; never a new claim. */
   stageNotes?: readonly string[];
+  /** Grouping for a multi-phase flow. Only FileFlow uses this today. */
+  phases?: readonly HomeProjectPhase[];
+  /** Short restatements of the mechanics, used on the FileFlow card. */
+  specs?: readonly HomeProjectSpec[];
   orientation: "horizontal" | "vertical";
   layout: "wide" | "narrow";
 };
 
 /**
  * The two analyst-relevant projects. Copy comes from the published database
- * rows; this config only adds the real pipeline and the card framing.
+ * rows; this config only adds the real pipeline, the phase grouping and the
+ * short spec labels for the FileFlow card.
  */
 export const homeProjectConfigs: readonly HomeProjectConfig[] = [
   {
@@ -90,17 +163,21 @@ export const homeProjectConfigs: readonly HomeProjectConfig[] = [
     stages: ["Scan", "Organize", "Verify", "Report"],
     stageLabel: "Two-phase workflow",
     detail: "Error handling · automated log and report",
-    details: [
-      "Organizes files by type and date",
-      "Detects duplicates with SHA-256",
-      "Reads EXIF metadata from images",
-      "Writes its own log and report",
-    ],
     stageNotes: [
       "Finds files in the folder",
       "Sorts by type and date",
       "Checks duplicates and EXIF",
       "Writes a log and report",
+    ],
+    phases: [
+      { label: "Organize pass", stageCount: 2 },
+      { label: "Verify pass", stageCount: 2 },
+    ],
+    specs: [
+      { label: "Sort", value: "Type + date" },
+      { label: "Duplicates", value: "SHA-256" },
+      { label: "Metadata", value: "EXIF" },
+      { label: "Output", value: "Log + report" },
     ],
     orientation: "horizontal",
     layout: "wide",

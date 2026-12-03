@@ -71,6 +71,24 @@ Design system (tokens, type, spacing, radius, motion): see DESIGN.md. It is the 
 - End of every phase: verification-before-completion, then requesting-code-review.
 - If a skill conflicts with this file, this file wins.
 
+## UI/UX change rule (applies to every UI request, however small)
+- Before any UI or UX change, read `docs/UI-REFERENCES.md`. It is mandatory reading, not optional background.
+- Load these skills every time a UI change is requested: `ui-ux-pro-max` (design authority), `ui-styling`
+  (Tailwind + shadcn mechanics), `web-design-guidelines` (compliance check), plus `design-taste-frontend`,
+  `ui-taste` or `frontend-design` when the change touches taste, hierarchy or "make it look better".
+- Also check the reference sites listed in `docs/UI-REFERENCES.md` (21st.dev, shadcn/ui, Magic UI,
+  Aceternity UI, Kokonut UI, Eldora UI, Open source UI, Uiverse, HyperUI, Flowbite, FreeFrontend,
+  CodePen, Untitled UI) for the specific pattern being changed. Pull structure and interaction ideas,
+  never colours, gradients, glows, 3D or decorative type.
+- Those sites are reference only: do not install their libraries, do not paste their code unmodified,
+  and do not use their demo copy. Rebuild everything with shadcn primitives, lucide-react icons and the
+  theme tokens in `src/app/globals.css`.
+- `DESIGN.md` overrides every skill and every reference site. If a suggestion breaks `DESIGN.md`, say
+  which rule it breaks, offer an alternative, and do not build the banned version.
+- Verify with the gates in `docs/UI-REFERENCES.md` section 7: tokens only, both themes, 375/768/1280px,
+  keyboard and focus, reduced motion, no new dependencies, tsc and lint, then describe the result in
+  words.
+
 ## Coding rules
 - Server Components by default. Add "use client" only for animation, forms and interactive UI.
 - Every form and every API input is validated with a Zod schema. Share schemas between client and server.

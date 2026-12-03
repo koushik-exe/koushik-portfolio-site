@@ -1,0 +1,203 @@
+# UI REFERENCE INDEX
+
+Mandatory reading for **every** UI or UX request on this project, no matter how small.
+"Small change" still means: read this file, consult the skills below, check the reference
+sites, then implement inside the design system.
+
+Authority order (from `DESIGN.md` section 0.4):
+
+1. Safety and honesty rules in `AGENTS.md` and `PROFILE.md`
+2. `DESIGN.md` (tokens, type, spacing, motion, patterns)
+3. The design skills and reference sites listed here
+4. Library defaults (shadcn, Tailwind, third-party component sites)
+
+If a skill or site suggests something that `DESIGN.md` forbids, `DESIGN.md` wins. Say which
+suggestion you rejected and why. Never silently copy a look from a reference site.
+
+---
+
+## 1. When this file applies
+
+Trigger this pass for anything that changes what a visitor sees or how they interact:
+
+- A new or changed section, page, card, row, table, chart, form, button, link, nav item
+- Colour, type, spacing, radius, border, shadow, icon, image, illustration changes
+- Motion, hover, focus, loading, empty, and error states
+- Copy length or layout changes that affect wrapping, hierarchy or density
+- "Make it look cleaner / more modern / more premium / less generic"
+- Responsive fixes, dark-mode fixes, accessibility fixes
+
+It applies to a one-line padding change as much as a full redesign. Scale the depth of the
+pass to the size of the change; do not skip the pass.
+
+---
+
+## 2. Mandatory workflow for a UI/UX request
+
+1. **Read before writing.** `AGENTS.md`, `PROFILE.md` (copy facts), `DESIGN.md` (the whole
+   file), and this file.
+2. **Load the design skills** that fit the request, in this order of authority:
+   `ui-ux-pro-max` (main design authority) -> `ui-styling` (Tailwind + shadcn mechanics) ->
+   `design-taste-frontend` / `ui-taste` / `frontend-design` (taste and anti-slop) ->
+   `web-design-guidelines` (compliance review).
+3. **Check the reference sites** in section 5 for the specific pattern being changed
+   (a filter bar, a stat row, an empty state, a form field). Pull vocabulary and layout ideas,
+   not pixels and not colours.
+4. **Translate into this project's system.** Use only tokens and patterns from `DESIGN.md`.
+   Rebuild anything borrowed with shadcn primitives, `lucide-react` icons and theme tokens.
+5. **Verify** with section 7 before reporting. Describe the result in words at 375px and
+   1280px, since the developer cannot see screenshots.
+
+If a request conflicts with `DESIGN.md` section 1.3 (anti-goals), push back in one short
+paragraph with the rule that is broken, offer an alternative that fits, and wait for approval
+before building the banned version.
+
+---
+
+## 3. Design and UI skills (installed)
+
+Load the skill before deciding anything visual. Do not paraphrase a skill from memory.
+
+| Skill | Role on this project | Use it when |
+|---|---|---|
+| `ui-ux-pro-max` | Main design authority: style, palette reasoning, type pairing, UX rules, charts, stack guidance | Any visual or layout decision; settling a new pattern |
+| `ui-styling` | Tailwind + shadcn + design-system mechanics, theming, dark mode, accessible components | Implementing any component, theme token or form control |
+| `design-taste-frontend` | Anti-slop taste check: copy voice, one system, real content, no templated feel, browser finish gate | Building or polishing a page, or when a page "looks AI-made" |
+| `ui-taste` | UI/UX quality playbooks and real-product references; final visual review | Redesign, critique, final pass before sign-off |
+| `frontend-design` | Distinctive visual direction, typography, avoiding default-looking UI | Choosing a new section's visual direction inside the existing system |
+| `web-design-guidelines` | Checklist review against web interface guidelines | Review of any UI work, before calling it done |
+| `extract-design-system` | Pull primitives from a public site into token files | Only when a reference site's *system* is worth studying. It never overrides `DESIGN.md` |
+| `design-mobile-apps` | Mobile screen design and handoff | Mobile-specific layout questions on small widths |
+| `ios-design` | Apple HIG review | Only if a native/iOS surface is ever added; not for this web portfolio |
+| `figma` | Figma assets and design-to-motion | Only when a Figma file is supplied |
+
+Support skills:
+
+| Skill | Use it when |
+|---|---|
+| `vercel-react-best-practices` | Any React or Next.js code change in a UI component |
+| `vercel-composition-patterns` | Component API design, prop sprawl, compound components |
+| `next-bundle-optimizer` | Adding a library, animation runtime or heavy client component |
+| `supabase-postgres-best-practices` | Any schema, query, RLS or migration work behind the UI |
+| `agent-browser` | Taking screenshots, clicking through, and visually checking the running site |
+| `find-skills` | A needed capability has no installed skill |
+| `caveman` | Only when the developer explicitly asks for terse mode |
+| `opencode` | Questions about OpenCode itself, not about this site |
+| `report` | Filing an OpenCode/Next.js bug, not for UI work |
+
+### 3.1 Skills on the developer's list that are not installed here
+
+`design-system` and `grill-me` are not available in this workspace. Do not pretend to load
+them.
+
+- `design-system` -> use `extract-design-system` plus `DESIGN.md`. `DESIGN.md` is already the
+  design system of record; do not regenerate it from a website.
+- `grill-me` -> apply its intent manually: interrogate the request before building. Ask what
+  problem the change solves, which fact or task it serves, and what would make it wrong.
+
+If any other skill on the list is missing from the session's skill list, say so in one line
+and use the closest available skill instead of skipping the step.
+
+---
+
+## 4. What "consult the reference sites" means here
+
+These sites are a **vocabulary source**, not a style source.
+
+Allowed:
+
+- Study how a pattern is structured: a filtered list, a stat strip, a form's error summary, an
+  empty state, a table's density, a mobile nav's tap targets.
+- Borrow *interaction* and *structure* ideas: grouping, ordering, progressive disclosure.
+- Borrow accessible implementation details: focus handling, `aria` usage, keyboard support.
+
+Not allowed:
+
+- Copying colours, gradients, glows, glass panels, 3D, tilt, parallax or big decorative type.
+  All of these are banned by `DESIGN.md` section 1.3.
+- Installing a component library, animation package or icon set from these sites. The stack in
+  `AGENTS.md` is fixed; ask before adding any dependency.
+- Pasting unmodified third-party JSX. Rebuild it with shadcn primitives, `lucide-react` and
+  theme tokens so it matches the rest of the site.
+- Using a site's demo data, lorem ipsum or invented metrics. Copy comes only from `PROFILE.md`.
+
+---
+
+## 5. Reference sites
+
+### 5.1 Component foundations (closest to this stack)
+
+| Site | URL | Pull from it |
+|---|---|---|
+| shadcn/ui | https://ui.shadcn.com | The base for every control. Check the existing component first; extend it rather than adding a new one |
+| 21st.dev | https://21st.dev | React/Tailwind component and theme patterns, registry conventions |
+| Untitled UI | https://www.untitledui.com/react | Form controls, radio/checkbox groups, settings rows, table toolbars |
+| HyperUI | https://www.hyperui.dev | Plain Tailwind marketing and layout blocks, e-commerce and list patterns |
+| Flowbite | https://flowbite.com | Tailwind blocks, nav and form patterns; ignore its colour and shadow defaults |
+| Roots/Open source UI | https://www.opensource-ui.com | Free copy-paste React/Next.js components |
+| Kokonut UI | https://kokonutui.com | Component composition and motion restraint |
+| Eldora UI | https://www.eldoraui.site | Free React component patterns |
+| Uiverse | https://uiverse.io | Small CSS details (toggle, switch, loader) to rebuild with tokens |
+| CodePen | https://codepen.io | Interaction demos and micro-detail studies only |
+
+### 5.2 Effect and motion libraries (use with heavy restraint)
+
+| Site | URL | Pull from it |
+|---|---|---|
+| Magic UI | https://magicui.design | Text and border effects. Most conflict with `DESIGN.md` 1.3; study, rarely use |
+| Aceternity UI | https://ui.aceternity.com | Motion and layout ideas. Gradients, glow and 3D are banned here |
+| FreeFrontend | https://freefrontend.com | HTML/CSS/JS snippet ideas; almost always needs rebuilding |
+
+Rule for this group: at most **one** borrowed motion idea per page, and it must pass
+`DESIGN.md` section 6 (300-400ms, no parallax, no pinning, no scroll-jacking, reduced-motion
+collapse, content readable before script runs). If it cannot pass, do not use it.
+
+---
+
+## 6. Mapping: request -> skills and sources
+
+| Request | Skills | Reference sites | Hard constraint |
+|---|---|---|---|
+| "Make the hero / home feel better" | ui-ux-pro-max, design-taste-frontend, ui-taste | 21st.dev, HyperUI | `DESIGN.md` section 25 (home board) |
+| "New card or row layout" | ui-ux-pro-max, ui-styling | shadcn/ui, Kokonut UI | Hairlines, not shadows; section 5.3 |
+| "New button or link style" | ui-styling, web-design-guidelines | shadcn/ui, Untitled UI | Section 8; 44px targets, 6px radius |
+| "Nav, header, mobile menu" | ui-ux-pro-max, ui-styling | shadcn/ui, Flowbite | Sections 9 and 12 |
+| "Form or inputs" | ui-styling, web-design-guidelines | Untitled UI, shadcn/ui | Section 14; labels, Zod, error text |
+| "Table, chart or dashboard" | ui-ux-pro-max | shadcn/ui charts docs, Flowbite tables | Sections 13; tokens only, no fake data |
+| "Filter, tabs or segmented control" | ui-styling | Untitled UI, shadcn/ui | Section 7.8; no animated filtering |
+| "Empty state, loading, 404" | design-taste-frontend | Flowbite, HyperUI | Section 7.9; honest copy, no filler |
+| "Add an animation" | ui-ux-pro-max, next-bundle-optimizer | Magic UI (study only) | Section 6; budget of three |
+| "It looks generic / AI-made" | design-taste-frontend, ui-taste, frontend-design | 21st.dev, Untitled UI | Section 1.3 anti-goals |
+| "Accessibility issue" | web-design-guidelines, ui-styling | Untitled UI a11y notes | Section 11, WCAG 2.2 AA |
+| "Mobile layout is wrong" | design-mobile-apps, ui-ux-pro-max | shadcn/ui, Flowbite | Sections 4.5 and 11.4; 375px first |
+| "Dark mode looks wrong" | ui-styling | shadcn/ui theming | Sections 2.2 and 2.4 |
+
+---
+
+## 7. Verification gates for any UI change
+
+Run these before reporting done, and state the outcome in plain words:
+
+1. **Tokens only.** No hex, `rgb()`, `hsl()` or named colours in components; no arbitrary
+   spacing, radius or type sizes without adding them to `DESIGN.md` first.
+2. **Both themes.** Light and dark checked, using the measured contrast table in `DESIGN.md`
+   section 2.4.
+3. **Widths.** 375px, 768px, 1280px, plus a 320px overflow check.
+4. **Keyboard and focus.** Tab through the change; visible 2px `--ring` focus; no focus traps
+   outside dialogs.
+5. **Reduced motion.** The change is complete and correct with `prefers-reduced-motion:
+   reduce` on.
+6. **No new dependencies.** Nothing installed from a reference site.
+7. **Copy from `PROFILE.md`.** No invented facts, metrics, testimonials or logos.
+8. **Lint and types.** `npx tsc --noEmit` and `npm run lint` pass; `npm run build` for a
+   phase-sized change.
+9. **Compliance review.** `web-design-guidelines` pass, with the rejected suggestions listed.
+10. **Describe it.** Two short paragraphs: what it looks like at 375px and at 1280px.
+
+---
+
+## 8. One-line reminder
+
+> Every UI request, including a tiny one, means: read `DESIGN.md`, load `ui-ux-pro-max` and
+> `ui-styling` (plus the taste or guideline skill the change needs), check the reference sites
+> for structure, then build with this project's tokens, shadcn primitives and lucide icons.

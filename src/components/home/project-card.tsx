@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 
 import { BentoCard } from "@/components/home/bento-card";
+import { FileFlowCard } from "@/components/home/fileflow-card";
 import { Pipeline } from "@/components/home/pipeline";
 import type { HomeProjectConfig } from "@/lib/home";
 import type { ProjectModel } from "@/generated/prisma/models";
@@ -12,6 +13,10 @@ type ProjectCardProps = {
 
 /** One project as a single-anchor card with its real pipeline. */
 export function ProjectCard({ project, config }: ProjectCardProps) {
+  if (project.slug === "fileflow") {
+    return <FileFlowCard project={project} config={config} />;
+  }
+
   const titleId = `project-${project.slug}-title`;
 
   return (
@@ -40,23 +45,6 @@ export function ProjectCard({ project, config }: ProjectCardProps) {
         <p className="mt-3 max-w-[54ch] text-[0.875rem] leading-relaxed text-pretty text-muted-foreground">
           {project.summary}
         </p>
-
-        {config.details ? (
-          <ul className="mt-4 grid gap-x-5 gap-y-2 border-t border-border pt-4 lg:grid-cols-2">
-            {config.details.map((detail) => (
-              <li
-                key={detail}
-                className="flex gap-2 text-[0.75rem] leading-snug text-foreground"
-              >
-                <span
-                  aria-hidden="true"
-                  className="mt-[0.4rem] size-1 shrink-0 bg-link"
-                />
-                <span>{detail}</span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
       </div>
 
       <figure className="mt-5 border-t border-border pt-4">

@@ -29,6 +29,7 @@
   --color-border: var(--border);
   --color-link-hover: var(--link-hover);
   --color-link: var(--link);
+  --color-diagram: var(--diagram);
   --color-overlay: var(--overlay);
   --color-destructive: var(--destructive);
   --color-success: var(--success);
@@ -111,12 +112,28 @@
   --violet-400: #a78bfa;
   --gray-400: #94a3b8;
 
+  /*
+   * Page-surface atmosphere (background only). A smooth, composed field of
+   * light: cool daylight from the left, a warm champagne corner, a pale
+   * spotlight over the reading column, a cool floor and a whisper of edge
+   * depth. No textures, no patterns - only gradients.
+   */
+  --surface-vignette: rgb(19 33 60 / 0.07);
+  --surface-beam: rgb(255 255 255 / 0.3);
+  --surface-spot: rgb(255 255 255 / 0.5);
+  --surface-glow: rgb(126 166 234 / 0.5);
+  --surface-glow-warm: rgb(247 198 150 / 0.55);
+  --surface-glow-floor: rgb(168 196 236 / 0.38);
+  --surface-glow-accent: rgb(237 226 207 / 0.3);
+  --surface-sheen-a: rgb(255 255 255 / 0.2);
+  --surface-sheen-b: rgb(206 224 246 / 0.16);
+
   /* Primitives: status tokens (added in Phase 5) */
   --success: var(--teal-700);
   --warning: var(--ochre-700);
 
   /* Semantic tokens: light */
-  --background: var(--paper-50);
+  --background: #f4f0e6;
   --foreground: var(--ink-900);
   --card: var(--white);
   --card-foreground: var(--ink-900);
@@ -133,6 +150,7 @@
   --accent-foreground: var(--navy-900);
   --destructive: var(--red-700);
   --border: var(--paper-300);
+  --diagram: var(--paper-300);
   --input: var(--paper-400);
   --ring: var(--blue-600);
   --link: var(--blue-600);
@@ -156,7 +174,7 @@
 }
 
 .dark {
-  --background: var(--night-950);
+  --background: #070a12;
   --foreground: var(--slate-100);
   --card: var(--night-900);
   --card-foreground: var(--slate-100);
@@ -173,6 +191,7 @@
   --accent-foreground: var(--slate-100);
   --destructive: var(--red-400);
   --border: var(--night-500);
+  --diagram: var(--night-400);
   --input: var(--night-400);
   --ring: var(--blue-200);
   --link: var(--blue-200);
@@ -193,6 +212,22 @@
   --sidebar-ring: var(--blue-200);
   --success: var(--teal-300);
   --warning: var(--ochre-300);
+
+  /*
+   * Dark atmosphere: a blue key light top left, a teal counter-light top
+   * right, a warm ember low right and a blue floor under a cool beam.
+   * The strong vignette is what makes the hued black read as depth rather
+   * than as a flat dark rectangle.
+   */
+  --surface-vignette: rgb(3 6 12 / 0.6);
+  --surface-beam: rgb(255 255 255 / 0.05);
+  --surface-spot: rgb(255 255 255 / 0.05);
+  --surface-glow: rgb(37 99 235 / 0.45);
+  --surface-glow-warm: rgb(13 148 136 / 0.24);
+  --surface-glow-floor: rgb(30 64 175 / 0.24);
+  --surface-glow-accent: rgb(180 83 9 / 0.14);
+  --surface-sheen-a: rgb(96 165 250 / 0.16);
+  --surface-sheen-b: rgb(45 212 191 / 0.12);
   color-scheme: dark;
 }
 
@@ -205,6 +240,70 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+    position: relative;
+    isolation: isolate;
+    /*
+     * Layer order, top to bottom: light beam, edge vignette, reading
+     * spotlight, then daylight, champagne, floor and a warm accent.
+     */
+    background-image:
+      linear-gradient(
+        112deg,
+        transparent 30%,
+        var(--surface-beam) 46%,
+        transparent 62%
+      ),
+      radial-gradient(
+        120% 92% at 50% 26%,
+        transparent 45%,
+        var(--surface-vignette) 100%
+      ),
+      radial-gradient(84rem 60rem at 42% -16%, var(--surface-spot), transparent 68%),
+      radial-gradient(72rem 56rem at 4% -10%, var(--surface-glow), transparent 62%),
+      radial-gradient(64rem 50rem at 100% -6%, var(--surface-glow-warm), transparent 60%),
+      radial-gradient(84rem 56rem at 46% 118%, var(--surface-glow-floor), transparent 70%),
+      radial-gradient(56rem 44rem at 96% 84%, var(--surface-glow-accent), transparent 70%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
+  /*
+   * Mobile Safari mishandles fixed-attachment layer stacks (wrong scale and
+   * heavy repaint while scrolling). On coarse pointers the washes travel with
+   * the document instead: the two blooms sit at the document top, the floor
+   * wash at the document bottom, so the page keeps its atmosphere either way.
+   */
+  @media (hover: none) and (pointer: coarse) {
+    body {
+      background-attachment: scroll;
+    }
+  }
+
+  /*
+   * Ambient light. Two oversized, very soft highlights drift on a slow loop
+   * so the surface breathes instead of sitting still. Only `transform`
+   * animates, so the layer is composited once and moved on the GPU rather
+   * than repainting any gradient.
+   */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        46rem 34rem at 30% 34%,
+        var(--surface-sheen-a),
+        transparent 70%
+      ),
+      radial-gradient(
+        42rem 32rem at 74% 66%,
+        var(--surface-sheen-b),
+        transparent 72%
+      );
+    animation: surface-drift 72s ease-in-out infinite alternate;
+    will-change: transform;
   }
   ::selection {
     background-color: var(--accent);
@@ -219,6 +318,15 @@
   [role="button"] {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@keyframes surface-drift {
+  from {
+    transform: translate3d(-2.5%, -1.5%, 0);
+  }
+  to {
+    transform: translate3d(2.5%, 2%, 0);
   }
 }
 

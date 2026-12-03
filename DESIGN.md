@@ -5,8 +5,8 @@ ask which one is right before changing either. Change a value here and in
 `src/app/globals.css` together. Never introduce a one-off color, font, radius, spacing or
 motion value inside a component.
 
-Version: 2.8
-Status: Phase 11 planned. Docs rebuilt, no code started. Lighthouse is a manual launch check.
+Version: 3.0
+Status: Phase 11 built. Home 3.0 rebuilds the FileFlow project card. Lighthouse is a manual launch check.
 Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 ---
@@ -30,6 +30,9 @@ Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 - When a design skill (ui-ux-pro-max, ui-styling, web-design-guidelines and others) suggests
   something that conflicts with this file, this file wins. Say which suggestion you rejected
   and why.
+- Every UI or UX request, including a tiny one, goes through `docs/UI-REFERENCES.md` first:
+  load the design skills it names and check the reference sites there for structure and
+  interaction ideas. This file still decides the visual result.
 - When something is not defined here, do not invent it silently. Propose a rule, show it in
   words, and wait for approval. Then add it to this file.
 - The developer cannot see screenshots. After building anything visual, describe the result
@@ -42,6 +45,7 @@ Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 | `AGENTS.md` | Project rules, stack, workflow, phases |
 | `PROFILE.md` | Facts and content. The only source for copy |
 | `DESIGN.md` | This file. Visual and interaction rules |
+| `docs/UI-REFERENCES.md` | Required skills and reference sites to consult for any UI/UX change |
 | `src/app/globals.css` | Raw color values and semantic tokens |
 | `src/lib/site.ts` | Site name, role, navigation, social links |
 | `src/lib/fonts.ts` | Font definitions |
@@ -160,6 +164,7 @@ Tailwind utilities such as `bg-background`, `text-muted-foreground`, `border-bor
 | `--accent-foreground` | `#13213C` | text on accent |
 | `--destructive` | `#B42318` | errors only |
 | `--border` | `#E2E0D8` | hairlines |
+| `--diagram` | `#E2E0D8` | quality-loop nodes and connectors |
 | `--input` | `#8F8A7E` | input borders |
 | `--ring` | `#1D4ED8` | focus ring |
 | `--link` | `#1D4ED8` | inline links |
@@ -192,6 +197,7 @@ Tailwind utilities such as `bg-background`, `text-muted-foreground`, `border-bor
 | `--accent-foreground` | `#ECEDEF` | text on accent |
 | `--destructive` | `#F97066` | errors only |
 | `--border` | `#242A35` | hairlines |
+| `--diagram` | `#5F6B7C` | quality-loop nodes and connectors |
 | `--input` | `#5F6B7C` | input borders |
 | `--ring` | `#9DBBFF` | focus ring |
 | `--link` | `#9DBBFF` | inline links |
@@ -1460,6 +1466,8 @@ item by syncing the code and the file, then delete the row.
 | Home 2.0 - working paper board | decided 2026-12-02 | Section 25 rewritten for the built board: identity 7 + current 5 + proof ledger 12, project pair 7/5, GitHub row, toolkit, record and the ink contact card; `src/lib/identity.ts` removed in favour of `src/lib/home.ts` |
 | Home 2.0 - ink contact card | decided 2026-12-02 | The only `--primary` surface on `/`; dark mode inverts it to light paper; `[--ring:var(--primary-foreground)]` keeps the focus ring visible on the fill (25.11) |
 | Home 2.0 - derived stage notes | decided 2026-12-02 | FileFlow's four 11px stage notes are restatements of the published summary; n8n keeps verbatim stage names with no notes (25.7) |
+| Home 2.2 - proof ledger | decided 2026-12-02 | Four record entries replace the plain number row: index, category, larger number, 12px fact label and one evidence rail per fact (25.6). The rails restate the fact, never a chart |
+| Home 3.0 - FileFlow card | decided 2026-12-03 | FileFlow gets a four-cell spec rail and a two-phase flow with icon nodes, a 1px rail and a muted chevron; n8n keeps the generic card and vertical list (25.7). The mechanics are restatements of the published summary, not metrics |
 | Phase 9 - selected work | retired 2026-12-02 | The GSAP home reveal was removed with Home 2.0; `/` uses `Reveal` only (25.12) |
 
 ### 21.1 Recorded arbitrary values
@@ -1496,18 +1504,25 @@ Scale-aligned arbitrary values (`leading-[1.05]`, `leading-[1.15]`, `tracking-[-
 | `text-[2.5rem]` (40px) | home h1 below `md` |
 | `text-[3.5rem]` (56px) | home h1 at `xl` |
 | `rounded-2xl` (10.8px) | home bento card, section 25.2 |
-| `text-[1.25rem]` (20px) | proof ledger numbers at `md` |
-| `text-[1.5rem]` (24px) | proof ledger numbers from 360px |
+| `text-[1.25rem]` (20px) | proof ledger numbers at 320px |
+| `text-[1.5rem]` (24px) | proof ledger numbers from 360px and at `md` |
 | `text-[2.25rem]` (36px) | proof ledger numbers at `lg`, identity statement from `sm` |
+| `text-[2.5rem]` (40px) | proof ledger numbers at `xl`, home h1 below `md` |
 | `text-[0.9375rem]` (15px) | home summary and section intros below `sm` |
 | `text-[0.875rem]` (14px) | project summaries |
-| `text-[0.75rem]` (12px) | pipeline stage names, record organization lines |
+| `text-[0.75rem]` (12px) | pipeline stage names, proof fact labels, record organization lines |
 | `max-w-[24ch]` | identity statement |
 | `max-w-[58ch]` | identity summary, section intros |
 | `max-w-[54ch]` | project summaries, contact line |
 | `max-w-[30ch]` | project footer detail |
 | `max-w-[70%]` | project card tool and status meta |
-| `grid-cols-[1.75rem_1fr]` | current-card duty numbers, vertical pipeline rows |
+| `grid-cols-[1.5rem_1fr]` | current-card duty numbers |
+| `grid-cols-[1.75rem_1fr]` | vertical pipeline rows |
+| `text-[1.75rem]` (28px) | current-card role title |
+| `text-[0.5625rem]` (9px) | quality-loop `repeat` label |
+| `top-[30px]`, `top-[38px]`, `top-[52px]`, `left/right-[12.5%]` | quality-loop chevrons, rail and return path (25.5) |
+| `top-[18px]`, `left/right-[25%]` | FileFlow phase rail and chevron (25.7) |
+| `max-w-[18ch]` | FileFlow stage notes (25.7) |
 | `min-[360px]:` | proof numbers and core stack step up at 360px |
 | `min-h-7` (28px) | toolkit chips |
 | `[--ring:var(--primary-foreground)]` | contact card focus ring |
@@ -1634,6 +1649,7 @@ and report the changed files and a plain-words description of the result.
 | 2.7 | 2026-11-25 | Phase 10: site URL and metadata helper, canonicals, OG/Twitter images, sitemap/robots, Person JSON-LD, favicon, theme-color sync, public-only analytics, conditional resume CTA, route focus, launch runbook; Lighthouse not run |
 | 2.8 | 2026-11-28 | Phase 11: home bento / data-room direction (section 25), home h1 40/48/56, hairline card primitive, single-anchor project cards, terminal, record, toolkit chips, contact card, GSAP removed from home; 1.3, 5.3, 5.6, 5.7, 5.9, 6.5, 15.1, 19.3, 21 and 21.1 updated |
 | 2.9 | 2026-12-02 | Home 2.0, "the working paper": section 25 rewritten for the built board (identity, current, proof ledger, project pair, GitHub row, toolkit, record, ink contact card); one solid `--primary` surface sanctioned in 1.3; new type steps in 3.2; `src/lib/identity.ts` replaced by `src/lib/home.ts`; GSAP home reveal retired |
+| 3.0 | 2026-12-03 | Home 3.0: FileFlow project card rebuilt as a spec rail plus a two-phase icon flow; generic n8n card unchanged; 21.1, 25.7, 25.13 and 25.15 updated |
 
 ---
 
@@ -1729,38 +1745,77 @@ without a shadow, gradient, image or fake data graphic.
 ### 25.5 Current card
 
 - Label `Currently`, index 01.
-- Dates (line 10), title and organization.
-- Three duties condensed from lines 37–42, numbered 01 to 03 in mono.
-- Quality loop: `Annotate → Review → Correct → Report` in a 2x2 ruled grid, under a `Quality
-  loop` label with a rotate icon. Derived from the same duties; approved 2026-12-02.
-- Quiet link `Experience` to `/experience`, 44px target.
+- Tenure rail: the date range from `profile.ts` split at the en dash. `Aug 2026` in mono 11px
+  `--muted-foreground`, a 1px `--border` rule, then `Present` in 11px `--foreground` with a
+  static lamp: a 10px ring at 40% `--success` and a 6px `--success` core. The rail is
+  `aria-hidden`; an `sr-only` line carries the full range. No pulse, so no pause control.
+- Role title, serif 28px, then the organization in 13px `--muted-foreground`.
+- `The work` sub-label with the duty count `03` under a 1px rule. The three duties (lines 37–42)
+  are numbered 01 to 03 in `--link`. Each row adds a derived category label above the sentence:
+  `Annotation`, `Quality control`, `Daily targets`, in 11px mono `--muted-foreground`; sentences
+  are 13px `--foreground`. Hairlines separate the rows. The labels are restatements of the
+  duties, not new claims.
+- Quality loop: a four-node cycle, not a 2x2 table. Stage names in 11px mono sit above 28px
+  bordered nodes; a 1px rail joins the node centres with three muted chevrons showing direction;
+  a dashed return path under the nodes closes the loop and carries a 9px `repeat` label. The
+  `<ol>` is the text equivalent, an `sr-only` line states that the stages repeat, and every
+  connector is `aria-hidden`. Derived from the same duties. Nodes, rail and return path use
+  `--diagram` (`#E2E0D8` light, `#5F6B7C` dark) so the 1px ring and line stay legible on the
+  night card; `--border` is too close to `--card` at this size.
+- Footer: a full-width ruled action row, `Experience` at the left and an arrow at the right,
+  44px target. Hover moves the text to `--link` and the arrow 2px.
 
 ### 25.6 Proof ledger
 
 - Four facts only, each from one line: `5` stages (line 61), `30–100+` calls a day (line 46),
   `4` service lines (line 48), `7.64` MBA CGPA (line 70).
+- Each fact is one record entry: a two-digit index in `--link` and a derived one-word category
+  (`Pipeline`, `Volume`, `Scope`, `Academic`) on the first row; the number; the fact label; and
+  one evidence rail pinned to the bottom of the cell.
+- The rails are diagrams of the same fact, not a chart: five nodes for the five stages
+  (`Search` to `Log`), a range with `30` and `100+` endpoints, four nodes with the real service
+  names (`Postpaid`, `Prepaid`, `DTH`, `Wi-Fi`), and a 2023–2025 degree span. No axes, no
+  series, no trend, no count-up.
 - Two columns below 1024px, four from 1024px. Cells sit on `bg-card` inside a `bg-border` grid
-  with `gap-px`, so the separators are 1px rules, not borders.
-- Numbers in mono tabular: 24px from 360px, 20px at `md`, 36px at `lg`. Labels 11px.
+  with `gap-px`, so the separators are 1px rules, not borders. The grid fills the card height
+  when the card is stretched beside the current card at 768px; the rails sit on the bottom edge.
+- Numbers in mono tabular: 20px at 320px, 24px from 360px, 24px at `md`, 36px at `lg`, 40px at
+  `xl`. Fact labels 12px. Index, category and rail labels 11px. Rail labels are always visible;
+  the service names stack in one column below `sm` and form a 2x2 legend from `sm`. The rail
+  geometry sits directly under the fact label on phones so the four rails stay aligned; from
+  `md` the rail block is pushed to the bottom of the stretched card.
 - No arrows, no trend lines, no count-up, no chart. Footnote: `FROM THE RECORD / Actual figures,
-  not targets.`
+  not targets.` plus `04 entries` at `lg`.
 
 ### 25.7 Project cards
 
 One card per published featured project, one anchor to `/projects/<slug>`, `aria-labelledby` the
 project title. A card never links to a 404.
 
+Both cards share the top row, title, summary, footer row and hover. FileFlow adds a spec rail and
+a two-phase system diagram; n8n keeps the vertical numbered list.
+
 - Top row: two-digit index in `--link`, then the tools and status from the row in mono 11px
   uppercase, right-aligned.
 - Title, serif 30px, moves to `--link` on hover.
-- Summary from the published row. FileFlow adds its four mechanics as a ruled list, one column
-  below 1024px and two from 1024px.
-- Pipeline figure: a caption row with the phase label and `N stages`, then the diagram.
-  - FileFlow: horizontal, two columns below 1024px and four from 1024px. Each stage is a
-    two-digit number, the name, and one 11px note.
-  - n8n: vertical numbered list with a 1px connector between the circles.
+- Summary from the published row.
+- FileFlow spec rail: four cells on a `bg-border` grid with `gap-px`, `rounded-md`, two columns
+  below 1280px and four from 1280px. Each cell is `bg-card` with an 11px mono label, a 16px muted
+  icon and a 13px value. The four cells restate the mechanics: Sort / Type + date, Duplicates
+  / SHA-256, Metadata / EXIF, Output / Log + report. No new claim.
+- FileFlow flow: a caption row with `Two-phase workflow` and `4 stages`, then two phase groups.
+  - Each group has a header with its two-digit phase index, the derived phase label (`Organize
+    pass`, `Verify pass`), and a 1px rule. From 1024px the groups sit side by side with a 1px
+    divider; below 1024px they stack.
+  - Each group holds two stages from the ordered list. A 36px bordered node carries a 16px
+    lucide icon; a 1px `--diagram` rail joins the two node centres with one muted `ChevronRight`.
+    The stage number is 11px mono `--link`; the name is 13px; the note is 11px muted.
+  - The rail, chevron and icons are `aria-hidden`. Each ordered list is labelled by its visible
+    phase header, so the diagram still reads as a four-stage list.
   - Stage names are verbatim from lines 60–61. The notes are derived one-liners that restate the
     summary; they add no claim. Approved 2026-12-02.
+- n8n pipeline: vertical numbered list with a 1px connector between the circles. Stage names are
+  verbatim from lines 60–61.
 - Footer row pinned to the card bottom: the `detail` line (`Error handling · automated log and
   report`, `Prompt engineering · code-level filtering`) and `Read case study` with an arrow.
 - No metrics, no results, no client language, no chart, no screenshot.
@@ -1822,9 +1877,13 @@ and `[--ring:var(--primary-foreground)]` so the focus ring stays visible on the 
 | Cover line | 11px | 11px | mono uppercase |
 | Section heading | 36px | 30px | serif |
 | Project title | 30px | 30px | serif |
-| Current role title | 24px | 24px | serif |
+| Current role title | 28px | 28px | serif |
 | Record title | 20px | 20px | serif |
-| Proof number | 36px | 24px | mono tabular |
+| Proof number | 40px | 20px, 24px from 360px | mono tabular |
+| Proof fact label | 12px | 12px | sans |
+| Proof index, category, rail label | 11px | 11px | mono uppercase |
+| Project spec label, phase label, stage number | 11px | 11px | mono uppercase / tabular |
+| Project spec value, stage name | 13px | 13px | sans |
 | Card label | 11px | 11px | mono uppercase |
 | Diagram note | 11px | 11px | sans |
 
@@ -1843,9 +1902,9 @@ Arbitrary values in use are recorded in 21.1.
 ### 25.15 Components and content sources
 
 Components, all under `src/components/home/`: `home-board`, `identity-card`, `current-card`,
-`proof-ledger`, `section-opener`, `selected-work`, `project-card`, `pipeline`, `more-on-github`,
-`toolkit-section`, `record-section`, `contact-section`, `resume-action`, plus the `bento-card`
-primitive.
+`quality-loop`, `proof-ledger`, `section-opener`, `selected-work`, `project-card`, `fileflow-card`, `pipeline`,
+`more-on-github`, `toolkit-section`, `record-section`, `contact-section`, `resume-action`, plus
+the `bento-card` primitive.
 
 `src/lib/home.ts` holds the home copy and imports the facts from `site.ts`, `profile.ts` and
 `skills.ts`, so the page cannot drift from the inner pages. Project cards read the published
