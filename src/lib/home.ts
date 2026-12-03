@@ -134,6 +134,14 @@ export type HomeProjectSpec = {
   value: string;
 };
 
+/** The real endpoints the pipeline moves between, in flow order. */
+export type HomeProjectPathNode = {
+  /** Derived role, such as Source or Output; never a new claim. */
+  role: string;
+  /** The tool or data source named in the published row. */
+  label: string;
+};
+
 export type HomeProjectConfig = {
   slug: string;
   index: string;
@@ -143,18 +151,19 @@ export type HomeProjectConfig = {
   detail: string;
   /** One plain line per stage, restating the summary; never a new claim. */
   stageNotes?: readonly string[];
+  /** Entry point, processor and destination, used on the n8n card. */
+  path?: readonly HomeProjectPathNode[];
   /** Grouping for a multi-phase flow. Only FileFlow uses this today. */
   phases?: readonly HomeProjectPhase[];
   /** Short restatements of the mechanics, used on the FileFlow card. */
   specs?: readonly HomeProjectSpec[];
-  orientation: "horizontal" | "vertical";
   layout: "wide" | "narrow";
 };
 
 /**
  * The two analyst-relevant projects. Copy comes from the published database
- * rows; this config only adds the real pipeline, the phase grouping and the
- * short spec labels for the FileFlow card.
+ * rows; this config only adds the real pipeline, the n8n data path, the phase
+ * grouping and the short spec labels for the FileFlow card.
  */
 export const homeProjectConfigs: readonly HomeProjectConfig[] = [
   {
@@ -179,7 +188,6 @@ export const homeProjectConfigs: readonly HomeProjectConfig[] = [
       { label: "Metadata", value: "EXIF" },
       { label: "Output", value: "Log + report" },
     ],
-    orientation: "horizontal",
     layout: "wide",
   },
   {
@@ -194,7 +202,11 @@ export const homeProjectConfigs: readonly HomeProjectConfig[] = [
     ],
     stageLabel: "Five-stage pipeline",
     detail: "Prompt engineering · code-level filtering",
-    orientation: "vertical",
+    path: [
+      { role: "Source", label: "LinkedIn" },
+      { role: "Model", label: "Ollama" },
+      { role: "Output", label: "Google Sheets" },
+    ],
     layout: "narrow",
   },
 ];

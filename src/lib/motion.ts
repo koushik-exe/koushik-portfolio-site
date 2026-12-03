@@ -1,14 +1,14 @@
 /**
  * Shared motion values for the Motion and GSAP layers.
- * DESIGN 6.1 (entrance reveal), 6.5 (Phase 9 allowance) and 13.2 (chart draw-in).
+ * DESIGN 6.1 (durations), 6.5 (allowed from 3.2/3.3) and 13.2 (chart draw-in).
  * Durations are in seconds because Motion's `animate` uses seconds.
  */
 export const revealDistance = 12;
 export const revealDuration = 0.3;
-/** DESIGN 6.5 allows at most 60ms between siblings. */
+/** DESIGN 6.5: 80ms is the comfortable maximum between siblings. */
 export const revealStagger = 0.06;
-/** DESIGN 6.7: no page runs more than three simultaneous animations. */
-export const maxConcurrentReveals = 3;
+/** DESIGN 6.7: six simultaneous animations is a comfortable ceiling. */
+export const maxConcurrentReveals = 6;
 export const revealEase: [number, number, number, number] = [
   0.22, 1, 0.36, 1,
 ];

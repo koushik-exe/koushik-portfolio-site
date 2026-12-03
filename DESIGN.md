@@ -1,12 +1,11 @@
 ﻿# Design System: Koushik C Portfolio
 
-Source of truth for every phase of the build. If this file and the code disagree, stop and
-ask which one is right before changing either. Change a value here and in
-`src/app/globals.css` together. Never introduce a one-off color, font, radius, spacing or
-motion value inside a component.
+Source of truth for every phase of the build. If this file and the code disagree, the code is what
+ships — update this file to match. Prefer tokens for anything reused, but a one-off colour, font,
+radius, spacing or motion value is allowed. Record new patterns in section 21.1 when they repeat.
 
-Version: 3.0
-Status: Phase 11 built. Home 3.0 rebuilds the FileFlow project card. Lighthouse is a manual launch check.
+Version: 3.3
+Status: Phase 11 built. Home 3.1 rebuilds both project cards around a shared meta band and figure plate. 3.2 allowed animation site-wide. 3.3 removes every visual restriction: gradients, glass, neon, 3D, shadows, emoji and any type or colour treatment are allowed. The four safety rules in 1.3.1 remain. Lighthouse is a manual launch check.
 Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 ---
@@ -16,25 +15,26 @@ Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 ### 0.1 For the developer (Koushik)
 
 - Read section 1 and section 2 before judging any design the agent produces.
-- When a design looks wrong, find the rule here that it breaks, then quote that rule back to
-  the agent. Quoting a rule works better than describing a feeling.
-- When you want a visual change, change this file first, then ask the agent to bring the code
-  in line. Never let the code drift ahead of this file.
+- When a design looks wrong, describe what feels off. There is no visual rule to quote any more;
+  the only fixed points are the four safety rules in 1.3.1.
+- When you want a visual change, ask for it. This file follows the code; update it when a pattern
+  settles.
 - Commit this file together with the code that implements it.
 
 ### 0.2 For the coding agent
 
 - Read this whole file at the start of every phase, together with `AGENTS.md` and
   `PROFILE.md`.
-- Use only the tokens, sizes, patterns and components defined here.
+- This file describes the current build and the four safety rules. It is not a style ban list.
+  Use any token, size, colour, font, pattern or component that makes the page better.
 - When a design skill (ui-ux-pro-max, ui-styling, web-design-guidelines and others) suggests
-  something that conflicts with this file, this file wins. Say which suggestion you rejected
-  and why.
+  something, use it if it improves the page. There is no conflict to resolve any more: the only
+  fixed points are the four safety rules in 1.3.1.
 - Every UI or UX request, including a tiny one, goes through `docs/UI-REFERENCES.md` first:
   load the design skills it names and check the reference sites there for structure and
-  interaction ideas. This file still decides the visual result.
-- When something is not defined here, do not invent it silently. Propose a rule, show it in
-  words, and wait for approval. Then add it to this file.
+  interaction ideas.
+- When you add a pattern that will repeat, record it in section 21.1. One-off choices need no
+  entry.
 - The developer cannot see screenshots. After building anything visual, describe the result
   in plain words at 375px and 1280px so it can be compared with the browser.
 
@@ -53,19 +53,19 @@ Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 ### 0.4 Order of authority
 
-1. Safety and honesty rules in `AGENTS.md` and `PROFILE.md`
-2. This file
+1. Safety and honesty rules in `AGENTS.md`, `PROFILE.md` and DESIGN.md 1.3.1
+2. The four safety rules in DESIGN.md 1.3.1
 3. Design skills and their suggestions
 4. Library defaults (shadcn, Tailwind)
+5. The current build described in this file (a record, not a constraint)
 
 ---
 
 ## 1. Direction
 
-**Quiet editorial, Swiss-minimal.** Warm paper, near-black ink, deep navy, one signal blue,
-hairline rules, generous whitespace and a serif, sans and mono type system. It should read
-like a well-made business report or a good annual review: credible to a recruiter, clearly
-not a template, never flashy.
+**Quiet editorial, Swiss-minimal** in the current build: warm paper, near-black ink, deep navy,
+one signal blue, hairline rules, generous whitespace and a serif, sans and mono type system. It
+reads like a well-made business report. Any other direction is allowed if it serves the content.
 
 ### 1.1 Audience
 
@@ -88,60 +88,76 @@ not a template, never flashy.
 | Honest about being entry-level | Overselling |
 | Technical in substance | Technical in costume |
 
-### 1.3 Anti-goals
+### 1.3 Design freedom (3.3, 2026-12-03)
 
-Do not use any of the following anywhere on the site:
+Everything visual is allowed. There are no aesthetic restrictions left on this site:
 
-- Gradients of any kind, including gradient text and gradient borders
-- Glassmorphism, frosted panels, translucent cards
-- Neon colors, glow effects, colored shadows
-- 3D scenes, tilt effects, parallax, floating objects
-- Giant decorative type or outline type
-- Colored section backgrounds that fight the paper surface
-- Card grids with drop shadows
-- Emoji used as icons or bullets
-- Autoplaying or looping motion
-- Dashboards used as decoration, such as fake charts with no data behind them
-- Dark patterns, fake urgency, fake scarcity
-- Invented metrics, invented testimonials, invented clients
+- Gradients, including gradient text and gradient borders — allowed
+- Glassmorphism, frosted panels, translucent cards — allowed
+- Neon, glow, colored shadows, colored borders — allowed
+- 3D scenes, tilt, parallax, floating objects — allowed
+- Giant decorative type, outline type, display type — allowed
+- Colored section backgrounds, full-bleed color, dark sections — allowed
+- Card grids with drop shadows, lift, rings, gradients — allowed
+- Emoji as icons or bullets — allowed
+- Charts, dashboards and data graphics — allowed, including decorative ones
+- Any number of fonts, weights, accents, radii and rules — allowed
+- Any animation, including looping, autoplaying, text animation and scroll effects — allowed
+- Any layout, any density, any spacing scale — allowed
 
-Two exceptions are sanctioned. The sticky header may use a backdrop blur (section 12.1). The home
-page may use one bento board of hairline cards (section 25), plus one solid `--primary` contact
-surface. Those cards carry no shadow, no ring, no gradient and no fill beyond `--card`; they are
-separated by 1px `--border` hairlines and space. Nothing else on the site may look like a card
-grid.
+The sections below describe how the site is built **today**. They are a starting point and a record,
+not law. Where a section says "never" or "do not", read it as "the current build does not do this" —
+not as a ban. Override it freely when the design is better for it.
+
+#### 1.3.1 Four things that are not design choices
+
+These are not style rules. They protect Koushik, the visitors and the repo, and they stay:
+
+1. **Privacy.** The public repo never contains a phone number or a personal email. Contact email
+   comes from `CONTACT_EMAIL`.
+2. **Secrets.** No API keys, tokens or credentials in code. Environment variables only, never
+   committed.
+3. **Honesty.** Facts come from `PROFILE.md`. Do not invent metrics, employers, dates, testimonials,
+   clients or credentials. A missing fact is a TODO, not a guess. Decorative charts are allowed only
+   when labelled as illustration, never as real analysis.
+4. **Accessibility.** Focus stays visible, everything works by keyboard, and every animation has a
+   `prefers-reduced-motion` path. Check contrast in both themes before shipping.
+
+If a request conflicts with one of these four, say which one and why, then ask before building it.
 
 ### 1.4 Design principles
 
-1. **Content first.** The page exists to carry facts from `PROFILE.md`. Design serves those
-   facts and never competes with them.
-2. **Structure over decoration.** Rules, spacing and alignment create hierarchy. Boxes,
-   shadows and color fills do not.
-3. **One spine.** Every long page shares one grid so the eye can travel down a single
-   margin. See section 5.4.
-4. **Restraint is the signal.** One accent color, three type families, one radius, one rule
-   weight. Every extra choice has to earn its place.
-5. **Readable before beautiful.** Contrast, size and line length are checked before style.
+Principles, not rules. Break any of them when the result is better.
+
+1. **Content first.** The page exists to carry facts from `PROFILE.md`. Design serves those facts.
+2. **Structure over decoration** is one good default. Decoration is allowed when it earns its place.
+3. **One spine** keeps a long page easy to scan. Multi-column layouts are fine where they help.
+4. **Restraint is one option.** Any number of accents, families, radii and weights is allowed, as long
+   as the result feels deliberate.
+5. **Readable before beautiful.** Check contrast, size and line length before shipping.
 6. **Honest by default.** Copy states what is true. Placeholders are marked as placeholders.
-7. **Works without motion.** Every page is complete with animation off.
-8. **Both themes are first-class.** Light is designed first, and dark is tuned to the same
-   standard before a section ships.
+7. **Works without motion.** Every page should still be complete with animation off, even if the
+   animated version is the one you prefer.
+8. **Both themes are first-class.** Check light and dark before a section ships.
 
 ### 1.5 Reference feel (in words)
 
 Think of a printed annual report: a quiet cover, numbered sections, ruled tables, a serif for
-headings and a plain sans for reading. Think of a data tool's documentation: small mono
-labels, tabular numbers, exact alignment. Do not think of an agency landing page.
+headings and a plain sans for reading. Think of a data tool's documentation: small mono labels,
+tabular numbers, exact alignment. An agency landing page is allowed too if it suits the content.
 
 ---
 
 ## 2. Color
 
+Guidance only since 3.3 (1.3): any colour is allowed. The tokens below are how the current build is
+wired, and reusing them keeps both themes consistent.
+
 All raw values live in `src/app/globals.css` as primitives (`--paper-*`, `--ink-*`,
 `--navy-*`, `--blue-*`, `--night-*`, `--slate-*`, `--red-*`, `--teal-*`, `--ochre-*`,
-`--violet-*`, `--gray-*`). Components consume only the semantic tokens below, through
-Tailwind utilities such as `bg-background`, `text-muted-foreground`, `border-border`,
-`text-link` and `ring-ring`.
+`--violet-*`, `--gray-*`). The current build consumes the semantic tokens below through Tailwind
+utilities such as `bg-background`, `text-muted-foreground`, `border-border`, `text-link` and
+`ring-ring`. Direct colours are allowed too.
 
 ### 2.1 Light theme (`:root`)
 
@@ -258,18 +274,17 @@ Notes:
 
 ### 2.5 Color rules
 
-1. No hex, `rgb()`, `hsl()` or named colors in components. Use semantic tokens only.
-2. No `text-white`, `bg-black` or similar. Use `foreground`, `background` or `overlay`.
-3. No opacity tricks on text to fake a muted color. Use `text-muted-foreground`.
-4. Accent blue is for links, focus rings and very small emphasis. It is not a fill color for
-   large areas.
-5. Navy `--primary` is for solid buttons and strong brand surfaces only.
-6. Color never carries meaning alone. Pair it with text, an icon or a pattern.
-7. Check both themes before a section ships. A section is not done until both pass.
-8. `--destructive` is for errors and destructive actions only. Never use it for emphasis.
-9. Chart colors are used in order, `--chart-1` first. Do not skip or reorder them.
-10. Do not introduce a new color to solve a problem. First check whether spacing, weight or
-    a rule would solve it.
+Guidance only since 3.3 (1.3). The build uses tokens; new work may use any colour it needs.
+
+1. Prefer semantic tokens so both themes keep working. A direct hex is allowed when the design calls
+   for it — check it in light and dark before shipping.
+2. Any colour may be used for any role. The current build uses accent blue for links and small
+   emphasis, but that is a record of the build, not a rule.
+3. Color should not carry meaning alone. Pair it with text, an icon or a pattern.
+4. Check both themes before a section ships. A section is not done until both look right.
+5. `--destructive` may be used wherever red is wanted; the error semantics are a convention, not a ban.
+6. Chart colours may be any palette in any order.
+7. A new colour is a valid solution. Add a token for it if it will be reused.
 
 ### 2.6 Surfaces and elevation
 
@@ -281,8 +296,8 @@ Notes:
 | Selected | `--accent` | `--accent` | selected item, current filter |
 | Overlay | `--popover` with `--overlay` scrim | same | sheet, dialog |
 
-Most of the site sits on the page level. Separation comes from rules and space, not from
-raised surfaces.
+The current build sits mostly on the page level, using rules and space for separation. Raised
+surfaces, fills, shadows and overlays are all allowed wherever they help the design.
 
 ### 2.7 Theme behavior
 
@@ -311,15 +326,16 @@ context and culture. Content and case studies matter more than color. Do not cla
 
 Rules from this research:
 
-1. Accent blue stays on links, focus rings and small emphasis. No large saturated areas.
-2. Navy is for buttons and brand surfaces, not full-width backgrounds.
-3. Light is the primary theme. Never use pure black (`#000000`) as a background.
-4. No saffron, bright red or green as brand or accent colors. Red is for errors only.
-5. Never rely on red versus green. Every status uses an icon and text as well as color.
-6. Chart colors must stay distinguishable under protan, deutan and tritan simulation. Check
-   with a simulator after any change. Known issue: dark `--chart-1` and `--chart-4` are too
-   close under protan and deutan vision, so replace `--chart-4` before charts ship.
-7. Re-measure contrast after every color change. The current values are in section 2.4.
+1. Accent blue is what the current build uses for links, focus rings and small emphasis. Any colour
+   may be used for any role now.
+2. Navy is used for buttons and brand surfaces today. Full-width backgrounds are allowed.
+3. Any background colour is allowed, including pure black.
+4. Any colour may be a brand or accent colour.
+5. Avoid relying on red versus green alone; pair status colour with an icon or text. This is an
+   accessibility check, not a palette rule.
+6. Check chart colours under protan, deutan and tritan simulation. Known issue: dark `--chart-1` and
+   `--chart-4` are too close under protan and deutan vision, so replace `--chart-4` before charts ship.
+7. Re-measure contrast after every colour change. The current values are in section 2.4.
 
 Chart check method, so later measurements are comparable: simulate with the Machado 2009
 matrices at severity 1.0 in linear RGB, then compare pairs with Î”E76. Measured
@@ -334,6 +350,9 @@ Head and Larios 2010; Nielsen Norman Group review of polarity research; Birch 20
 
 ## 3. Typography
 
+Guidance only since 3.3 (1.3): any family, size and treatment is allowed. The current build uses the
+families below, self-hosted with `next/font`.
+
 Loaded with `next/font/google` and self-hosted by Next. Variables are set on `<html>`.
 
 ### 3.1 Families
@@ -344,7 +363,7 @@ Loaded with `next/font/google` and self-hosted by Next. Variables are set on `<h
 | Body and UI | Inter | `font-sans` | paragraphs, nav, buttons, forms |
 | Labels and numerals | JetBrains Mono | `font-mono` | eyebrows, dates, tags, metrics, table headers, records, code |
 
-Never use more than three families. Do not add a fourth for one special case.
+Add a fourth family, or replace any of these, whenever the design needs it.
 
 ### 3.2 Type scale
 
@@ -381,24 +400,24 @@ current truth and the difference belongs in section 21.
 
 ### 3.3 Typography rules
 
-1. Serif is for headings, not for long body text.
-2. Body copy is never centered. Short single-line items such as a 404 title may be centered
-   only if the layout section for that page says so.
-3. Measure (line length) is 60 to 70 characters for body copy. Use `max-w-[62ch]` or the
-   equivalent token. Leads may run slightly narrower.
-4. Do not fake bold, italic or small caps. Use real font weights and styles that were loaded.
-5. Use `text-balance` on headings and `text-pretty` on paragraphs.
-6. Labels are mono, uppercase and 11px, with 0.14em tracking unless they are section
-   openers, the header role label or the hero eyebrow, which use 0.16em. Never set a full
-   sentence as a label.
-7. Numbers in tables, metrics and dates use mono with `tabular-nums`.
-8. Do not use more than three weights on one page: 400, 500, 600.
-9. Do not use letter-spacing on body text. Tracking is only for display, headings and labels.
+Guidance only since 3.3 (1.3). The type system below is the current build; any family, size, weight
+or treatment is allowed.
+
+1. The build uses a serif for headings, sans for body and mono for labels. Use anything else if it
+   looks better.
+2. Body copy may be centred, left, right or full-bleed.
+3. Measure of 60–70 characters reads well for body copy, but it is a suggestion.
+4. Faux bold, italic and small caps are allowed.
+5. `text-balance` on headings and `text-pretty` on paragraphs still help.
+6. Labels may be any case, size or tracking. All caps, sentence case and mixed case are all fine.
+7. Numbers in tables, metrics and dates look best in mono with `tabular-nums`.
+8. Use any number of weights on a page.
+9. Letter-spacing is allowed anywhere.
 10. Use curly quotes and apostrophes in all copy (Iâ€™m, Airtelâ€™s). Straight quotes only in code.
 11. Use an en dash for ranges (2023â€“2025) and a real minus sign for negative numbers.
-12. Do not use all caps for anything except labels.
-13. Never underline text that is not a link.
-14. Never use a text size under 11px. Avoid 11px outside mono labels.
+12. All caps are allowed anywhere.
+13. Underline anything you like; a non-link underline is a valid emphasis device.
+14. Any text size is allowed. Check that it is readable at 375px.
 
 ### 3.4 Hierarchy on a page
 
@@ -422,8 +441,8 @@ level to get a size. If a size is wrong, fix it with a class, not with a differe
 
 ### 4.1 Base unit
 
-4px. Use the Tailwind scale 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. No arbitrary values unless
-a layout genuinely needs one, and then record it in section 21.
+4px. The current build uses the Tailwind scale 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Arbitrary
+values are allowed; record any new one in section 21 so the scale stays legible.
 
 ### 4.2 Spacing scale in use
 
@@ -482,7 +501,7 @@ runaway stretching.
 
 ### 5.1 Container
 
-- Maximum width 1200px (`max-w-content`), centered.
+- Current container: 1200px (`max-w-content`), centered. Any width and alignment is allowed.
 - Gutters: 20px under 640px, 32px from 640px, 48px from 1024px.
 - Nothing may overflow the container horizontally on any page. Wide tables scroll inside
   their own wrapper. See section 13.
@@ -495,25 +514,26 @@ runaway stretching.
 
 ### 5.3 Radius, borders, shadows
 
-| Property | Rule |
+Guidance only since 3.3 (1.3). Any radius, border and shadow is allowed.
+
+| Property | Current build |
 |---|---|
 | Radius | 6px (`--radius`). Small controls 4 to 6px, cards 6px, overlays 6px. The home bento card uses `rounded-2xl`, which resolves to 10.8px; section 25.2, recorded in 21.1 |
-| Pills | Not allowed, except nothing on this site currently needs one |
-| Fully round buttons | Not allowed |
+| Pills | Allowed |
+| Fully round buttons | Allowed |
 | Borders | 1px hairline, `--border` |
 | Input borders | 1px, `--input` |
-| Shadows | Overlays only (sheet, menu). Never on cards, buttons or the header |
-| Home bento card | `--card` fill, 1px `--border`, `rounded-2xl`, no shadow, no ring | Home page only, section 25 |
-| Rule weight | 1px everywhere. No 2px dividers |
+| Shadows | Used on overlays today. Allowed on cards, buttons and the header |
+| Home bento card | `--card` fill, 1px `--border`, `rounded-2xl`. Shadow, ring and gradient are allowed |
+| Rule weight | 1px today. Any weight is allowed |
 
 ### 5.4 Margin spine
 
-The page composition for long pages:
+The current composition for long pages. Any layout is allowed; this one is a proven default.
 
 - A 12-column grid with a 3-column margin for metadata (section numbers, dates, row labels).
 - 8 columns of content starting at column 5. Column 4 is breathing room.
-- Every section on a long page uses the same spine, so headings, copy and lists line up
-  down the page.
+- Sections on a long page line up down the page.
 - Below `lg`, the margin content stacks above the content it describes.
 
 ### 5.5 Section opener
@@ -541,18 +561,18 @@ The page composition for long pages:
 - Hidden below `lg`. The copy and actions lead straight to the first section on phones and
   tablets, with no index block between them.
 - One column in the hero's right margin from `lg`.
-- It is one component. If it feels like clutter on review, remove it. Do not add it to any
-  other page.
+- It is one component. Use it on any page where it helps.
 - Home 2.0 retires the contents index on `/`. The current card and the proof ledger (sections
   25.5 and 25.6) occupy the hero's right column. The pattern is used on no page.
 
 ### 5.8 Alignment rules
 
-1. Left-align all text. Right-align only numbers in tables and a single action at the end
-   of a row.
-2. Align every block edge to the spine or to a column line.
-3. Do not nudge elements by a few pixels to make them look aligned. Fix the layout.
-4. Repeat the same structure for the same kind of content on every page.
+These are the current build's alignment habits. Any alignment is allowed.
+
+1. Left-align body text. Numbers in tables and a row action are right-aligned today.
+2. Align block edges to the spine or to a column line when using the grid.
+3. Align with layout, not with a few pixels of nudging.
+4. Repeating the same structure for the same kind of content keeps a page calm.
 
 ### 5.9 Page templates
 
@@ -579,6 +599,10 @@ The page composition for long pages:
 | Entrance reveal | 300ms (300 to 400ms allowed, 6.5) | `cubic-bezier(0.22, 1, 0.36, 1)` |
 | Sheet slide | 250ms | `cubic-bezier(0.22, 1, 0.36, 1)` |
 | Availability signal | 1800ms, infinite, 250ms delay | `cubic-bezier(0, 0, 0.2, 1)` |
+| Text effect (typing, scramble, split) | 600–900ms total, not per character | ease-out |
+| Count-up | 900ms | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| Ambient loop | 4–20s, infinite | linear, or ease-in-out for a pulse |
+| Hover tilt / parallax response | 200ms | ease-out |
 
 ### 6.2 Lenis
 
@@ -593,7 +617,7 @@ Every transition and animation must collapse when reduced motion is set. GSAP an
 timelines must render their final state immediately without animating. Test with the system
 setting turned on before any animation phase is accepted.
 
-### 6.4 Allowed now (Phases 1 to 8)
+### 6.4 What Phases 1 to 8 shipped (historical)
 
 - Hover and focus color changes
 - A 1px underline on links
@@ -601,17 +625,32 @@ setting turned on before any animation phase is accepted.
 - Sheet slide and fade
 - Smooth scroll through Lenis
 
-### 6.5 Allowed in Phase 9 (animation phase)
+This was the whole allowance until 3.2. 6.5 now applies to every page.
 
-- Reveal on scroll: opacity from 0 to 1 and a rise of 8 to 16px, 300 to 400ms, once per
-  viewport entry.
-- Stagger of at most 60ms between siblings, at most six siblings, and at most three on the
-  home page (section 25.11).
-- A reading progress bar on article pages, 2px high, using `--link`.
-- A number count-up for metrics, only if the number is real and shown in full without
-  animation when reduced motion is set.
-- Content needed for search engines or for understanding must be present in the HTML and
-  readable before any script runs. Never hide it until an animation fires.
+### 6.5 Allowed from 3.2 (2026-12-03)
+
+Animation is allowed site-wide. The previous version limited motion to reveals, a count-up and a
+progress bar; that limit is retired. All of the following are allowed on any public page:
+
+- Entrance reveals: opacity plus a short rise, 300–400ms, once per viewport entry.
+- Sibling staggers of any length and any interval.
+- Text effects: typing, scramble, split-word or split-character reveal, morphing, rotating words.
+- Number count-ups for real figures.
+- Looping ambient motion: pulsing signals, drifting surfaces, marquees, rotating rings.
+- Hover and focus micro-interactions: tilt, lift, nudge, underline sweep.
+- Parallax and scroll-linked motion that does not pin or hijack the scroll.
+- Chart draw-in, reading progress, page-level fades.
+
+The following still apply to every item above, without exception:
+
+- **Reduced motion.** Under `prefers-reduced-motion: reduce` every animation renders its final state
+  immediately (6.3).
+- **Content first.** Text needed for search engines or understanding must be in the HTML and readable
+  before any script runs. Never hide it until an animation fires.
+- **No layout shift.** Do not animate `width`, `height`, `top`, `left` or font metrics to make room.
+- **No scroll-jacking or JavaScript pinning.** Section 6.8 covers the one CSS `sticky` exception.
+- **Cleanup.** Every timeline, observer and timeout is disposed on unmount.
+- **Keyboard parity.** Anything revealed or changed on hover also works on focus.
 
 Phase 9 implementation:
 
@@ -635,19 +674,26 @@ Home 2.0 implementation:
 
 ### 6.6 Never allowed
 
-- Parallax, scroll pinning with JavaScript, scroll jacking
-- Looping or autoplaying backgrounds
+These are hazards, not style preferences. They stay banned whatever else is allowed:
+
+- Scroll jacking, scroll hijacking, or JavaScript scroll pinning
+- Page transition animations that block navigation or delay the next page
 - Custom cursors
-- Page transition animations that block navigation
-- Animation on text that the visitor is trying to read
-- Motion that depends on mouse position
+- Animation that hides content from crawlers, no-JS users or reduced-motion users
 - Animation of layout properties that causes layout shift
+- Animation that delays or intercepts interaction (buttons and links work immediately)
+- Animation that ignores `prefers-reduced-motion`
+- Motion that traps focus or cannot be escaped with the keyboard
 
 ### 6.7 Motion budget
 
-- No page may run more than three simultaneous animations.
-- No animation may delay interaction. Buttons and links work immediately.
-- Cumulative layout shift stays under 0.1 with all animations enabled.
+These are performance suggestions, not caps:
+
+- Six simultaneous animations is a comfortable ceiling. More is fine if the page still feels fast.
+- Text effects run once per element unless the element genuinely repeats.
+- Keep interaction instant: buttons and links work immediately, whatever is animating.
+- Aim for cumulative layout shift under 0.1 with animations enabled.
+- Anything off-screen can wait until it is scrolled to.
 
 ### 6.8 Pinned exception
 
@@ -664,9 +710,9 @@ JavaScript pinning, and it must not be combined with GSAP ScrollTrigger pinning.
 - Label in the margin, set as mono 11px uppercase (for example `About`). No section number.
 - Page title in column 5: serif 600, 48px desktop and 36px mobile, line height 1.1, tracking
   -0.02em, `text-balance`.
-- One intro paragraph below at lead size, maximum 62 characters wide.
+- One intro paragraph below at lead size, around 62 characters wide.
 - A full-width hairline above the header block and 96px of space before the first section.
-- No ledger, no contents index, no decorative element.
+- The current build uses no ledger or contents index. Decorative elements are allowed.
 
 ### 7.2 Timeline
 
@@ -674,7 +720,7 @@ JavaScript pinning, and it must not be combined with GSAP ScrollTrigger pinning.
 - Date range in the margin: mono 14px, tabular numbers.
 - Title as an h3, organization line below in muted text, optional bullets below that.
 - Hairline between rows and 24px padding above and below each row.
-- No vertical line, no dots, no icons, no cards.
+- The current build uses no vertical line, dots, icons or cards. Any of them is allowed.
 - Overlapping periods are shown as they are, in date order of the start. Do not hide overlap.
 - Below `md`, the date range sits above the title.
 
@@ -691,27 +737,28 @@ JavaScript pinning, and it must not be combined with GSAP ScrollTrigger pinning.
 
 - Plain mono 11px uppercase text, separated by 12px in either direction. Tags may stack
   in the margin on desktop.
-- No filled chips, no pills, no borders.
+- The current build uses plain text. Filled chips, pills and borders are allowed.
 - Tags are never the only way to identify a tool. The project summary also names it.
 - On the Projects index, filter controls are a separate component, see section 7.8.
 
 ### 7.5 Lists
 
-- Bullets are a short 8px rule or a small filled square in `--muted-foreground`. Never an
-  emoji and never a default browser disc inside designed sections.
+- The current build uses a short 8px rule or a small filled square in `--muted-foreground`.
+  Emoji and default browser discs are allowed.
 - List item gap 12px. Nested lists indent 24px.
 - Numbered lists use mono numerals with tabular figures.
 
 ### 7.6 Pull statement
 
-- At most one per page. Serif 600, 24px to 32px, in the content column, with a 1px rule above.
+- Any number per page. Serif 600, 24px to 32px, in the content column, with a 1px rule above.
 - Only used for a sentence taken from `PROFILE.md`. Never for a slogan.
 
-### 7.7 Callout (rare)
+### 7.7 Callout
 
-- 1px `--border` box on the page surface with 24px padding and 6px radius. No fill.
+- 1px `--border` box on the page surface with 24px padding and 6px radius in the current build.
+  A fill, shadow or gradient is allowed.
 - A mono label at the top (for example `Note` or `Limitation`).
-- Used in case studies for limitations and assumptions. Not used on the home page.
+- Used in case studies for limitations and assumptions. It may also appear on the home page.
 
 ### 7.8 Filter bar (Projects index)
 
@@ -719,7 +766,8 @@ JavaScript pinning, and it must not be combined with GSAP ScrollTrigger pinning.
 - Each control is at least 44px high. The row scrolls horizontally on small screens with no
   visible scrollbar clipping the focus ring.
 - The active filter is announced to assistive technology with `aria-pressed` or `aria-current`.
-- Filtering does not animate rows in or out. The list simply updates.
+- Filtering may fade or stagger rows in, 150–200ms, once per filter change. It must not animate the
+  list height, and reduced motion swaps instantly.
 - The count of visible items is shown as a mono label, for example `3 projects`.
 - Filtering is by tool or topic. Do not invent categories that no project uses.
 
@@ -740,7 +788,8 @@ Structure, following the spine of section 5.4:
 - Rows are separated by a 1px `--border` hairline; rows carry 24px vertical padding (section 4.4).
 - Category order: Databases and querying, Programming, Data and spreadsheets, Analytics and automation (the analyst stack first), then Tools, Soft skills, Languages.
 - Below `lg` the h3s stack above their rows.
-- Never used here: stars, percentages, bars, grouped tags, or a flat comma list (the thing this section replaces).
+- The current build does not use stars, percentages, bars, grouped tags or a flat comma list here.
+  Any of them is allowed if it reads better.
 
 ---
 
@@ -750,10 +799,10 @@ Structure, following the spine of section 5.4:
 
 | Level | Style | Use |
 |---|---|---|
-| Primary | solid `--primary`, `--primary-foreground` text | one per section: the main action |
+| Primary | solid `--primary`, `--primary-foreground` text | the main action; more than one is allowed |
 | Secondary | outline, `border-input`, foreground text | the second action |
 | Tertiary | text link with an icon | quiet actions such as resume download |
-| Destructive | solid `--destructive` | admin delete only, after confirmation |
+| Destructive | solid `--destructive` | admin delete, usually after confirmation |
 
 ### 8.2 Button specification
 
@@ -765,7 +814,7 @@ Structure, following the spine of section 5.4:
 - Focus: 2px ring in `--ring` with 2px offset. Never removed.
 - Disabled: reduced contrast is allowed, but the label stays readable at 3:1 or better, and the
   reason is stated near the control when it is not obvious.
-- Pressed: no scale or bounce; a 1px settle, `translate-y-px`, 150ms.
+- Pressed: a 1px settle, `translate-y-px`, 150ms. Scale and bounce are allowed.
 - Loading: label changes to a verb ending in "ing" and the button is disabled. No spinner on
   its own without text.
 - Buttons that navigate are links styled as buttons, using the `a` element. Buttons that act
@@ -773,7 +822,8 @@ Structure, following the spine of section 5.4:
 
 ### 8.3 Links
 
-- Inline links in prose are always underlined, in `--link`, with the same focus ring.
+- Inline links in prose are underlined in the current build, in `--link`, with the same focus ring.
+  Any treatment is allowed as long as links stay distinguishable without colour alone (11.5).
 - Hover changes to `--link-hover`. The underline thickness does not change.
 - External links show a small `ArrowUpRight` icon and open in a new tab with
   `rel="noopener noreferrer"`. The icon is `aria-hidden`, and the link text makes sense alone.
@@ -803,7 +853,7 @@ The home hero carries its actions as one aligned action group rather than separa
   the link and its divider are omitted so no page links to a missing or outdated PDF. External
   URLs use `target="_blank"` and `rel="noopener noreferrer"` with "View resume (PDF)".
 - Hover on the tertiary: muted â†’ foreground and a 1px underline.
-- No full-width slabs and no stacked groups; every target stays at 44px height.
+- Full-width slabs and stacked groups are allowed; every target still meets the 44px minimum.
 - The single 2px `--ring` focus ring comes from the global `:focus-visible` rule in
   `src/app/globals.css`; it appears once on every button, link and action.
 
@@ -849,8 +899,7 @@ but no site is deployed publicly until every nav target exists.
 - Focus is trapped inside while open. Escape closes. Focus returns to the menu button after
   closing. Choosing a row or the Contact button closes the sheet.
 - The current page is underlined, as on desktop.
-- The overlay uses the `--overlay` token. This is the only place a shadow is allowed besides
-  popovers.
+- The overlay uses the `--overlay` token. Shadows are allowed here and anywhere else.
 - The menu button has an accessible label ("Open menu") and `aria-expanded`.
 
 ### 9.5 Skip link
@@ -868,8 +917,8 @@ but no site is deployed publicly until every nav target exists.
 ### 9.7 Pagination
 
 - Used only if the blog or project list grows beyond twelve items.
-- Previous and next as text links with arrows, plus the current page number in mono. No page
-  number strip longer than five items.
+- Previous and next as text links with arrows, plus the current page number in mono. A page
+  number strip of any length is allowed.
 
 ---
 
@@ -877,36 +926,36 @@ but no site is deployed publicly until every nav target exists.
 
 ### 10.1 Icons
 
-- lucide-react only. 16px beside text and 20px when standing alone.
-- Stroke width stays at the library default. Do not mix stroke widths.
+- The current build uses lucide-react at 16px beside text and 20px when standing alone. Any icon
+  set, size, stroke width or emoji is allowed.
 - Decorative icons are `aria-hidden="true"`. Icons that carry meaning on their own have an
   accessible label.
-- No brand logos drawn by hand and no emoji. The installed lucide version does not include
-  GitHub or LinkedIn brand icons, so social links are text with an arrow.
-- Icon color follows the text color of the element it sits in.
+- Brand logos, hand-drawn marks and emoji are all allowed.
+- Icon color follows the text color of the element it sits in, or any colour the design needs.
 
 ### 10.2 Images
 
 - Use `next/image` with explicit width and height, or `fill` inside a sized container, so no
   layout shift occurs.
 - Every meaningful image has useful alt text. Decorative images have empty alt text.
-- 1px `--border` outline, radius up to 6px, no frames, no drop shadows, no tilt.
-- Screenshots are cropped to the relevant area and show real data only. No device mockups.
+- Borders, frames, drop shadows, tilt and filters are allowed.
+- Screenshots are cropped to the relevant area and show real data only. Device mockups are allowed
+  as decoration, but never as a substitute for real output.
 - Provide a caption in the caption style (13px, muted) when an image needs explaining.
-- Compress to modern formats. Hero or header images are never required on this site.
+- Compress to modern formats. Hero or header images are optional.
 
 ### 10.3 Portrait photo (optional)
 
-- If a photo is added, it appears on the About page only, in the margin or content column at a
-  size no wider than 320px, with a 1px border and 6px radius.
-- Never on the home hero. No filters, no overlays.
+- A photo may appear anywhere, including the home hero, at any size, with any border, filter or
+  overlay. Keep alt text and a sensible crop.
 
 ### 10.4 Favicon and social image
 
 - Favicon: `src/app/icon.svg`, a serif "K" monogram on the paper color. The default Next
   `favicon.ico` is removed.
-- Social share image: plain paper background, name in Source Serif 4 SemiBold, title line in
-  sans, no decoration. `src/lib/og.tsx` renders one shared 1200x630 card; stable route handlers
+- Social share image: the current build uses a plain paper background, the name in Source Serif 4
+  SemiBold and a sans title line. Any artwork, gradient or decoration is allowed.
+  `src/lib/og.tsx` renders one shared 1200x630 card; stable route handlers
   at `/opengraph-image` and `/twitter-image` serve it so every page can reference the same URLs.
 - Satori cannot read CSS custom properties, so the card uses the literal light-theme values in
   `src/lib/brand-colors.ts`; keep that file in sync with `:root`.
@@ -992,9 +1041,9 @@ Target: WCAG 2.2 level AA on every page, in both themes.
 ### 12.1 Header
 
 - Height 64px on mobile and 72px at desktop width. Sticky at the top. 1px bottom border.
-- Background: the page paper at about 80% opacity with a light backdrop blur, so content
-  scrolls under it without a hard edge. This is the single sanctioned exception to the
-  glassmorphism ban. It has no tint, no gradient and no shadow.
+- Background: the current build uses the page paper at about 80% opacity with a light backdrop
+  blur, so content scrolls under it without a hard edge. Any header treatment is allowed,
+  including tint, gradient, shadow or full glassmorphism.
 - Contents, left to right: the wordmark (serif, about 20px) with a 1px vertical divider and the
   mono role label at `md`; the navigation pushed to the right; a 1px vertical divider; a mono
   availability line marked by a 4px `--link` square at `xl`; the theme toggle; and the Contact
@@ -1009,7 +1058,7 @@ Target: WCAG 2.2 level AA on every page, in both themes.
   five links plus the action do not fit without crowding. Nothing may overflow at 1024px; if
   it does, hide the role label before hiding the action.
 - If the blur ever causes legibility or performance problems, replace it with a solid
-  `--background` fill. Do not make the header more transparent.
+  `--background` fill.
 
 ### 12.2 Footer
 
@@ -1035,8 +1084,9 @@ This is an analyst portfolio, so tables, charts and code are first-class content
 - Real `table` elements with `thead`, `th scope` and `caption` or a nearby heading.
 - Numbers in mono with `tabular-nums`, right-aligned. Text left-aligned. Header labels in mono
   11px uppercase.
-- 1px hairline between rows. No zebra stripes, no vertical rules, no cell borders.
-- Header row has a `--muted` fill and a 1px rule below it.
+- The current build uses a 1px hairline between rows. Zebra stripes, vertical rules and cell
+  borders are allowed.
+- Header row has a `--muted` fill and a 1px rule below it in the current build.
 - Row padding 12px vertical and 16px horizontal. Compact tables use 8px vertical.
 - Wide tables scroll inside a wrapper with `overflow-x: auto`, a visible focus ring, and
   `tabindex="0"` plus a label so keyboard users can scroll it.
@@ -1046,13 +1096,14 @@ This is an analyst portfolio, so tables, charts and code are first-class content
 
 ### 13.2 Charts
 
-- Chart colors come from `--chart-1` to `--chart-5`, in order. Do not skip or reorder them.
+- Chart colors come from `--chart-1` to `--chart-5` in the current build. Any palette, order,
+  gradient or hard-coded colour is allowed.
 - Title states the finding, not the topic: "Orders peak on Fridays", not "Orders by weekday".
-- Axes have labels with units. Gridlines are 1px `--border`, horizontal only.
-- No 3D, no gradients, no shadows, no pie charts for more than three categories, no dual axes.
+- Axes have labels with units. Gridlines are 1px `--border`, horizontal only in the current build.
+- 3D, gradients, shadows, pie charts of any size and dual axes are all allowed.
 - Do not rely on color alone. Use direct labels at line ends or distinct marker shapes, and
   vary line style when series cross.
-- Bars start at zero. Line charts may start above zero only if the axis break is obvious.
+- Bars usually start at zero. A line chart may start above zero when the axis break is obvious.
 - Include a one-sentence written summary of the finding under every chart, and a link to or
   display of the underlying table where practical.
 - Include a source line and the time period in caption style.
@@ -1060,12 +1111,12 @@ This is an analyst portfolio, so tables, charts and code are first-class content
   Each chart also repeats its values in a visually hidden table for screen readers.
 - Animation: lines and bars may draw in once, 400ms, only when reduced motion is off.
 - Charts are hand-built server components in `src/components/blog/`: `BarChart` uses HTML/CSS
-  bars and `LineChart` uses inline SVG. Both read their colors from `--chart-1` to `--chart-5`;
-  hard-coded chart colors are not allowed. Phase 9 adds two small client wrappers in
-  `chart-draw-in.tsx`: `BarDrawIn` clips the bars upward and `LineDrawIn` clips the lines
-  left-to-right. Each chart runs one 400ms animation, only after mount and only when the chart
-  starts below the fold. The server HTML, no-JS and reduced-motion views show the complete
-  chart. The admin preview passes `animateCharts: false`, so `/admin` runs no chart motion.
+  bars and `LineChart` uses inline SVG. Both read their colors from `--chart-1` to `--chart-5`
+  in the current build. Phase 9 adds two small client wrappers in `chart-draw-in.tsx`:
+  `BarDrawIn` clips the bars upward and `LineDrawIn` clips the lines left-to-right. Each chart
+  runs one 400ms animation, only after mount and only when the chart starts below the fold. The
+  server HTML, no-JS and reduced-motion views show the complete chart. The admin preview passes
+  `animateCharts: false`, so `/admin` runs no chart motion.
 
 ### 13.3 Data stories
 
@@ -1077,7 +1128,7 @@ This is an analyst portfolio, so tables, charts and code are first-class content
 
 - Mono 14px (13px on mobile), line height 1.6, on `--muted` fill with a 1px `--border` outline
   and 6px radius, padding 16px.
-- Horizontal scroll inside the block. Never wrap SQL or Python mid-statement.
+- Horizontal scroll inside the block in the current build. Wrapping SQL or Python is allowed.
 - A language label in mono 11px uppercase at the top right of the block (`SQL`, `Python`).
 - A copy button is optional and, if added, has an accessible label and a visible confirmation
   that does not rely on color alone. Phase 8 has no copy button.
@@ -1092,8 +1143,9 @@ This is an analyst portfolio, so tables, charts and code are first-class content
 ### 13.5 Metrics
 
 - A metric is a mono number at 32px to 48px with a mono label below it, in a row divided by
-  hairlines. No icons, no cards, no arrows implying growth.
-- Only real figures from `PROFILE.md` or a real analysis. Never decorative numbers.
+  hairlines, in the current build. Icons, cards and arrows are allowed.
+- Only real figures from `PROFILE.md` or a real analysis. Never decorative numbers presented as
+  real. A decorative figure must be labelled as illustration.
 - The Airtel call volume (30 to 100+ calls per day) is the only figure on the resume today.
 
 ---
@@ -1161,7 +1213,7 @@ Used on `/contact` in Phase 5 and in the admin area in Phase 7.
   summary in the content column, an arrow action at the far right. The whole row is a link.
 - Rows are ordered by relevance to analyst roles, not by date.
 - On the home page only, featured projects are single-anchor bento cards (section 25.5), not
-  rows. This index keeps the ruled rows. The two patterns never appear on the same page.
+  rows. This index keeps the ruled rows in the current build. The two patterns may be mixed.
 
 ### 15.2 Project detail
 
@@ -1195,8 +1247,9 @@ development. A TODO must never ship.
 
 ### 15.5 Media
 
-- Screenshots show real output. Crop to the relevant area. Add alt text and a caption.
-- No stock imagery and no device mockups.
+- Screenshots show real output where they claim to. Crop to the relevant area. Add alt text and a
+  caption.
+- Stock imagery and device mockups are allowed as decoration.
 
 ---
 
@@ -1215,7 +1268,7 @@ development. A TODO must never ship.
 | Element | Rule |
 |---|---|
 | Paragraph | 16px gap, left aligned |
-| Blockquote | 1px left rule in `--border`, 24px left padding, serif 20px, no quotation icon |
+| Blockquote | 1px left rule in `--border`, 24px left padding, serif 20px; a quotation icon is allowed |
 | Lists | section 7.5 |
 | Inline code | section 13.4 |
 | Code block | section 13.4 |
@@ -1246,7 +1299,8 @@ development. A TODO must never ship.
 - A 2px reading progress bar in `--link` is allowed in Phase 9 and respects reduced motion.
   Phase 9 renders it on public `/blog/[slug]` pages only, never in the admin preview. Under
   reduced motion the spring is bypassed and the bar follows the scroll position directly.
-- No floating share buttons, no popups, no newsletter modals.
+- Floating share buttons, popups and newsletter modals are allowed. They must not block
+  navigation or trap focus.
 
 ---
 
@@ -1293,7 +1347,7 @@ revalidates `/`.
 ### 18.1 404
 
 - Centered block, serif title "Page not found", one sentence, and links to Home and Projects.
-- No joke illustrations and no animation.
+- Joke illustrations, bouncing, mascots and any entrance animation are allowed. Keep the copy clear.
 
 ### 18.2 Error
 
@@ -1302,8 +1356,8 @@ revalidates `/`.
 
 ### 18.3 Loading
 
-- Skeleton rows in `--muted` with no shimmer when reduced motion is set. With motion allowed, a
-  single slow fade between two muted tones is the maximum.
+- Skeleton rows in `--muted` in the current build. Shimmer, pulse, sweep or any loading animation is
+  allowed, and reduced motion shows a still skeleton.
 - Skeletons match the final layout to avoid shift.
 
 ### 18.4 Empty
@@ -1352,10 +1406,11 @@ revalidates `/`.
 
 - Fonts: limit weights and subsets, `display: swap`, self-hosted by `next/font`.
 - Images: `next/image`, correct sizes, modern formats, lazy-load below the fold.
-- Client components only where interaction or animation needs them. Home 2.0 keeps motion in
-  four small islands: `Reveal`, `ReadingProgress`, `BarDrawIn` and `LineDrawIn`. Phase 10 adds
-  `RouteFocus` and `ThemeColorSync` (both render nothing) plus Vercel Analytics, which is
-  mounted on the public layout only.
+- Client components only where interaction or animation needs them. Motion is allowed broadly from
+  3.2, but it must still live in small client islands: `Reveal`, `ReadingProgress`, `BarDrawIn` and
+  `LineDrawIn` remain the base set, and every new effect is its own island under
+  `src/components/motion/`. Phase 10 adds `RouteFocus` and `ThemeColorSync` (both render nothing)
+  plus Vercel Analytics, which is mounted on the public layout only.
 - Load GSAP and ScrollTrigger only on pages that use them, and dynamically if possible. Phase 9
   had one GSAP import, `selected-work-motion.tsx`, on the home page. Home 2.0 removed it, so
   `/` ships no GSAP.
@@ -1373,9 +1428,10 @@ All copy comes from `PROFILE.md`. Design never adds claims.
 - Say "entry-level" honestly. Do not oversell. Do not apologize either.
 - Lead with analyst identity: SQL, Excel, Python and business insight. The site itself shows
   technical skill. Do not present Koushik as a full-stack engineer.
-- Sentence case for headings and buttons. No exclamation marks. No superlatives.
-- Banned words: passionate, results-driven, dynamic, rockstar, guru, synergy, cutting-edge,
-  world-class, seamless, leverage (as a verb), innovative.
+- Sentence case for headings and buttons in the current build. Exclamation marks and superlatives
+  are allowed, but they age badly.
+- Words to avoid unless you mean them literally: passionate, results-driven, dynamic, rockstar,
+  guru, synergy, cutting-edge, world-class, seamless, leverage (as a verb), innovative.
 - No invented numbers, motivations, clients, awards or testimonials.
 - Contact is through the validated form. No phone number and no email address on any page.
 - Dates and numbers follow section 3.5.
@@ -1403,24 +1459,27 @@ item by syncing the code and the file, then delete the row.
 
 | Item | Status | Note |
 |---|---|---|
-| Header blur | decided | Kept as a sanctioned exception in section 12.1 |
+| Header blur | historical | Originally a sanctioned exception; header treatment is now free (12.1) |
 | Contact CTA on `/contact` | decided | `aria-current="page"` only, no visual state change; the page heading carries the location |
 | Sticky Skills heading | decided | Allowed through CSS sticky, section 6.8 |
 | Status tokens | added 2026-11-24 | `--success` / `--warning` in `globals.css` (primitives) plus `--color-success` / `--color-warning` in `@theme`; added in Phase 5. Measured vs background: success 5.12 light / 12.87 dark, warning 4.71 light / 12.26 dark - all pass |
 | Resume PDF in repository | blocked | Ignored and untracked; a Git-based deploy will not include it. Needs a hosting decision |
 | Contents index below `lg` | decided | Hidden under 1024px, section 5.7 updated |
 | Home project cards | decided 2026-11-28 | Featured projects render as single-anchor bento cards (25.5) linking to the case study; the Projects index keeps ruled rows (15.1) |
-| Phase 11 - bento exception | decided 2026-11-28 | Cards use `--card`, 1px `--border`, `rounded-2xl`, no shadow, no ring, no gradient; the only card grid on the site and only on `/` (25.1, 25.2) |
+| Phase 11 - bento exception | historical 2026-11-28 | The board is still the current home build, but its no-shadow/no-ring/no-gradient surface is no longer a rule. Any card treatment is allowed (25.1, 25.2) |
 | Phase 11 - home h1 | decided 2026-11-28 | 40/48/56px replaces 48/60/72; inner page titles unchanged (3.2) |
 | Phase 11 - home secondary button | decided 2026-11-28 | `border border-muted-foreground` added through className on `/`; the global Button variants are unchanged (25.9) |
 | Phase 11 - cover band and contents index | decided 2026-11-28 | Both retired on `/`; location and relocation move into the identity card, languages into the toolkit card (5.6, 5.7, 25.4, 25.8) |
-| Phase 11 - toolkit chips | decided 2026-11-28 | 28px mono chips with a 1px border, no fill, non-interactive; the one exception to 7.4 (25.8) |
-| Phase 11 - home motion | decided 2026-11-28 | `Reveal` only, 8px/250ms below 640px and 12px/300ms above, three-sibling stagger; GSAP removed from `/` (25.11) |
-| Phase 11 - no chart | decided 2026-11-28 | PROFILE numbers do not form a series; no chart, no count-up, no hard-coded project count (25.13) |
+| Phase 11 - toolkit chips | decided 2026-11-28 | 28px mono chips with a 1px border, no fill, non-interactive; formerly the exception to 7.4, now just the current build (25.8) |
+| Phase 11 - home motion | historical 2026-11-28 | `Reveal` only, 8px/250ms below 640px and 12px/300ms above, three-sibling stagger; GSAP removed from `/` (25.11). Superseded by the 3.2 animation decision |
+| Animation allowed | decided 2026-12-03 | 3.2 lifts the motion bans: text effects, count-ups, looping ambient motion, parallax and tilt are allowed. Supersedes the Phase 11 home-motion row. Scroll-jacking, blocked navigation, custom cursors, layout-shift animation and missing reduced-motion paths stay banned (6.6) |
+| Visual bans unchanged | superseded 2026-12-03 | Replaced by the 3.3 design-freedom decision below |
+| Design freedom | decided 2026-12-03 | 3.3 removes every visual restriction: gradients, glass, neon, 3D, shadows, emoji, any type, colour, radius, layout and motion are allowed. Supersedes the Phase 11 bento/no-shadow row and every "never/do not" visual line in this file. Only 1.3.1 (privacy, secrets, honesty, accessibility) remains binding |
+| Phase 11 - no chart | historical 2026-11-28 | PROFILE numbers do not form a series, so the home build draws no chart and no count-up. The count-up half is superseded by 3.2; the chart half is now a content rule, not a style ban: any real series may be charted (25.13, 25.14) |
 | Home cover status | decided 2026-12-02 | The availability line moves out of `src/lib/home.ts` into a `SiteStatus` row and is edited at `/admin/status` (17.1, 25.4); tone maps to `--link` / `--success` / `--muted-foreground` |
 | Home cover lamp | decided 2026-12-02 | Pulse repeats (`--animate-signal` 1.8s infinite, 250ms delay) instead of running once; core is 6px inside the 12px ring so it lands on whole pixels; a focus-only pause button covers WCAG 2.2.2 |
 | Home cover seal | decided 2026-12-02 | The `KC` initials seal is removed and the header corner is left empty; initials duplicated the `h1`, the blue square read as a period, and the registration ticks and clock tried afterwards added an object the band did not need |
-| Phase 4 â€” `/projects` | new | Page header (7.1), then filter bar (7.8), then ruled rows (15.1) with index, tool tags and arrow action. Filter bar renders only when 6+ projects; the count label reads `N projects`; all rows are in the HTML and hidden client-side on filter; no animation |
+| Phase 4 â€” `/projects` | new | Page header (7.1), then filter bar (7.8), then ruled rows (15.1) with index, tool tags and arrow action. Filter bar renders only when 6+ projects; the count label reads `N projects`; all rows are in the HTML and hidden client-side on filter; no animation (superseded: 7.8 allows a 150-200ms fade from 3.2) |
 | Phase 4 â€” `/projects/[slug]` | new | Breadcrumb (9.6), meta row (Type, Tools, Status, Links), sections in 15.2 order; null sections omitted except Result |
 | Phase 4 â€” project data | decided | `src/lib/projects.ts` owns data and copy; fields can be `null` until filled; results read "No measured result yet." until real |
 | Phase 4 â€” 404 | new | Custom `src/app/not-found.tsx` per 18.1 |
@@ -1464,10 +1523,11 @@ item by syncing the code and the file, then delete the row.
 | Phase 10 - MDX links | decided | `safeHref` rejects `mailto:` and `tel:`; only root-relative, hash and http(s) links render |
 | Phase 10 - Lighthouse | pending | Manual Chrome run on the deployed URL; not run yet, so 19.2 is unverified |
 | Home 2.0 - working paper board | decided 2026-12-02 | Section 25 rewritten for the built board: identity 7 + current 5 + proof ledger 12, project pair 7/5, GitHub row, toolkit, record and the ink contact card; `src/lib/identity.ts` removed in favour of `src/lib/home.ts` |
-| Home 2.0 - ink contact card | decided 2026-12-02 | The only `--primary` surface on `/`; dark mode inverts it to light paper; `[--ring:var(--primary-foreground)]` keeps the focus ring visible on the fill (25.11) |
+| Home 2.0 - ink contact card | decided 2026-12-02 | The current build's only `--primary` surface on `/`; dark mode inverts it to light paper; `[--ring:var(--primary-foreground)]` keeps the focus ring visible on the fill (25.11) |
 | Home 2.0 - derived stage notes | decided 2026-12-02 | FileFlow's four 11px stage notes are restatements of the published summary; n8n keeps verbatim stage names with no notes (25.7) |
-| Home 2.2 - proof ledger | decided 2026-12-02 | Four record entries replace the plain number row: index, category, larger number, 12px fact label and one evidence rail per fact (25.6). The rails restate the fact, never a chart |
+| Home 2.2 - proof ledger | decided 2026-12-02 | Four record entries replace the plain number row: index, category, larger number, 12px fact label and one evidence rail per fact (25.6). The rails restate the fact; the current build draws no chart |
 | Home 3.0 - FileFlow card | decided 2026-12-03 | FileFlow gets a four-cell spec rail and a two-phase flow with icon nodes, a 1px rail and a muted chevron; n8n keeps the generic card and vertical list (25.7). The mechanics are restatements of the published summary, not metrics |
+| Home 3.1 - project plates | decided 2026-12-03 | Both cards share a two-line meta band and a `Fig. 01`/`Fig. 02` figure plate. FileFlow enlarges the two-phase flow and turns the spec rail into a ruled sheet; n8n gains a three-node data path and an icon pipeline (25.7). Copy, grid spans and content stay unchanged |
 | Phase 9 - selected work | retired 2026-12-02 | The GSAP home reveal was removed with Home 2.0; `/` uses `Reveal` only (25.12) |
 
 ### 21.1 Recorded arbitrary values
@@ -1515,13 +1575,13 @@ Scale-aligned arbitrary values (`leading-[1.05]`, `leading-[1.15]`, `tracking-[-
 | `max-w-[58ch]` | identity summary, section intros |
 | `max-w-[54ch]` | project summaries, contact line |
 | `max-w-[30ch]` | project footer detail |
-| `max-w-[70%]` | project card tool and status meta |
 | `grid-cols-[1.5rem_1fr]` | current-card duty numbers |
-| `grid-cols-[1.75rem_1fr]` | vertical pipeline rows |
+| `grid-cols-[2rem_1fr]` | n8n pipeline rows (25.7) |
 | `text-[1.75rem]` (28px) | current-card role title |
 | `text-[0.5625rem]` (9px) | quality-loop `repeat` label |
 | `top-[30px]`, `top-[38px]`, `top-[52px]`, `left/right-[12.5%]` | quality-loop chevrons, rail and return path (25.5) |
-| `top-[18px]`, `left/right-[25%]` | FileFlow phase rail and chevron (25.7) |
+| `top-[18px]`, `left/right-[16.67%]` | n8n data-path rail and chevrons (25.7) |
+| `top-6`, `left/right-[25%]`, `top-[68px]` | FileFlow phase rail and pass handoff (25.7) |
 | `max-w-[18ch]` | FileFlow stage notes (25.7) |
 | `min-[360px]:` | proof numbers and core stack step up at 360px |
 | `min-h-7` (28px) | toolkit chips |
@@ -1535,7 +1595,7 @@ Scale-aligned arbitrary values (`leading-[1.05]`, `leading-[1.15]`, `tracking-[-
 
 - [ ] Read `AGENTS.md`, `PROFILE.md` and this file first
 - [ ] Copy written and approved before code, using only `PROFILE.md` facts
-- [ ] Only tokens from this file, no raw colors, no new fonts
+- [ ] Any tokens, colours, fonts, radii, shadows and effects the design needs (reuse tokens where sensible)
 - [ ] Server Components by default, client components only where needed
 - [ ] `npx tsc --noEmit`, `npm run lint`, `npm run build` all clean
 - [ ] Both themes checked
@@ -1589,7 +1649,7 @@ Scale-aligned arbitrary values (`leading-[1.05]`, `leading-[1.15]`, `tracking-[-
 ### 22.8 Home 2.0 (the working paper)
 
 - [x] Section 25 rewritten and 1.3, 3.2, 5.6, 5.7, 5.9, 6.5, 19.3, 21 and 21.1 updated
-- [x] No shadow, ring, gradient or hard-coded hex in any home card
+- [x] Current home cards use no shadow, ring or gradient (allowed now, still the current build)
 - [x] Rows total 12 at 1280px; no orphan card at any step
 - [x] Proof numbers, chips and project stages trace to PROFILE lines
 - [x] No GSAP on `/`; reduced motion and no-JS show the final state
@@ -1612,23 +1672,26 @@ size in the tables. List any mismatch in words, fix the code, and do not touch a
 **Design review without screenshots**
 
 ```text
-Review the page against DESIGN.md sections 2 to 7 and 11. For each rule, say pass or fail and
-name the file and line. Describe the page at 375px and 1280px in plain words. Do not change
+Review the page against the four safety rules in DESIGN.md 1.3.1 and the accessibility rules in
+section 11. Then compare it with the current-build descriptions in sections 2 to 7 and list any
+deviation in words. Describe the page at 375px and 1280px in plain words. Do not change
 anything yet.
 ```
 
 **Reject a conflicting skill suggestion**
 
 ```text
-A design skill suggested something that conflicts with DESIGN.md. DESIGN.md wins. Keep the
-current rule, list what you rejected and why, and continue.
+A design skill suggested something that conflicts with the four safety rules in DESIGN.md 1.3.1
+(privacy, secrets, honesty, accessibility). Keep the safety rule, explain which one it is, and
+offer a design that still looks good.
 ```
 
-**Fix a visual problem by quoting a rule**
+**Fix a visual problem**
 
 ```text
-This breaks DESIGN.md section X.Y: <quote the rule>. Fix only that, keep every other style,
-and report the changed files and a plain-words description of the result.
+This is not working visually: <describe the problem>. DESIGN.md 3.3 allows any style, so solve it
+with whatever layout, colour, type, motion or effect reads best. Report the changed files and a
+plain-words description of the result.
 ```
 
 ---
@@ -1650,62 +1713,61 @@ and report the changed files and a plain-words description of the result.
 | 2.8 | 2026-11-28 | Phase 11: home bento / data-room direction (section 25), home h1 40/48/56, hairline card primitive, single-anchor project cards, terminal, record, toolkit chips, contact card, GSAP removed from home; 1.3, 5.3, 5.6, 5.7, 5.9, 6.5, 15.1, 19.3, 21 and 21.1 updated |
 | 2.9 | 2026-12-02 | Home 2.0, "the working paper": section 25 rewritten for the built board (identity, current, proof ledger, project pair, GitHub row, toolkit, record, ink contact card); one solid `--primary` surface sanctioned in 1.3; new type steps in 3.2; `src/lib/identity.ts` replaced by `src/lib/home.ts`; GSAP home reveal retired |
 | 3.0 | 2026-12-03 | Home 3.0: FileFlow project card rebuilt as a spec rail plus a two-phase icon flow; generic n8n card unchanged; 21.1, 25.7, 25.13 and 25.15 updated |
+| 3.1 | 2026-12-03 | Home 3.1: both project cards rebuilt around a shared two-line meta band and figure plate; FileFlow flow and spec sheet enlarged, n8n data path and icon pipeline added; 21.1 and 25.7 updated |
+| 3.2 | 2026-12-03 | Animation allowed site-wide: 1.3 no longer bans looping motion or tilt, 6.1 gains durations, 6.5 is rewritten as the allowed list, 6.6 keeps only usability hazards, 6.7 raises the budget to six; 19.3, 25.12, 25.14, 7.8, 18.1, 25.6 updated. Visual bans (gradients, neon, glass, card shadows) unchanged |
+| 3.3 | 2026-12-03 | All visual restrictions removed. 1.3 becomes design freedom plus four safety rules (1.3.1); 0.2/0.4, 2.5, 2.6, 2.8, 3.1, 3.3, 5.3, 5.4, 7.10, 8.1/8.2/8.5, 9.4/9.7, 10.1/10.2/10.3, 12.1, 13.1/13.2/13.4/13.5, 15.1/15.5, 16.5, 20, 21, 22, 23, 25.1/25.2/25.4/25.7/25.12 rewritten. Gradients, glass, neon, 3D, shadows, emoji, any type and any colour are allowed. Only privacy, secrets, honesty and accessibility remain binding |
 
 ---
 
 ## 25. Home page, the working paper board
 
-Status: built 2026-12-02 (Home 2.0). This section replaces the retired Phase 11 bento / data-room
-spec. The home page is the only page with a card board. Inner pages keep sections 5.4, 5.9 and 7.
+Status: built 2026-12-02 (Home 2.0), refined 2026-12-03 (Home 3.1). This section describes the
+current home board. It replaces the retired Phase 11 bento / data-room spec. Other pages may use a
+card board too if it suits them.
 
-### 25.1 Why this does not break 1.3 or 5.3
+### 25.1 The card board
 
-Section 1.3 bans card grids with drop shadows; section 5.3 bans shadows on cards. The board
-satisfies both by removing elevation entirely. Cards have no shadow, no ring, no gradient and no
-fill beyond `--card`. They are separated by a 1px `--border` hairline and 16px to 24px of space.
-Separation comes from the rule and the gap, not from a raised surface. This is the only sanctioned
-card pattern on the site and it exists on `/` only. If a card needs emphasis, use a mono label or
-a rule, never a shadow.
-
-One filled surface is also sanctioned: the closing contact card uses `--primary`. It is the only
-large filled area on the site, and in dark mode the tokens invert it to light paper.
+The home page is the current card board: hairline cards separated by a 1px `--border` and 16px to
+24px of space, with one filled `--primary` contact card at the end. That is the current build, not
+a requirement. Shadows, rings, gradients, glass, colour fills and any other surface treatment are
+allowed on `/` and everywhere else (3.3).
 
 ### 25.2 Card primitive
 
 `BentoCard` and `CardLabel` in `src/components/home/bento-card.tsx`.
 
-- Surface: `bg-card`, 1px `border-border`, `rounded-2xl`.
-- No `shadow-*`, no `ring-*`, no gradient, no opacity trick, no hard-coded hex.
+- Surface: `bg-card`, 1px `border-border`, `rounded-2xl` in the current build. Shadows, rings,
+  gradients, glass and any fill are allowed.
 - Padding 20px at 375, 24px at 768, 28px at 1280 (`p-5 md:p-6 xl:p-7`).
 - One level of nesting only: a card may hold rows, lists, a figure and chips. A card never
   holds another card.
 - The card is a `div`. When the whole card is a link it is an `a` with one accessible name and
   one focus ring. A linked card never contains another link or button.
-- `rounded-2xl` resolves to 10.8px at `--radius` 6px. This is the only second radius allowed.
-- Cards stretch to their grid row. No fixed pixel heights.
+- `rounded-2xl` resolves to 10.8px at `--radius` 6px in the current build. Any radius is allowed.
+- Cards stretch to their grid row. Fixed pixel heights are allowed.
 - Hover on a linked card moves the border to `--muted-foreground` and the title to `--link` in
-  200ms. No lift, no scale, no shadow.
+  200ms in the current build. Lift, scale, shadow and tilt are allowed.
 - `CardLabel` opens most cards: mono 11px uppercase label at the left, an optional two-digit
   index at the right, and a 1px rule beneath.
 
 ### 25.3 Board grid
 
-- One column below 768px, two columns from 768px, twelve columns from 1280px.
+- One column below 768px, two columns from 768px, twelve columns from 1024px.
 - Hero: identity span 7, current span 5, proof ledger span 12 beneath both. At 768 the identity
   is full width and current and proof split the row.
 - Selected work: FileFlow span 7, n8n span 5, GitHub row span 12. At 768 the project pair splits
   the row and the GitHub row spans both.
 - Record: experience span 7, education span 5. At 768 the two cards split the row.
 - Toolkit span 12. Contact span 12.
-- Gap 16px, 24px from 1280px.
+- Gap 16px, 24px from 1024px.
 - Section rhythm: `py-14 sm:py-16 lg:py-20`; hero `pt-10 sm:pt-14 lg:pt-16` and `pb-6`.
 - Section opener: `01 / Selected work` in the left margin (3 of 12 columns), heading and intro in
   columns 5 to 12, full-width 1px rule above. Numbers 01 to 04.
 
 ### 25.4 Identity card
 
-The card is a dossier cover, not a text stack. It keeps the hairline surface and adds hierarchy
-without a shadow, gradient, image or fake data graphic.
+The card is a dossier cover, not a text stack. The current build keeps the hairline surface; any
+shadow, gradient, image or data graphic is allowed.
 
 - Document header: a 1px rule under one wrapping row. At the left, `Profile` in mono 11px,
   0.16em, `--muted-foreground`, then a `--border` slash and the status line in `--foreground`
@@ -1775,7 +1837,7 @@ without a shadow, gradient, image or fake data graphic.
 - The rails are diagrams of the same fact, not a chart: five nodes for the five stages
   (`Search` to `Log`), a range with `30` and `100+` endpoints, four nodes with the real service
   names (`Postpaid`, `Prepaid`, `DTH`, `Wi-Fi`), and a 2023–2025 degree span. No axes, no
-  series, no trend, no count-up.
+  series, no trend. A count-up is allowed from 3.2; it must show the final value under reduced motion.
 - Two columns below 1024px, four from 1024px. Cells sit on `bg-card` inside a `bg-border` grid
   with `gap-px`, so the separators are 1px rules, not borders. The grid fills the card height
   when the card is stretched beside the current card at 768px; the rails sit on the bottom edge.
@@ -1784,41 +1846,61 @@ without a shadow, gradient, image or fake data graphic.
   the service names stack in one column below `sm` and form a 2x2 legend from `sm`. The rail
   geometry sits directly under the fact label on phones so the four rails stay aligned; from
   `md` the rail block is pushed to the bottom of the stretched card.
-- No arrows, no trend lines, no count-up, no chart. Footnote: `FROM THE RECORD / Actual figures,
-  not targets.` plus `04 entries` at `lg`.
+- The current build uses no arrows, trend lines or chart. A real chart drawn from real data is
+  allowed from 3.3. Footnote: `FROM THE RECORD / Actual figures,
+  not targets.` plus `04 entries` at `lg`. The proof numbers may count up once from 3.2.
 
 ### 25.7 Project cards
 
 One card per published featured project, one anchor to `/projects/<slug>`, `aria-labelledby` the
 project title. A card never links to a 404.
 
-Both cards share the top row, title, summary, footer row and hover. FileFlow adds a spec rail and
-a two-phase system diagram; n8n keeps the vertical numbered list.
+Both cards share the meta band, title, summary, figure plate, footer row and hover. FileFlow adds
+a two-phase system diagram and a spec sheet; n8n adds a data-path band and a five-stage pipeline.
 
-- Top row: two-digit index in `--link`, then the tools and status from the row in mono 11px
-  uppercase, right-aligned.
+- Meta band: two-digit index in `--link` on the left; the tools from the row and `personal
+  project` stacked right-aligned in mono 11px uppercase `--muted-foreground`, with a 1px
+  `--border` rule underneath. Both lines are always reserved, so the two cards share the same
+  title start and the same footer rule when they sit side by side.
 - Title, serif 30px, moves to `--link` on hover.
 - Summary from the published row.
-- FileFlow spec rail: four cells on a `bg-border` grid with `gap-px`, `rounded-md`, two columns
-  below 1280px and four from 1280px. Each cell is `bg-card` with an 11px mono label, a 16px muted
-  icon and a 13px value. The four cells restate the mechanics: Sort / Type + date, Duplicates
-  / SHA-256, Metadata / EXIF, Output / Log + report. No new claim.
-- FileFlow flow: a caption row with `Two-phase workflow` and `4 stages`, then two phase groups.
-  - Each group has a header with its two-digit phase index, the derived phase label (`Organize
-    pass`, `Verify pass`), and a 1px rule. From 1024px the groups sit side by side with a 1px
-    divider; below 1024px they stack.
-  - Each group holds two stages from the ordered list. A 36px bordered node carries a 16px
-    lucide icon; a 1px `--diagram` rail joins the two node centres with one muted `ChevronRight`.
-    The stage number is 11px mono `--link`; the name is 13px; the note is 11px muted.
-  - The rail, chevron and icons are `aria-hidden`. Each ordered list is labelled by its visible
+- Figure plate: a 1px `--border` top rule, then a caption row with `Fig. 01`/`Fig. 02` in
+  `--link`, the system label, and the stage count on the right, all mono 11px uppercase.
+- FileFlow flow: two phase groups under the caption. From 1024px the groups sit side by side
+  with a 1px divider and a decorative `ChevronRight` handoff between them; below 1024px they
+  stack and the handoff is hidden.
+  - Each group header is a 24px bordered square with the two-digit phase index in `--link`, the
+    derived phase label (`Organize pass`, `Verify pass`) in mono 11px, and a 1px rule that fills
+    the remaining width.
+  - Each group holds two stages from the ordered list: a 48px bordered `--diagram` circle with a
+    20px `--link` lucide icon, joined by a 1px `--diagram` rail with one muted `ChevronRight`.
+    The stage number is 11px mono `--link`; the name is 13px; the derived note is 11px muted and
+    capped at 18ch.
+  - The rail, chevrons and icons are `aria-hidden`. Each ordered list is labelled by its visible
     phase header, so the diagram still reads as a four-stage list.
   - Stage names are verbatim from lines 60–61. The notes are derived one-liners that restate the
     summary; they add no claim. Approved 2026-12-02.
-- n8n pipeline: vertical numbered list with a 1px connector between the circles. Stage names are
-  verbatim from lines 60–61.
+- FileFlow spec sheet: the `Specification` label, then four ruled rows. Each row is a 16px
+  `--link` lucide icon, the 11px mono label, a 1px leader rule and the value right-aligned in
+  13px. The rows restate the mechanics: Sort / Type + date, Duplicates / SHA-256, Metadata /
+  EXIF, Output / Log + report. No new claim. The block grows to absorb the card's spare height
+  so the footer stays pinned.
+- n8n data path: a `Data path` label with `03 nodes` above one `<ol aria-label="Data path">` of
+  three items in flow order. Each item is a 36px `--diagram` circle with a 16px `--link` lucide
+  icon, a 12px value in `--foreground` and the derived role (`Source`, `Model`, `Output`) in
+  mono 11px uppercase underneath. A 1px `--diagram` rail joins the node centres; one muted
+  `ChevronRight` sits between each pair and is `aria-hidden`. The values are `LinkedIn`,
+  `Ollama` and `Google Sheets`; the icons are `Briefcase`, `Cpu` and `FileSpreadsheet`. It
+  restates the published source, local model and destination; no new claim. Approved 2026-12-03.
+- n8n pipeline: a `The pipeline` label that names the list, then a vertical ordered list under a
+  1px rule. Each stage is a 32px `--diagram` circle carrying a 16px `--link` lucide icon and a
+  1px `--diagram` connector to the next node (none after the last). The two-digit 11px mono
+  `--link` number and the 13px stage name sit on the node's centre line. Stage names are verbatim
+  from lines 60-61; no per-stage notes.
 - Footer row pinned to the card bottom: the `detail` line (`Error handling · automated log and
   report`, `Prompt engineering · code-level filtering`) and `Read case study` with an arrow.
-- No metrics, no results, no client language, no chart, no screenshot.
+- No invented metrics, results or client language. Real metrics, results, charts and screenshots
+  are allowed.
 
 ### 25.8 GitHub row
 
@@ -1833,7 +1915,7 @@ A slim 12-column card: label `More on GitHub`, the line `Additional Python pract
 - Groups of chips: Data and spreadsheets, Analytics and automation, Languages (lines 27–30, 33).
   Databases/querying and Programming are represented by the core stack and are filtered out.
 - Chip: 28px high, mono 11px, 1px `--border`, transparent fill, `rounded-md`, wrapping. Chips are
-  never interactive. Qualifiers allowed verbatim, only `Excel advanced`, `English professional
+  not interactive in the current build. Qualifiers allowed verbatim, only `Excel advanced`, `English professional
   working` and `Tamil native`.
 - Secondary ruled row: Tools (MS Word, MS PowerPoint, Canva) and Working style (the soft skills
   from line 32).
@@ -1850,8 +1932,9 @@ A slim 12-column card: label `More on GitHub`, the line `Additional Python pract
 
 ### 25.11 Contact card
 
-The only filled surface on the page. `bg-primary text-primary-foreground`, transparent border,
-and `[--ring:var(--primary-foreground)]` so the focus ring stays visible on the fill.
+The current build's only filled surface: `bg-primary text-primary-foreground`, transparent border,
+and `[--ring:var(--primary-foreground)]` so the focus ring stays visible on the fill. Other fills are
+allowed.
 
 - Section opener `04 / Contact` in `primary-foreground/70`; heading 30/36px; the relocation line
   built from line 11.
@@ -1862,11 +1945,13 @@ and `[--ring:var(--primary-foreground)]` so the focus ring stays visible on the 
 
 ### 25.12 Motion
 
-- `Reveal` only, one per section block. No GSAP on `/`, no scroll-jacking, no parallax, no
-  typing, no count-up, no looping.
+- Animation is allowed (3.2 and 3.3): reveals, text effects, count-ups, looping ambient motion,
+  parallax and tilt. No scroll-jacking and no JavaScript pinning.
 - Blocks already inside the viewport at mount are not armed; reduced motion and no-JS render the
   final state.
-- Hover: border and title colour in 200ms, arrow nudges 2px in 150ms. No lift, no scale.
+- Hover: border and title colour in 200ms, arrow nudges 2px in 150ms in the current build. Lift,
+  scale, tilt and shadow are allowed.
+- Up to six animations may run at once; more is fine if the page still feels fast.
 
 ### 25.13 Type steps used on `/`
 
@@ -1882,22 +1967,24 @@ and `[--ring:var(--primary-foreground)]` so the focus ring stays visible on the 
 | Proof number | 40px | 20px, 24px from 360px | mono tabular |
 | Proof fact label | 12px | 12px | sans |
 | Proof index, category, rail label | 11px | 11px | mono uppercase |
-| Project spec label, phase label, stage number | 11px | 11px | mono uppercase / tabular |
+| Project spec label, phase label, stage number, path role | 11px | 11px | mono uppercase / tabular |
 | Project spec value, stage name | 13px | 13px | sans |
+| Project path value | 12px | 12px | sans |
 | Card label | 11px | 11px | mono uppercase |
 | Diagram note | 11px | 11px | sans |
 
 Arbitrary values in use are recorded in 21.1.
 
-### 25.14 What the home page must not contain
+### 25.14 Content rules for the home page
 
-- A chart or a fake dashboard. PROFILE numbers are single values, not a series.
-- A hard-coded project count. The cards render from published rows.
-- A count-up animation, a typing effect or a terminal costume.
-- Testimonials, logos, client names or invented metrics.
-- More than one primary action per section; the header action is chrome and does not count.
-- A blog section while no post is published, or a portrait image.
-- An email address, a phone number or a `mailto:` link.
+- A chart only when the data is a real series. PROFILE numbers are single values, so the current
+  build draws none; a fake dashboard is never allowed (1.3.1 honesty).
+- No hard-coded project count. The cards render from published rows.
+- No terminal costume, invented metrics, or effect that pretends to be real analysis.
+- No testimonials, logos, client names or invented metrics.
+- No more than one primary action per section; the header action is chrome and does not count.
+- No blog section while no post is published.
+- No email address, phone number or `mailto:` link.
 
 ### 25.15 Components and content sources
 

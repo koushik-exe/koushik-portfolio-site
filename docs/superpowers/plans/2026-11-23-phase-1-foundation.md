@@ -2,6 +2,10 @@
 
 > **For agentic workers:** Executed inline in this session per `executing-plans`. Steps use `- [ ]`. The user reviews the code before committing; there are no commit steps.
 
+> **Historical note (2026-12-03):** this Phase 1 plan describes the original build. Its visual
+> constraints (no shadows, no decorative gradients, quiet editorial only) were lifted by `DESIGN.md`
+> 3.2 and 3.3. Read it as history; only the four safety rules in `DESIGN.md` 1.3.1 still bind.
+
 **Goal:** Ship the visual and structural foundation of the portfolio — design tokens in both themes, fonts, theme switching, Lenis smooth scroll, navbar, footer, base layout — with `/` as a minimal placeholder.
 
 **Architecture:** One `globals.css` token layer (`:root` / `.dark`) mapped into Tailwind v4 via `@theme inline`; three `next/font` families; two small client providers (theme, smooth scroll); a server-rendered header/footer with client-only interactive leaves (nav links, mobile Sheet, toggle). No page content beyond the placeholder.

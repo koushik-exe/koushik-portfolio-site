@@ -17,10 +17,12 @@ Multi-page personal portfolio for Koushik C, a Data Analyst (SQL, Excel, Python)
 Business Analytics, targeting entry-level Data Analyst, Business Analyst and MIS Analyst roles.
 Audience: recruiters and hiring managers. The look should feel clean, credible and professional.
 ALL content comes from PROFILE.md. Read it before writing any copy. Never invent facts.
-Visual design (colors, fonts, layout, spacing) is decided by the design skills, not hard-coded here.
-Never hard-code colors in components. Use theme tokens defined in src/app/globals.css.
+Visual design (colors, fonts, layout, spacing, effects, animation) is free. DESIGN.md 3.3 allows
+any style; the only fixed rules are its four safety rules (1.3.1: privacy, secrets, honesty,
+accessibility). Prefer theme tokens in src/app/globals.css for anything reused.
 
-Design system (tokens, type, spacing, radius, motion): see DESIGN.md. It is the source of truth for all later phases.
+Design system (tokens, type, spacing, radius, motion): see DESIGN.md. It describes the current
+build and records decisions; it is not a style ban list.
 
 ## Tech stack (do not add or swap libraries without asking)
 - Next.js App Router + TypeScript (src/ directory, alias @/*)
@@ -41,6 +43,29 @@ Design system (tokens, type, spacing, radius, motion): see DESIGN.md. It is the 
 - No React Compiler.
 - Prisma 7.10.1 is pinned (exact version, not ^); do not upgrade to the Prisma 8 RC. Read prisma.config.ts and the Prisma skills before writing any schema or client code. Do not guess the setup.
 - The public repo must never contain a phone number or personal email. Contact email comes from env var CONTACT_EMAIL.
+
+## Animation policy (changed 2026-12-03, DESIGN.md 3.2 and 3.3)
+
+Animation is **allowed** site-wide. There are no motion bans left: text effects (typing, scramble,
+split reveal, morph), count-ups, looping ambient motion, parallax, tilt, scroll-linked effects and
+page fades are all permitted. Do not refuse an animation because it "moves on text" or "loops".
+
+What still binds every animation (these are correctness rules, not taste):
+
+- `prefers-reduced-motion: reduce` renders the final state immediately. No exceptions.
+- Content is in the HTML and readable before any script runs. Never hide text until an animation fires.
+- No scroll-jacking, no JavaScript scroll pinning, no page transition that blocks navigation.
+- No animation of layout properties that causes layout shift (CLS stays under 0.1).
+- No custom cursors. No animation that delays interaction.
+- Every animation is cleaned up on unmount (Motion `useEffect` cleanup, GSAP `useGSAP`).
+- Heavy libraries are imported on demand, never in the shared layout.
+
+**Visual restrictions are also gone (DESIGN.md 3.3).** Gradients, gradient text, neon, glow,
+glassmorphism, 3D scenes, shadows, emoji, any type family, any colour and any layout are allowed.
+Only the four safety rules in DESIGN.md 1.3.1 remain: privacy, secrets, honesty and accessibility.
+
+Motion lives in small client islands under `src/components/motion/`; Server Components stay the
+default everywhere else.
 
 ## Content rules
 - Facts come only from PROFILE.md. If something is missing, use a clearly marked TODO placeholder and ask.
@@ -63,13 +88,13 @@ Design system (tokens, type, spacing, radius, motion): see DESIGN.md. It is the 
 ## Skills: when to use which
 - Start of every phase: brainstorming, then writing-plans. Use executing-plans to carry the plan out.
 - Any visual or layout decision: ui-ux-pro-max (main design authority), plus ui-styling for Tailwind and shadcn styling.
-  Settle the design system once in Phase 1 and reuse it. Do not re-pick styles per page.
+  Pick whatever serves each page; a different look per page is allowed.
 - Review of any UI work: web-design-guidelines.
 - Any React or Next.js code: vercel-react-best-practices and vercel-composition-patterns.
 - Bundle size and dev server issues: next-bundle-optimizer and next-dev-loop.
 - Any error or unexpected behavior: systematic-debugging. Find the cause before changing code.
 - End of every phase: verification-before-completion, then requesting-code-review.
-- If a skill conflicts with this file, this file wins.
+- If a skill conflicts with the four safety rules in DESIGN.md 1.3.1, those rules win.
 
 ## UI/UX change rule (applies to every UI request, however small)
 - Before any UI or UX change, read `docs/UI-REFERENCES.md`. It is mandatory reading, not optional background.
@@ -78,24 +103,28 @@ Design system (tokens, type, spacing, radius, motion): see DESIGN.md. It is the 
   `ui-taste` or `frontend-design` when the change touches taste, hierarchy or "make it look better".
 - Also check the reference sites listed in `docs/UI-REFERENCES.md` (21st.dev, shadcn/ui, Magic UI,
   Aceternity UI, Kokonut UI, Eldora UI, Open source UI, Uiverse, HyperUI, Flowbite, FreeFrontend,
-  CodePen, Untitled UI) for the specific pattern being changed. Pull structure and interaction ideas,
-  never colours, gradients, glows, 3D or decorative type.
-- Those sites are reference only: do not install their libraries, do not paste their code unmodified,
-  and do not use their demo copy. Rebuild everything with shadcn primitives, lucide-react icons and the
-  theme tokens in `src/app/globals.css`.
-- `DESIGN.md` overrides every skill and every reference site. If a suggestion breaks `DESIGN.md`, say
-  which rule it breaks, offer an alternative, and do not build the banned version.
-- Verify with the gates in `docs/UI-REFERENCES.md` section 7: tokens only, both themes, 375/768/1280px,
+  CodePen, Untitled UI) for the specific pattern being changed. Pull structure, interaction, colour,
+  type and effect ideas. Nothing there is off-limits now; `DESIGN.md` 3.3 allows any style.
+- Those sites are reference only: do not install their libraries or paste their code unmodified.
+  Rebuild the idea with this project's stack, and keep the demo copy out.
+- The four safety rules in `DESIGN.md` 1.3.1 (privacy, secrets, honesty, accessibility) are the only
+  hard limits. If a suggestion breaks one, say which one and offer an alternative.
+- Verify with the gates in `docs/UI-REFERENCES.md` section 7: both themes, 375/768/1280px,
   keyboard and focus, reduced motion, no new dependencies, tsc and lint, then describe the result in
   words.
+- After every UI change, also run the shadcn/ui setup audit in `docs/UI-REFERENCES.md` section 8 against
+  the current official docs (https://ui.shadcn.com/docs/installation/next for this project, plus
+  https://ui.shadcn.com/docs/components for any component touched). Confirm `components.json`, the
+  `cn()` utility, `globals.css` theme variables and component dependencies still match, and add or update
+  components through `npx shadcn@latest add`, not by hand-copying JSX.
 
 ## Coding rules
 - Server Components by default. Add "use client" only for animation, forms and interactive UI.
 - Every form and every API input is validated with a Zod schema. Share schemas between client and server.
 - Use Server Actions for mutations. Use Route Handlers only when needed.
 - Use next/image for images and next/font for fonts. Add metadata to every page.
-- Use shadcn/ui components before building custom ones. Do not mix other UI libraries.
-- Icons: lucide-react only.
+- Use shadcn/ui components before building custom ones. Other UI libraries are allowed when they clearly help; check the bundle cost first.
+- Icons: lucide-react is the current set. Any icon library or emoji is allowed.
 - Respect prefers-reduced-motion in every animation. Clean up GSAP in useEffect or useGSAP.
 - Accessibility: semantic HTML, alt text, visible focus states, keyboard navigation.
 - No secrets in code. Use environment variables. Never commit .env.
@@ -104,13 +133,13 @@ Design system (tokens, type, spacing, radius, motion): see DESIGN.md. It is the 
 ## Workflow rules
 - Work in small phases. Do one phase at a time and stop for review.
 - After each phase run: npx tsc --noEmit, npm run lint, npm run build. Fix all errors before finishing.
-- The developer cannot show screenshots. Describe layout decisions in words and ask before big visual changes.
+- The developer cannot show screenshots. Describe layout decisions in words; make big visual changes when asked and explain the result.
 - Do not install new packages without asking.
 - Commit after each approved phase with a clear message.
 
 ## Build phases
 1. Foundation: design system via ui-ux-pro-max (written into globals.css tokens), fonts, theme provider, Lenis provider, navbar, footer, base layout
-2. Home page (static, no animation), content from PROFILE.md
+2. Home page (static at first; animation arrives in Phase 9), content from PROFILE.md
 3. About, Experience, Testimonials pages (static)
 4. Projects list and detail pages using local sample data from PROFILE.md
 5. Contact page: form, Zod schema, Server Action, Resend, rate limit

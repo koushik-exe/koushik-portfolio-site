@@ -2,6 +2,9 @@
 
 Status: proposal only. No source file changed.
 Date: 2026-12-02.
+Note: the visual constraints in this plan (no shadows, no gradients, no glow, no 3D, no animation)
+were lifted by `DESIGN.md` 3.2 and 3.3 on 2026-12-03. Read it as a historical record of the Home 2.0
+direction, not as a rule. Only the four safety rules in `DESIGN.md` 1.3.1 still bind.
 Authority, in order: `AGENTS.md`, `PROFILE.md`, `DESIGN.md`, this plan, design skills, library defaults.
 
 ---
@@ -9,7 +12,7 @@ Authority, in order: `AGENTS.md`, `PROFILE.md`, `DESIGN.md`, this plan, design s
 ## 1. What I inspected
 
 - `PROFILE.md` (all facts and line numbers).
-- `DESIGN.md` (sections 1–25, especially 1.3 anti-goals, 2 colour, 3 type, 4 spacing, 5 layout, 6 motion, 13.5 metrics, 15.1 projects, 20 voice, 25 home).
+- `DESIGN.md` (sections 1–25, especially 1.3 design freedom, 2 colour, 3 type, 4 spacing, 5 layout, 6 motion, 13.5 metrics, 15.1 projects, 20 voice, 25 home).
 - `src/app/(public)/page.tsx` and the four home components: `home-hero.tsx`, `identity-lockup.tsx`, `evidence-pair.tsx`, `closing-band.tsx`, plus `src/lib/identity.ts`, `profile.ts`, `skills.ts`, `projects.ts`, `data/projects.ts`.
 - The rendered page in Chrome at 375×812, 1280×900, 1440×900 and 1920×1080, light and dark.
 - The header, footer, `Button`, tokens in `globals.css`, and the `Reveal` motion primitive.
@@ -232,10 +235,10 @@ These are the only changes to `DESIGN.md`. Everything else stays.
 `BentoCard`:
 
 - `bg-card`, 1px `border-border`, `rounded-2xl`, padding 20/24/28.
-- No shadow, no ring, no gradient, no opacity fill.
+- No shadow, no ring, no gradient, no opacity fill in the original brief. All are allowed from 3.3.
 - One level of nesting only.
 - A linked card is one `a` with one accessible name and one focus ring; no nested links.
-- Hover on a linked card: border moves to `--muted-foreground` and the title to `--link`, 200ms. No lift, no scale, no shadow.
+- Hover on a linked card: border moves to `--muted-foreground` and the title to `--link`, 200ms. Lift, scale, shadow and tilt are allowed from 3.3.
 - Cards stretch to the row; no fixed heights.
 
 ### 9.3 The one ink surface
@@ -267,15 +270,16 @@ The existing h1 stays 40/48/56. No new families.
 ### 9.6 Diagrams
 
 - CSS or inline SVG; 1px strokes; nodes use `--card` fill and `--border`; active/step numbers use `--link`; labels `--muted-foreground`.
-- No fills beyond tokens, no gradients, no glow, no animation.
+- No fills beyond tokens, no gradients, no glow, no animation in the original brief. Gradients, glow
+  and animation are allowed from `DESIGN.md` 3.2 and 3.3; the diagram just has to stay readable.
 - Each diagram has a text equivalent: either the same stages appear as a list, or an `sr-only` description. The diagram is `aria-hidden` when the list is present.
-- Allowed diagrams: FileFlow 4-step flow, n8n 5-stage pipeline, ObjectWays quality loop. No charts.
+- Diagrams used: FileFlow 4-step flow, n8n 5-stage pipeline, ObjectWays quality loop. Charts are
+  allowed from 3.3.
 
 ### 9.7 Motion
 
-- `Reveal` only. 12px/300ms from 640px up; 8px/250ms below. Stagger at most 3 siblings, 60ms apart.
-- No GSAP on `/`, no scroll-jacking, no parallax, no typing, no count-up.
-- Hover: border/title colour 200ms, arrow nudges 2px. No lift.
+- The original brief allowed `Reveal` only. From `DESIGN.md` 3.2 and 3.3 any animation is allowed,
+  including GSAP, parallax, typing and count-ups.
 - Reduced motion and no-JS render the final state.
 
 ### 9.8 Actions
@@ -497,7 +501,7 @@ One phase per session. Stop for review after each.
 
 - Build `BentoCard`, `BentoBoard`, `SectionOpener`, `IdentityCard`, `CurrentCard`, `ProofLedger`.
 - Compose the hero board only; the rest of the page can keep the old sections temporarily.
-- Gate: one `h1`; every string traces to `PROFILE.md`; no shadow/ring/gradient/hex; board complete with JS off; 375/768/1280 described.
+- Gate: one `h1`; every string traces to `PROFILE.md`; no hard-coded hex (the original no-shadow/no-gradient gate is lifted); board complete with JS off; 375/768/1280 described.
 
 ### H2 — Selected work
 
@@ -541,8 +545,8 @@ One phase per session. Stop for review after each.
 - [ ] 44px targets; no overflow at 320; no hidden content at 200% zoom.
 - [ ] Both themes checked; contrast re-measured for the navy card.
 - [ ] Reduced motion and no-JS show the final state.
-- [ ] No shadow, ring, gradient, glass, glow, 3D, parallax, tilt or fake chart.
-- [ ] No GSAP on `/`; at most 3 concurrent reveals.
+- [ ] No fake chart; any shadow, ring, gradient, glass, glow, 3D, parallax or tilt is allowed from 3.3.
+- [ ] Reduced-motion path present; GSAP is optional and concurrency is no longer capped at 3.
 - [ ] `tsc`, lint, tests and build pass.
 - [ ] Lighthouse: performance 90+, accessibility 100, LCP < 2.5s, CLS < 0.1.
 - [ ] 320/375/768/1280/1920 described in words.

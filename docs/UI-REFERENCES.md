@@ -6,13 +6,15 @@ sites, then implement inside the design system.
 
 Authority order (from `DESIGN.md` section 0.4):
 
-1. Safety and honesty rules in `AGENTS.md` and `PROFILE.md`
-2. `DESIGN.md` (tokens, type, spacing, motion, patterns)
+1. The four safety rules: privacy, secrets, honesty, accessibility (`DESIGN.md` 1.3.1)
+2. `AGENTS.md` and `PROFILE.md` facts and workflow
 3. The design skills and reference sites listed here
 4. Library defaults (shadcn, Tailwind, third-party component sites)
+5. `DESIGN.md` as a record of the current build
 
-If a skill or site suggests something that `DESIGN.md` forbids, `DESIGN.md` wins. Say which
-suggestion you rejected and why. Never silently copy a look from a reference site.
+`DESIGN.md` 3.3 allows any visual style. A skill or site may suggest any colour, gradient, glass,
+neon, 3D, shadow, type or motion idea. Only the four safety rules can reject a suggestion; say
+which one and offer an alternative.
 
 ---
 
@@ -41,16 +43,17 @@ pass to the size of the change; do not skip the pass.
    `design-taste-frontend` / `ui-taste` / `frontend-design` (taste and anti-slop) ->
    `web-design-guidelines` (compliance review).
 3. **Check the reference sites** in section 5 for the specific pattern being changed
-   (a filter bar, a stat row, an empty state, a form field). Pull vocabulary and layout ideas,
-   not pixels and not colours.
-4. **Translate into this project's system.** Use only tokens and patterns from `DESIGN.md`.
-   Rebuild anything borrowed with shadcn primitives, `lucide-react` icons and theme tokens.
-5. **Verify** with section 7 before reporting. Describe the result in words at 375px and
+   (a filter bar, a stat row, an empty state, a form field). Pull vocabulary, layout, colour,
+   type and effect ideas.
+4. **Translate into this project's stack.** Rebuild anything borrowed with shadcn primitives,
+   `lucide-react` (or another icon set) and, where sensible, theme tokens.
+5. **Audit the shadcn/ui setup** with section 8 against the current official installation and
+   component docs. Fix drift or state it explicitly.
+6. **Verify** with section 7 before reporting. Describe the result in words at 375px and
    1280px, since the developer cannot see screenshots.
 
-If a request conflicts with `DESIGN.md` section 1.3 (anti-goals), push back in one short
-paragraph with the rule that is broken, offer an alternative that fits, and wait for approval
-before building the banned version.
+If a request conflicts with one of the four safety rules in `DESIGN.md` 1.3.1, say which one,
+offer an alternative, and ask before building it. Nothing else is a conflict.
 
 ---
 
@@ -108,17 +111,16 @@ Allowed:
 
 - Study how a pattern is structured: a filtered list, a stat strip, a form's error summary, an
   empty state, a table's density, a mobile nav's tap targets.
-- Borrow *interaction* and *structure* ideas: grouping, ordering, progressive disclosure.
+- Borrow interaction and structure ideas: grouping, ordering, progressive disclosure.
 - Borrow accessible implementation details: focus handling, `aria` usage, keyboard support.
+- Borrow any visual idea: colour, gradients, glows, glass, 3D, tilt, parallax, shadows, decorative
+  type, motion. `DESIGN.md` 3.3 permits all of it.
 
 Not allowed:
 
-- Copying colours, gradients, glows, glass panels, 3D, tilt, parallax or big decorative type.
-  All of these are banned by `DESIGN.md` section 1.3.
-- Installing a component library, animation package or icon set from these sites. The stack in
-  `AGENTS.md` is fixed; ask before adding any dependency.
-- Pasting unmodified third-party JSX. Rebuild it with shadcn primitives, `lucide-react` and
-  theme tokens so it matches the rest of the site.
+- Installing a component library, animation package or icon set without asking. The stack in
+  `AGENTS.md` is the default; a new dependency needs a short check on bundle cost.
+- Pasting unmodified third-party JSX. Rebuild it with this project's stack so it stays maintainable.
 - Using a site's demo data, lorem ipsum or invented metrics. Copy comes only from `PROFILE.md`.
 
 ---
@@ -133,24 +135,25 @@ Not allowed:
 | 21st.dev | https://21st.dev | React/Tailwind component and theme patterns, registry conventions |
 | Untitled UI | https://www.untitledui.com/react | Form controls, radio/checkbox groups, settings rows, table toolbars |
 | HyperUI | https://www.hyperui.dev | Plain Tailwind marketing and layout blocks, e-commerce and list patterns |
-| Flowbite | https://flowbite.com | Tailwind blocks, nav and form patterns; ignore its colour and shadow defaults |
+| Flowbite | https://flowbite.com | Tailwind blocks, nav and form patterns; its colour and shadow defaults are a starting point |
 | Roots/Open source UI | https://www.opensource-ui.com | Free copy-paste React/Next.js components |
 | Kokonut UI | https://kokonutui.com | Component composition and motion restraint |
 | Eldora UI | https://www.eldoraui.site | Free React component patterns |
 | Uiverse | https://uiverse.io | Small CSS details (toggle, switch, loader) to rebuild with tokens |
 | CodePen | https://codepen.io | Interaction demos and micro-detail studies only |
 
-### 5.2 Effect and motion libraries (use with heavy restraint)
+### 5.2 Effect and motion libraries
 
 | Site | URL | Pull from it |
 |---|---|---|
-| Magic UI | https://magicui.design | Text and border effects. Most conflict with `DESIGN.md` 1.3; study, rarely use |
-| Aceternity UI | https://ui.aceternity.com | Motion and layout ideas. Gradients, glow and 3D are banned here |
+| Magic UI | https://magicui.design | Text, border and background effects; any style is allowed now |
+| Aceternity UI | https://ui.aceternity.com | Motion and layout ideas, including gradients, glow and 3D scenes |
 | FreeFrontend | https://freefrontend.com | HTML/CSS/JS snippet ideas; almost always needs rebuilding |
 
-Rule for this group: at most **one** borrowed motion idea per page, and it must pass
-`DESIGN.md` section 6 (300-400ms, no parallax, no pinning, no scroll-jacking, reduced-motion
-collapse, content readable before script runs). If it cannot pass, do not use it.
+Rule for this group: any effect is allowed. It must still pass `DESIGN.md` section 6 (no
+scroll-jacking, no JavaScript pinning, reduced-motion collapse, content readable before script
+runs, cleanup on unmount). Six simultaneous animations is a comfortable ceiling; more is fine if
+the page still feels fast.
 
 ---
 
@@ -158,16 +161,16 @@ collapse, content readable before script runs). If it cannot pass, do not use it
 
 | Request | Skills | Reference sites | Hard constraint |
 |---|---|---|---|
-| "Make the hero / home feel better" | ui-ux-pro-max, design-taste-frontend, ui-taste | 21st.dev, HyperUI | `DESIGN.md` section 25 (home board) |
-| "New card or row layout" | ui-ux-pro-max, ui-styling | shadcn/ui, Kokonut UI | Hairlines, not shadows; section 5.3 |
-| "New button or link style" | ui-styling, web-design-guidelines | shadcn/ui, Untitled UI | Section 8; 44px targets, 6px radius |
+| "Make the hero / home feel better" | ui-ux-pro-max, design-taste-frontend, ui-taste | 21st.dev, HyperUI | `DESIGN.md` section 25 describes the current board; any style is allowed |
+| "New card or row layout" | ui-ux-pro-max, ui-styling | shadcn/ui, Kokonut UI | Section 5.3; any surface, shadow or radius |
+| "New button or link style" | ui-styling, web-design-guidelines | shadcn/ui, Untitled UI | Section 8; 44px targets, visible focus |
 | "Nav, header, mobile menu" | ui-ux-pro-max, ui-styling | shadcn/ui, Flowbite | Sections 9 and 12 |
 | "Form or inputs" | ui-styling, web-design-guidelines | Untitled UI, shadcn/ui | Section 14; labels, Zod, error text |
-| "Table, chart or dashboard" | ui-ux-pro-max | shadcn/ui charts docs, Flowbite tables | Sections 13; tokens only, no fake data |
-| "Filter, tabs or segmented control" | ui-styling | Untitled UI, shadcn/ui | Section 7.8; no animated filtering |
-| "Empty state, loading, 404" | design-taste-frontend | Flowbite, HyperUI | Section 7.9; honest copy, no filler |
-| "Add an animation" | ui-ux-pro-max, next-bundle-optimizer | Magic UI (study only) | Section 6; budget of three |
-| "It looks generic / AI-made" | design-taste-frontend, ui-taste, frontend-design | 21st.dev, Untitled UI | Section 1.3 anti-goals |
+| "Table, chart or dashboard" | ui-ux-pro-max | shadcn/ui charts docs, Flowbite tables | Section 13; no fake data presented as real |
+| "Filter, tabs or segmented control" | ui-styling | Untitled UI, shadcn/ui | Section 7.8; any animation that does not shift layout |
+| "Empty state, loading, 404" | design-taste-frontend | Flowbite, HyperUI | Section 7.9; honest copy |
+| "Add an animation" | ui-ux-pro-max, next-bundle-optimizer | Magic UI (adapt and rebuild) | Section 6; reduced motion required, cleanup on unmount |
+| "It looks generic / AI-made" | design-taste-frontend, ui-taste, frontend-design | 21st.dev, Untitled UI | Any style; make it deliberate |
 | "Accessibility issue" | web-design-guidelines, ui-styling | Untitled UI a11y notes | Section 11, WCAG 2.2 AA |
 | "Mobile layout is wrong" | design-mobile-apps, ui-ux-pro-max | shadcn/ui, Flowbite | Sections 4.5 and 11.4; 375px first |
 | "Dark mode looks wrong" | ui-styling | shadcn/ui theming | Sections 2.2 and 2.4 |
@@ -178,26 +181,71 @@ collapse, content readable before script runs). If it cannot pass, do not use it
 
 Run these before reporting done, and state the outcome in plain words:
 
-1. **Tokens only.** No hex, `rgb()`, `hsl()` or named colours in components; no arbitrary
-   spacing, radius or type sizes without adding them to `DESIGN.md` first.
+1. **Tokens where sensible.** Prefer theme tokens and shared values for anything reused. A
+   one-off hex, spacing, radius or type size is allowed when the design calls for it.
 2. **Both themes.** Light and dark checked, using the measured contrast table in `DESIGN.md`
    section 2.4.
 3. **Widths.** 375px, 768px, 1280px, plus a 320px overflow check.
-4. **Keyboard and focus.** Tab through the change; visible 2px `--ring` focus; no focus traps
-   outside dialogs.
+4. **Keyboard and focus.** Tab through the change; visible focus; no focus traps outside dialogs.
 5. **Reduced motion.** The change is complete and correct with `prefers-reduced-motion:
    reduce` on.
-6. **No new dependencies.** Nothing installed from a reference site.
+6. **No surprise dependencies.** Nothing installed from a reference site without asking.
 7. **Copy from `PROFILE.md`.** No invented facts, metrics, testimonials or logos.
 8. **Lint and types.** `npx tsc --noEmit` and `npm run lint` pass; `npm run build` for a
    phase-sized change.
-9. **Compliance review.** `web-design-guidelines` pass, with the rejected suggestions listed.
+9. **Compliance review.** `web-design-guidelines` pass, with any rejected suggestions listed.
 10. **Describe it.** Two short paragraphs: what it looks like at 375px and at 1280px.
+11. **shadcn/ui setup.** The section 8 audit passes: `components.json`, `cn()`, `globals.css` theme
+    variables and component dependencies still match the current official docs.
 
 ---
 
-## 8. One-line reminder
+## 8. shadcn/ui setup audit (after every UI change)
+
+Run this together with the section 7 gates. shadcn/ui changes its CLI, registry and component output
+between releases, so the setup in this repo is re-checked against the live docs instead of memory.
+
+Sources (open the live pages, do not rely on recall):
+
+- Existing-project install (Next.js): https://ui.shadcn.com/docs/installation/next
+- Manual install reference: https://ui.shadcn.com/docs/installation/manual
+- Component pages: https://ui.shadcn.com/docs/components
+- CLI: https://ui.shadcn.com/docs/cli
+- Theming and CSS variables: https://ui.shadcn.com/docs/theming
+
+Checklist:
+
+1. **`components.json` matches the project.** Style `radix-nova`, `rsc: true`, `tsx: true`,
+   `tailwind.css` = `src/app/globals.css`, `cssVariables: true`, `iconLibrary: lucide`, empty prefix,
+   and aliases `@/components`, `@/components/ui`, `@/lib`, `@/lib/utils`, `@/hooks`. Do not rewrite the
+   file to an older shape; accept the current preset fields (`registries`, `menuColor`, `menuAccent`).
+2. **`cn()` is intact.** `src/lib/utils.ts` exports `cn()` built from `clsx` + `tailwind-merge`; new
+   components import it and never open-code class merging.
+3. **Theme lives in `globals.css`.** The shadcn layer setup is still present (`@import "tailwindcss"`,
+   `@theme inline`, `:root`, `.dark`). Reused variables belong there as tokens; a one-off colour in a
+   component is allowed when the design calls for it (section 7, gate 1).
+4. **Dependencies are real.** Every package a component needs (`radix-ui` primitives,
+   `class-variance-authority`, `lucide-react`, etc.) is installed and listed in `package.json`. Install
+   nothing the CLI did not request, and ask before adding anything outside the agreed stack.
+5. **Correct add path.** Use `npx shadcn@latest add <component>` (or the registry URL) instead of
+   hand-copying JSX. If a file in `src/components/ui` already exists, review the diff before keeping the
+   CLI output rather than overwriting local changes blindly.
+6. **Client boundary.** Components that use hooks or events keep their `"use client"`; pages stay Server
+   Components unless the spec says otherwise. Do not mark a page client just to host a component that
+   already declares its own boundary.
+7. **RSC-safe usage.** No browser globals at module scope, no event handlers passed from a Server
+   Component into a client component, and `asChild` / `Slot` props stay valid.
+8. **Accessibility preserved.** Radix labels, focus ring, `aria-*` and keyboard behaviour survive any
+   wrapper or restyle. If a custom variant drops one, restore it before reporting.
+9. **Docs drift.** If the official docs changed a setup step (CSS import, provider, Tailwind version,
+   alias layout, preset fields), say so in one line and either apply the migration or ask first. If the
+   pages cannot be fetched, state that and audit against this checklist.
+
+---
+
+## 9. One-line reminder
 
 > Every UI request, including a tiny one, means: read `DESIGN.md`, load `ui-ux-pro-max` and
 > `ui-styling` (plus the taste or guideline skill the change needs), check the reference sites
-> for structure, then build with this project's tokens, shadcn primitives and lucide icons.
+> for structure, then build with this project's tokens, shadcn primitives and lucide icons — and
+> finish by auditing the shadcn/ui setup against the current official docs.

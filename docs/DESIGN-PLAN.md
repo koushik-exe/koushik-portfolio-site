@@ -2,6 +2,10 @@
 
 > Superseded 2026-12-02 by `docs/HOME-REDESIGN-PLAN.md` and the Home 2.0 board
 > (`DESIGN.md` section 25). Kept as a historical record; do not build from this file.
+>
+> **Historical note (2026-12-03):** the visual constraints below (no shadows, no gradient fills,
+> no blobs or glows, no decoration) were lifted by `DESIGN.md` 3.2 and 3.3. Read them as the
+> original Phase 11 brief, not as a rule. Only the four safety rules in `DESIGN.md` 1.3.1 bind.
 
 Plan of record for Phase 11. Docs only in Step 2; no source file changes until E1 starts.
 One element per session, then stop for review.
@@ -180,8 +184,8 @@ Each element is one session. Run the gate before reporting, then stop.
 - 375px: hidden if it touches the text measure.
 - 1280px: outside the text measure, aligned to a column line.
 - Risks: blobs, gradients, glows or images; decoration competing with content; implied meaning.
-- Gate: no gradient, blur, filter or image; `aria-hidden`; at most one per section; tokens
-  only.
+- Gate: `aria-hidden`; at most one per section; tokens only. (The original no-gradient/blur/filter/image
+  gate is lifted by `DESIGN.md` 3.3.)
 - Status: todo
 
 ### E9 - Section transitions
