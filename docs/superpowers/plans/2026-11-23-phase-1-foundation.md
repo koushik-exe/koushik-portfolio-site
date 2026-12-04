@@ -4,7 +4,8 @@
 
 > **Historical note (2026-12-03):** this Phase 1 plan describes the original build. Its visual
 > constraints (no shadows, no decorative gradients, quiet editorial only) were lifted by `DESIGN.md`
-> 3.2 and 3.3. Read it as history; only the four safety rules in `DESIGN.md` 1.3.1 still bind.
+> 3.2 and 3.3. Read it as history; only the ranked rules in `DESIGN.md` 1.3.1 still bind
+> (privacy 1, honesty 2, accessibility and motion safety 3).
 
 **Goal:** Ship the visual and structural foundation of the portfolio — design tokens in both themes, fonts, theme switching, Lenis smooth scroll, navbar, footer, base layout — with `/` as a minimal placeholder.
 

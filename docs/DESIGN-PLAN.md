@@ -5,7 +5,8 @@
 >
 > **Historical note (2026-12-03):** the visual constraints below (no shadows, no gradient fills,
 > no blobs or glows, no decoration) were lifted by `DESIGN.md` 3.2 and 3.3. Read them as the
-> original Phase 11 brief, not as a rule. Only the four safety rules in `DESIGN.md` 1.3.1 bind.
+> original Phase 11 brief, not as a rule. Only the ranked rules in `DESIGN.md` 1.3.1 bind
+> (privacy 1, honesty 2, accessibility and motion safety 3).
 
 Plan of record for Phase 11. Docs only in Step 2; no source file changes until E1 starts.
 One element per session, then stop for review.

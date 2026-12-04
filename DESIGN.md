@@ -4,8 +4,8 @@ Source of truth for every phase of the build. If this file and the code disagree
 ships — update this file to match. Prefer tokens for anything reused, but a one-off colour, font,
 radius, spacing or motion value is allowed. Record new patterns in section 21.1 when they repeat.
 
-Version: 3.3
-Status: Phase 11 built. Home 3.1 rebuilds both project cards around a shared meta band and figure plate. 3.2 allowed animation site-wide. 3.3 removes every visual restriction: gradients, glass, neon, 3D, shadows, emoji and any type or colour treatment are allowed. The four safety rules in 1.3.1 remain. Lighthouse is a manual launch check.
+Version: 3.4
+Status: Phase 11 built. Home 3.1 rebuilds both project cards around a shared meta band and figure plate. 3.2 allowed animation site-wide. 3.3 removed every visual restriction. 3.4 ranks what is left: privacy is rank 1, honesty rank 2, accessibility and motion safety rank 3 as technical gates, and every UI/UX choice is free (rank 4). Lighthouse is a manual launch check.
 Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 ---
@@ -16,7 +16,8 @@ Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 - Read section 1 and section 2 before judging any design the agent produces.
 - When a design looks wrong, describe what feels off. There is no visual rule to quote any more;
-  the only fixed points are the four safety rules in 1.3.1.
+  the only fixed points are the ranked rules in 1.3.1: privacy (rank 1), honesty (rank 2), then
+  accessibility and motion safety (rank 3).
 - When you want a visual change, ask for it. This file follows the code; update it when a pattern
   settles.
 - Commit this file together with the code that implements it.
@@ -25,11 +26,11 @@ Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 - Read this whole file at the start of every phase, together with `AGENTS.md` and
   `PROFILE.md`.
-- This file describes the current build and the four safety rules. It is not a style ban list.
+- This file describes the current build and the ranked rules in 1.3.1. It is not a style ban list.
   Use any token, size, colour, font, pattern or component that makes the page better.
 - When a design skill (ui-ux-pro-max, ui-styling, web-design-guidelines and others) suggests
-  something, use it if it improves the page. There is no conflict to resolve any more: the only
-  fixed points are the four safety rules in 1.3.1.
+  something, use it if it improves the page. There is no taste conflict to resolve any more: only
+  the ranked rules in 1.3.1 can stop a request, and rank 4 never does.
 - Every UI or UX request, including a tiny one, goes through `docs/UI-REFERENCES.md` first:
   load the design skills it names and check the reference sites there for structure and
   interaction ideas.
@@ -53,11 +54,13 @@ Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 ### 0.4 Order of authority
 
-1. Safety and honesty rules in `AGENTS.md`, `PROFILE.md` and DESIGN.md 1.3.1
-2. The four safety rules in DESIGN.md 1.3.1
-3. Design skills and their suggestions
-4. Library defaults (shadcn, Tailwind)
-5. The current build described in this file (a record, not a constraint)
+1. Privacy in DESIGN.md 1.3.1 (rank 1): above every other rule and every design choice
+2. Honesty in DESIGN.md 1.3.1 (rank 2) and the facts in `PROFILE.md`
+3. Accessibility and motion safety in DESIGN.md 1.3.1 (rank 3, technical gates)
+4. Workflow, stack and package rules in `AGENTS.md`
+5. Design skills and their suggestions
+6. Library defaults (shadcn, Tailwind)
+7. The current build described in this file (a record, not a constraint)
 
 ---
 
@@ -109,21 +112,56 @@ The sections below describe how the site is built **today**. They are a starting
 not law. Where a section says "never" or "do not", read it as "the current build does not do this" —
 not as a ban. Override it freely when the design is better for it.
 
-#### 1.3.1 Four things that are not design choices
+#### 1.3.1 Rule priority (3.4, 2026-12-04)
 
-These are not style rules. They protect Koushik, the visitors and the repo, and they stay:
+Only the rules below survive, and they are ranked. When two collide, the lower number wins. There
+is no fifth rule, and no taste rule anywhere in this file, in a skill or on a reference site can
+outrank rank 4.
 
-1. **Privacy.** The public repo never contains a phone number or a personal email. Contact email
-   comes from `CONTACT_EMAIL`.
-2. **Secrets.** No API keys, tokens or credentials in code. Environment variables only, never
-   committed.
-3. **Honesty.** Facts come from `PROFILE.md`. Do not invent metrics, employers, dates, testimonials,
-   clients or credentials. A missing fact is a TODO, not a guess. Decorative charts are allowed only
-   when labelled as illustration, never as real analysis.
-4. **Accessibility.** Focus stays visible, everything works by keyboard, and every animation has a
-   `prefers-reduced-motion` path. Check contrast in both themes before shipping.
+1. **Privacy — rank 1, top priority.** This outranks design, performance, convenience and every
+   other instruction.
+   - The public repo never contains a phone number, a personal email, a home address or any other
+     private contact detail. Contact email comes from `CONTACT_EMAIL`.
+   - No secrets of any kind: no API keys, tokens, passwords or credentials in code, comments,
+     screenshots, mock data or committed files. Environment variables only. Never commit `.env`.
+   - No real private data in the UI. Screenshots, dashboards, chat mockups, tables and sample rows
+     must not show real names, emails, phone numbers, addresses, account numbers, customer records
+     or anything a person could be identified by. Use synthetic, anonymised or visibly fake data
+     and label it as such.
+   - If an idea needs private data to look good, replace the data. This rule never weakens.
 
-If a request conflicts with one of these four, say which one and why, then ask before building it.
+2. **Honesty — rank 2, maintained.**
+   - Facts come from `PROFILE.md`. Do not invent metrics, employers, dates, testimonials, clients,
+     credentials or results. A missing fact is a TODO, not a guess.
+   - Decorative charts, dashboards and illustrations are labelled as illustration, never passed off
+     as real analysis.
+   - The positioning stays honest: entry-level Data Analyst, not a full-stack engineer and not a
+     senior hire.
+
+3. **Accessibility and motion safety — rank 3, technical gates, not taste.**
+   - Visible focus, full keyboard operation, no focus traps outside dialogs, meaningful alt text and
+     WCAG 2.2 AA contrast in both themes.
+   - Every animation has a `prefers-reduced-motion: reduce` path that renders the final state
+     immediately.
+   - Content is in the HTML and readable before scripts run; text is never hidden until an animation
+     fires.
+   - No scroll-jacking and no JavaScript scroll pinning. CSS `sticky` remains allowed (6.8).
+   - No page transition that blocks navigation, no custom cursor, no animation of layout properties
+     that causes layout shift (CLS under 0.1), and no animation that delays or intercepts
+     interaction.
+   - Every timeline, observer and timeout is cleaned up on unmount.
+   - These gates can veto a technical implementation. They can never veto a colour, font, layout,
+     style or effect choice.
+
+4. **Everything else — rank 4, free.**
+   - Any colour, font, gradient, gradient text, glass, neon, glow, 3D, shadow, emoji, icon set,
+     radius, density, layout, grid, chart, image treatment, animation, interaction, page structure
+     or copy length is allowed.
+   - Nothing may reject an idea for being "too much", "too decorative", "off-brand", "generic" or
+     "not the current build". The current build is a record, not a constraint.
+
+If a request conflicts with rank 1 or 2, name the rank and ask before building. If it conflicts
+with rank 3, name the gate and offer the compliant version. Rank 4 never blocks a request.
 
 ### 1.4 Design principles
 
@@ -674,7 +712,8 @@ Home 2.0 implementation:
 
 ### 6.6 Never allowed
 
-These are hazards, not style preferences. They stay banned whatever else is allowed:
+These are hazards, not style preferences. They stay banned whatever else is allowed. They are the
+rank-3 gates in 1.3.1: they can veto a technical implementation, never a look or a style choice.
 
 - Scroll jacking, scroll hijacking, or JavaScript scroll pinning
 - Page transition animations that block navigation or delay the next page
@@ -1474,7 +1513,8 @@ item by syncing the code and the file, then delete the row.
 | Phase 11 - home motion | historical 2026-11-28 | `Reveal` only, 8px/250ms below 640px and 12px/300ms above, three-sibling stagger; GSAP removed from `/` (25.11). Superseded by the 3.2 animation decision |
 | Animation allowed | decided 2026-12-03 | 3.2 lifts the motion bans: text effects, count-ups, looping ambient motion, parallax and tilt are allowed. Supersedes the Phase 11 home-motion row. Scroll-jacking, blocked navigation, custom cursors, layout-shift animation and missing reduced-motion paths stay banned (6.6) |
 | Visual bans unchanged | superseded 2026-12-03 | Replaced by the 3.3 design-freedom decision below |
-| Design freedom | decided 2026-12-03 | 3.3 removes every visual restriction: gradients, glass, neon, 3D, shadows, emoji, any type, colour, radius, layout and motion are allowed. Supersedes the Phase 11 bento/no-shadow row and every "never/do not" visual line in this file. Only 1.3.1 (privacy, secrets, honesty, accessibility) remains binding |
+| Design freedom | decided 2026-12-03 | 3.3 removes every visual restriction: gradients, glass, neon, 3D, shadows, emoji, any type, colour, radius, layout and motion are allowed. Supersedes the Phase 11 bento/no-shadow row and every "never/do not" visual line in this file. Only 1.3.1 remains binding |
+| Rule priority | decided 2026-12-04 | 3.4 ranks the remaining rules: privacy 1 (including secrets and real private data inside mockups), honesty 2, accessibility and motion safety 3 as technical gates, every UI/UX choice free 4. A lower rank always wins; rank 4 never blocks a request |
 | Phase 11 - no chart | historical 2026-11-28 | PROFILE numbers do not form a series, so the home build draws no chart and no count-up. The count-up half is superseded by 3.2; the chart half is now a content rule, not a style ban: any real series may be charted (25.13, 25.14) |
 | Home cover status | decided 2026-12-02 | The availability line moves out of `src/lib/home.ts` into a `SiteStatus` row and is edited at `/admin/status` (17.1, 25.4); tone maps to `--link` / `--success` / `--muted-foreground` |
 | Home cover lamp | decided 2026-12-02 | Pulse repeats (`--animate-signal` 1.8s infinite, 250ms delay) instead of running once; core is 6px inside the 12px ring so it lands on whole pixels; a focus-only pause button covers WCAG 2.2.2 |
@@ -1672,24 +1712,24 @@ size in the tables. List any mismatch in words, fix the code, and do not touch a
 **Design review without screenshots**
 
 ```text
-Review the page against the four safety rules in DESIGN.md 1.3.1 and the accessibility rules in
-section 11. Then compare it with the current-build descriptions in sections 2 to 7 and list any
-deviation in words. Describe the page at 375px and 1280px in plain words. Do not change
-anything yet.
+Review the page against the ranked rules in DESIGN.md 1.3.1 (privacy 1, honesty 2, accessibility
+and motion safety 3) and the accessibility rules in section 11. Then compare it with the
+current-build descriptions in sections 2 to 7 and list any deviation in words. Describe the page at
+375px and 1280px in plain words. Do not change anything yet.
 ```
 
 **Reject a conflicting skill suggestion**
 
 ```text
-A design skill suggested something that conflicts with the four safety rules in DESIGN.md 1.3.1
-(privacy, secrets, honesty, accessibility). Keep the safety rule, explain which one it is, and
-offer a design that still looks good.
+A design skill suggested something that conflicts with the ranked rules in DESIGN.md 1.3.1
+(privacy 1, honesty 2, accessibility and motion safety 3). Keep the higher-ranked rule, name its
+rank, and offer a design that still looks good. Rank 4 never conflicts.
 ```
 
 **Fix a visual problem**
 
 ```text
-This is not working visually: <describe the problem>. DESIGN.md 3.3 allows any style, so solve it
+This is not working visually: <describe the problem>. DESIGN.md rank 4 allows any style, so solve it
 with whatever layout, colour, type, motion or effect reads best. Report the changed files and a
 plain-words description of the result.
 ```
@@ -1716,6 +1756,7 @@ plain-words description of the result.
 | 3.1 | 2026-12-03 | Home 3.1: both project cards rebuilt around a shared two-line meta band and figure plate; FileFlow flow and spec sheet enlarged, n8n data path and icon pipeline added; 21.1 and 25.7 updated |
 | 3.2 | 2026-12-03 | Animation allowed site-wide: 1.3 no longer bans looping motion or tilt, 6.1 gains durations, 6.5 is rewritten as the allowed list, 6.6 keeps only usability hazards, 6.7 raises the budget to six; 19.3, 25.12, 25.14, 7.8, 18.1, 25.6 updated. Visual bans (gradients, neon, glass, card shadows) unchanged |
 | 3.3 | 2026-12-03 | All visual restrictions removed. 1.3 becomes design freedom plus four safety rules (1.3.1); 0.2/0.4, 2.5, 2.6, 2.8, 3.1, 3.3, 5.3, 5.4, 7.10, 8.1/8.2/8.5, 9.4/9.7, 10.1/10.2/10.3, 12.1, 13.1/13.2/13.4/13.5, 15.1/15.5, 16.5, 20, 21, 22, 23, 25.1/25.2/25.4/25.7/25.12 rewritten. Gradients, glass, neon, 3D, shadows, emoji, any type and any colour are allowed. Only privacy, secrets, honesty and accessibility remain binding |
+| 3.4 | 2026-12-04 | Rule priority: privacy becomes rank 1 (including secrets and real private data inside screenshots, dashboards, chat mockups and sample rows), honesty rank 2, accessibility and motion safety rank 3 as technical gates, and every other UI/UX choice rank 4 and free. 1.3.1, 0.1/0.2/0.4, 6.6 and the review prompts rewritten; the flat "four safety rules" wording is retired |
 
 ---
 
@@ -1978,7 +2019,7 @@ Arbitrary values in use are recorded in 21.1.
 ### 25.14 Content rules for the home page
 
 - A chart only when the data is a real series. PROFILE numbers are single values, so the current
-  build draws none; a fake dashboard is never allowed (1.3.1 honesty).
+  build draws none; a fake dashboard is never allowed (1.3.1 rank 2).
 - No hard-coded project count. The cards render from published rows.
 - No terminal costume, invented metrics, or effect that pretends to be real analysis.
 - No testimonials, logos, client names or invented metrics.

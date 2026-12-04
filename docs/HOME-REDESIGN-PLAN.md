@@ -4,7 +4,8 @@ Status: proposal only. No source file changed.
 Date: 2026-12-02.
 Note: the visual constraints in this plan (no shadows, no gradients, no glow, no 3D, no animation)
 were lifted by `DESIGN.md` 3.2 and 3.3 on 2026-12-03. Read it as a historical record of the Home 2.0
-direction, not as a rule. Only the four safety rules in `DESIGN.md` 1.3.1 still bind.
+direction, not as a rule. Only the ranked rules in `DESIGN.md` 1.3.1 still bind: privacy 1,
+honesty 2, accessibility and motion safety 3.
 Authority, in order: `AGENTS.md`, `PROFILE.md`, `DESIGN.md`, this plan, design skills, library defaults.
 
 ---

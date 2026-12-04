@@ -17,12 +17,32 @@ Multi-page personal portfolio for Koushik C, a Data Analyst (SQL, Excel, Python)
 Business Analytics, targeting entry-level Data Analyst, Business Analyst and MIS Analyst roles.
 Audience: recruiters and hiring managers. The look should feel clean, credible and professional.
 ALL content comes from PROFILE.md. Read it before writing any copy. Never invent facts.
-Visual design (colors, fonts, layout, spacing, effects, animation) is free. DESIGN.md 3.3 allows
-any style; the only fixed rules are its four safety rules (1.3.1: privacy, secrets, honesty,
-accessibility). Prefer theme tokens in src/app/globals.css for anything reused.
+UI/UX is unrestricted: any colour, font, layout, spacing, effect, animation or interaction is
+allowed (DESIGN.md rank 4). The only fixed rules are ranked in DESIGN.md 1.3.1 — privacy rank 1,
+honesty rank 2, accessibility and motion safety rank 3. Prefer theme tokens in
+src/app/globals.css for anything reused.
 
 Design system (tokens, type, spacing, radius, motion): see DESIGN.md. It describes the current
 build and records decisions; it is not a style ban list.
+
+## Rule priority (do not reorder)
+
+Ranked in `DESIGN.md` 1.3.1. A lower rank always wins. There is no fifth rule.
+
+1. **Privacy — rank 1, top priority.** No phone number, personal email, home address or private
+   contact detail in the public repo; contact email comes only from `CONTACT_EMAIL`. No secrets:
+   keys, tokens, passwords and credentials live in env vars and are never committed. No real
+   private data in screenshots, dashboards, chat mockups, tables or sample rows — use synthetic or
+   anonymised data and label it. Privacy outranks design, speed and convenience.
+2. **Honesty — rank 2.** Facts come from `PROFILE.md`. Never invent metrics, employers, dates,
+   testimonials, clients, credentials or results. A missing fact is a TODO, not a guess.
+   Entry-level stays entry-level. Decorative charts are labelled as illustration.
+3. **Accessibility and motion safety — rank 3, technical gates.** Visible focus, keyboard access,
+   alt text, WCAG 2.2 AA contrast in both themes, `prefers-reduced-motion` final state, content in
+   the HTML before scripts, no scroll-jacking, no custom cursor, no layout-shift animation, cleanup
+   on unmount. These gates can veto an implementation, never a look.
+4. **Everything else — rank 4, free.** Any visual or interaction idea is allowed. Reject nothing
+   for being too decorative, off-brand, generic or "not the current build".
 
 ## Tech stack (do not add or swap libraries without asking)
 - Next.js App Router + TypeScript (src/ directory, alias @/*)
@@ -42,9 +62,10 @@ build and records decisions; it is not a style ban list.
 - Ignore skills unrelated to a portfolio site: slides, banner-design, brand.
 - No React Compiler.
 - Prisma 7.10.1 is pinned (exact version, not ^); do not upgrade to the Prisma 8 RC. Read prisma.config.ts and the Prisma skills before writing any schema or client code. Do not guess the setup.
-- The public repo must never contain a phone number or personal email. Contact email comes from env var CONTACT_EMAIL.
+- Privacy is rank 1 (DESIGN.md 1.3.1). The public repo must never contain a phone number, personal email or home address. Contact email comes from env var CONTACT_EMAIL. No secrets in code; never commit .env.
+- Web research is always allowed and never needs permission. Fetch official docs, reference sites, examples, changelogs and accessibility guidance proactively, and prefer live sources over memory. Research does not authorize installing a package, pasting third-party code unmodified, or committing secrets.
 
-## Animation policy (changed 2026-12-03, DESIGN.md 3.2 and 3.3)
+## Animation policy (changed 2026-12-03, DESIGN.md 3.2 and 3.3; ranked 3.4)
 
 Animation is **allowed** site-wide. There are no motion bans left: text effects (typing, scramble,
 split reveal, morph), count-ups, looping ambient motion, parallax, tilt, scroll-linked effects and
@@ -60,9 +81,10 @@ What still binds every animation (these are correctness rules, not taste):
 - Every animation is cleaned up on unmount (Motion `useEffect` cleanup, GSAP `useGSAP`).
 - Heavy libraries are imported on demand, never in the shared layout.
 
-**Visual restrictions are also gone (DESIGN.md 3.3).** Gradients, gradient text, neon, glow,
+**Visual restrictions are also gone (DESIGN.md 3.3 and 3.4).** Gradients, gradient text, neon, glow,
 glassmorphism, 3D scenes, shadows, emoji, any type family, any colour and any layout are allowed.
-Only the four safety rules in DESIGN.md 1.3.1 remain: privacy, secrets, honesty and accessibility.
+Only the ranked rules in DESIGN.md 1.3.1 remain: privacy 1, honesty 2, accessibility and motion
+safety 3. Every remaining visual or interaction choice is rank 4 and free.
 
 Motion lives in small client islands under `src/components/motion/`; Server Components stay the
 default everywhere else.
@@ -85,30 +107,60 @@ default everywhere else.
 8. /admin (protected): manage projects, posts, testimonials, messages
 9. Custom 404 and loading states
 
-## Skills: when to use which
-- Start of every phase: brainstorming, then writing-plans. Use executing-plans to carry the plan out.
-- Any visual or layout decision: ui-ux-pro-max (main design authority), plus ui-styling for Tailwind and shadcn styling.
-  Pick whatever serves each page; a different look per page is allowed.
-- Review of any UI work: web-design-guidelines.
-- Any React or Next.js code: vercel-react-best-practices and vercel-composition-patterns.
-- Bundle size and dev server issues: next-bundle-optimizer and next-dev-loop.
-- Any error or unexpected behavior: systematic-debugging. Find the cause before changing code.
-- End of every phase: verification-before-completion, then requesting-code-review.
-- If a skill conflicts with the four safety rules in DESIGN.md 1.3.1, those rules win.
+## Skills, research and snippets (mandatory on every change)
+
+Standing instruction from 2026-12-04. It applies to **every change request**, UI/UX or otherwise,
+and it survives context compaction. Do all of it before deciding or writing code.
+
+1. **Read the four docs:** `AGENTS.md`, `PROFILE.md`, `DESIGN.md`, `docs/UI-REFERENCES.md`.
+2. **Load every project skill, every time.** Do not pick a subset and do not skip because the change
+   looks small. The canonical set (Koushik's list, 2026-12-04):
+   - **Design and UI:** `ui-ux-pro-max`, `ui-styling`, `design-system`, `web-design-guidelines`,
+     `frontend-design`, `design-taste-frontend`, `ui-taste`
+   - **Performance and Next.js:** `vercel-react-best-practices`, `vercel-composition-patterns`,
+     `next-bundle-optimizer`
+   - **Other:** `find-skills`, `grill-me`, `supabase-postgres-best-practices`, `agent-browser`,
+     `caveman`, `design-mobile-apps`, `ios-design`, `figma`
+   `design-system` and `grill-me` are not installed in this workspace: apply their intent manually
+   (`UI-REFERENCES.md` 3.1), never pretend to load them. `caveman` loads but its voice stays off
+   unless the developer asks for caveman mode. `opencode` and `report` are not part of this project
+   set; use them only for OpenCode or bug-report questions. `extract-design-system` and the
+   `prisma-*` skills are installed but outside the canonical set; use them only when their specific
+   need appears.
+3. **Research every site, every time.** Visit all of `docs/UI-REFERENCES.md` section 5.1 and 5.2
+   (13 sites) plus the live official docs in section 8 (Next.js, shadcn, Tailwind, and Prisma when
+   touched). Do not stop at the matching row; skim every site for the pattern class. Web research
+   never needs permission.
+4. **Read the snippets.** Read `docs/snippets/README.md` and the snippet files that match the
+   pattern. The folder is Koushik's curated pick of online code: it is pre-approved research input,
+   not suspect or off-limits. Take structure, behaviour and props; leave every visible word to
+   `PROFILE.md`. Still rebuild in this stack, keep the demo copy out, and apply the ranked rules.
+5. **Plan, then mix.** Compare skills, research and snippets, then build. Only ranks 1-3 in
+   `DESIGN.md` 1.3.1 can reject an idea; rank 4 never does.
+6. **After compaction or a resumed session, repeat steps 1-4 before touching code.** Losing context
+   is not permission to skip.
+
+Other triggers: start of a phase -> brainstorming, writing-plans, then executing-plans. End of a
+phase -> verification-before-completion, then requesting-code-review. Any bug ->
+systematic-debugging; find the cause before changing code. Skill conflict -> the higher
+`DESIGN.md` rank wins.
+
+This is deliberately heavy. It is the developer's explicit instruction, not a suggestion.
 
 ## UI/UX change rule (applies to every UI request, however small)
-- Before any UI or UX change, read `docs/UI-REFERENCES.md`. It is mandatory reading, not optional background.
-- Load these skills every time a UI change is requested: `ui-ux-pro-max` (design authority), `ui-styling`
-  (Tailwind + shadcn mechanics), `web-design-guidelines` (compliance check), plus `design-taste-frontend`,
-  `ui-taste` or `frontend-design` when the change touches taste, hierarchy or "make it look better".
-- Also check the reference sites listed in `docs/UI-REFERENCES.md` (21st.dev, shadcn/ui, Magic UI,
-  Aceternity UI, Kokonut UI, Eldora UI, Open source UI, Uiverse, HyperUI, Flowbite, FreeFrontend,
-  CodePen, Untitled UI) for the specific pattern being changed. Pull structure, interaction, colour,
-  type and effect ideas. Nothing there is off-limits now; `DESIGN.md` 3.3 allows any style.
-- Those sites are reference only: do not install their libraries or paste their code unmodified.
-  Rebuild the idea with this project's stack, and keep the demo copy out.
-- The four safety rules in `DESIGN.md` 1.3.1 (privacy, secrets, honesty, accessibility) are the only
-  hard limits. If a suggestion breaks one, say which one and offer an alternative.
+- Before any UI or UX change, read `docs/UI-REFERENCES.md` (mandatory, not optional background) and
+  run the full mandatory skills/research/snippets step above. No subsets, no skips.
+- Visit every reference site listed there (21st.dev, shadcn/ui, Magic UI, Aceternity UI, Kokonut UI,
+  Eldora UI, Open source UI, Uiverse, HyperUI, Flowbite, FreeFrontend, CodePen, Untitled UI) and pull
+  structure, interaction, colour, type and effect ideas. Nothing there is off-limits; rank 4 allows
+  any style.
+- Read the matching files in `docs/snippets/`. They are curated and pre-approved research input;
+  rebuild rather than paste.
+- Reference sites and snippets are reference only: do not install their libraries or paste their
+  code unmodified. Rebuild with this project's stack and keep the demo copy out.
+- The ranked rules in `DESIGN.md` 1.3.1 are the only limits: privacy 1, honesty 2, accessibility
+  and motion safety 3. If a suggestion breaks rank 1–3, name the rank and offer an alternative.
+  Rank 4 never blocks a suggestion.
 - Verify with the gates in `docs/UI-REFERENCES.md` section 7: both themes, 375/768/1280px,
   keyboard and focus, reduced motion, no new dependencies, tsc and lint, then describe the result in
   words.
@@ -134,6 +186,7 @@ default everywhere else.
 - Work in small phases. Do one phase at a time and stop for review.
 - After each phase run: npx tsc --noEmit, npm run lint, npm run build. Fix all errors before finishing.
 - The developer cannot show screenshots. Describe layout decisions in words; make big visual changes when asked and explain the result.
+- Web research (official docs, reference sites, examples, changelogs) is pre-approved. Do it without asking; ask only before installing a package.
 - Do not install new packages without asking.
 - Commit after each approved phase with a clear message.
 

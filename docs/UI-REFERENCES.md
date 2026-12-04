@@ -6,15 +6,20 @@ sites, then implement inside the design system.
 
 Authority order (from `DESIGN.md` section 0.4):
 
-1. The four safety rules: privacy, secrets, honesty, accessibility (`DESIGN.md` 1.3.1)
-2. `AGENTS.md` and `PROFILE.md` facts and workflow
-3. The design skills and reference sites listed here
-4. Library defaults (shadcn, Tailwind, third-party component sites)
-5. `DESIGN.md` as a record of the current build
+1. Privacy (`DESIGN.md` 1.3.1, rank 1): above every other rule and every design choice
+2. Honesty (`DESIGN.md` 1.3.1, rank 2) and the facts in `PROFILE.md`
+3. Accessibility and motion safety (`DESIGN.md` 1.3.1, rank 3, technical gates)
+4. `AGENTS.md` workflow, stack and package rules
+5. The design skills and reference sites listed here
+6. Library defaults (shadcn, Tailwind, third-party component sites)
+7. `DESIGN.md` as a record of the current build
 
-`DESIGN.md` 3.3 allows any visual style. A skill or site may suggest any colour, gradient, glass,
-neon, 3D, shadow, type or motion idea. Only the four safety rules can reject a suggestion; say
-which one and offer an alternative.
+`DESIGN.md` rank 4 allows any UI/UX choice. A skill or site may suggest any colour, gradient, glass,
+neon, 3D, shadow, type, layout, motion or interaction idea. Only ranks 1-3 can reject a suggestion;
+say which rank and offer an alternative. Rank 4 never rejects anything.
+
+Web research is pre-approved: open the live docs and reference sites without asking. Research never
+authorizes installing a package or pasting code unmodified.
 
 ---
 
@@ -38,28 +43,48 @@ pass to the size of the change; do not skip the pass.
 
 1. **Read before writing.** `AGENTS.md`, `PROFILE.md` (copy facts), `DESIGN.md` (the whole
    file), and this file.
-2. **Load the design skills** that fit the request, in this order of authority:
-   `ui-ux-pro-max` (main design authority) -> `ui-styling` (Tailwind + shadcn mechanics) ->
-   `design-taste-frontend` / `ui-taste` / `frontend-design` (taste and anti-slop) ->
-   `web-design-guidelines` (compliance review).
-3. **Check the reference sites** in section 5 for the specific pattern being changed
-   (a filter bar, a stat row, an empty state, a form field). Pull vocabulary, layout, colour,
-   type and effect ideas.
-4. **Translate into this project's stack.** Rebuild anything borrowed with shadcn primitives,
+2. **Load every skill in the canonical set (section 3), every time** — not only the ones that "fit"
+   and not only for UI work. Never skip a skill because the change looks small. `design-system` and
+   `grill-me` are not installed; apply their intent manually.
+3. **Visit every reference site in section 5.1 and 5.2** (13 sites) plus the official docs in
+   section 8. Do not stop at the matching row; skim each site for the pattern class.
+4. **Read `docs/snippets/README.md` and the matching snippet files.** The folder is the
+   developer's curated pick of online code and is pre-approved research input, not suspect
+   material.
+5. **Translate into this project's stack.** Rebuild anything borrowed with shadcn primitives,
    `lucide-react` (or another icon set) and, where sensible, theme tokens.
-5. **Audit the shadcn/ui setup** with section 8 against the current official installation and
+6. **Audit the shadcn/ui setup** with section 8 against the current official installation and
    component docs. Fix drift or state it explicitly.
-6. **Verify** with section 7 before reporting. Describe the result in words at 375px and
+7. **Verify** with section 7 before reporting. Describe the result in words at 375px and
    1280px, since the developer cannot see screenshots.
 
-If a request conflicts with one of the four safety rules in `DESIGN.md` 1.3.1, say which one,
-offer an alternative, and ask before building it. Nothing else is a conflict.
+**Compaction rule.** After any context compaction, resumed session or new session, repeat steps
+1-4 before writing code. Loss of context is not permission to skip.
+
+If a request conflicts with rank 1 or 2 in `DESIGN.md` 1.3.1, name the rank, offer an alternative,
+and ask before building it. If it conflicts with a rank-3 gate, name the gate and offer the
+compliant version. Rank 4 is never a conflict.
 
 ---
 
 ## 3. Design and UI skills (installed)
 
-Load the skill before deciding anything visual. Do not paraphrase a skill from memory.
+**Load the full canonical set on every change request, not just the matching row.** This is a
+standing instruction (2026-12-04) and it applies after compaction too. Do not paraphrase a skill
+from memory. The "Use it when" column explains the role; it does not limit which skills load.
+
+Canonical set (Koushik's list):
+
+| Group | Skills |
+|---|---|
+| Design and UI | `ui-ux-pro-max`, `ui-styling`, `design-system`, `web-design-guidelines`, `frontend-design`, `design-taste-frontend`, `ui-taste` |
+| Performance and Next.js | `vercel-react-best-practices`, `vercel-composition-patterns`, `next-bundle-optimizer` |
+| Other | `find-skills`, `grill-me`, `supabase-postgres-best-practices`, `agent-browser`, `caveman`, `design-mobile-apps`, `ios-design`, `figma` |
+
+`design-system` and `grill-me` are not installed here; apply their intent manually (3.1). `caveman`
+loads but its voice stays off unless the developer asks for caveman mode. `opencode` and `report`
+are not part of this project set. `extract-design-system` and the `prisma-*` skills are installed but
+outside the canonical set; use them only for their specific need.
 
 | Skill | Role on this project | Use it when |
 |---|---|---|
@@ -114,7 +139,7 @@ Allowed:
 - Borrow interaction and structure ideas: grouping, ordering, progressive disclosure.
 - Borrow accessible implementation details: focus handling, `aria` usage, keyboard support.
 - Borrow any visual idea: colour, gradients, glows, glass, 3D, tilt, parallax, shadows, decorative
-  type, motion. `DESIGN.md` 3.3 permits all of it.
+  type, motion. `DESIGN.md` rank 4 permits all of it.
 
 Not allowed:
 
@@ -126,6 +151,9 @@ Not allowed:
 ---
 
 ## 5. Reference sites
+
+Visit every site in 5.1 and 5.2 on every change request, plus the official docs in section 8. Skim
+each for the pattern class; do not stop at the row that matches. All are reference only.
 
 ### 5.1 Component foundations (closest to this stack)
 
