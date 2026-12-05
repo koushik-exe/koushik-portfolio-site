@@ -3,9 +3,9 @@
 A reference shelf, **not** a component library.
 
 **Curated by the developer (standing instruction, 2026-12-04).** Every file here was chosen
-deliberately. Read `README.md` and the matching snippet files on every change request, including
-after compaction. Treat them as pre-approved research input, not as suspect or off-limits. They are
-still rebuilt in this project's stack, never pasted.
+deliberately. Read the matching snippet files when a pattern benefits from them; they are optional
+reference input, not required reading. Treat them as pre-approved research, not as suspect or
+off-limits. They are still rebuilt in this project's stack, never pasted.
 
 Code collected from the internet (Magic UI, Aceternity, 21st.dev, CodePen, etc.) is stored here so
 we can look up structure, interaction ideas and prop shapes when a UI decision comes up. Nothing in

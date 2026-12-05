@@ -24,16 +24,16 @@ Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 ### 0.2 For the coding agent
 
-- Read this whole file at the start of every phase, together with `AGENTS.md` and
-  `PROFILE.md`.
+- Read this file before visual or structural work, together with `AGENTS.md`; read `PROFILE.md`
+  before writing copy. Reread the sections that apply to the change.
 - This file describes the current build and the ranked rules in 1.3.1. It is not a style ban list.
   Use any token, size, colour, font, pattern or component that makes the page better.
-- When a design skill (ui-ux-pro-max, ui-styling, web-design-guidelines and others) suggests
-  something, use it if it improves the page. There is no taste conflict to resolve any more: only
-  the ranked rules in 1.3.1 can stop a request, and rank 4 never does.
-- Every UI or UX request, including a tiny one, goes through `docs/UI-REFERENCES.md` first:
-  load the design skills it names and check the reference sites there for structure and
-  interaction ideas.
+- When a design skill (ui-ux-pro-max, ui-styling, web-design-guidelines and others) is loaded and
+  suggests something, use it if it improves the page. There is no taste conflict to resolve any
+  more: only the ranked rules in 1.3.1 can stop a request, and rank 4 never does.
+- For UI or UX work, read `docs/UI-REFERENCES.md` when you need the pattern map or gates. Load a
+  design skill when its trigger matches the task, and check a reference site only when the
+  pattern needs research.
 - When you add a pattern that will repeat, record it in section 21.1. One-off choices need no
   entry.
 - The developer cannot see screenshots. After building anything visual, describe the result
@@ -46,7 +46,7 @@ Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 | `AGENTS.md` | Project rules, stack, workflow, phases |
 | `PROFILE.md` | Facts and content. The only source for copy |
 | `DESIGN.md` | This file. Visual and interaction rules |
-| `docs/UI-REFERENCES.md` | Required skills and reference sites to consult for any UI/UX change |
+| `docs/UI-REFERENCES.md` | UI/UX pattern map, skills, gates and shadcn audit |
 | `src/app/globals.css` | Raw color values and semantic tokens |
 | `src/lib/site.ts` | Site name, role, navigation, social links |
 | `src/lib/fonts.ts` | Font definitions |

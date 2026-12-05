@@ -1,8 +1,8 @@
 # UI REFERENCE INDEX
 
-Mandatory reading for **every** UI or UX request on this project, no matter how small.
-"Small change" still means: read this file, consult the skills below, check the reference
-sites, then implement inside the design system.
+Reference for UI and UX work on this project. Read the sections that match the change, load a
+skill when its trigger matches, and consult reference sites only when a pattern needs research.
+There is no mandatory full sweep.
 
 Authority order (from `DESIGN.md` section 0.4):
 
@@ -34,32 +34,36 @@ Trigger this pass for anything that changes what a visitor sees or how they inte
 - "Make it look cleaner / more modern / more premium / less generic"
 - Responsive fixes, dark-mode fixes, accessibility fixes
 
-It applies to a one-line padding change as much as a full redesign. Scale the depth of the
-pass to the size of the change; do not skip the pass.
+It applies to a one-line padding change as much as a full redesign. Scale the depth to the change:
+read the sections that apply and skip the rest.
 
 ---
 
-## 2. Mandatory workflow for a UI/UX request
+## 2. Workflow for a UI/UX request
 
-1. **Read before writing.** `AGENTS.md`, `PROFILE.md` (copy facts), `DESIGN.md` (the whole
-   file), and this file.
-2. **Load every skill in the canonical set (section 3), every time** — not only the ones that "fit"
-   and not only for UI work. Never skip a skill because the change looks small. `design-system` and
-   `grill-me` are not installed; apply their intent manually.
-3. **Visit every reference site in section 5.1 and 5.2** (13 sites) plus the official docs in
-   section 8. Do not stop at the matching row; skim each site for the pattern class.
-4. **Read `docs/snippets/README.md` and the matching snippet files.** The folder is the
-   developer's curated pick of online code and is pre-approved research input, not suspect
-   material.
+Scale the workflow to the change. Read the docs that govern it, load the skills that match it, and
+research only what is unresolved.
+
+1. **Read before writing.** `AGENTS.md` always; `PROFILE.md` before copy; `DESIGN.md` before
+   visual or structural work; this file when you need the pattern map, gates or shadcn audit.
+   Skim the sections that apply.
+2. **Load skills on demand.** Load a skill when its trigger description matches the work. Do not
+   load the full set for every change. `design-system` and `grill-me` are not installed; apply
+   their intent manually or use the closest available skill.
+3. **Research when needed.** Use the reference sites in section 5 and the official docs in
+   section 8 when an API, pattern or visual direction actually needs checking. There is no
+   mandatory 13-site sweep.
+4. **Read snippets when useful.** `docs/snippets/` is curated reference input, not required
+   reading. Use the files that match the pattern.
 5. **Translate into this project's stack.** Rebuild anything borrowed with shadcn primitives,
    `lucide-react` (or another icon set) and, where sensible, theme tokens.
-6. **Audit the shadcn/ui setup** with section 8 against the current official installation and
-   component docs. Fix drift or state it explicitly.
-7. **Verify** with section 7 before reporting. Describe the result in words at 375px and
-   1280px, since the developer cannot see screenshots.
+6. **Audit the shadcn/ui setup** with section 8 when the change touches shadcn components or theme
+   variables. Fix drift or state it explicitly.
+7. **Verify** with section 7 before reporting substantial changes. Describe the result in words at
+   375px and 1280px, since the developer cannot see screenshots.
 
-**Compaction rule.** After any context compaction, resumed session or new session, repeat steps
-1-4 before writing code. Loss of context is not permission to skip.
+**Compaction rule.** After any context compaction or resumed session, reload only the docs and
+skills that the current task needs. Loss of context is not permission to skip them.
 
 If a request conflicts with rank 1 or 2 in `DESIGN.md` 1.3.1, name the rank, offer an alternative,
 and ask before building it. If it conflicts with a rank-3 gate, name the gate and offer the
@@ -69,11 +73,11 @@ compliant version. Rank 4 is never a conflict.
 
 ## 3. Design and UI skills (installed)
 
-**Load the full canonical set on every change request, not just the matching row.** This is a
-standing instruction (2026-12-04) and it applies after compaction too. Do not paraphrase a skill
-from memory. The "Use it when" column explains the role; it does not limit which skills load.
+**Load a skill when its trigger matches the work.** Do not load the full set for every change.
+The "Use it when" column is the trigger; unrelated skills stay unloaded. Do not paraphrase a
+skill from memory.
 
-Canonical set (Koushik's list):
+Available project skills:
 
 | Group | Skills |
 |---|---|
@@ -84,7 +88,7 @@ Canonical set (Koushik's list):
 `design-system` and `grill-me` are not installed here; apply their intent manually (3.1). `caveman`
 loads but its voice stays off unless the developer asks for caveman mode. `opencode` and `report`
 are not part of this project set. `extract-design-system` and the `prisma-*` skills are installed but
-outside the canonical set; use them only for their specific need.
+outside the project set; use them only for their specific need.
 
 | Skill | Role on this project | Use it when |
 |---|---|---|
@@ -152,8 +156,8 @@ Not allowed:
 
 ## 5. Reference sites
 
-Visit every site in 5.1 and 5.2 on every change request, plus the official docs in section 8. Skim
-each for the pattern class; do not stop at the row that matches. All are reference only.
+Use these sites when a pattern needs research. There is no mandatory sweep of 5.1 and 5.2, and no
+requirement to visit unrelated rows. All are reference only.
 
 ### 5.1 Component foundations (closest to this stack)
 
@@ -205,9 +209,9 @@ the page still feels fast.
 
 ---
 
-## 7. Verification gates for any UI change
+## 7. Verification gates for a UI change
 
-Run these before reporting done, and state the outcome in plain words:
+Run the gates that apply before reporting done, and state the outcome in plain words:
 
 1. **Tokens where sensible.** Prefer theme tokens and shared values for anything reused. A
    one-off hex, spacing, radius or type size is allowed when the design calls for it.
@@ -221,17 +225,20 @@ Run these before reporting done, and state the outcome in plain words:
 7. **Copy from `PROFILE.md`.** No invented facts, metrics, testimonials or logos.
 8. **Lint and types.** `npx tsc --noEmit` and `npm run lint` pass; `npm run build` for a
    phase-sized change.
-9. **Compliance review.** `web-design-guidelines` pass, with any rejected suggestions listed.
+9. **Compliance review.** Load and apply `web-design-guidelines` when the change warrants a
+   checklist pass, and list any rejected suggestions.
 10. **Describe it.** Two short paragraphs: what it looks like at 375px and at 1280px.
-11. **shadcn/ui setup.** The section 8 audit passes: `components.json`, `cn()`, `globals.css` theme
-    variables and component dependencies still match the current official docs.
+11. **shadcn/ui setup.** When components or theme variables changed, the section 8 audit passes:
+    `components.json`, `cn()`, `globals.css` theme variables and component dependencies still match
+    the current official docs.
 
 ---
 
-## 8. shadcn/ui setup audit (after every UI change)
+## 8. shadcn/ui setup audit (when shadcn or theme variables change)
 
-Run this together with the section 7 gates. shadcn/ui changes its CLI, registry and component output
-between releases, so the setup in this repo is re-checked against the live docs instead of memory.
+Run this when the change touches shadcn components, theme variables, or a component dependency.
+shadcn/ui changes its CLI, registry and component output between releases, so re-check the setup
+against the live docs instead of memory.
 
 Sources (open the live pages, do not rely on recall):
 
@@ -273,7 +280,7 @@ Checklist:
 
 ## 9. One-line reminder
 
-> Every UI request, including a tiny one, means: read `DESIGN.md`, load `ui-ux-pro-max` and
-> `ui-styling` (plus the taste or guideline skill the change needs), check the reference sites
-> for structure, then build with this project's tokens, shadcn primitives and lucide icons — and
-> finish by auditing the shadcn/ui setup against the current official docs.
+> Read `DESIGN.md` before visual work, load the skill whose trigger matches, check a reference
+> site or snippet only when the pattern needs research, then build with this project's tokens,
+> shadcn primitives and lucide icons. Audit the shadcn/ui setup when components or theme
+> variables change.

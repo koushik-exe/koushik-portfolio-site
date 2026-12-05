@@ -107,68 +107,55 @@ default everywhere else.
 8. /admin (protected): manage projects, posts, testimonials, messages
 9. Custom 404 and loading states
 
-## Skills, research and snippets (mandatory on every change)
+## Skills, research and snippets (on demand)
 
-Standing instruction from 2026-12-04. It applies to **every change request**, UI/UX or otherwise,
-and it survives context compaction. Do all of it before deciding or writing code.
+Use a skill, a reference site or a snippet when the current task needs it. Do not load the full
+skill set for every change, and do not replay a checklist after compaction unless the task needs
+it. The skill descriptions and the matching reference rows are the trigger.
 
-1. **Read the four docs:** `AGENTS.md`, `PROFILE.md`, `DESIGN.md`, `docs/UI-REFERENCES.md`.
-2. **Load every project skill, every time.** Do not pick a subset and do not skip because the change
-   looks small. The canonical set (Koushik's list, 2026-12-04):
-   - **Design and UI:** `ui-ux-pro-max`, `ui-styling`, `design-system`, `web-design-guidelines`,
-     `frontend-design`, `design-taste-frontend`, `ui-taste`
-   - **Performance and Next.js:** `vercel-react-best-practices`, `vercel-composition-patterns`,
-     `next-bundle-optimizer`
-   - **Other:** `find-skills`, `grill-me`, `supabase-postgres-best-practices`, `agent-browser`,
-     `caveman`, `design-mobile-apps`, `ios-design`, `figma`
-   `design-system` and `grill-me` are not installed in this workspace: apply their intent manually
-   (`UI-REFERENCES.md` 3.1), never pretend to load them. `caveman` loads but its voice stays off
-   unless the developer asks for caveman mode. `opencode` and `report` are not part of this project
-   set; use them only for OpenCode or bug-report questions. `extract-design-system` and the
-   `prisma-*` skills are installed but outside the canonical set; use them only when their specific
-   need appears.
-3. **Research every site, every time.** Visit all of `docs/UI-REFERENCES.md` section 5.1 and 5.2
-   (13 sites) plus the live official docs in section 8 (Next.js, shadcn, Tailwind, and Prisma when
-   touched). Do not stop at the matching row; skim every site for the pattern class. Web research
-   never needs permission.
-4. **Read the snippets.** Read `docs/snippets/README.md` and the snippet files that match the
-   pattern. The folder is Koushik's curated pick of online code: it is pre-approved research input,
-   not suspect or off-limits. Take structure, behaviour and props; leave every visible word to
-   `PROFILE.md`. Still rebuild in this stack, keep the demo copy out, and apply the ranked rules.
-5. **Plan, then mix.** Compare skills, research and snippets, then build. Only ranks 1-3 in
-   `DESIGN.md` 1.3.1 can reject an idea; rank 4 never does.
-6. **After compaction or a resumed session, repeat steps 1-4 before touching code.** Losing context
-   is not permission to skip.
+1. **Read the docs the task needs.** `AGENTS.md` always; `PROFILE.md` before writing any copy;
+   `DESIGN.md` before visual or structural work; `docs/UI-REFERENCES.md` when the change is UI/UX.
+   Skim only the sections that apply.
+2. **Load skills on demand.** Load a skill when its description matches the work in front of you
+   (design/UI, React/Next performance, composition, database, browser automation, debugging,
+   and so on). Do not load unrelated skills just to complete a list. If a listed skill is not
+   installed, apply its intent manually or use the closest available skill instead of pretending.
+3. **Research when needed.** Web research is optional and always allowed without permission. Use
+   official docs and reference sites when an API, pattern or visual direction actually needs
+   checking; there is no mandatory 11-site sweep. Research never authorizes installing a package
+   or pasting third-party code unmodified.
+4. **Read snippets when useful.** `docs/snippets/` is curated reference input, not required reading.
+   Take structure, behaviour and props; leave every visible word to `PROFILE.md`. Rebuild in this
+   stack, keep the demo copy out, and apply the ranked rules.
+5. **Plan, then build.** Only ranks 1-3 in `DESIGN.md` 1.3.1 can reject an idea; rank 4 never does.
+6. **After compaction, reload only what the current task needs.** Losing context is not a reason to
+   re-run the full checklist, and it is not permission to skip the docs that govern the change.
 
 Other triggers: start of a phase -> brainstorming, writing-plans, then executing-plans. End of a
 phase -> verification-before-completion, then requesting-code-review. Any bug ->
 systematic-debugging; find the cause before changing code. Skill conflict -> the higher
 `DESIGN.md` rank wins.
 
-This is deliberately heavy. It is the developer's explicit instruction, not a suggestion.
+The docs that govern a change are required reading. The skill, site and snippet lists are a toolbox,
+not a checklist: use the parts that fit the task and skip the rest.
 
-## UI/UX change rule (applies to every UI request, however small)
-- Before any UI or UX change, read `docs/UI-REFERENCES.md` (mandatory, not optional background) and
-  run the full mandatory skills/research/snippets step above. No subsets, no skips.
-- Visit every reference site listed there (21st.dev, shadcn/ui, Magic UI, Aceternity UI, Kokonut UI,
-  Eldora UI, Open source UI, Uiverse, HyperUI, Flowbite, FreeFrontend, CodePen, Untitled UI) and pull
-  structure, interaction, colour, type and effect ideas. Nothing there is off-limits; rank 4 allows
-  any style.
-- Read the matching files in `docs/snippets/`. They are curated and pre-approved research input;
-  rebuild rather than paste.
+## UI/UX change rule
+- Read `DESIGN.md` before visual or structural work, and `docs/UI-REFERENCES.md` when you need the
+  pattern map, gates or shadcn audit. Read the sections that apply, not the whole file every time.
+- Consult reference sites or snippets only when a pattern needs research. Nothing there is
+  off-limits; rank 4 allows any style. Skip the 11-site sweep when the direction is already clear.
 - Reference sites and snippets are reference only: do not install their libraries or paste their
   code unmodified. Rebuild with this project's stack and keep the demo copy out.
 - The ranked rules in `DESIGN.md` 1.3.1 are the only limits: privacy 1, honesty 2, accessibility
   and motion safety 3. If a suggestion breaks rank 1–3, name the rank and offer an alternative.
   Rank 4 never blocks a suggestion.
-- Verify with the gates in `docs/UI-REFERENCES.md` section 7: both themes, 375/768/1280px,
-  keyboard and focus, reduced motion, no new dependencies, tsc and lint, then describe the result in
-  words.
-- After every UI change, also run the shadcn/ui setup audit in `docs/UI-REFERENCES.md` section 8 against
-  the current official docs (https://ui.shadcn.com/docs/installation/next for this project, plus
-  https://ui.shadcn.com/docs/components for any component touched). Confirm `components.json`, the
-  `cn()` utility, `globals.css` theme variables and component dependencies still match, and add or update
-  components through `npx shadcn@latest add`, not by hand-copying JSX.
+- Verify with the gates in `docs/UI-REFERENCES.md` section 7 when the change is substantial: both
+  themes, 375/768/1280px, keyboard and focus, reduced motion, no new dependencies, tsc and lint,
+  then describe the result in words.
+- Run the shadcn/ui setup audit in `docs/UI-REFERENCES.md` section 8 when the change touches shadcn
+  components or theme variables. Confirm `components.json`, the `cn()` utility, `globals.css` theme
+  variables and component dependencies still match, and add or update components through
+  `npx shadcn@latest add`, not by hand-copying JSX.
 
 ## Stitch and design comparison (standing rule from 2026-12-05)
 

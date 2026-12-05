@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1440" viewBox="0 0 1024 1440" role="img" aria-label="Koushik C analyst ID card, back">
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="0.55" stop-color="#9dbbff"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <radialGradient id="hole" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#050b16" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#050b16" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#050b16" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#9dbbff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1024" height="1440" fill="#13213c"/>
+  <rect width="1024" height="1440" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1024" height="16" fill="url(#edge)"/>
+  <ellipse cx="512" cy="84" rx="180" ry="64" fill="url(#hole)"/>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="72" y="196" font-size="30" letter-spacing="3" fill="#c6d6ff">CORE TOOLKIT</text>
+    <text x="952" y="196" font-size="30" letter-spacing="2" fill="#5eead4" text-anchor="end">04</text>
+  </g>
+  <path d="M72 230H952" stroke="#9dbbff" stroke-opacity="0.4" stroke-width="3"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="72" y="326" font-size="28" font-weight="700" fill="#5eead4">01</text>
+    <text x="136" y="332" font-size="53" font-weight="700" fill="#ffffff">SQL</text>
+    <text x="136" y="368" font-size="29" font-weight="700" letter-spacing="1" fill="#d3def5">DATABASES &amp; QUERYING</text>
+
+    <text x="72" y="472" font-size="28" font-weight="700" fill="#5eead4">02</text>
+    <text x="136" y="478" font-size="53" font-weight="700" fill="#ffffff">Excel</text>
+    <text x="136" y="514" font-size="29" font-weight="700" letter-spacing="1" fill="#d3def5">ADVANCED · DATA CLEANING</text>
+
+    <text x="72" y="618" font-size="28" font-weight="700" fill="#5eead4">03</text>
+    <text x="136" y="624" font-size="53" font-weight="700" fill="#ffffff">Python</text>
+    <text x="136" y="660" font-size="29" font-weight="700" letter-spacing="1" fill="#d3def5">SCRIPTING · AUTOMATION</text>
+
+    <text x="72" y="764" font-size="28" font-weight="700" fill="#5eead4">04</text>
+    <text x="136" y="770" font-size="53" font-weight="700" fill="#ffffff">PostgreSQL</text>
+    <text x="136" y="806" font-size="29" font-weight="700" letter-spacing="1" fill="#d3def5">DATABASES &amp; QUERYING</text>
+  </g>
+
+  <path d="M72 878H952" stroke="#9dbbff" stroke-opacity="0.4" stroke-width="3"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="72" y="938" font-size="30" font-weight="700" letter-spacing="3" fill="#c6d6ff">TARGET ROLES</text>
+    <text x="72" y="1000" font-size="40" font-weight="700" fill="#ffffff">Data Analyst</text>
+    <text x="72" y="1048" font-size="40" font-weight="700" fill="#ffffff">Business Analyst</text>
+    <text x="72" y="1096" font-size="40" font-weight="700" fill="#ffffff">MIS Analyst</text>
+
+    <text x="72" y="1198" font-size="30" font-weight="700" letter-spacing="3" fill="#c6d6ff">CURRENTLY</text>
+    <text x="72" y="1258" font-size="36" font-weight="700" fill="#5eead4">Junior Analyst · ObjectWays</text>
+    <text x="72" y="1298" font-size="28" font-weight="700" letter-spacing="1" fill="#d3def5">KARUR · AUG 2026 – PRESENT</text>
+  </g>
+</svg>
