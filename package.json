@@ -12,6 +12,7 @@
                     "test":  "vitest run",
                     "postinstall":  "prisma generate",
                     "sync":  "git pull origin main \u0026\u0026 npm install",
+                    "stitch:check":  "node scripts/stitch-mcp-bridge.mjs --check",
                     "check":  "npx tsc --noEmit \u0026\u0026 npm run lint \u0026\u0026 npm run build"
                 },
     "dependencies":  {

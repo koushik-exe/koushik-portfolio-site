@@ -170,6 +170,23 @@ This is deliberately heavy. It is the developer's explicit instruction, not a su
   `cn()` utility, `globals.css` theme variables and component dependencies still match, and add or update
   components through `npx shadcn@latest add`, not by hand-copying JSX.
 
+## Stitch and design comparison (standing rule from 2026-12-05)
+
+Stitch (Google Stitch MCP, `scripts/stitch-mcp-bridge.mjs`) is a **reference source only**, never a
+design authority and never a replacement for planning.
+
+- Plan first, from `PROFILE.md`, `DESIGN.md` and the current build. Write down the section's job,
+  its content and its 375/768/1280 behaviour before consulting Stitch.
+- Then generate or open a Stitch screen for the same section and compare it with that plan at all
+  three widths, in both themes. Stitch renders single-width flat images; a mock proves a mood,
+  not responsive density, scroll length or empty gutters.
+- Adopt only what wins the comparison. Keep the current design, take the Stitch version, or mix the
+  strongest parts of both. Every option is allowed; nothing is adopted because Stitch made it.
+- Never replace a working structure wholesale on the strength of a Stitch mock. The last approved
+  build is the baseline until a side-by-side comparison says otherwise, and the ranked rules in
+  `DESIGN.md` 1.3.1 still bind.
+- Rebuild in this stack; never paste Stitch HTML or install its libraries.
+
 ## Coding rules
 - Server Components by default. Add "use client" only for animation, forms and interactive UI.
 - Every form and every API input is validated with a Zod schema. Share schemas between client and server.
