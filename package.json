@@ -10,7 +10,9 @@
                     "start":  "next start",
                     "lint":  "eslint",
                     "test":  "vitest run",
-                    "postinstall":  "prisma generate"
+                    "postinstall":  "prisma generate",
+                    "sync":  "git pull origin main \u0026\u0026 npm install",
+                    "check":  "npx tsc --noEmit \u0026\u0026 npm run lint \u0026\u0026 npm run build"
                 },
     "dependencies":  {
                          "@hookform/resolvers":  "^7.0.8",
