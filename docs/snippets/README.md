@@ -111,6 +111,7 @@ technical defects found, so the same idea is answered once instead of re-argued 
 
 | Snippet | Category | Source | Status |
 |---|---|---|---|
+| [Grainient](backgrounds/grainient.md) | backgrounds | React Bits (reactbits.dev) | adapted — `src/components/background/grainient.tsx` + `site-background.tsx`; mirrored per-theme palettes in `src/lib/background-presets.ts` |
 | [Typing Animation](text/typing-animation.md) | text | Magic UI (imanubhardwaj) | reference only — motion allowed from 3.2; needs reduced-motion + SSR fix |
 | [Text Animate](text/text-animate.md) | text | Magic UI (dillionverma) | reference only |
 | [Aurora Text](text/aurora-text.md) | text | Magic UI (dillionverma) | reference only — visual allowed from 3.3; add a reduced-motion path |
@@ -139,6 +140,70 @@ technical defects found, so the same idea is answered once instead of re-argued 
 | [Empty](feedback/empty.md) | feedback | shadcn/ui (Base UI variant) | reference only — Radix Nova project: use the CLI; no extra dependency |
 | [Field](forms/field.md) | forms | shadcn/ui (Base UI variant) | reference only — **best fit for `/contact` and `/admin`**; `FieldError` accepts Zod issues |
 | [Hover Card](feedback/hover-card.md) | feedback | shadcn/ui (Base UI variant) | reference only — keyboard/focus reachable, never hover-only content |
+| [TechText](text/tech-text.md) | text | React Bits (reactbits.dev) | reference only — canvas-only text + pointer-only; needs real DOM text and a keyboard path |
+| [Split Flap Text](text/split-flap-text.md) | text | React Bits (reactbits.dev) | reference only — display-line effect; keep the real text in the DOM |
+| [Fold Text](text/fold-text.md) | text | React Bits (reactbits.dev) | reference only — display-line effect; verify reduced-motion final state |
+| [Split Text](text/split-text.md) | text | React Bits (reactbits.dev) | reference only — needs `@gsap/react` (ask first); hides text until hydration |
+| [Blur Text](text/blur-text.md) | text | React Bits (reactbits.dev) | reference only — renders hidden until in view; render final text first |
+| [Circular Text](text/circular-text.md) | text | React Bits (reactbits.dev) | reference only — decorative ring; never the only copy |
+| [Text Type](text/text-type.md) | text | React Bits (reactbits.dev) | reference only — empty visible text pre-hydration; needs SSR text |
+| [Shuffle](text/shuffle-text.md) | text | React Bits (reactbits.dev) | reference only — needs `@gsap/react` (ask first); hides text until hydration |
+| [Shiny Text](text/shiny-text.md) | text | React Bits (reactbits.dev) | reference only — visual only; keep a static fallback |
+| [Gradient Text](text/gradient-text.md) | text | React Bits (reactbits.dev) | reference only — visual only; check AA on both themes |
+| [Decrypted Text](text/decrypted-text.md) | text | React Bits (reactbits.dev) | reference only — scrambled text is not real content until it resolves; keep it short |
+| [True Focus](text/true-focus.md) | text | React Bits (reactbits.dev) | reference only — blur + loop continue under reduced motion; auto mode is pointer-free |
+| [Scroll Float](motion/scroll-float.md) | motion | React Bits (reactbits.dev) | reference only — GSAP ScrollTrigger; hardcodes `h2`; needs a Lenis bridge |
+| [Scroll Reveal](motion/scroll-reveal.md) | motion | React Bits (reactbits.dev) | reference only — GSAP ScrollTrigger; hardcodes `h2`; `baseOpacity` 0.1 fails contrast |
+| [Scrambled Text](text/scrambled-text.md) | text | React Bits (reactbits.dev) | reference only — GSAP SplitText + ScrambleTextPlugin (bundled); still scrambles under reduced motion |
+| [Rotating Text](text/rotating-text.md) | text | React Bits (reactbits.dev) | reference only — rotation keeps running under reduced motion; stop on reduce |
+| [Count Up](text/count-up.md) | text | React Bits (reactbits.dev) | reference only — honesty risk: animate real `PROFILE.md` numbers only; starts at 0 pre-JS |
+| [Animated Content](motion/animated-content.md) | motion | React Bits (reactbits.dev) | reference only — GSAP ScrollTrigger; wrapper starts `visibility: hidden`; needs a Lenis bridge |
+| [Click Spark](motion/click-spark.md) | motion | React Bits (reactbits.dev) | reference only — still plays a shortened burst under reduced motion; decoration only, never feedback |
+| [Specular Button](buttons/specular-button.md) | buttons | React Bits (reactbits.dev) | reference only — WebGL2 edge light keeps following the cursor under reduced motion; one per view |
+| [Option Wheel](forms/option-wheel.md) | forms | React Bits (reactbits.dev) | reference only — non-passive wheel + `preventDefault` traps page scroll; no reduced-motion path; incomplete listbox |
+| [Line Sidebar](nav/line-sidebar.md) | nav | React Bits (reactbits.dev) | reference only — items are `li` + `onClick`, not keyboard reachable; no reduced-motion path; rebuild as anchors |
+| [Animated List](tables/animated-list.md) | tables | React Bits (reactbits.dev) | reference only — needs `@hugeicons/*` (ask first) or rebuild with `lucide-react`; ships its own hard-coded theme |
+| [Magic Bento](layout/magic-bento.md) | layout | React Bits (reactbits.dev) | reference only — strongest style match; built-in cards ship fake metrics and names; intro hides cards pre-JS |
+| [Folder](sections/folder.md) | sections | React Bits (reactbits.dev) | reference only — whole component hidden until intro JS; drag is pointer-only; WebGL2 glass is optional |
+| [Lanyard](sections/lanyard.md) | sections | React Bits (reactbits.dev) | reference only — needs `three` (ask first); blank with no WebGL, no keyboard path; never put a real ID or contact detail on the card |
+| [Dock](nav/dock.md) | nav | React Bits (reactbits.dev) | reference only — strong menu/keyboard wiring; hard-coded theme, `touch-action: none` on the strip, every item tabbable |
+| [Gooey Nav](nav/gooey-nav.md) | nav | React Bits (reactbits.dev) | reference only — WebGL2 SDF blobs with a CPU fallback; canvas overhangs by 72px; duplicates the label list |
+| [Carousel](sections/carousel.md) | sections | React Bits (reactbits.dev) | reference only — needs hugeicons (replace with `lucide-react`); autoplay has no pause button; wheel hijack |
+| [Stepper](forms/stepper.md) | forms | React Bits (reactbits.dev) | reference only — needs hugeicons (replace with `lucide-react`); leaving pane stays focusable; hard-coded theme |
+| [Branched Menu](nav/branched-menu.md) | nav | React Bits (reactbits.dev) | reference only — needs hugeicons (replace with `lucide-react`); folded rows stay in the accessibility tree; 55% ink fails contrast |
+| [Folder Float](sections/folder-float.md) | sections | React Bits (reactbits.dev) | reference only — needs `matter-js` (ask first); hover open has no focus path; decorates a fake feedback list |
+| [Bell Toggle](buttons/bell-toggle.md) | buttons | React Bits (reactbits.dev) | reference only — needs hugeicons (replace with `lucide-react`); on-label claims a subscription that must exist; badge count is unannounced |
+| [Call Chip](feedback/call-chip.md) | feedback | React Bits (reactbits.dev) | reference only — needs hugeicons (replace with `lucide-react`); fill is an estimate, not progress; retry has no focus ring |
+| [Status Mark](feedback/status-mark.md) | feedback | React Bits (reactbits.dev) | reference only — motion installed; reduced-motion path adds an infinite breathe loop; done label drops to 60% opacity |
+| [Comet Dial](forms/comet-dial.md) | forms | React Bits (reactbits.dev) | reference only — motion installed; `role="slider"` on the svg with `touch-action: none`; 44-unit dead centre |
+| [Pulse Heart](buttons/pulse-heart.md) | buttons | React Bits (reactbits.dev) | reference only — needs hugeicons (replace with `lucide-react`); a like count without a real store is invented engagement |
+| [Spring Check](forms/spring-check.md) | forms | React Bits (reactbits.dev) | reference only — needs hugeicons for the tick (use a local path); done label at 42% opacity; prefer a native checkbox |
+| [Peek Rating](forms/peek-rating.md) | forms | React Bits (reactbits.dev) | reference only — needs hugeicons (replace with `lucide-react`); a rating with no real submissions is fake social proof |
+| [Hold Button](buttons/hold-button.md) | buttons | React Bits (reactbits.dev) | reference only — no dependencies; press-and-hold is a hard interaction; admin-only destructive use |
+| [Terminal](sections/terminal.md) | sections | Magic UI (magicui.design) | reference only — empty body before JS; typing ignores reduced motion; demo command output is invented |
+| [Bento Grid](layout/bento-grid.md) | layout | Magic UI (magicui.design) | reference only — needs radix icons (use `lucide-react`); desktop CTA is hover-only; three fixed columns break at 375px |
+| [Globe](sections/globe.md) | sections | Magic UI (magicui.design) | reference only — needs `cobe` (ask first); canvas has no name or keyboard path; auto-rotates under reduced motion |
+| [Dotted Map](sections/dotted-map.md) | sections | Magic UI (magicui.design) | reference only — needs `svg-dotted-map` (ask first); SMIL pulse ignores reduced motion; 5,000 DOM nodes |
+| [Animated Beam](motion/animated-beam.md) | motion | Magic UI (magicui.design) | reference only — infinite Motion loop with no reduced-motion path; svg needs `aria-hidden` |
+| [Confetti](motion/confetti.md) | motion | Magic UI (magicui.design) | reference only — needs `canvas-confetti` (ask first); fires on mount; no reduced-motion check |
+| [CardFlip](cards/card-flip.md) | cards | Kokonut UI (kokonutui.com) | reference only — strongest a11y wiring in the batch; demo ticket is fabricated; never render a real QR |
+| [CardStack](cards/card-stack.md) | cards | Kokonut UI (kokonutui.com) | reference only — strong keyboard/focus model; dialog has no focus trap; demo prints and prices are invented |
+| [Apple Activity Card](charts/apple-activity-card.md) | charts | Kokonut UI (kokonutui.com) | reference only — reduce path correct; focusable rings with no action; sample health numbers are invented |
+| [WidgetGrid](layout/widget-grid.md) | layout | Kokonut UI (kokonutui.com) | reference only — strongest drag keyboard model; demo analytics are fabricated; `/admin` use only |
+| [PageFlip](sections/page-flip.md) | sections | Kokonut UI (kokonutui.com) | reference only — reduce path correct; `touch-none` traps scroll; per-frame React state; demo menu and Lyon address are invented |
+| [MetricCard](charts/metric-card.md) | charts | Kokonut UI (kokonutui.com) | reference only — no deps; `role="slider"` on a chart; reduce path correct; demo revenue is fabricated |
+| [SpendingRing](charts/spending-ring.md) | charts | Kokonut UI (kokonutui.com) | reference only — no deps; reduce path correct; "same as last month" shows when no change exists; demo budget is invented |
+| [SmoothTab](nav/swipe-tabs.md) | nav | Kokonut UI (kokonutui.com) | reference only — strongest tab wiring; reduce still tweens 150 ms; DiceBear sends real names to a third party |
+| [FileUpload](forms/file-upload.md) | forms | Kokonut UI (kokonutui.com) | reference only — excellent form a11y; simulated uploads claim "Uploaded" without sending; server must re-validate |
+| [AvatarPicker](forms/avatar-picker.md) | forms | Kokonut UI (kokonutui.com) | reference only — faces generated locally (best privacy); choosing mid-spin mixes variants; pointer-only coin |
+| [TeamSelector](forms/team-selector.md) | forms | Kokonut UI (kokonutui.com) | reference only — strong spinbutton a11y; DiceBear sends real names; demo members are invented |
+| [EmptyState](feedback/empty-state.md) | feedback | Kokonut UI (kokonutui.com) | reference only — Escape commits a rename; fake GitHub import; hover-revealed delete also works on focus |
+| [StackedEmptyState](feedback/stacked-empty-state.md) | feedback | Kokonut UI (kokonutui.com) | reference only — server component, CSS-only `motion-safe` motion; title is a `<p>`, not a heading; demo copy is a social product |
+| [TypewriterTitle](text/typewriter.md) | text | Kokonut UI (kokonutui.com) | reference only — strong reduce/pause/in-view handling; visible text starts at `opacity: 0`; resume re-await `startDelay` |
+| [DynamicText](text/dynamic-text.md) | text | Kokonut UI (kokonutui.com) | reference only — no deps; visible pre-hydration fallback; reduce still fades; animated root width causes layout shift |
+| [MarkerText](text/marker-text.md) | text | Kokonut UI (kokonutui.com) | reference only — meaning survives without the drawing (`<mark>`, `<s>`); default export is the demo; raw hex pen colours |
+| [PullCord](forms/pull-cord.md) | forms | Kokonut UI (kokonutui.com) | reference only — no deps; hidden `role="switch"` is the a11y path; `touch-none` on the whole card traps scroll; `preventDefault` blocks click-focus |
+| [TearButton](buttons/tear-button.md) | buttons | Kokonut UI (kokonutui.com) | reference only — no deps; excellent focus hand-off; `onConfirm` fires before the fall; re-arms a destructive action by default |
 
 Status values: `reference only` (stored, not adapted), `adapted` (rebuilt in `src/`, note where),
 `rejected` (kept for the record, with the reason).

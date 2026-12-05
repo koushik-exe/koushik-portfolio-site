@@ -76,7 +76,7 @@
   --paper-150: #f0efe9;
   --paper-200: #edece6;
   --paper-300: #e2e0d8;
-  --paper-400: #8f8a7e;
+  --paper-400: #817b6f;
   --ink-900: #17191e;
   --ink-600: #565a63;
   --navy-900: #13213c;
@@ -106,6 +106,9 @@
   /* Primitives: data palette */
   --teal-700: #0e7490;
   --ochre-700: #a16207;
+  /* Deeper status text: AA on the light Grainient surface and on paper. */
+  --teal-800: #0c6b80;
+  --ochre-800: #8f5505;
   --gray-500: #6b7280;
   --teal-300: #5eead4;
   --ochre-300: #f5c97b;
@@ -113,10 +116,12 @@
   --gray-400: #94a3b8;
 
   /*
-   * Page-surface atmosphere (background only). A smooth, composed field of
-   * light: cool daylight from the left, a warm champagne corner, a pale
-   * spotlight over the reading column, a cool floor and a whisper of edge
-   * depth. No textures, no patterns - only gradients.
+   * Page-surface atmosphere (background only). This is the static fallback
+   * under the Grainient canvas: no-JS, no-WebGL2 and the first paint before
+   * hydration. A smooth, composed field of light: cool daylight from the left,
+   * a warm champagne corner, a pale spotlight over the reading column, a cool
+   * floor and a whisper of edge depth. No textures, no patterns - only
+   * gradients.
    */
   --surface-vignette: rgb(19 33 60 / 0.07);
   --surface-beam: rgb(255 255 255 / 0.3);
@@ -125,12 +130,10 @@
   --surface-glow-warm: rgb(247 198 150 / 0.55);
   --surface-glow-floor: rgb(168 196 236 / 0.38);
   --surface-glow-accent: rgb(237 226 207 / 0.3);
-  --surface-sheen-a: rgb(255 255 255 / 0.2);
-  --surface-sheen-b: rgb(206 224 246 / 0.16);
 
   /* Primitives: status tokens (added in Phase 5) */
-  --success: var(--teal-700);
-  --warning: var(--ochre-700);
+  --success: var(--teal-800);
+  --warning: var(--ochre-800);
 
   /* Semantic tokens: light */
   --background: #f4f0e6;
@@ -279,32 +282,6 @@
     }
   }
 
-  /*
-   * Ambient light. Two oversized, very soft highlights drift on a slow loop
-   * so the surface breathes instead of sitting still. Only `transform`
-   * animates, so the layer is composited once and moved on the GPU rather
-   * than repainting any gradient.
-   */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: -20%;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      radial-gradient(
-        46rem 34rem at 30% 34%,
-        var(--surface-sheen-a),
-        transparent 70%
-      ),
-      radial-gradient(
-        42rem 32rem at 74% 66%,
-        var(--surface-sheen-b),
-        transparent 72%
-      );
-    animation: surface-drift 72s ease-in-out infinite alternate;
-    will-change: transform;
-  }
   ::selection {
     background-color: var(--accent);
     color: var(--accent-foreground);
@@ -318,15 +295,6 @@
   [role="button"] {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-  }
-}
-
-@keyframes surface-drift {
-  from {
-    transform: translate3d(-2.5%, -1.5%, 0);
-  }
-  to {
-    transform: translate3d(2.5%, 2%, 0);
   }
 }
 

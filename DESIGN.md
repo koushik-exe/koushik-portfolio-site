@@ -4,8 +4,8 @@ Source of truth for every phase of the build. If this file and the code disagree
 ships — update this file to match. Prefer tokens for anything reused, but a one-off colour, font,
 radius, spacing or motion value is allowed. Record new patterns in section 21.1 when they repeat.
 
-Version: 3.4
-Status: Phase 11 built. Home 3.1 rebuilds both project cards around a shared meta band and figure plate. 3.2 allowed animation site-wide. 3.3 removed every visual restriction. 3.4 ranks what is left: privacy is rank 1, honesty rank 2, accessibility and motion safety rank 3 as technical gates, and every UI/UX choice is free (rank 4). Lighthouse is a manual launch check.
+Version: 3.5
+Status: Phase 11 built. Home 3.1 rebuilds both project cards around a shared meta band and figure plate. 3.2 allowed animation site-wide. 3.3 removed every visual restriction. 3.4 ranks what is left: privacy is rank 1, honesty rank 2, accessibility and motion safety rank 3 as technical gates, and every UI/UX choice is free (rank 4). 3.5 replaces the CSS ambient background with a theme-aware Grainient WebGL surface. Lighthouse is a manual launch check.
 Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 ---
@@ -201,7 +201,7 @@ utilities such as `bg-background`, `text-muted-foreground`, `border-border`, `te
 
 | Token | Hex | Used for |
 |---|---|---|
-| `--background` | `#FAFAF7` | page paper |
+| `--background` | `#F4F0E6` | page paper |
 | `--foreground` | `#17191E` | primary text |
 | `--card` | `#FFFFFF` | raised surfaces |
 | `--card-foreground` | `#17191E` | text on cards |
@@ -219,7 +219,7 @@ utilities such as `bg-background`, `text-muted-foreground`, `border-border`, `te
 | `--destructive` | `#B42318` | errors only |
 | `--border` | `#E2E0D8` | hairlines |
 | `--diagram` | `#E2E0D8` | quality-loop nodes and connectors |
-| `--input` | `#8F8A7E` | input borders |
+| `--input` | `#817B6F` | input borders |
 | `--ring` | `#1D4ED8` | focus ring |
 | `--link` | `#1D4ED8` | inline links |
 | `--link-hover` | `#163FA8` | link hover |
@@ -234,7 +234,7 @@ utilities such as `bg-background`, `text-muted-foreground`, `border-border`, `te
 
 | Token | Hex | Used for |
 |---|---|---|
-| `--background` | `#0D1016` | page night surface |
+| `--background` | `#070A12` | page night surface |
 | `--foreground` | `#ECEDEF` | primary text |
 | `--card` | `#12161E` | raised surfaces |
 | `--card-foreground` | `#ECEDEF` | text on cards |
@@ -271,11 +271,13 @@ the admin area in Phase 7.
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
-| `--success` | `#0E7490` | `#5EEAD4` | confirmation text and icons |
-| `--warning` | `#A16207` | `#F5C97B` | caution text and icons |
+| `--success` | `#0C6B80` | `#5EEAD4` | confirmation text and icons |
+| `--warning` | `#8F5505` | `#F5C97B` | caution text and icons |
 
-These reuse the existing teal and ochre values. Success is teal and not green on purpose, so
-it stays inside the palette.
+Dark reuses the teal and ochre light values (`--teal-300`, `--ochre-300`). Light uses the
+deeper `--teal-800` / `--ochre-800` primitives so status text clears 4.5:1 on the light
+Grainient surface as well as on paper; the chart series keep the original 700 values.
+Success is teal and not green on purpose, so it stays inside the palette.
 
 ### 2.4 Contrast measurements
 
@@ -284,28 +286,31 @@ higher, large text 3:1 or higher, interface boundaries 3:1 or higher.
 
 | Pair | Light | Dark | Target | Result |
 |---|---|---|---|---|
-| foreground on background | 16.82 | 16.26 | 4.5 | pass |
-| muted-foreground on background | 6.61 | 8.07 | 4.5 | pass |
+| foreground on background | 15.45 | 16.89 | 4.5 | pass |
+| muted-foreground on background | 6.07 | 8.39 | 4.5 | pass |
 | muted-foreground on card | 6.91 | 7.68 | 4.5 | pass |
-| link on background | 6.41 | 9.96 | 4.5 | pass |
-| link-hover on background | 8.69 | not measured | 4.5 | pass in light |
+| link on background | 5.89 | 10.35 | 4.5 | pass |
+| link-hover on background | 7.99 | 13.34 | 4.5 | pass |
 | primary-foreground on primary | 15.32 | 16.26 | 4.5 | pass |
 | primary-foreground on primary-hover | 12.88 | 13.72 | 4.5 | pass |
 | foreground on secondary | 14.86 | not measured | 4.5 | pass in light |
 | accent-foreground on accent | 13.41 | not measured | 4.5 | pass in light |
-| destructive on background | 6.29 | 6.83 | 4.5 | pass |
-| input border on background | 3.29 | 3.52 | 3.0 | pass |
-| ring on background | 6.41 | 9.96 | 3.0 | pass |
-| success on background | 5.12 | 12.87 | 4.5 | pass |
-| warning on background | 4.71 | 12.26 | 4.5 | pass |
-| chart-4 on background | 4.71 | 7.00 | 3.0 | pass |
+| destructive on background | 5.78 | 7.10 | 4.5 | pass |
+| input border on background | 3.69 | 3.66 | 3.0 | pass |
+| ring on background | 5.89 | 10.35 | 3.0 | pass |
+| success on background | 5.38 | 13.38 | 4.5 | pass |
+| warning on background | 5.32 | 12.74 | 4.5 | pass |
+| chart-4 on background | 4.33 | 7.27 | 3.0 | pass |
 | chart-4 on card | 4.92 | 6.66 | 3.0 | pass |
-| border on background | 1.26 | 1.32 | decorative | not for essential boundaries |
+| border on background | 1.16 | 1.37 | decorative | not for essential boundaries |
 
 Notes:
 
-- The earlier version of this file said muted text on paper was 6.2:1. The measured value is
-  6.61:1. Use the table above.
+- 3.5 re-measured every row against the current `#F4F0E6` / `#070A12` page. Light
+  `--success`, `--warning` and `--input` were deepened so they also clear their targets on
+  the Grainient surface's worst stop (2.9); the chart series keep the original 700 values.
+- The earlier version of this file said muted text on paper was 6.2:1. Against the current
+  `#F4F0E6` page the measured value is 6.07:1. Use the table above.
 - The hairline `--border` is decorative only. It separates sections but must never be the only
   thing that marks an input, a button or a focusable area. Inputs use `--input`.
 - Re-measure after any hex change. Do not trust a ratio that is not in this table.
@@ -383,6 +388,84 @@ deuteranopia, which confirms the known issue. The closest light pair is `--chart
 
 Sources: Valdez and Mehrabian 1994; Elliot 2015; Lindgaard et al. 2006; Fogg et al. 2002; Cyr,
 Head and Larios 2010; Nielsen Norman Group review of polarity research; Birch 2012.
+
+### 2.9 Page surface (Grainient, 2026-12-05)
+
+The page background is a full-viewport WebGL2 surface from React Bits' `Grainient`
+(`src/components/background/grainient.tsx`, adapted; original stored in
+`docs/snippets/backgrounds/grainient.md`). It replaces the former CSS-only drifting
+highlights; the CSS gradient stack in `globals.css` stays underneath as the no-JS,
+no-WebGL2 and pre-hydration fallback.
+
+- Mounted once in `src/app/(public)/layout.tsx` through `SiteBackground`, inside
+  `ThemeProvider` so it follows the resolved theme.
+- Fixed, `pointer-events-none`, `aria-hidden`, `z-index: -10`. Body keeps
+  `isolation: isolate`, so the canvas paints above the body gradient and below every
+  section, header backdrop and focus ring. It cannot intercept a click or selection.
+- The component draws a static final frame under `prefers-reduced-motion: reduce`,
+  watches the media query live, pauses on tab hide, stops on WebGL context loss and
+  removes every listener, observer and program on unmount.
+- 30fps cap and DPR 1.25: the drift is slow enough that 60fps buys nothing, and the
+  cap halves full-screen fragment cost. Grain still updates at ~24fps.
+- Palette values live in `src/lib/background-presets.ts`; `background-presets.test.ts`
+  checks the hex values, the component clamps and WCAG AA for body, muted, link,
+  destructive and status text on every stop after the shader's contrast and
+  saturation, plus 3:1 for the input border.
+
+The ramp is mirrored: cool bands reach both sides and a warm ivory centre keeps the
+paper identity, instead of one blue mass on the right. That also makes the drift
+visible across the whole width.
+
+Light preset, "Paper daylight", six stops at 112deg:
+
+| # | Hex | Role |
+|---|---|---|
+| 1 | `#F4F0E6` | page paper / `--background`; matches the fallback |
+| 2 | `#E3EAF5` | pale signal blue, left cool band |
+| 3 | `#FBF8F1` | warm ivory centre |
+| 4 | `#F1F3F8` | neutral daylight |
+| 5 | `#E3EAF5` | pale signal blue, right cool band |
+| 6 | `#F4F0E6` | paper return, mirrors the opening edge |
+
+Dark preset, "Night ink", six stops mirrored around the navy fold:
+
+| # | Hex | Role |
+|---|---|---|
+| 1 | `#070A12` | night page / `--background`; matches the fallback |
+| 2 | `#0A1424` | blue ink |
+| 3 | `#0E2230` | teal counter-light |
+| 4 | `#16233C` | navy fold, brightest stop, centre |
+| 5 | `#0E2230` | teal counter-light, mirrored |
+| 6 | `#070A12` | night return, mirrors the opening edge |
+
+Shipped parameters (full 22-setting table in the snippet notes):
+
+| Setting | Light | Dark |
+|---|---|---|
+| type / angle / bands | linear / 112 / 1 | linear / 112 / 1 |
+| flow / scale / speed | 0.7 / 1.55 / 1 | 0.75 / 1.35 / 1.1 |
+| softness / silk | 0.95 / 0.2 | 1 / 0.32 |
+| grain amount / size / animated | 0.035 / 1.1 / yes | 0.06 / 1.35 / yes |
+| contrast / saturation / variation | 0.95 / 0.8 / 3 | 1.1 / 1.15 / 7 |
+| interactive / stir / click swirl | desktop only / 0.5 / off | desktop only / 0.5 / off |
+| intro / lightMode | yes / no | yes / no |
+
+At speed 1 (previously 0.32) a clean background sample changes about 7/255 per channel
+over three seconds across half the viewport; dark is similar at speed 1.1. That reads as
+alive without becoming a lava lamp. Reduced motion still freezes the final frame.
+
+Contrast at the worst stop after the shader's contrast and saturation (measured 2026-12-05):
+
+| Theme | Rendered worst stop | Foreground | Muted foreground |
+|---|---|---|---|
+| Light | `#DEE4EC` (from `#E3EAF5`) | 13.74:1 | 5.40:1 |
+| Dark | `#0D1B38` (from `#16233C`) | 14.52:1 | 7.21:1 |
+
+Both clear the 4.5:1 target with margin. Link, destructive, success and warning also clear
+4.5:1 on the same worst stop (light 5.24, 5.14, 4.78, 4.73; dark 8.92, 6.12, 11.53, 10.99),
+and the input border keeps 3.29:1 light / 3.15:1 dark, above the 3:1 interface target. Silk
+shading is omitted from the measurement because it moves each stop toward a base that raises
+contrast. The moving surface is decoration: it carries no meaning, no copy and no chart.
 
 ---
 
@@ -675,6 +758,8 @@ progress bar; that limit is retired. All of the following are allowed on any pub
 - Text effects: typing, scramble, split-word or split-character reveal, morphing, rotating words.
 - Number count-ups for real figures.
 - Looping ambient motion: pulsing signals, drifting surfaces, marquees, rotating rings.
+- The page-wide Grainient surface (2.9) is the site's ambient loop: slow waves plus
+  animated film grain, 30fps, a static final frame under reduced motion.
 - Hover and focus micro-interactions: tilt, lift, nudge, underline sweep.
 - Parallax and scroll-linked motion that does not pin or hijack the scroll.
 - Chart draw-in, reading progress, page-level fades.
@@ -1626,6 +1711,9 @@ Scale-aligned arbitrary values (`leading-[1.05]`, `leading-[1.15]`, `tracking-[-
 | `min-[360px]:` | proof numbers and core stack step up at 360px |
 | `min-h-7` (28px) | toolkit chips |
 | `[--ring:var(--primary-foreground)]` | contact card focus ring |
+| `z-index: -10` + `data-site-background` | fixed Grainient page surface (`site-background.tsx`), above the body gradient and below content (2.9) |
+| `dpr 1.25`, 30fps | Grainient page surface (2.9) |
+| `angle 112`, mirrored Grainient hex ramps | theme presets in `src/lib/background-presets.ts` (2.9) |
 
 ---
 
@@ -1757,6 +1845,7 @@ plain-words description of the result.
 | 3.2 | 2026-12-03 | Animation allowed site-wide: 1.3 no longer bans looping motion or tilt, 6.1 gains durations, 6.5 is rewritten as the allowed list, 6.6 keeps only usability hazards, 6.7 raises the budget to six; 19.3, 25.12, 25.14, 7.8, 18.1, 25.6 updated. Visual bans (gradients, neon, glass, card shadows) unchanged |
 | 3.3 | 2026-12-03 | All visual restrictions removed. 1.3 becomes design freedom plus four safety rules (1.3.1); 0.2/0.4, 2.5, 2.6, 2.8, 3.1, 3.3, 5.3, 5.4, 7.10, 8.1/8.2/8.5, 9.4/9.7, 10.1/10.2/10.3, 12.1, 13.1/13.2/13.4/13.5, 15.1/15.5, 16.5, 20, 21, 22, 23, 25.1/25.2/25.4/25.7/25.12 rewritten. Gradients, glass, neon, 3D, shadows, emoji, any type and any colour are allowed. Only privacy, secrets, honesty and accessibility remain binding |
 | 3.4 | 2026-12-04 | Rule priority: privacy becomes rank 1 (including secrets and real private data inside screenshots, dashboards, chat mockups and sample rows), honesty rank 2, accessibility and motion safety rank 3 as technical gates, and every other UI/UX choice rank 4 and free. 1.3.1, 0.1/0.2/0.4, 6.6 and the review prompts rewritten; the flat "four safety rules" wording is retired |
+| 3.5 | 2026-12-05 | Grainient page surface replaces the CSS drifting highlights: mirrored six-stop light/dark palettes in `src/lib/background-presets.ts`, fixed decorative canvas in the public layout, 30fps/DPR 1.25 cap, live reduced-motion path and WebGL-loss fallback. Added 2.9, 6.5 and 21.1 notes; re-measured 2.4, deepened light `--success`/`--warning`/`--input` for the moving surface; body `surface-sheen` tokens and the `surface-drift` keyframes removed |
 
 ---
 

@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "lenis/dist/lenis.css";
 import "../globals.css";
 import { RouteFocus } from "@/components/a11y/route-focus";
+import { SiteBackground } from "@/components/background/site-background";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { ThemeColorSync } from "@/components/providers/theme-color-sync";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-dvh flex-col">
         <ThemeProvider>
+          <SiteBackground />
           <ThemeColorSync />
           <RouteFocus />
           <SmoothScroll>
