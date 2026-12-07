@@ -1,8 +1,8 @@
 # UI REFERENCE INDEX
 
-Reference for UI and UX work on this project. Read the sections that match the change, load a
-skill when its trigger matches, and consult reference sites only when a pattern needs research.
-There is no mandatory full sweep.
+Reference for UI and UX work on this project. The agent decides what a change needs: read the
+sections that help, load a skill when it judges the prompt needs it, and consult a reference site
+only when a pattern needs research. There is no mandatory full sweep and no required skill list.
 
 Authority order (from `DESIGN.md` section 0.4):
 
@@ -44,15 +44,15 @@ read the sections that apply and skip the rest.
 Scale the workflow to the change. Read the docs that govern it, load the skills that match it, and
 research only what is unresolved.
 
-1. **Read before writing.** `AGENTS.md` always; `PROFILE.md` before copy; `DESIGN.md` before
-   visual or structural work; this file when you need the pattern map, gates or shadcn audit.
-   Skim the sections that apply.
-2. **Load skills on demand.** Load a skill when its trigger description matches the work. Do not
-   load the full set for every change. `design-system` and `grill-me` are not installed; apply
-   their intent manually or use the closest available skill.
-3. **Research when needed.** Use the reference sites in section 5 and the official docs in
-   section 8 when an API, pattern or visual direction actually needs checking. There is no
-   mandatory 13-site sweep.
+1. **Plan before writing.** The agent decides what the change needs. Read the docs, load the
+   skills, check the sites and open the snippets it judges useful; skip the rest. Facts still come
+   only from `PROFILE.md`, and the ranked rules in `DESIGN.md` 1.3.1 still apply.
+2. **Load skills when the agent judges they help.** Any skill whose trigger matches the work is a
+   candidate; there is no required set and no full-set load. If a listed skill is not installed,
+   apply its intent manually or use the closest available skill instead of pretending.
+3. **Research when the agent judges it useful.** Use the reference sites in section 5 and the
+   official docs in section 8 when an API, pattern or visual direction actually needs checking.
+   There is no mandatory 13-site sweep.
 4. **Read snippets when useful.** `docs/snippets/` is curated reference input, not required
    reading. Use the files that match the pattern.
 5. **Translate into this project's stack.** Rebuild anything borrowed with shadcn primitives,
@@ -73,9 +73,9 @@ compliant version. Rank 4 is never a conflict.
 
 ## 3. Design and UI skills (installed)
 
-**Load a skill when its trigger matches the work.** Do not load the full set for every change.
-The "Use it when" column is the trigger; unrelated skills stay unloaded. Do not paraphrase a
-skill from memory.
+The agent loads a skill when it judges the prompt needs it, then uses it. The "Use it when" column
+is a guide, not a duty: unrelated skills stay unloaded, and no skill has to be loaded just because
+it appears here. Do not paraphrase a skill from memory.
 
 Available project skills:
 
@@ -182,10 +182,10 @@ requirement to visit unrelated rows. All are reference only.
 | Aceternity UI | https://ui.aceternity.com | Motion and layout ideas, including gradients, glow and 3D scenes |
 | FreeFrontend | https://freefrontend.com | HTML/CSS/JS snippet ideas; almost always needs rebuilding |
 
-Rule for this group: any effect is allowed. It must still pass `DESIGN.md` section 6 (no
-scroll-jacking, no JavaScript pinning, reduced-motion collapse, content readable before script
-runs, cleanup on unmount). Six simultaneous animations is a comfortable ceiling; more is fine if
-the page still feels fast.
+Rule for this group: any effect is allowed. It must still pass `DESIGN.md` section 6 (no scroll
+hijacking, section-scoped pinning with fallbacks, reduced-motion collapse, content readable before
+script runs, cleanup on unmount). Six simultaneous animations is a comfortable ceiling; more is
+fine if the page still feels fast.
 
 ---
 

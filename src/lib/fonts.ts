@@ -8,6 +8,7 @@ export const inter = Inter({
 
 export const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   variable: "--font-source-serif",
   display: "swap",
 });

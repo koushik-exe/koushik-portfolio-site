@@ -31,6 +31,16 @@ export const homeIdentity = {
 } as const;
 
 /**
+ * PROFILE.md lines 11 and 33. The location facts that close the hero and keep
+ * the recruiter's practical questions answered in one scan.
+ */
+export const homeMeta = [
+  { label: "Based in", value: siteConfig.location },
+  { label: "Open to relocate", value: "Chennai, Bengaluru, Coimbatore" },
+  { label: "Languages", value: "English, Tamil" },
+] as const;
+
+/**
  * PROFILE.md lines 10, 36–42. The duties are condensed, not invented.
  *
  * `start` and `end` split the shared date range for the tenure rail on the
@@ -80,13 +90,15 @@ export type HomeProofRail =
  * real stage, service and degree names from the same lines; `Search` and
  * `Log` are short forms of the first and last n8n stage.
  */
-export const homeProof: readonly {
+export type HomeProof = {
   index: string;
   category: string;
   value: string;
   label: string;
   rail: HomeProofRail;
-}[] = [
+};
+
+export const homeProof = [
   {
     index: "01",
     category: "Pipeline",
@@ -98,7 +110,7 @@ export const homeProof: readonly {
     index: "02",
     category: "Volume",
     value: "30–100+",
-    label: "inbound calls a day at Airtel",
+    label: "inbound calls a day at Airtel Black",
     rail: { kind: "range", start: "30", end: "100+" },
   },
   {
@@ -118,7 +130,7 @@ export const homeProof: readonly {
     label: "MBA CGPA, Business Analytics",
     rail: { kind: "span", start: "2023", end: "2025" },
   },
-];
+] as const satisfies readonly HomeProof[];
 
 export type HomeProjectPhase = {
   /** Derived from the published two-phase summary. */

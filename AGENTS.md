@@ -39,8 +39,9 @@ Ranked in `DESIGN.md` 1.3.1. A lower rank always wins. There is no fifth rule.
    Entry-level stays entry-level. Decorative charts are labelled as illustration.
 3. **Accessibility and motion safety — rank 3, technical gates.** Visible focus, keyboard access,
    alt text, WCAG 2.2 AA contrast in both themes, `prefers-reduced-motion` final state, content in
-   the HTML before scripts, no scroll-jacking, no custom cursor, no layout-shift animation, cleanup
-   on unmount. These gates can veto an implementation, never a look.
+   the HTML before scripts, no scroll-jacking, no layout-shift animation, cleanup on unmount.
+   Section-scoped pinning and custom cursors (fine-pointer only) are allowed with fallbacks. These
+   gates can veto an implementation, never a look.
 4. **Everything else — rank 4, free.** Any visual or interaction idea is allowed. Reject nothing
    for being too decorative, off-brand, generic or "not the current build".
 
@@ -75,9 +76,11 @@ What still binds every animation (these are correctness rules, not taste):
 
 - `prefers-reduced-motion: reduce` renders the final state immediately. No exceptions.
 - Content is in the HTML and readable before any script runs. Never hide text until an animation fires.
-- No scroll-jacking, no JavaScript scroll pinning, no page transition that blocks navigation.
+- No scroll-jacking or blocked navigation. CSS sticky and section-scoped pinning are allowed when
+  scrolling, keyboard and reduced motion still work.
 - No animation of layout properties that causes layout shift (CLS stays under 0.1).
-- No custom cursors. No animation that delays interaction.
+- Custom cursors only as an enhancement on fine-pointer devices; off for touch and reduced motion.
+  No animation that delays interaction.
 - Every animation is cleaned up on unmount (Motion `useEffect` cleanup, GSAP `useGSAP`).
 - Heavy libraries are imported on demand, never in the shared layout.
 
@@ -107,43 +110,32 @@ default everywhere else.
 8. /admin (protected): manage projects, posts, testimonials, messages
 9. Custom 404 and loading states
 
-## Skills, research and snippets (on demand)
+## Skills, research and snippets (agent decides)
 
-Use a skill, a reference site or a snippet when the current task needs it. Do not load the full
-skill set for every change, and do not replay a checklist after compaction unless the task needs
-it. The skill descriptions and the matching reference rows are the trigger.
+The agent decides what each prompt needs. Before starting, plan the task, then choose the docs,
+skills, research, snippets and tools that fit it. There is no required reading list, no required
+skill list and no site sweep. If the agent judges that a prompt needs a skill, it loads that skill
+and uses it; if the prompt does not need it, it stays unloaded.
 
-1. **Read the docs the task needs.** `AGENTS.md` always; `PROFILE.md` before writing any copy;
-   `DESIGN.md` before visual or structural work; `docs/UI-REFERENCES.md` when the change is UI/UX.
-   Skim only the sections that apply.
-2. **Load skills on demand.** Load a skill when its description matches the work in front of you
-   (design/UI, React/Next performance, composition, database, browser automation, debugging,
-   and so on). Do not load unrelated skills just to complete a list. If a listed skill is not
-   installed, apply its intent manually or use the closest available skill instead of pretending.
-3. **Research when needed.** Web research is optional and always allowed without permission. Use
-   official docs and reference sites when an API, pattern or visual direction actually needs
-   checking; there is no mandatory 11-site sweep. Research never authorizes installing a package
-   or pasting third-party code unmodified.
-4. **Read snippets when useful.** `docs/snippets/` is curated reference input, not required reading.
-   Take structure, behaviour and props; leave every visible word to `PROFILE.md`. Rebuild in this
-   stack, keep the demo copy out, and apply the ranked rules.
-5. **Plan, then build.** Only ranks 1-3 in `DESIGN.md` 1.3.1 can reject an idea; rank 4 never does.
-6. **After compaction, reload only what the current task needs.** Losing context is not a reason to
-   re-run the full checklist, and it is not permission to skip the docs that govern the change.
+- The lists in `docs/UI-REFERENCES.md`, `docs/snippets/` and the available skill set are a toolbox,
+  not a checklist. Use the parts that fit, skip the rest.
+- Read `PROFILE.md` for facts and `DESIGN.md` for the current build when the task touches them;
+  facts still come only from `PROFILE.md`, and the ranked rules in `DESIGN.md` 1.3.1 still apply.
+- Web research is allowed whenever the agent thinks it helps, and never requires permission.
+  Research never authorizes installing a package or pasting third-party code unmodified.
+- After compaction, reload only what the current task needs. Losing context is not a reason to
+  re-run anything, and it is not permission to guess facts or skip relevant context.
+- The phase, bug and review triggers below are suggestions the agent applies when they fit the
+  task, not a sequence to replay every time.
 
-Other triggers: start of a phase -> brainstorming, writing-plans, then executing-plans. End of a
-phase -> verification-before-completion, then requesting-code-review. Any bug ->
-systematic-debugging; find the cause before changing code. Skill conflict -> the higher
+Phase and bug triggers when they fit: start of a phase -> brainstorming, writing-plans, then
+executing-plans. End of a phase -> verification-before-completion, then requesting-code-review.
+Any bug -> systematic-debugging; find the cause before changing code. Skill conflict -> the higher
 `DESIGN.md` rank wins.
 
-The docs that govern a change are required reading. The skill, site and snippet lists are a toolbox,
-not a checklist: use the parts that fit the task and skip the rest.
-
 ## UI/UX change rule
-- Read `DESIGN.md` before visual or structural work, and `docs/UI-REFERENCES.md` when you need the
-  pattern map, gates or shadcn audit. Read the sections that apply, not the whole file every time.
-- Consult reference sites or snippets only when a pattern needs research. Nothing there is
-  off-limits; rank 4 allows any style. Skip the 11-site sweep when the direction is already clear.
+- The agent decides which docs, skills, sites and snippets a UI change needs, and reads or loads
+  only what it judges useful. No list is mandatory.
 - Reference sites and snippets are reference only: do not install their libraries or paste their
   code unmodified. Rebuild with this project's stack and keep the demo copy out.
 - The ranked rules in `DESIGN.md` 1.3.1 are the only limits: privacy 1, honesty 2, accessibility
@@ -173,6 +165,24 @@ design authority and never a replacement for planning.
   build is the baseline until a side-by-side comparison says otherwise, and the ranked rules in
   `DESIGN.md` 1.3.1 still bind.
 - Rebuild in this stack; never paste Stitch HTML or install its libraries.
+- Mandatory mechanics live in `docs/STITCH-WORKFLOW.md`; log every successful run, with its
+  verbatim prompt, in `docs/STITCH-RUNS.md`. A generated screen resource is not a project canvas
+  instance: attach it with `npm run stitch:attach -- --project <id> --screen <resource>` and
+  require `list_screens` **and** `get_project` to agree before claiming it is saved.
+
+### Review gate and massive briefs (owner instruction, 2026-12-07)
+
+- Give Stitch a **massive brief**, not a layout recipe: the section's job, exact facts and copy,
+  the approved reference design (for home sections, "The Analyst Stack"), the site's tokens and
+  type system, both theme surfaces, 375/768/1280 behaviour, motion intent and the quality bar.
+  Do not shrink the brief with arbitrary "max N" or "only this layout" limits. Only privacy,
+  honesty and accessibility/motion safety constrain the design.
+- Every Stitch exploration is a **design review**, not an implementation step. After generating,
+  download each candidate screenshot to a clearly named review folder, and list every PNG path
+  in the reply. Do not edit `src/`, do not pick a winner on the owner's behalf, and do not
+  implement until the owner replies with the chosen file or screen.
+- After the owner chooses, log the run in `docs/STITCH-RUNS.md` with the verbatim prompt, the
+  screen resource, attach/verify result, and what was adopted or rejected. Then implement.
 
 ## Coding rules
 - Server Components by default. Add "use client" only for animation, forms and interactive UI.

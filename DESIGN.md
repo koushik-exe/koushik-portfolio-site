@@ -4,8 +4,8 @@ Source of truth for every phase of the build. If this file and the code disagree
 ships — update this file to match. Prefer tokens for anything reused, but a one-off colour, font,
 radius, spacing or motion value is allowed. Record new patterns in section 21.1 when they repeat.
 
-Version: 3.5
-Status: Phase 11 built. Home 3.1 rebuilds both project cards around a shared meta band and figure plate. 3.2 allowed animation site-wide. 3.3 removed every visual restriction. 3.4 ranks what is left: privacy is rank 1, honesty rank 2, accessibility and motion safety rank 3 as technical gates, and every UI/UX choice is free (rank 4). 3.5 replaces the CSS ambient background with a theme-aware Grainient WebGL surface. Lighthouse is a manual launch check.
+Version: 3.9
+Status: Phase 11 built. Home 3.1 rebuilds both project cards around a shared meta band and figure plate. 3.2 allowed animation site-wide. 3.3 removed every visual restriction. 3.4 ranks what is left: privacy is rank 1, honesty rank 2, accessibility and motion safety rank 3 as technical gates, and every UI/UX choice is free (rank 4). 3.5 replaces the CSS ambient background with a theme-aware Grainient WebGL surface. 3.6 rebuilds the home hero as a copy-led cover with the lanyard as a right-hand artifact, a 3-cell practical band and a flat serif proof ledger. 3.7 sharpens the hero copy: a hand-drawn highlighter on the statement, a split summary with a Background row, and target roles as a ruled ledger. 3.8 turns the proof ledger into a live record plate: four colour-keyed channels, bespoke diagrams, a plotting grid and six reduced-motion-safe loops. 3.9 audits the plate's colour: dedicated OKLCH `--record-*` channels with fixed hue identity across themes, brass instead of muddy ochre, stone instead of invisible navy and no lavender, 1px rules and an honest four-quarter ring. Each channel also gets its own graphic form and motion: a chain that fires, a gauge that sweeps, a ring that orbits and a ruler that draws. 3.10–3.11 explored fixed dark consoles and a compact strip, both rejected; 3.12 is the free Stitch at-a-glance strip, built from two screens that were given only the canvas, background and facts. Lighthouse is a manual launch check.
 Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 ---
@@ -24,16 +24,17 @@ Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 ### 0.2 For the coding agent
 
-- Read this file before visual or structural work, together with `AGENTS.md`; read `PROFILE.md`
-  before writing copy. Reread the sections that apply to the change.
+- The agent decides what the change needs. Plan the task, then read, load or research whatever it
+  judges useful: this file, `AGENTS.md`, `PROFILE.md` for copy, `docs/UI-REFERENCES.md` for the
+  pattern map, a design skill, a reference site or a snippet. There is no required reading list,
+  no required skill list and no site sweep.
 - This file describes the current build and the ranked rules in 1.3.1. It is not a style ban list.
   Use any token, size, colour, font, pattern or component that makes the page better.
-- When a design skill (ui-ux-pro-max, ui-styling, web-design-guidelines and others) is loaded and
-  suggests something, use it if it improves the page. There is no taste conflict to resolve any
-  more: only the ranked rules in 1.3.1 can stop a request, and rank 4 never does.
-- For UI or UX work, read `docs/UI-REFERENCES.md` when you need the pattern map or gates. Load a
-  design skill when its trigger matches the task, and check a reference site only when the
-  pattern needs research.
+- When the agent loads a design skill and it suggests something, use it if it improves the page.
+  There is no taste conflict to resolve any more: only the ranked rules in 1.3.1 can stop a
+  request, and rank 4 never does.
+- Follow the facts in `PROFILE.md` and the ranked rules in 1.3.1 whoever reads what; everything
+  else is the agent's judgment.
 - When you add a pattern that will repeat, record it in section 21.1. One-off choices need no
   entry.
 - The developer cannot see screenshots. After building anything visual, describe the result
@@ -139,16 +140,18 @@ outrank rank 4.
      senior hire.
 
 3. **Accessibility and motion safety — rank 3, technical gates, not taste.**
-   - Visible focus, full keyboard operation, no focus traps outside dialogs, meaningful alt text and
-     WCAG 2.2 AA contrast in both themes.
+   - Visible focus (any visible treatment at 3:1), full keyboard operation, no focus traps outside
+     dialogs, meaningful alt text and WCAG 2.2 AA contrast in both themes.
    - Every animation has a `prefers-reduced-motion: reduce` path that renders the final state
      immediately.
    - Content is in the HTML and readable before scripts run; text is never hidden until an animation
      fires.
-   - No scroll-jacking and no JavaScript scroll pinning. CSS `sticky` remains allowed (6.8).
-   - No page transition that blocks navigation, no custom cursor, no animation of layout properties
-     that causes layout shift (CLS under 0.1), and no animation that delays or intercepts
-     interaction.
+   - No scroll-jacking, but CSS `sticky` and section-scoped pinning are allowed when native scroll,
+     keyboard and reduced motion still work (6.8).
+   - No page transition that blocks navigation, no animation of layout properties that causes
+     layout shift (CLS under 0.1), and no animation that delays or intercepts interaction.
+   - A custom cursor is allowed on fine-pointer devices as an enhancement; it must not hide the
+     pointer, and it is off under reduced motion and on touch.
    - Every timeline, observer and timeout is cleaned up on unmount.
    - These gates can veto a technical implementation. They can never veto a colour, font, layout,
      style or effect choice.
@@ -302,6 +305,7 @@ higher, large text 3:1 or higher, interface boundaries 3:1 or higher.
 | warning on background | 5.32 | 12.74 | 4.5 | pass |
 | chart-4 on background | 4.33 | 7.27 | 3.0 | pass |
 | chart-4 on card | 4.92 | 6.66 | 3.0 | pass |
+| foreground on highlight band (42% `--ochre-300`, worst stop) | 12.64 | 4.60 | 4.5 | pass (large statement text; 3.0 minimum) |
 | border on background | 1.16 | 1.37 | decorative | not for essential boundaries |
 
 Notes:
@@ -490,16 +494,16 @@ Add a fourth family, or replace any of these, whenever the design needs it.
 
 | Style | Desktop | Mobile | Weight | Line height | Tracking | Family |
 |---|---|---|---|---|---|---|
-| Display (home h1) | 56px | 40px | 600 | 1.05 | -0.02em | serif |
+| Display (home h1) | 112px max (8vw) | 52px | 600 | 0.88 | -0.04em | serif |
 | Page title (inner pages) | 48px | 36px | 600 | 1.1 | -0.02em | serif |
 | h2 | 36px | 30px | 600 | 1.15 | -0.015em | serif |
 | h3 | 30px | 24px | 600 | 1.3 | 0 | serif |
 | Project name (home) | 30px | 30px | 600 | 1.15 | -0.015em | serif |
-| Current role (home) | 24px | 24px | 600 | 1.2 | -0.01em | serif |
-| Home statement | 36px | 32px | 600 | 1.08 | -0.015em | serif |
-| Hero role line (home) | 24px | 20px | 400 | 1.375 | 0 | sans |
-| Target-roles line (home) | 13px | 13px | 400 | 1.4 | 0 | sans |
-| Proof number (home) | 36px | 24px | 500 | 1 | -0.04em | mono, tabular-nums |
+| Current role (home) | 22px | 22px | 600 | 1.25 | -0.015em | serif |
+| Home statement | 48px max (3.5vw) | 31px | 600 | 1.06 | -0.025em | serif |
+| Hero role line (home) | 17px | 17px | 500 | 1 | -0.01em | sans, with 11px mono parts |
+| Target-roles line (home) | 20px | 20px | 400 | 1 | -0.015em | serif, with 10px mono indices |
+| Proof number (home) | 56px | 32px | 600 | 0.9 | -0.035em | serif, tabular-nums |
 | Lead paragraph (inner pages) | 20px | 18px | 400 | 1.6 | 0 | sans |
 | Body | 18px | 16px | 400 | 1.65 | 0 | sans |
 | Body small | 16px | 16px | 400 | 1.6 | 0 | sans |
@@ -510,11 +514,12 @@ Add a fourth family, or replace any of these, whenever the design needs it.
 | Code inline | 0.9em | 0.9em | 400 | inherit | 0 | mono |
 | Code block | 14px | 13px | 400 | 1.6 | 0 | mono |
 
-Home page steps: h1 is 40px, then 48px at `md`, then 56px at `xl`; the statement is 32px,
-then 36px at `sm`; section h2 is 30px then 36px at `sm`; project titles are 30px; the current
-role title is 24px. The hero role line is 20px then 24px at `sm`. Body small is used for
-section intros, project summaries, skill values and experience body copy; the identity summary
-uses Body small at 15px, then Body at `sm`.
+Home page steps: the name is 52px, then up to 112px at wide viewports through
+`clamp(3.4rem, 8vw, 7rem)`; the statement is 31px, then up to 48px through
+`clamp(1.95rem, 3.5vw, 3rem)`; section h2 is 30px then 36px at `sm`; project titles are 30px; the
+current post title is 22px. The hero role line is 17px sans with 11px mono parts. Body small is
+used for section intros, project summaries, skill values and experience body copy; the identity
+summary uses Body small at 15px, then Body at `sm`.
 Section openers, the header role label and the hero eyebrow use 0.16em tracking; other
 labels use 0.14em. Where the home page and this table disagree, the home page code is the
 current truth and the difference belongs in section 21.
@@ -669,12 +674,13 @@ The current composition for long pages. Any layout is allowed; this one is a pro
 
 ### 5.6 Cover band (home only)
 
-- The home hero closes with a three-cell ledger: Based in, Open to relocate, Languages.
-- Cells are divided by hairlines and share equal width from `sm`.
+- The home hero closes with a three-cell practical band: Based in, Open to relocate, Languages.
+- Cells are divided by hairlines and share equal width from `sm`; each label carries a small
+  16px lucide icon in `--link`.
 - Below `sm`, the cells stack, each a mono label over a value.
-- Home 2.0 retires this band on `/`. The location and relocation facts move into the identity
-  card (section 25.4); languages move to the toolkit card (section 25.9). The pattern stays
-  documented but is used on no page.
+- The band sits between the identity grid and the proof ledger; the ledger is a separate
+  four-cell table, not part of this band.
+- The languages fact moved here from the toolkit card in Home 3.6.
 
 ### 5.7 Contents index (home only)
 
@@ -761,7 +767,8 @@ progress bar; that limit is retired. All of the following are allowed on any pub
 - The page-wide Grainient surface (2.9) is the site's ambient loop: slow waves plus
   animated film grain, 30fps, a static final frame under reduced motion.
 - Hover and focus micro-interactions: tilt, lift, nudge, underline sweep.
-- Parallax and scroll-linked motion that does not pin or hijack the scroll.
+- Parallax and scroll-linked motion, including section-scoped pinning (6.8), that does not hijack
+  the scroll.
 - Chart draw-in, reading progress, page-level fades.
 
 The following still apply to every item above, without exception:
@@ -771,7 +778,7 @@ The following still apply to every item above, without exception:
 - **Content first.** Text needed for search engines or understanding must be in the HTML and readable
   before any script runs. Never hide it until an animation fires.
 - **No layout shift.** Do not animate `width`, `height`, `top`, `left` or font metrics to make room.
-- **No scroll-jacking or JavaScript pinning.** Section 6.8 covers the one CSS `sticky` exception.
+- **No scroll-jacking.** CSS `sticky` and section-scoped pinning are the allowed exceptions (6.8).
 - **Cleanup.** Every timeline, observer and timeout is disposed on unmount.
 - **Keyboard parity.** Anything revealed or changed on hover also works on focus.
 
@@ -800,9 +807,10 @@ Home 2.0 implementation:
 These are hazards, not style preferences. They stay banned whatever else is allowed. They are the
 rank-3 gates in 1.3.1: they can veto a technical implementation, never a look or a style choice.
 
-- Scroll jacking, scroll hijacking, or JavaScript scroll pinning
+- Scroll jacking, hijacked scroll speed, or JavaScript pinning that blocks native scroll
+  (section-scoped pinning is allowed, 6.8)
 - Page transition animations that block navigation or delay the next page
-- Custom cursors
+- Custom cursors that hide the pointer, fail 3:1 contrast, or stay on under reduced motion or touch
 - Animation that hides content from crawlers, no-JS users or reduced-motion users
 - Animation of layout properties that causes layout shift
 - Animation that delays or intercepts interaction (buttons and links work immediately)
@@ -821,9 +829,10 @@ These are performance suggestions, not caps:
 
 ### 6.8 Pinned exception
 
-CSS `position: sticky` is allowed for the Skills heading on the home page at desktop widths,
-and for similar section headings if a later page needs the same pattern. This is not
-JavaScript pinning, and it must not be combined with GSAP ScrollTrigger pinning.
+CSS `position: sticky` is allowed for section headings and scrollytelling, and section-scoped GSAP
+ScrollTrigger pinning is allowed for one section at a time. Neither may hijack scroll speed, block
+native scrolling, trap keyboard focus or run under reduced motion; the reduced-motion and no-JS
+paths show the same content without pinning.
 
 ---
 
@@ -1108,15 +1117,16 @@ Target: WCAG 2.2 level AA on every page, in both themes.
 
 ### 11.3 Focus
 
-- Visible 2px ring in `--ring` with a 2px offset on every link, button, input and summary.
+- Visible 2px ring in `--ring` with a 2px offset on every link, button, input and summary. Any
+  other visible treatment is allowed at 3:1 contrast.
 - Never remove a focus indicator. Never animate the ring.
 - Focus ring contrast is at least 3:1 against the surrounding color in both themes.
 - After a route change, move focus to the page `h1` or to `main`.
 
 ### 11.4 Targets and text
 
-- Touch and click targets are at least 44px by 44px. Dense admin tables may use 36px with
-  24px of spacing between targets.
+- Touch targets are at least 44px by 44px. On a fine-pointer desktop, controls may go down to
+  24px with 24px of spacing (WCAG 2.2 AA target size). Dense admin tables may use 36px.
 - Body text 16px minimum on mobile. Allow zoom to 200% without loss of content or function.
 - Do not disable pinch zoom.
 - Reflow to a single column at 320px width without horizontal scrolling, except for data
@@ -1664,7 +1674,7 @@ Scale-aligned arbitrary values (`leading-[1.05]`, `leading-[1.15]`, `tracking-[-
 | Value | Where used |
 |---|---|
 | `text-[0.6875rem]` (11px) | mono labels and tags, chart labels, code language label |
-| `text-[0.625rem]` (10px) | admin status badges |
+| `text-[0.625rem]` (10px) | admin status badges, hero indices, practical band and current-post labels |
 | `w-[calc(100%-2rem)]` | admin delete dialog on small screens |
 | `tracking-[0.16em]` | section openers, header role label, hero eyebrow, code language label |
 | `tracking-[0.14em]` | facts ledger, skill labels, experience dates, project tags, chart labels |
@@ -1686,29 +1696,28 @@ Scale-aligned arbitrary values (`leading-[1.05]`, `leading-[1.15]`, `tracking-[-
 | `rounded-[min(var(--radius-md),10px)]` | xs and icon-xs button radius |
 | `rounded-[min(var(--radius-md),12px)]` | sm and icon-sm button radius |
 | `supports-[backdrop-filter]` | header background fallback |
-| `text-[2.5rem]` (40px) | home h1 below `md` |
-| `text-[3.5rem]` (56px) | home h1 at `xl` |
+| `text-[clamp(3.4rem,8vw,7rem)]` | home hero h1 (25.4) |
+| `text-[clamp(1.95rem,3.5vw,3rem)]` | home hero statement (25.4) |
 | `rounded-2xl` (10.8px) | home bento card, section 25.2 |
-| `text-[1.25rem]` (20px) | proof ledger numbers at 320px |
-| `text-[1.5rem]` (24px) | proof ledger numbers from 360px and at `md` |
-| `text-[2.25rem]` (36px) | proof ledger numbers at `lg`, identity statement from `sm` |
-| `text-[2.5rem]` (40px) | proof ledger numbers at `xl`, home h1 below `md` |
+| `text-[1.125rem]` (18px) | hero target-role names |
+| `text-[1.75rem]` (28px) | hero proof numbers below `sm` |
+| `text-[2.75rem]` (44px) | hero proof numbers from `sm` |
+| `text-[3rem]` (48px) | hero proof numbers from `lg` |
+| `text-[3.5rem]` (56px) | hero proof numbers from `xl` |
 | `text-[0.9375rem]` (15px) | home summary and section intros below `sm` |
 | `text-[0.875rem]` (14px) | project summaries |
-| `text-[0.75rem]` (12px) | pipeline stage names, proof fact labels, record organization lines |
-| `max-w-[24ch]` | identity statement |
-| `max-w-[58ch]` | identity summary, section intros |
+| `text-[0.75rem]` (12px) | pipeline stage names, record organization lines |
+| `max-w-[24ch]` | hero statement |
+| `max-w-[58ch]` | hero summary, section intros |
+| `max-w-[52ch]` | hero background-row value |
+| `var(--highlight)` | hand-drawn highlighter ink, both themes |
 | `max-w-[54ch]` | project summaries, contact line |
 | `max-w-[30ch]` | project footer detail |
-| `grid-cols-[1.5rem_1fr]` | current-card duty numbers |
 | `grid-cols-[2rem_1fr]` | n8n pipeline rows (25.7) |
-| `text-[1.75rem]` (28px) | current-card role title |
-| `text-[0.5625rem]` (9px) | quality-loop `repeat` label |
-| `top-[30px]`, `top-[38px]`, `top-[52px]`, `left/right-[12.5%]` | quality-loop chevrons, rail and return path (25.5) |
 | `top-[18px]`, `left/right-[16.67%]` | n8n data-path rail and chevrons (25.7) |
 | `top-6`, `left/right-[25%]`, `top-[68px]` | FileFlow phase rail and pass handoff (25.7) |
 | `max-w-[18ch]` | FileFlow stage notes (25.7) |
-| `min-[360px]:` | proof numbers and core stack step up at 360px |
+| `min-[360px]:` | toolkit stack values step up at 360px |
 | `min-h-7` (28px) | toolkit chips |
 | `[--ring:var(--primary-foreground)]` | contact card focus ring |
 | `z-index: -10` + `data-site-background` | fixed Grainient page surface (`site-background.tsx`), above the body gradient and below content (2.9) |
@@ -1846,14 +1855,23 @@ plain-words description of the result.
 | 3.3 | 2026-12-03 | All visual restrictions removed. 1.3 becomes design freedom plus four safety rules (1.3.1); 0.2/0.4, 2.5, 2.6, 2.8, 3.1, 3.3, 5.3, 5.4, 7.10, 8.1/8.2/8.5, 9.4/9.7, 10.1/10.2/10.3, 12.1, 13.1/13.2/13.4/13.5, 15.1/15.5, 16.5, 20, 21, 22, 23, 25.1/25.2/25.4/25.7/25.12 rewritten. Gradients, glass, neon, 3D, shadows, emoji, any type and any colour are allowed. Only privacy, secrets, honesty and accessibility remain binding |
 | 3.4 | 2026-12-04 | Rule priority: privacy becomes rank 1 (including secrets and real private data inside screenshots, dashboards, chat mockups and sample rows), honesty rank 2, accessibility and motion safety rank 3 as technical gates, and every other UI/UX choice rank 4 and free. 1.3.1, 0.1/0.2/0.4, 6.6 and the review prompts rewritten; the flat "four safety rules" wording is retired |
 | 3.5 | 2026-12-05 | Grainient page surface replaces the CSS drifting highlights: mirrored six-stop light/dark palettes in `src/lib/background-presets.ts`, fixed decorative canvas in the public layout, 30fps/DPR 1.25 cap, live reduced-motion path and WebGL-loss fallback. Added 2.9, 6.5 and 21.1 notes; re-measured 2.4, deepened light `--success`/`--warning`/`--input` for the moving surface; body `surface-sheen` tokens and the `surface-drift` keyframes removed |
+| 3.6 | 2026-12-07 | Home 3.6 rebuilds the cover as a copy-led two-column hero: name and statement lead at display scale on the left, the lanyard becomes a right-hand artifact with the current post printed beneath it, the pill target roles become a numbered serif row, the marker block becomes an italic underlined phrase, and the practical facts plus proof ledger become flat ruled bands. The artifact gains a product-display stage with a glow, grid and object annotations; the SVG fallback now matches the 3D card. Source Serif 4 gains italic; `hero-meta.tsx` added; `hero-highlight` CSS removed. 3.2, 5.6, 25.2–25.6, 25.13 and 25.15 updated |
+| 3.7 | 2026-12-07 | Home 3.7 sharpens the hero copy without changing a fact: the italic underline becomes one hand-drawn `MarkerText` highlighter stroke (stored Kokonut snippet, no new dependency, `--highlight` token for both themes); the summary splits at its published sentence break into a lead and a ruled `Background` row; target roles become a stacked ruled ledger below `xl` and three divided cells from `xl`, at 18px so "Business Analyst" stays on one line. 21.1, 25.4, 25.13 and 25.15 updated |
+| 3.8 | 2026-12-07 | Home 3.8 rebuilds the proof ledger as a live record plate: a header legend plus `04 records`, four colour-keyed channels, four bespoke diagrams (pipeline, volume range, service ring, degree span), a 72px plotting grid, six reduced-motion-safe loops, a pause control, and a fine-pointer spotlight plus border glow adapted from the MagicBento idea without its dependency, demo content or clickable-card semantics. 25.6 and the type scale updated |
+| 3.9 | 2026-12-07 | Home 3.9 is a colour audit of the record plate. `--chart-*` is no longer used there: those tokens separate series in a legend and swap role between themes, so the four cells changed identity on a theme flip. New `--record-1..4` OKLCH tokens fix one hue per evidence type in both themes (muted blue, brass, teal, warm stone), the ochre moves from 0.58 to 0.62 L so it reads as brass rather than brown on cream, the near-black navy becomes a 0.016-chroma stone, and the lavender is gone. The 2px accent stripes become 1px rules, the ring becomes four equal quarters with an annulus mask instead of an opaque disc, and every hue clears 3:1 as a graphic. The three horizontal rails that read as the same drawing are gone: the volume fact becomes a semicircular gauge with a sweeping needle, the academic fact becomes a vertical ruler that draws downward with a falling year marker, the pipeline fires its nodes in sequence, and the ring gains an orbiting marker so its rotation is legible. 25.6 updated |
+| 3.10 | 2026-12-07 | Home 3.10 tried a dark "instrument console" for the proof ledger: a fixed navy plate, a featured vertical pipeline and three stacked channels. Reviewed at 1280 in both themes and rejected — the panel was twice the height of the facts it carried and its fixed surface fought the warm page. Never shipped; its tokens, keyframes and CSS were removed with 3.11 |
+| 3.11 | 2026-12-07 | Home 3.11 replaces the record plate with one compact, theme-native strip: a 3/12 title block and four fact columns separated by `gap-px` hairlines, 2×2 below `xl` and 4 across from `xl`. The strip is 220px tall at 1280, 384px at 1024 and 481px at 375, down from 815–1248px. The deep navy surface, plotting grid, spotlight, pause control and all six loops are gone. Accents are the existing `--record-1..4` tokens, mapped into Tailwind as `--color-record-*`. 25.6 rewritten |
+| 3.12 | 2026-12-07 | Home 3.12 replaces the 3.11 strip with the free Stitch result. Stitch was given only the canvas (1280×400), the two page backgrounds (#f4f0e6 / #070a12) and the four facts, then allowed to choose the layout. The result is a serif heading over a hairline and four equal cards with one figure, one label and one small drawing each: five pipeline dots, a segmented 30–100+ range bar, four service pills, and a 76.4% CGPA track. The light and dark screens supply the exact card, border, ink, label and marker colours, now theme tokens `--glance-*` and Tailwind colours. The section is 400px at 1280, uses 2×2 cards below `xl`, and is static. The CGPA caption drops Stitch's `/10` because PROFILE.md does not state the scale. 25.6 rewritten |
+| 3.13 | 2026-12-07 | Home 3.13 replaces the four-card strip with one merged Stitch plate. The owner chose "Crafted Editorial Ledger" and "Technical Specimen Sheet" and asked for a mingle; the build keeps the 5/7 identity + 2×2 proof split, spine, record stamp and per-fact accents from the first, and the tick rail, `Verified record` tag, `01 // Category` numbering, right-aligned annotations and crop marks from the second. A first build was 480px at 1280; after the owner's "looks soo big" review it was recomposed to 314px (332px at 1024) by moving the accent rule beside the figure, compacting cell padding, putting annotations on the header row and shrinking the figure to a 26–38px clamp. The `--glance-*` tokens are removed; the plate uses `--card`, `--border`, `--link` and `--record-1..4`. A `GlanceMotion` client island adds one entrance and a single-pass sheen. 25.6 rewritten |
 
 ---
 
 ## 25. Home page, the working paper board
 
-Status: built 2026-12-02 (Home 2.0), refined 2026-12-03 (Home 3.1). This section describes the
-current home board. It replaces the retired Phase 11 bento / data-room spec. Other pages may use a
-card board too if it suits them.
+Status: built 2026-12-02 (Home 2.0), refined 2026-12-03 (Home 3.1), cover rebuilt 2026-12-07
+(Home 3.6), at-a-glance plate merged from two Stitch screens and compacted 2026-12-07 (Home
+3.13). This section describes the current home board. It replaces the retired Phase 11 bento /
+data-room spec. Other pages may use a card board too if it suits them.
 
 ### 25.1 The card board
 
@@ -1882,103 +1900,138 @@ allowed on `/` and everywhere else (3.3).
 
 ### 25.3 Board grid
 
-- One column below 768px, two columns from 768px, twelve columns from 1024px.
-- Hero: identity span 7, current span 5, proof ledger span 12 beneath both. At 768 the identity
-  is full width and current and proof split the row.
+- One column below 768px, twelve columns from 768px. The hero splits at 768 because the copy
+  and the artifact need to read as one cover, not two stacked blocks.
+- Hero: identity copy span 7, identity artifact span 5 from 768px; the practical band spans 12
+  beneath both; the proof ledger spans 12 under that.
 - Selected work: FileFlow span 7, n8n span 5, GitHub row span 12. At 768 the project pair splits
   the row and the GitHub row spans both.
 - Record: experience span 7, education span 5. At 768 the two cards split the row.
 - Toolkit span 12. Contact span 12.
-- Gap 16px, 24px from 1024px.
-- Section rhythm: `py-14 sm:py-16 lg:py-20`; hero `pt-10 sm:pt-14 lg:pt-16` and `pb-6`.
+- Gap 32px in the hero at 768px, 48px at 1280px; cards keep 16px/24px.
+- Section rhythm: `py-14 sm:py-16 lg:py-20`; hero `pt-5 sm:pt-7 lg:pt-9` and `pb-12`.
 - Section opener: `01 / Selected work` in the left margin (3 of 12 columns), heading and intro in
   columns 5 to 12, full-width 1px rule above. Numbers 01 to 04.
 
-### 25.4 Identity card
+### 25.4 Identity copy
 
-The card is a dossier cover, not a text stack. The current build keeps the hairline surface; any
-shadow, gradient, image or data graphic is allowed.
+The hero is copy-led, not a card. The lanyard is the object; the words carry the cover.
 
-- Document header: a 1px rule under one wrapping row. At the left, `Profile` in mono 11px,
-  0.16em, `--muted-foreground`, then a `--border` slash and the status line in `--foreground`
-  with a status lamp: a 12px ring, tone colour at 40%, and a 6px tone core centred inside it.
-  The lamp carries one `signal` pulse (12px to 22.8px, 1.8s, 250ms delay, infinite, `both`),
-  defined as `--animate-signal` in `globals.css`; `motion-safe` applies it, so reduced motion
-  keeps the static ring and dot. The pulse repeats for as long as the page is open. A
-  focus-revealed `Pause pulse` / `Resume pulse` button sits after the label and is hidden from
-  sight until focused, which satisfies WCAG 2.2.2 without adding a control to the cover; it is
-  removed entirely under reduced motion, where there is nothing to pause. No colour-only
-  meaning: the text says the status. Below `sm` the slash is hidden and the status starts on its
-  own line, so the header reads `Profile` then the status.
-- Status line content and tone come from the `SiteStatus` row, edited at `/admin/status`
-  (17.1). Tone maps to existing tokens only: `available` to `--link`, `working` to `--success`,
-  `closed` to `--muted-foreground`. When `visible` is off, the header reads `Profile` alone.
-- The header has no corner mark. The `KC` initials seal, the registration ticks and a
-  status clock were all tried and removed: each one added an object to a band that only needs
-  `Profile` and the status line. The line now runs to the right edge, and the 1px rule under it
-  closes the band.
-- `h1`: the name (line 8) at 40/48/56.
-- Cover line under the name, mono 11px, 0.14em, one wrapping row split by `/` separators:
-  `Data Analyst / SQL · Excel · Python / MBA, Business Analytics` (line 9). The first part is
-  `--foreground`; the rest is `--muted-foreground`. The separators are `--border` and
-  `aria-hidden`.
-- Statement, serif 32px, 36px from `sm`, 40px from `xl`, capped at 24ch:
-  `I turn raw data into clear business insight.` (derived from lines 20–22). Only
-  `clear business insight.` uses `--link`; the sentence remains one paragraph for assistive tech.
-- Summary from lines 19–24, capped at 58ch.
-- Target roles ledger: the `Target roles` label in mono 11px, then the three roles from line 12
-  as `01 Data Analyst`, `02 Business Analyst`, `03 MIS Analyst`. The numbers use `--link`,
-  tabular, and the role names use 13px `--foreground`. It wraps as one row.
-- Actions: View projects (default), Contact (outline, `border-muted-foreground`), and the resume
-  tertiary link only when `RESUME_URL` is set.
-- Meta row: Based in (line 11) and Open to relocate (line 11) in two columns, stacked below
-  `sm`, under a 1px rule. Languages are not shown here; they belong to the toolkit card (25.9).
+- Header: a 1px rule under one wrapping row. At the left, `Profile` in mono 11px, 0.18em,
+  `--foreground`, a `--border` slash and `2026` in `--muted-foreground`. The status line and lamp
+  sit at the right from `sm`; below `sm` the lamp starts its own line. The lamp keeps the
+  `--animate-signal` pulse, `motion-safe`, and the focus-revealed pause control from Home 2.0.
+- `h1`: the name at 52px, growing through `clamp(3.4rem, 8vw, 7rem)` to 112px, weight 600,
+  line-height 0.88, tracking -0.04em. One line at every width tested from 320px.
+- Role line: `Data Analyst` in 17px sans `--foreground`, then `SQL · Excel · Python` and
+  `MBA, Business Analytics` in mono 11px uppercase `--muted-foreground`. Parts are separated by
+  1px `--border` rules that are `aria-hidden`; the line wraps.
+- Statement, serif 31px, up to 48px through `clamp(1.95rem, 3.5vw, 3rem)`, capped at 24ch:
+  `I turn raw data into clear business insight.` (derived from lines 20–22). The closing phrase is
+  italic and carries one hand-drawn highlighter stroke from `MarkerText`/`Mark` (the stored
+  `docs/snippets/text/marker-text.md` snippet, rebuilt in `src/components/ui/marker-text.tsx`).
+  The mark is `aria-hidden`, the phrase stays real `<mark>` text, and the `--highlight` token keeps
+  the ink warm in both themes. The sentence stays one paragraph for assistive tech.
+- Summary from lines 19–24, 15px then 16px at `sm`, capped at 58ch, `text-pretty`. The two
+  published sentences split at the sentence break: the current role stays the lead paragraph, and
+  the academic background sits in a ruled `Background` row (10px mono label, 15px value) so a
+  recruiter can scan role and credential separately.
+- Target roles: the label in mono 10px, 0.16em, then the three roles from line 12 in a ruled
+  ledger: each row is a 10px `--link` index and an 18px serif role. The list is stacked with
+  hairlines below `xl` and becomes three divided cells from `xl`, matching the practical band and
+  proof ledger. No pills and no chips.
+- Actions: `View projects` (primary, `lg`, full width below `sm`) and `Contact` (outline, `lg`,
+  full width below `sm`), then the resume tertiary link only when `RESUME_URL` is set.
+- The current post moves out of the copy and under the artifact (25.5), so the left column ends
+  on the actions and the right column carries the present-tense fact.
+- Artifact stage: the card hangs from the header rule in a 475px display box from `lg`
+  (410px on phones, 440px at `sm`, 465px at `md`). A soft radial glow and a 42px editorial grid
+  sit behind it. From `sm`, `Object / 01 — ID` prints top-left and `Personal identity system`
+  runs vertically top-right in mono 9px; both are `aria-hidden`. The strap is 0.5 long and still
+  on phones, 0.42 with a light breeze from `sm`. The SVG fallback uses the same card width and
+  strap start as the 3D card so hydration does not jump.
 
-### 25.5 Current card
+### 25.5 Current post
 
-- Label `Currently`, index 01.
-- Tenure rail: the date range from `profile.ts` split at the en dash. `Aug 2026` in mono 11px
-  `--muted-foreground`, a 1px `--border` rule, then `Present` in 11px `--foreground` with a
-  static lamp: a 10px ring at 40% `--success` and a 6px `--success` core. The rail is
-  `aria-hidden`; an `sr-only` line carries the full range. No pulse, so no pause control.
-- Role title, serif 28px, then the organization in 13px `--muted-foreground`.
-- `The work` sub-label with the duty count `03` under a 1px rule. The three duties (lines 37–42)
-  are numbered 01 to 03 in `--link`. Each row adds a derived category label above the sentence:
-  `Annotation`, `Quality control`, `Daily targets`, in 11px mono `--muted-foreground`; sentences
-  are 13px `--foreground`. Hairlines separate the rows. The labels are restatements of the
-  duties, not new claims.
-- Quality loop: a four-node cycle, not a 2x2 table. Stage names in 11px mono sit above 28px
-  bordered nodes; a 1px rail joins the node centres with three muted chevrons showing direction;
-  a dashed return path under the nodes closes the loop and carries a 9px `repeat` label. The
-  `<ol>` is the text equivalent, an `sr-only` line states that the stages repeat, and every
-  connector is `aria-hidden`. Derived from the same duties. Nodes, rail and return path use
-  `--diagram` (`#E2E0D8` light, `#5F6B7C` dark) so the 1px ring and line stay legible on the
-  night card; `--border` is too close to `--card` at this size.
-- Footer: a full-width ruled action row, `Experience` at the left and an arrow at the right,
-  44px target. Hover moves the text to `--link` and the arrow 2px.
+The card under the lanyard is a record entry, not a second identity card.
 
-### 25.6 Proof ledger
+- A 1px rule above, then one wrapping row: `Currently` in mono 10px `--muted-foreground` with a
+  6px `--success` dot, and the full date range from `profile.ts` right-aligned in mono 10px
+  tabular numbers.
+- Role title, serif 22px, then the organization line in 13px `--muted-foreground`.
+- One quiet action, `Full experience`, with a 16px `ArrowRight` that nudges 2px on hover; the
+  target is 44px high and carries the global focus ring. The arrow is `aria-hidden`.
+- The three duties and the quality loop are not repeated here; they stay in the Record section
+  (25.10) and on `/experience`.
 
-- Four facts only, each from one line: `5` stages (line 61), `30–100+` calls a day (line 46),
-  `4` service lines (line 48), `7.64` MBA CGPA (line 70).
-- Each fact is one record entry: a two-digit index in `--link` and a derived one-word category
-  (`Pipeline`, `Volume`, `Scope`, `Academic`) on the first row; the number; the fact label; and
-  one evidence rail pinned to the bottom of the cell.
-- The rails are diagrams of the same fact, not a chart: five nodes for the five stages
-  (`Search` to `Log`), a range with `30` and `100+` endpoints, four nodes with the real service
-  names (`Postpaid`, `Prepaid`, `DTH`, `Wi-Fi`), and a 2023–2025 degree span. No axes, no
-  series, no trend. A count-up is allowed from 3.2; it must show the final value under reduced motion.
-- Two columns below 1024px, four from 1024px. Cells sit on `bg-card` inside a `bg-border` grid
-  with `gap-px`, so the separators are 1px rules, not borders. The grid fills the card height
-  when the card is stretched beside the current card at 768px; the rails sit on the bottom edge.
-- Numbers in mono tabular: 20px at 320px, 24px from 360px, 24px at `md`, 36px at `lg`, 40px at
-  `xl`. Fact labels 12px. Index, category and rail labels 11px. Rail labels are always visible;
-  the service names stack in one column below `sm` and form a 2x2 legend from `sm`. The rail
-  geometry sits directly under the fact label on phones so the four rails stay aligned; from
-  `md` the rail block is pushed to the bottom of the stretched card.
-- The current build uses no arrows, trend lines or chart. A real chart drawn from real data is
-  allowed from 3.3. Footnote: `FROM THE RECORD / Actual figures,
-  not targets.` plus `04 entries` at `lg`. The proof numbers may count up once from 3.2.
+### 25.6 At a glance, the specimen plate
+
+- Four facts only, each from one line: `5` stages (line 61), `30–100+` calls a day at Airtel Black
+  (lines 46–48), `4` service lines (line 48), `7.64` MBA CGPA (line 70). Identity copy is
+  `Junior Analyst at ObjectWays` (line 10), `MBA, Business Analytics` and `SQL · Excel · Python`
+  (lines 27–28 and 69–70).
+- The section merges two approved Stitch screens in
+  `projects/9757286514949987213`: "Crafted Editorial Ledger"
+  (`screens/d0806aa973ee4ae7ad55decba0b2428a`) and "Technical Specimen Sheet"
+  (`screens/04be8231c8a347a7abefd50f82c551b7`). The first supplies the 5/7 split, spine, record
+  stamp and per-fact accents; the second supplies the tick rail, `Verified record` tag,
+  `01 // Category` numbering, right-aligned annotations and crop marks. Neither palette is
+  copied: the build uses `--card`, `--border`, `--link` and `--record-1..4`, and `--glance-*` is
+  retired.
+- One plate, not four cards. Outer card: `bg-card`, 1px `--border`, 18px radius, no shadow. A
+  24px (28px from `lg`) spine runs down the left with `S01`, a vertical `Koushik C · Record` and
+  a 6px `--link` square, all `aria-hidden`. Inside, a 12px-radius hairline frame holds the content.
+  A 6px tick rail sits in the top gutter, above the frame, and four 8px crop marks sit inside the
+  frame corners.
+- Height after the 2026-12-07 compaction: 314px at 1280, 332px at 1024, 571px at 768 and 568px at
+  375 in the app's 1104px content column. Before compaction the first build was 480px at 1280.
+  The split starts at `lg`; below it the identity stacks above the 2 × 2 grid, which stays 2 × 2
+  so the scan stays short.
+- Left column (5 of 12 from `lg`): a small `01 / At a glance` label in `--link`, a
+  `Verified record` hairline tag, then the serif `The short version.` at
+  `clamp(1.75rem, 2.8vw, 2.25rem)`. Three ruled rows follow, each a real value with a mono
+  `ROLE` / `DEGREE` / `STACK` caption at the right. The footer pins to the bottom: a
+  `From the record` stamp with a small `--link` target, then `Actual figures, not targets.`
+  The employer row drops the `· Karur (on-site)` suffix to keep one line at 1024.
+- Right column (7 of 12): a `Verified metrics` / `04 facts` header strip over a 2 × 2 grid. The
+  grid is divided by 1px `--border` rules and a small crosshair at the exact intersection.
+- Each cell: `01 // Pipeline` in mono 8px (index in the cell accent, category in
+  `--muted-foreground`), a right-aligned annotation and a 14px line icon. A 20 × 2px accent rule
+  sits beside the figure rather than above it, which saves a row of height. Figure: Source Serif 4
+  `clamp(1.625rem, 4.4vw, 2.375rem)`, weight 600, tabular numbers. Label: Inter 12–13px in
+  `--muted-foreground`, up to `40ch` so it stays one line at 1024. Cells are `p-3` / `p-3.5`.
+- Annotations only restate the fact: `Search → Log`, `Daily`, `4 lines`, `2023–2025`. They sit on
+  the cell's header row; below `sm` they are hidden so the phone cell keeps its width. The scope
+  meta is `4 lines`; the four published names are printed at 7px under their segments from `sm`.
+- One micro-diagram per fact, all `aria-hidden`, all illustration rather than charts:
+  - Pipeline: five evenly spaced nodes on a hairline; four hollow, the last solid in the accent.
+  - Volume: a 6px accent band between two bound ticks, with three hairline interior ticks. It
+    shows a range, not a plotted value.
+  - Scope: four equal segments in rising accent tints, with `Postpaid / Prepaid / DTH / Wi-Fi`
+    printed beneath them from `sm`.
+  - Academic: a 76.4% fill on a ticked baseline and a 3px end marker. The figure prints `7.64`,
+    not `7.64 / 10`; `PROFILE.md` gives no denominator, so the fill is a decorative proportion of
+    the published figure.
+- Accents are the four existing record channels: blue, brass, teal and graphite. They colour the
+  index, the short rule, the icon and the diagram; the figure only takes its accent on hover, so
+  colour is never the only carrier of meaning.
+- Detail layer: a 7% paper grain, a very soft `--link` top light, the tick rail, crop marks,
+  hairline crosshair, a `From the record` stamp and per-cell specimen annotations. There is no
+  heavy shadow, pill button or fake dashboard chrome.
+- Motion lives in `src/components/home/glance-motion.tsx`, a client island that wraps the
+  server-rendered plate. It arms only when the plate starts fully below the fold and only after
+  mount; above-fold, no-JS and failed-hydration states keep the finished plate. On entry the plate
+  rises 8px and fades, the four cells stagger by 60ms, the accent rules and diagram bars draw, the
+  pipeline nodes fire and a single 1.2s sheen crosses the plate once. There is no loop, so WCAG
+  2.2.2 has nothing to pause. `prefers-reduced-motion: reduce` skips arming and disarms a run in
+  flight; the sheen is removed in CSS. All Motion controls, timers and observers are cleaned up on
+  unmount.
+- Accessibility: the section is labelled by its `h2`; the identity rows are a `dl` and the facts
+  an `ul`; every figure, label and annotation is real text; icons, diagrams, spine, rail and marks
+  are `aria-hidden`; there is no interactive element, so there is no focus order to manage. Both
+  themes use the existing token contrast, and the plate has no horizontal overflow at 320px.
+- No arrows, trend lines, invented chart or invented fact. A real chart drawn from real data is
+  allowed from 3.3.
 
 ### 25.7 Project cards
 
@@ -2038,18 +2091,47 @@ A slim 12-column card: label `More on GitHub`, the line `Additional Python pract
 (line 66), and the handle from line 14 with `ArrowUpRight`, `rel="noopener noreferrer"`, an
 `sr-only` new-tab note and a 44px target.
 
-### 25.9 Toolkit card
+### 25.9 Toolkit section ("The analyst stack")
 
-- Core stack, four cells: SQL, Excel (`advanced`), Python (`scripting, automation, file
-  handling`), PostgreSQL. 2x2 below 640px, four across above.
-- Groups of chips: Data and spreadsheets, Analytics and automation, Languages (lines 27–30, 33).
-  Databases/querying and Programming are represented by the core stack and are filtered out.
-- Chip: 28px high, mono 11px, 1px `--border`, transparent fill, `rounded-md`, wrapping. Chips are
-  not interactive in the current build. Qualifiers allowed verbatim, only `Excel advanced`, `English professional
-  working` and `Tamil native`.
-- Secondary ruled row: Tools (MS Word, MS PowerPoint, Canva) and Working style (the soft skills
-  from line 32).
-- Quiet link `Full skills inventory` to `/about#about-skills-heading`.
+Rebuilt 2026-12-07 as a lab instrument panel: four core tool cards over a workflow card and a
+full-inventory card, closing on one quiet link. Still a 12-column ledger grid, no shadows and no
+pill fills; every word comes from lines 27–33.
+
+- Section opener stays `02 / Toolkit` with the heading `The analyst stack` and the intro line.
+- Core tools, four cards (span 3 each): SQL, Excel (`advanced`), Python (`scripting, automation,
+  file handling`), PostgreSQL. Two columns below 1024px, four across above, in the published
+  order. Each card opens on a ruled row: the one-word role at left (`Query`, `Spreadsheets`,
+  `Programming`, `Database`) and the two-digit index at right, both mono 11px, matching
+  `CardLabel` on the larger cards. Then a 120x72 line drawing of the tool's job, the name in the
+  serif and the published detail in mono. A 2px accent rule runs across the card top and a 1px
+  rule at 30% across the bottom, in `--record-1` (SQL), `--record-3` (Excel), `--record-2`
+  (Python) and `--record-4` (PostgreSQL). The accent is decorative only: it never colours small
+  text, so contrast is unaffected. A faint accent wash fades in on hover.
+- Drawings: `tool-visual.tsx` holds four inline SVGs — a result table with a highlighted row (SQL),
+  a filled grid with a marked cell (Excel), a terminal with a caret (Python), and a cylinder with
+  a connection dot (PostgreSQL). All are `aria-hidden` and stroke in `currentColor`; the tool name
+  and detail carry the meaning.
+- Glyph motion is hover-only. Under `(hover: hover) and (pointer: fine) and
+  (prefers-reduced-motion: no-preference)` the card lifts the drawing 2px and pulses the
+  highlighted row, cell or dot, plus a 1.2s steps blink on the Python caret. Because nothing
+  loops while the pointer is away, no pause control is required; coarse pointers and reduced
+  motion get the complete still drawing.
+- Workflow card (span 5): an `04 steps` label and one `<ol aria-label="Data workflow">` rail of
+  Query, Clean, Automate and Explain. Each step is a 40px circle icon on a 1px `--border` rail,
+  a 14px title, a mono two-digit index and the serving tools in mono. The pairing is a design
+  grouping of the published inventory, not a new claim: Query — SQL, PostgreSQL; Clean — Excel,
+  Google Sheets, Python; Automate — Python, n8n; Explain — Excel, MS PowerPoint, Canva.
+- Full inventory card (span 7): an `05 groups` label, then Data and spreadsheets, Analytics and
+  automation and Languages (Databases/querying and Programming are represented by the core
+  cards and are filtered out). Each group is a ruled heading with a 28px icon tile, a mono count
+  and an icon-led divided list; qualifiers stay verbatim (`Excel advanced`, `English professional
+  working`, `Tamil native`). A hairline separates a two-column footer of Tools (MS Word, MS
+  PowerPoint, Canva) and Working style (the soft skills from line 32), each as a bordered mono
+  chip with its own lucide icon. Chips stay non-interactive.
+- Section footer: a top hairline rule and the quiet link `Full skills inventory` with `ArrowRight`
+  to `/about#about-skills-heading`, on a 44px target.
+- Headings run h2 (section) → h3 (core cards, Workflow, Full inventory) → h4 (inventory groups),
+  with every group labelled through `aria-labelledby`.
 
 ### 25.10 Record section
 
@@ -2076,7 +2158,7 @@ allowed.
 ### 25.12 Motion
 
 - Animation is allowed (3.2 and 3.3): reveals, text effects, count-ups, looping ambient motion,
-  parallax and tilt. No scroll-jacking and no JavaScript pinning.
+  parallax, tilt and section-scoped pinning. No scroll hijacking.
 - Blocks already inside the viewport at mount are not armed; reduced motion and no-JS render the
   final state.
 - Hover: border and title colour in 200ms, arrow nudges 2px in 150ms in the current build. Lift,
@@ -2087,16 +2169,19 @@ allowed.
 
 | Element | Desktop | Mobile | Family |
 |---|---|---|---|
-| h1 name | 56px | 40px | serif |
-| Statement | 40px | 32px | serif |
-| Cover line | 11px | 11px | mono uppercase |
+| h1 name | 112px max (8vw) | 52px | serif |
+| Statement | 48px max (3.5vw) | 31px | serif |
+| Cover line | 17px sans + 11px mono | 17px / 11px | sans + mono |
+| Target role | 18px | 18px | serif, with 10px mono index |
 | Section heading | 36px | 30px | serif |
 | Project title | 30px | 30px | serif |
-| Current role title | 28px | 28px | serif |
+| Current post title | 22px | 22px | serif |
 | Record title | 20px | 20px | serif |
-| Proof number | 40px | 20px, 24px from 360px | mono tabular |
-| Proof fact label | 12px | 12px | sans |
-| Proof index, category, rail label | 11px | 11px | mono uppercase |
+| Proof number | 56px | 32px (48px from sm) | serif, tabular |
+| Proof fact label | 13px | 13px | sans |
+| Proof index, category, rail label | 10–11px | 10–11px | mono uppercase |
+| Practical band label | 10px | 10px | mono uppercase |
+| Practical band value | 15px | 15px | sans |
 | Project spec label, phase label, stage number, path role | 11px | 11px | mono uppercase / tabular |
 | Project spec value, stage name | 13px | 13px | sans |
 | Project path value | 12px | 12px | sans |
@@ -2118,10 +2203,13 @@ Arbitrary values in use are recorded in 21.1.
 
 ### 25.15 Components and content sources
 
-Components, all under `src/components/home/`: `home-board`, `identity-card`, `current-card`,
-`quality-loop`, `proof-ledger`, `section-opener`, `selected-work`, `project-card`, `fileflow-card`, `pipeline`,
-`more-on-github`, `toolkit-section`, `record-section`, `contact-section`, `resume-action`, plus
-the `bento-card` primitive.
+Components used on the home page, all under `src/components/home/`: `home-board`,
+`hero-copy`, `hero-ledger`, `hero-meta`, `lanyard-stage` (with `lanyard/lanyard`), `status-lamp`,
+`resume-action`, the shared `marker-text` primitive in `src/components/ui/`, `section-opener`,
+`selected-work`, `project-card`, `fileflow-card`, `pipeline`,
+`more-on-github`, `toolkit-section`, `record-section`, `contact-section`, plus the `bento-card`
+primitive. `identity-card`, `current-card`, `quality-loop` and `proof-ledger` are the retired
+Home 2.0 card set and are no longer imported by `/`.
 
 `src/lib/home.ts` holds the home copy and imports the facts from `site.ts`, `profile.ts` and
 `skills.ts`, so the page cannot drift from the inner pages. Project cards read the published

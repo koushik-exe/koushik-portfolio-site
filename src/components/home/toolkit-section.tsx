@@ -1,17 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-import { BentoCard } from "@/components/home/bento-card";
+import { CoreToolCard } from "@/components/home/core-tool-card";
+import { InventoryPanel } from "@/components/home/inventory-panel";
 import { SectionOpener } from "@/components/home/section-opener";
+import { WorkflowPanel } from "@/components/home/workflow-panel";
 import { Reveal } from "@/components/motion/reveal";
-import {
-  coreStack,
-  homeSoftSkills,
-  homeTools,
-  toolkitGroups,
-} from "@/lib/home";
+import { coreTools } from "@/lib/toolkit";
 
-/** The analyst stack: four core names, then the full inventory as mono chips. */
+/** The analyst stack as a small instrument dashboard, not a chip wall. */
 export function ToolkitSection() {
   return (
     <section
@@ -28,76 +25,42 @@ export function ToolkitSection() {
             intro="Tools I use for querying, cleaning, automating and explaining data."
           />
 
-          <div className="mt-10 lg:mt-12">
-            <BentoCard className="gap-7">
-              <p className="font-mono text-[0.6875rem] tracking-[0.16em] text-muted-foreground uppercase">
-                Core stack
-              </p>
-
-              <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-4">
-                {coreStack.map((tool) => (
-                  <div key={tool.name} className="bg-card p-4">
-                    <p className="font-mono text-sm font-medium tracking-[-0.01em] text-foreground min-[360px]:text-lg">
-                      {tool.name}
-                    </p>
-                    <p className="mt-1 font-mono text-[0.6875rem] leading-snug text-muted-foreground">
-                      {tool.detail}
-                    </p>
-                  </div>
-                ))}
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-12 lg:grid-cols-12 lg:gap-6">
+            {coreTools.map((tool, index) => (
+              <div key={tool.name} className="col-span-1 lg:col-span-3">
+                <CoreToolCard
+                  index={String(index + 1).padStart(2, "0")}
+                  name={tool.name}
+                  detail={tool.detail}
+                  visual={{
+                    category: tool.category,
+                    glyph: tool.glyph,
+                    accent: tool.accent,
+                  }}
+                />
               </div>
+            ))}
 
-              <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-                {toolkitGroups.map((group) => (
-                  <div key={group.label}>
-                    <h3 className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted-foreground uppercase">
-                      {group.label}
-                    </h3>
-                    <ul className="mt-2 flex flex-wrap gap-1.5">
-                      {group.items.map((item) => (
-                        <li key={item.name}>
-                          <span className="inline-flex min-h-7 items-center rounded-md border border-border px-2.5 font-mono text-[0.6875rem] leading-none text-foreground">
-                            {item.name}
-                            {item.detail ? (
-                              <span className="ml-1 text-muted-foreground">
-                                · {item.detail}
-                              </span>
-                            ) : null}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+            <div className="col-span-2 lg:col-span-5">
+              <WorkflowPanel />
+            </div>
 
-              <div className="grid gap-4 border-t border-border pt-4 sm:grid-cols-2">
-                <div>
-                  <h3 className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted-foreground uppercase">
-                    Tools
-                  </h3>
-                  <p className="mt-1 text-[0.8125rem] leading-snug text-foreground">
-                    {homeTools.map((item) => item.name).join(" · ")}
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted-foreground uppercase">
-                    Working style
-                  </h3>
-                  <p className="mt-1 text-[0.8125rem] leading-snug text-foreground">
-                    {homeSoftSkills.map((item) => item.name).join(" · ")}
-                  </p>
-                </div>
-              </div>
+            <div className="col-span-2 lg:col-span-7">
+              <InventoryPanel />
+            </div>
+          </div>
 
-              <Link
-                href="/about#about-skills-heading"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-foreground transition-colors duration-150 ease-out hover:text-link"
-              >
-                Full skills inventory
-                <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
-            </BentoCard>
+          <div className="mt-8 border-t border-border">
+            <Link
+              href="/about#about-skills-heading"
+              className="group inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-foreground transition-colors duration-150 ease-out outline-none hover:text-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Full skills inventory
+              <ArrowRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-150 ease-out group-hover:translate-x-0.5"
+              />
+            </Link>
           </div>
         </div>
       </Reveal>

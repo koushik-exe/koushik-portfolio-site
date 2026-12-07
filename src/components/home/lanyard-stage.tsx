@@ -11,15 +11,16 @@ const Lanyard = dynamic(() => import("./lanyard/lanyard"), {
 
 let webglSupport: boolean | undefined;
 
-const CARD_SIZES = { mobile: 0.6, tablet: 0.56, desktop: 0.5 } as const;
+const CARD_SIZES = { mobile: 0.55, tablet: 0.6, desktop: 0.6 } as const;
+type CardBreakpoint = keyof typeof CARD_SIZES;
 
 function supportsWebGL() {
   try {
     const canvas = document.createElement("canvas");
     return Boolean(
       canvas.getContext("webgl2") ||
-        canvas.getContext("webgl") ||
-        canvas.getContext("experimental-webgl"),
+      canvas.getContext("webgl") ||
+      canvas.getContext("experimental-webgl"),
     );
   } catch {
     return false;
@@ -31,25 +32,16 @@ function getWebglSnapshot() {
   return webglSupport;
 }
 
-function getWebglServerSnapshot() {
-  return false;
-}
-
+const getWebglServerSnapshot = () => false;
 const subscribe = () => () => {};
 
-function getCardSizeSnapshot() {
-  if (window.matchMedia("(min-width: 1024px)").matches) {
-    return CARD_SIZES.desktop;
-  }
-  if (window.matchMedia("(min-width: 640px)").matches) {
-    return CARD_SIZES.tablet;
-  }
-  return CARD_SIZES.mobile;
+function getCardSizeSnapshot(): CardBreakpoint {
+  if (window.matchMedia("(min-width: 1024px)").matches) return "desktop";
+  if (window.matchMedia("(min-width: 640px)").matches) return "tablet";
+  return "mobile";
 }
 
-function getCardSizeServerSnapshot() {
-  return CARD_SIZES.desktop;
-}
+const getCardSizeServerSnapshot = (): CardBreakpoint => "desktop";
 
 const subscribeCardSize = (onChange: () => void) => {
   const large = window.matchMedia("(min-width: 1024px)");
@@ -63,16 +55,13 @@ const subscribeCardSize = (onChange: () => void) => {
 };
 
 /**
- * The hero's lanyard stage.
+ * Editorial product-display wrapper for the existing physically simulated
+ * lanyard. The Three.js implementation remains isolated in a client-only
+ * dynamic import; the SVG badge is used before hydration and without WebGL.
  *
- * `three` is not in the shared bundle: the WebGL component is a client-only
- * dynamic import, and the stage first renders a plain SVG card with a CSS
- * strap. That fallback also becomes the final state when the browser cannot
- * create a WebGL context. Both states occupy the same box, so nothing shifts.
- *
- * `useSyncExternalStore` reads browser support without a hydration mismatch:
- * the server snapshot is `false`, then the client re-renders into the WebGL
- * state after hydration instead of setting state inside an effect.
+ * On phones the strap is slightly longer and the breeze is off, so the card
+ * hangs level at rest instead of drifting. From `sm` a light breeze keeps it
+ * alive. Reduced motion still forces the still state.
  *
  * The object is decorative. Every fact printed on the card is also in the hero
  * copy, so the stage is `aria-hidden` and the canvas adds no keyboard stops.
@@ -83,44 +72,61 @@ export function LanyardStage() {
     getWebglSnapshot,
     getWebglServerSnapshot,
   );
-  const size = useSyncExternalStore(
+  const breakpoint = useSyncExternalStore(
     subscribeCardSize,
     getCardSizeSnapshot,
     getCardSizeServerSnapshot,
   );
+  const compact = breakpoint === "mobile";
 
   return (
     <div
       aria-hidden="true"
       data-lanyard-stage="true"
-      className="relative mx-auto h-[460px] w-full max-w-[22rem] sm:h-[500px] sm:max-w-[26rem] lg:h-[560px] lg:max-w-none"
+      className="relative isolate mx-auto mt-5 w-full max-w-[25rem] sm:mt-6 md:max-w-[30rem]"
     >
-      {webgl ? (
-        <div className="absolute -inset-x-8 -top-6 -bottom-16">
-          <Lanyard
-            frontImage="/lanyard/card-front.svg"
-            backImage="/lanyard/card-back.svg"
-            strapImage="/lanyard/strap.svg"
-            cardColor="#f6f4ee"
-            strapColor="#13213c"
-            finish="matte"
-            metal="silver"
-            size={size}
-            strapLength={0.42}
-            breeze={0.28}
-            damping={0.65}
-            elasticity={0.55}
-            intro={false}
-            className="h-full w-full"
-          />
-        </div>
-      ) : (
-        <StaticBadge />
-      )}
+      {/* Soft studio lighting and a fine editorial grid. */}
+      <div className="pointer-events-none absolute inset-x-[5%] top-8 h-[76%] rounded-[48%] bg-[radial-gradient(ellipse_at_center,var(--lanyard-glow,rgba(93,119,166,0.17))_0%,transparent_68%)] blur-2xl" />
+      <div className="pointer-events-none absolute inset-x-5 top-7 h-[78%] opacity-[0.32] [background-image:linear-gradient(to_right,transparent_49.8%,var(--lanyard-grid,rgba(120,130,150,0.15))_50%,transparent_50.2%),linear-gradient(to_bottom,transparent_49.8%,var(--lanyard-grid,rgba(120,130,150,0.15))_50%,transparent_50.2%)] [background-size:42px_42px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_74%)]" />
 
-      <p className="pointer-events-none absolute inset-x-0 -bottom-6 hidden justify-center font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground/80 uppercase lg:flex">
-        Drag to swing · click to flip
-      </p>
+      <div className="relative h-[410px] w-full sm:h-[440px] md:h-[465px] lg:h-[475px]">
+        <div className="pointer-events-none absolute left-2 top-7 z-20 hidden flex-col gap-1 font-mono text-[9px] leading-tight tracking-[0.18em] text-muted-foreground/65 uppercase sm:flex">
+          <span>Object</span>
+          <span className="text-foreground/80">01 — ID</span>
+        </div>
+        <div className="pointer-events-none absolute right-2 top-7 z-20 hidden font-mono text-[9px] tracking-[0.18em] text-muted-foreground/65 uppercase sm:block [writing-mode:vertical-rl]">
+          Personal identity system
+        </div>
+
+        {webgl ? (
+          <div className="absolute -inset-x-5 -top-5 -bottom-9 sm:-inset-x-8 sm:-top-6">
+            <Lanyard
+              frontImage="/lanyard/card-front.svg"
+              backImage="/lanyard/card-back.svg"
+              strapImage="/lanyard/strap.svg"
+              cardColor="#f6f4ee"
+              strapColor="#13213c"
+              finish="matte"
+              metal="silver"
+              size={CARD_SIZES[breakpoint]}
+              strapLength={compact ? 0.5 : 0.42}
+              breeze={compact ? 0 : 0.12}
+              damping={0.65}
+              elasticity={0.55}
+              intro={false}
+              className="h-full w-full"
+            />
+          </div>
+        ) : (
+          <div className="absolute inset-x-0 -top-5 bottom-0 sm:-top-6">
+            <StaticBadge />
+          </div>
+        )}
+
+        <p className="pointer-events-none absolute inset-x-0 -bottom-4 hidden justify-center font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground/80 uppercase lg:flex">
+          Drag to swing · click to flip
+        </p>
+      </div>
     </div>
   );
 }
@@ -130,7 +136,7 @@ function StaticBadge() {
   return (
     <div className="absolute inset-0 flex flex-col items-center">
       <div
-        className="h-[72px] w-[26px] rounded-t-[2px] sm:h-[92px]"
+        className="h-[118px] w-[26px] rounded-t-[2px] sm:h-[127px] md:h-[134px] lg:h-[137px]"
         style={{
           backgroundImage:
             "repeating-linear-gradient(0deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 4px), repeating-linear-gradient(45deg, rgb(255 255 255 / 0.04) 0 1px, transparent 1px 3px), linear-gradient(90deg, #0a1428, #1d3159 42%, #2c4576 50%, #1d3159 58%, #0a1428)",
@@ -147,7 +153,7 @@ function StaticBadge() {
             "0 1px 2px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.35)",
         }}
       />
-      <div className="relative -mt-[6px] w-[70%] overflow-hidden rounded-[18px] border border-border bg-card shadow-[0_30px_60px_-24px_rgb(19_33_60/0.45)] sm:w-[58%] lg:w-[54%] dark:shadow-[0_30px_60px_-20px_rgb(0_0_0/0.85)]">
+      <div className="relative -mt-[6px] w-[182px] overflow-hidden rounded-[18px] border border-border bg-card shadow-[0_30px_60px_-24px_rgb(19_33_60/0.45)] sm:w-[213px] md:w-[224px] lg:w-[228px] dark:shadow-[0_30px_60px_-20px_rgb(0_0_0/0.85)]">
         <Image
           src="/lanyard/card-front.svg"
           alt=""
