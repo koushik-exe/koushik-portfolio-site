@@ -391,6 +391,11 @@
   background-color: color-mix(in oklab, var(--cell-accent) 9%, transparent);
 }
 
+/* Small accent text is mixed toward ink so the brass channel clears 4.5:1. */
+.glance-accent-ink {
+  color: color-mix(in oklab, var(--cell-accent) 70%, var(--foreground));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glance-sheen {
     display: none;

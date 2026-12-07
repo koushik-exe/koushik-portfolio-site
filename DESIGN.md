@@ -2013,8 +2013,9 @@ The card under the lanyard is a record entry, not a second identity card.
     not `7.64 / 10`; `PROFILE.md` gives no denominator, so the fill is a decorative proportion of
     the published figure.
 - Accents are the four existing record channels: blue, brass, teal and graphite. They colour the
-  index, the short rule, the icon and the diagram; the figure only takes its accent on hover, so
-  colour is never the only carrier of meaning.
+  index, the short rule, the icon and the diagram; the 8px index mixes 30% ink into its accent so
+  the brass channel clears 4.5:1, while rules and diagrams stay raw (graphics need 3:1). The
+  figure only takes its accent on hover, so colour is never the only carrier of meaning.
 - Detail layer: a 7% paper grain, a very soft `--link` top light, the tick rail, crop marks,
   hairline crosshair, a `From the record` stamp and per-cell specimen annotations. There is no
   heavy shadow, pill button or fake dashboard chrome.

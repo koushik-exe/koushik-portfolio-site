@@ -231,9 +231,7 @@ function FactCell({ fact, index }: { fact: Fact; index: number }) {
 
       <div className="relative flex items-start justify-between gap-2">
         <span className="flex items-baseline gap-1.5 font-mono text-[0.5rem] leading-none tracking-[0.14em] uppercase">
-          <span className="text-[var(--cell-accent)] tabular-nums">
-            {fact.index}
-          </span>
+          <span className="glance-accent-ink tabular-nums">{fact.index}</span>
           <span className="text-muted-foreground">
             {"// "}
             {fact.category}
