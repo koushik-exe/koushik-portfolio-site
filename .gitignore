@@ -45,4 +45,7 @@ yarn-error.log*
 next-env.d.ts
 public/Koushik_C_Resume.pdf
 
+# lanyard portrait source — only the rendered card face ships
+scripts/lanyard-faces/portrait.*
+
 .neon

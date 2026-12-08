@@ -128,11 +128,6 @@ function ProofCluster() {
 
   return (
     <div className="relative flex min-w-0 flex-col">
-      <span
-        aria-hidden="true"
-        className="glance-tick-rail pointer-events-none absolute inset-x-5 top-0 z-10 h-1.5 opacity-40"
-      />
-
       <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-1.5 sm:px-5 lg:px-6">
         <p className="font-mono text-[0.5625rem] leading-none tracking-[0.18em] text-muted-foreground uppercase">
           Verified metrics
@@ -229,24 +224,19 @@ function PipelineDiagram({
   rail: Extract<HomeProofRail, { kind: "pipeline" }>;
 }) {
   return (
-    <div aria-hidden="true" className="relative mt-5">
-      <span className="absolute inset-x-0 top-1.5 h-px bg-border" />
+    <div
+      role="img"
+      aria-label={`Five stages: ${rail.steps.join(", ")}`}
+      className="relative mt-5"
+    >
+      <span aria-hidden="true" className="absolute inset-x-0 top-1.5 h-px bg-border" />
 
       <div className="relative flex items-start justify-between">
-        {Array.from({ length: rail.count }, (_, index) => {
+        {rail.steps.map((step, index) => {
           const isEdge = index === 0 || index === rail.count - 1;
-          const label =
-            index === 0
-              ? rail.start
-              : index === rail.count - 1
-                ? rail.end
-                : String(index + 1).padStart(2, "0");
 
           return (
-            <span
-              key={label}
-              className="flex flex-col items-center gap-2"
-            >
+            <span key={step} className="flex flex-col items-center gap-2">
               <span
                 data-glance-node
                 className={cn(
@@ -258,13 +248,11 @@ function PipelineDiagram({
               />
               <span
                 className={cn(
-                  "font-mono text-[0.4375rem] leading-none tracking-[0.1em] uppercase",
-                  isEdge
-                    ? "glance-accent-ink"
-                    : "text-muted-foreground tabular-nums"
+                  "font-mono text-[0.5rem] leading-none tracking-[0.08em] uppercase",
+                  isEdge ? "glance-accent-ink" : "text-muted-foreground"
                 )}
               >
-                {label}
+                {step}
               </span>
             </span>
           );

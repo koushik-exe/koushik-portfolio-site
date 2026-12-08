@@ -505,3 +505,1289 @@ block's contents with the current section ledger — `01 / At a glance`, `Verifi
 - Verified in the browser at 1280 (light + dark), 768, 375 and 320: no horizontal overflow,
   plate 328px at 1280, service names visible at every width, reduced motion renders the final
   state. `npx tsc --noEmit`, `npm run lint` and `npm run build` pass.
+
+---
+
+## 2026-12-08 — Home "Selected work", round 1 design review (generated, not attached)
+
+Owner note: the current two-card section is good on content but visually flat; he expects much
+more and asked for Stitch to push the design trends further. This run is a **design review**, not
+an implementation step. Five concepts were generated. None was attached to the canvas and no
+`src/` file changed.
+
+| Field | Value |
+| --- | --- |
+| Project | `projects/9757286514949987213` — "Koushik Portfolio — Toolkit Concept" |
+| Design system | `assets/d14cc6f7f3f546e4a8d924a23d7aa1cb` — "Editorial Swiss Ledger" (directions 1–2 only) |
+| Editorial Index | `projects/9757286514949987213/screens/30fc1267e3d84a2c808ea3b27010197e` |
+| Bento Evidence Board | `projects/9757286514949987213/screens/bd717716c6aa420ba866f019f11b2851` |
+| System Blueprint | `projects/9757286514949987213/screens/225c5ed4ce76440b87c2b5f41b05c5fd` |
+| Poster Duo | `projects/9757286514949987213/screens/c401cac9383c48f09bf588dc127c0073` |
+| Kinetic Ledger | `projects/9757286514949987213/screens/ff6d215bf602488fb23f463b0d908736` |
+| Render | 2560×2462, 2560×2494, 2560×2416, 2560×2478, 2560×3148; `DESKTOP`, `GEMINI_3_8_FLASH` |
+| Attached | no — review only; none of the five is on the canvas |
+| Verified | `get_screen` returned each resource with title, dimensions, device, screenshot and HTML file names |
+| Review PNGs | `C:\Users\Koushik\Desktop\selected-work-review-r1\` |
+| Owner review | pending |
+
+### Prompt construction
+
+Every call was one string made of two parts: the common body below, immediately followed by that
+direction's paragraph. No other text was added or removed.
+
+**Common body (verbatim, all five):**
+
+> SECTION. A home-page section for Koushik C, a data analyst. This is design review round 1 for "Selected work". The current build is two white cards with real content. The owner's note: the content is good, but he expects much more from the design, so push the visual layer far beyond a standard two-card row. This is a portfolio piece for recruiters and hiring managers; it should look like the work of a senior product designer in 2026, not a template.
+>
+> THE PAGE SURFACE. The live site is not a flat white page. Light theme: a warm paper field, base #f4f0e6, pale signal-blue side bands #e3eaf5, a warm ivory centre #fbf8f1, fine paper grain and a very slow drift. Dark theme: #070a12 with blue and teal folds. The section must feel continuous with that field. It may use cards, tints, washes or ink blocks, but it must not look like a generic white-card row pasted onto paper. Do not design a site navbar, a hero, a footer or a full page; design this section only, at 1280px wide.
+>
+> THE APPROVED TYPE REFERENCE. The portfolio's "The Analyst Stack" section is editorial and light: Source Serif 4 display, Inter reading text, JetBrains Mono labels, hairline rules, one thin accent per item, generous whitespace, calm density. Keep that voice and level of craft, but take the composition and visual ambition much further.
+>
+> THE JOB. In one scan a recruiter should see two real personal projects, what each one does, the tools used, and where to read the case study. FileFlow is project 01 and may dominate. The n8n platform is project 02. The GitHub row closes the section. The section must stay scannable in under ten seconds and must not become a long article.
+>
+> EXACT CONTENT. Use only this. Do not invent facts, dates, employers, metrics, results, clients, testimonials, percentages, star counts, users, screenshots, logos or extra copy.
+> - Section label: "01 / Selected work"
+> - Heading: "Selected projects"
+> - Intro: "These are personal projects, not client work. Each page covers what the project does and the tools I used."
+> - Project 1 meta: "01" / "Python" / "personal project"
+> - Project 1 title: "FileFlow"
+> - Project 1 summary: "A Python tool that organizes files by type and date, flags duplicates with SHA-256 hashing and reads EXIF data from images. It runs a two-phase organize-and-verify pass with error handling, then writes its own log and report."
+> - Project 1 figure caption: "Fig. 01 / Two-phase workflow / 04 stages"
+> - Phase 1: "01 Organize pass" with "01 Scan — Finds files in the folder" and "02 Organize — Sorts by type and date"
+> - Phase 2: "02 Verify pass" with "03 Verify — Checks duplicates and EXIF" and "04 Report — Writes a log and report"
+> - Specification: "Sort — Type + date", "Duplicates — SHA-256", "Metadata — EXIF", "Output — Log + report"
+> - Project 1 footer: "Error handling · automated log and report" and "Read case study"
+> - Project 2 meta: "02" / "n8n · Ollama · Google Sheets" / "personal project"
+> - Project 2 title: "n8n AI Career Platform v2"
+> - Project 2 summary: "End-to-end job search automation: it scrapes LinkedIn listings, extracts resume data and scores each listing's fit with a model running locally. Five stages — search parameters, job parsing, deduplication, AI match scoring, Google Sheets logging."
+> - Project 2 figure caption: "Fig. 02 / Five-stage pipeline / 05 stages"
+> - Data path: "Data path / 03 nodes" then "LinkedIn — Source", "Ollama — Model", "Google Sheets — Output"
+> - Pipeline: "The pipeline" then "01 Search parameter generation", "02 Job parsing", "03 Deduplication", "04 AI match scoring", "05 Google Sheets logging"
+> - Project 2 footer: "Prompt engineering · code-level filtering" and "Read case study"
+> - Closing row: "More on GitHub" / "Additional Python practice projects" / "github.com/koushik-exe"
+>
+> HONESTY. Micro-labels may only restate the facts above. Safe design labels: "01 / 02", "PERSONAL WORK", "FIG. 01", "04 STAGES", "05 STAGES", "03 NODES", "SEARCH → LOG", "TWO-PHASE", "SPECIFICATION". Never print invented metrics, percentages, dates, accuracy, time saved or counts. Do not draw fake screenshots: no fake file manager, fake LinkedIn page, fake spreadsheet with invented rows, fake terminal with invented filenames or fake analytics. Diagrams must be abstract line drawings of the real stages and mechanics only. If a UI surface appears, it may contain only the exact copy above.
+>
+> DESIGN FREEDOM. Any visual language is allowed: oversized display type, editorial grids, asymmetric bento, layered depth, tinted surfaces, ink blocks, chromatic accent fields, paper grain, blueprint lines, poster composition, sticky index rails, micro-diagrams, hover cues, split-flap figures, kinetic strips. The only limits are honesty and readability. Avoid a plain row of equal cards, generic SaaS dashboard chrome, and decorative filler.
+>
+> VISUAL LANGUAGE. Paper #f4f0e6; white #ffffff; hairline #e2e0d8; ink #17191e; navy #13213c; muted #565a63; signal blue #1d4ed8; brass #a16207; teal #0e7490; graphite #565a63. Source Serif 4 for headings and large figures; Inter for body and reading text; JetBrains Mono for eyebrows, categories, annotations and numbers. 8px spacing grid. Hairlines. No pills unless the concept genuinely calls for one. No heavy drop shadows. No neon. No fake charts. No dark full-page panel.
+>
+> MOTION INTENT. The build will handle motion; show the resting state and leave quiet cues. On scroll the section rises 8px and fades once; rows stagger; rules and diagrams draw; the pipeline nodes fire; the range and tracks fill; one slow quiet sheen. Hover lifts a project, shifts its accent and brightens its diagram. Reduced motion shows the final state immediately.
+>
+> RESPONSIVE INTENT. Design the 1280 desktop section first. At 768 the two projects stack, full width. At 375 it becomes one column with a 20px gutter, diagrams stay legible, and there is no horizontal overflow at 320. The mock is a flat still; responsiveness is described here, not delegated.
+>
+> NON-NEGOTIABLES. Exact facts only. Two projects plus the GitHub row. One clear hierarchy, not two identical boxes. Instantly scannable, premium, credible for an entry-level analyst. No invented data, no fake screenshots, no fake charts, no extra paragraphs, no generic SaaS card row. Every visual detail must restate a real fact and earn its place.
+
+**Direction paragraphs (verbatim, one per call):**
+
+> **Editorial Index.** DIRECTION: EDITORIAL INDEX. Design the section as a magazine feature spread printed directly on the page field, with no card containers. Open with a large editorial masthead: a huge section numeral or the words "Selected work" set at display scale, the heading "Selected projects", the intro, and a slim folio line. Use a 7/5 asymmetric split. FileFlow is the feature: an oversized serif title, the meta band, the summary, a wide ruled specification table, and the two-phase flow drawn as a horizontal editorial timeline with large phase numerals and the four stages. n8n is the narrower column: a vertical five-stage ladder, a compact data-path strip, and its summary. Close with a colophon-style GitHub row. Use running heads, folios, marginalia, hairline rules, a drop cap or oversized initial, and tabular figures. The page background must remain visible; structure comes from hairlines and paper-on-paper washes only. Make it feel like a well-made analyst's working paper, but far more visually ambitious than the current two cards.
+
+> **Bento Evidence Board.** DIRECTION: BENTO EVIDENCE BOARD. Design a 2026 bento system, not a row of equal cards. Put the section on a soft tinted wash or a very quiet framed field so it reads as one composed board. Use asymmetric rounded modules with large radii (20-28px), layered depth, hairline edges and fine grain. FileFlow takes a dominant module of about 8 of 12 columns: inside it, split the space between a two-phase diagram (a horizontal loop with four numbered stages) and a ruled specification ledger. The n8n project takes a 4-column module: a vertical five-stage ladder, the compact data path, and its summary. Add one slim full-width strip for the data path or the GitHub row. One module may be an ink/navy block for contrast, one may be a pale signal-blue tint, one may be paper. Use micro-labels, small glyphs, tiny diagrams, corner brackets, a section index and a sticky-looking vertical index rail. The GitHub row becomes a wide slim module with a large arrow. Bento, but editorial and restrained, never generic SaaS. The two projects must read as one evidence system with FileFlow as the dominant story.
+
+> **System Blueprint.** DIRECTION: SYSTEM BLUEPRINT. Design the section as a precision technical blueprint plate on a deep ink field. The ink is a section device that occupies this band only, not a full-page dark panel; the warm paper page should still be visible at the outer edges or above and below. Use a deep navy #13213c field with a very fine white/blue construction grid, crop marks, coordinate ticks and small registration crosses. FileFlow and n8n are drawn as two large system schematics. FileFlow: a two-phase loop with four numbered nodes, a spec table set like a component list, and callout leaders. n8n: a five-stage horizontal pipeline with the three-node data path drawn above it as a source-model-output line. Use thin white hairlines, signal blue #1d4ed8 and brass #a16207 accents, mono annotations, dimension lines and a small legend. The project names sit in large Source Serif 4 light ink; the summaries in Inter on the ink. High contrast, precise, expensive, engineered. The GitHub row is a slim footer rail on the same plate. Keep the whole thing readable at a glance; blueprint detail must not become clutter.
+
+> **Poster Duo.** DIRECTION: POSTER DUO. Design the section as two bold typographic posters side by side, each project as a poster panel, with a shared masthead above and a colophon ticker below. FileFlow poster: a confident signal-blue #1d4ed8 or warm-ochre color field with a giant "FileFlow" set in Source Serif 4, the two-phase diagram as a strong graphic motif, and the specification set as a small editorial table on paper. n8n poster: a deep navy #13213c field with a giant "v2" or "05" motif, the five-stage pipeline as a vertical or horizontal rhythm, and the data path as a source-model-output strip. Use strong color blocking, oversized type, tight leading, crop marks, registration marks, halftone or paper grain, and a shared editorial masthead carrying "01 / Selected work", "Selected projects" and the intro. The GitHub row is a thin colophon/ticker strip across the bottom. The posters must still carry all the exact copy legibly; this is a designed editorial object, not a gallery of empty art. The two panels should feel like a matched pair, not two unrelated posters.
+
+> **Kinetic Ledger.** DIRECTION: KINETIC LEDGER. Design the section as a motion-first horizontal ledger. A slim left index column holds "01 / Selected work", the heading "Selected projects", the intro, and a vertical progress rail with two markers labelled 01 FileFlow and 02 n8n AI Career Platform v2. The right side is a stacked editorial ledger of two wide rows. Each row opens with a huge index numeral, the project title, the meta, the summary, and a horizontal diagram band. FileFlow's row carries the two-phase flow and the specification as a split band, with large phase numerals. n8n's row carries the five-stage pipeline as a horizontal track, with the three-node data path drawn above it. Use split-flap or odometer-style figures, thin rules, tabular numbers, hover-reveal cues (an accent underline, a lifted title, a brightened diagram), and a marquee-like GitHub strip at the bottom. Generous horizontal rhythm, strong left alignment, no boxed cards unless the concept needs a single inset plate. The mock is a still; leave the motion cues visible so the build can animate them. It must still read instantly and never become a long scrolling article.
+
+### Honesty notes for implementation
+
+- No concept prints a percentage, a user count, a download count, a date, a testimonial or a fake
+  chart. The HTML of all five was read back; the only non-fact figure is the design label
+  `1280 · SWISS LEDGER` on Poster Duo, which must not be published.
+- Bento Evidence Board prints `LOCAL CLI` and `VERIFIED` under the FileFlow spec table. `VERIFIED`
+  is a design label that could be read as a claim about the project, so it must be dropped or
+  replaced with a neutral label if that concept is chosen.
+- System Blueprint prints a legend with `Workflow`, `Pipeline`, `Verification`, `Spec`. Those are
+  diagram-type labels, not facts; keep them only if they stay obviously structural.
+- No mock uses real project screenshots, which is correct: `PROFILE.md` has no screenshots and
+  no measured results. The diagrams are abstract stage drawings only.
+
+### Review
+
+The owner has not chosen a file yet. The five PNGs live in
+`C:\Users\Koushik\Desktop\selected-work-review-r1\`:
+
+| File | Concept | Screen |
+| --- | --- | --- |
+| `01-editorial-index.png` | Editorial Index | `…/screens/30fc1267e3d84a2c808ea3b27010197e` |
+| `02-bento-evidence-board.png` | Bento Evidence Board | `…/screens/bd717716c6aa420ba866f019f11b2851` |
+| `03-system-blueprint.png` | System Blueprint | `…/screens/225c5ed4ce76440b87c2b5f41b05c5fd` |
+| `04-poster-duo.png` | Poster Duo | `…/screens/c401cac9383c48f09bf588dc127c0073` |
+| `05-kinetic-ledger.png` | Kinetic Ledger | `…/screens/ff6d215bf602488fb23f463b0d908736` |
+
+### Notes
+
+- The first System Blueprint call failed with `Requested entity was not found` while the shared
+  design system was passed. The asset was confirmed present with `list_design_systems`; the retry
+  omitted the design system, used the identical prompt, and succeeded. Directions 1–2 passed the
+  design system; directions 3–5 did not.
+- No screen was attached: this is a review round. A chosen screen can be attached later with
+  `npm run stitch:attach -- --project 9757286514949987213 --screen <resource>`.
+- The review folder is outside the repo, so no generated image enters git.
+
+---
+
+## 2026-12-08 — Home "Selected work", round 3 (trending) — generated, not attached
+
+Owner rejected all five round-2 concepts and asked for "the trending one". This round moved to a
+**new** project and built five 2026 art directions, then rendered the owner's own prompt as a
+sixth screen. Review only: nothing attached, no `src/` file changed.
+
+| Field | Value |
+| --- | --- |
+| Project | `projects/5313950296464506741` — "Koushik Portfolio — Selected Work Trending" |
+| Design system | none passed; Stitch used the project default |
+| Liquid Glass | `projects/5313950296464506741/screens/273a137f48704fdeaa57dd05c926f75d` — 2560×2706 |
+| Isometric 3D System | `projects/5313950296464506741/screens/80240060dd6c49ecbfe8f3c5bd466c26` — 2560×2712 |
+| Kinetic Editorial | `projects/5313950296464506741/screens/2f9220b4bbf642bb9cac00c47e440267` — 2560×4160 |
+| Luminous Neo-Bento | `projects/5313950296464506741/screens/91937362a76a486abbd65bd670d2497c` — 2560×2692 |
+| Editorial Collage | `projects/5313950296464506741/screens/429c26e1d0c34612b5aebabc0c4f29b6` — 2560×2440 |
+| Owner prompt — Minimalist Tech | `projects/5313950296464506741/screens/d89e5d7724f74f89bdccb12e65538d71` — 2560×2670 |
+| Model | `GEMINI_3_8_FLASH`, `DESKTOP` |
+| Attached | no — review only |
+| Review PNGs | `C:\Users\Koushik\Desktop\selected-work-trending-review-r1\` |
+| Owner review | pending |
+
+### Prompt construction
+
+The five art directions used one common body followed by one direction paragraph. The owner's
+prompt was sent on its own, verbatim.
+
+The first Liquid Glass and Luminous Neo-Bento attempts used the word "shader" and returned
+512×512 texture assets titled "Shader" with no screenshot. They were regenerated with the final
+wording below plus the closing OUTPUT paragraph, which forces a full 1280px section. Directions
+2, 3 and 5 were generated with the same body but without that closing OUTPUT paragraph.
+
+**Common body (verbatim; final version):**
+
+> SECTION. A home-page "Selected work" section for Koushik C, a data analyst. Design one section only, at 1280px wide. Do not design a site navbar, hero or footer.
+>
+> ROUND 3 — TRENDING. Rounds 1 and 2 were rejected. Round 1 was too text-led. Round 2 had the icons but still looked like ordinary cards. The owner's answer to "what does more mean" was: "I am expecting the trending one." This round must look like a 2026 Awwwards-level portfolio section: current art direction, current material and depth language, current motion cues. Keep the current build's greatest strength — every stage and mechanic has its own recognisable icon — and wrap it in genuinely trending visual language. Icon-first readability is mandatory. Trendiness is mandatory. Do not produce a flat white card row.
+>
+> CURRENT BUILD (the floor, not something to delete). Two project cards: FileFlow wide (about 7 of 12 columns), n8n narrow (about 5 of 12). Meta band with two-digit index, tools, "personal project". Figure plate "Fig. 01 / Two-phase workflow / 04 stages". FileFlow: two phase groups, each with a numbered square header and a rule; stages are 48px circle icons on a rail with chevrons; under each node the number, name and one-line note. Specification: four ruled rows with a 16px icon, mono label, leader, value. n8n: a three-node data path (36px circle icons) then a vertical five-step pipeline (32px circle icons) with a connector. Footer detail line plus "Read case study". Icons: scan frame, folder tree, shield check, scroll/log, fingerprint, image frame, sliders, document, target, spreadsheet, briefcase, CPU, arrows. Make this vocabulary richer, larger, more tactile and more immediately readable — never simpler.
+>
+> THE JOB. In one scan a recruiter sees two real personal projects, what each one does, the tools used, and where to read the case study. FileFlow may dominate. The GitHub row closes the section. Scannable in under ten seconds; never a long article.
+>
+> EXACT CONTENT. Use only this. Do not invent facts, dates, employers, metrics, results, clients, testimonials, percentages, star counts, users, logos, screenshots or extra copy.
+> - Section label: "01 / Selected work"
+> - Heading: "Selected projects"
+> - Intro: "These are personal projects, not client work. Each page covers what the project does and the tools I used."
+> - Project 1 meta: "01" / "Python" / "personal project"
+> - Project 1 title: "FileFlow"
+> - Project 1 summary: "A Python tool that organizes files by type and date, flags duplicates with SHA-256 hashing and reads EXIF data from images. It runs a two-phase organize-and-verify pass with error handling, then writes its own log and report."
+> - Project 1 figure caption: "Fig. 01 / Two-phase workflow / 04 stages"
+> - Phase 1: "01 Organize pass" with "01 Scan — Finds files in the folder" and "02 Organize — Sorts by type and date"
+> - Phase 2: "02 Verify pass" with "03 Verify — Checks duplicates and EXIF" and "04 Report — Writes a log and report"
+> - Specification: "Sort — Type + date", "Duplicates — SHA-256", "Metadata — EXIF", "Output — Log + report"
+> - Project 1 footer: "Error handling · automated log and report" and "Read case study"
+> - Project 2 meta: "02" / "n8n · Ollama · Google Sheets" / "personal project"
+> - Project 2 title: "n8n AI Career Platform v2"
+> - Project 2 summary: "End-to-end job search automation: it scrapes LinkedIn listings, extracts resume data and scores each listing's fit with a model running locally. Five stages — search parameters, job parsing, deduplication, AI match scoring, Google Sheets logging."
+> - Project 2 figure caption: "Fig. 02 / Five-stage pipeline / 05 stages"
+> - Data path: "Data path / 03 nodes" then "LinkedIn — Source", "Ollama — Model", "Google Sheets — Output"
+> - Pipeline: "The pipeline" then "01 Search parameter generation", "02 Job parsing", "03 Deduplication", "04 AI match scoring", "05 Google Sheets logging"
+> - Project 2 footer: "Prompt engineering · code-level filtering" and "Read case study"
+> - Closing row: "More on GitHub" / "Additional Python practice projects" / "github.com/koushik-exe"
+>
+> MANDATORY ICON INVENTORY. One distinct icon per item, recognisable at 24-32px, each inside its own medallion or plate. No two icons may look alike.
+> - Scan: scan frame with four corner brackets and a sweep line.
+> - Organize: folder with a branching tree or sorted tabs.
+> - Verify: shield with a check and a fingerprint ridge detail.
+> - Report: scroll or log sheet with ruled lines and a check.
+> - Sort: folder with two directional arrows (different from Organize).
+> - Duplicates: two overlapping fingerprints.
+> - Metadata: image frame with a corner EXIF tag.
+> - Output: document with an arrow leaving it, or a log sheet.
+> - LinkedIn: briefcase.
+> - Ollama: CPU chip (runs locally; never a cloud).
+> - Google Sheets: spreadsheet grid.
+> - Search parameter generation: sliders or tuning dials.
+> - Job parsing: document with extraction brackets.
+> - Deduplication: stacked layers with a fingerprint.
+> - AI match scoring: target with a small spark or node.
+> - Google Sheets logging: spreadsheet grid with an arrow entering it.
+> - Read case study: arrow right.
+> - More on GitHub: arrow up-right.
+> Never use an icon that implies a capability not in the facts: no cloud, database, chart, rocket, magic wand, padlock or trophy.
+>
+> HONESTY. Micro-labels may only restate the facts above. Safe: "01 / 02", "PERSONAL WORK", "FIG. 01", "04 STAGES", "05 STAGES", "03 NODES", "TWO-PHASE", "SPECIFICATION". Never print invented metrics, percentages, dates, accuracy, time saved or counts. Do not draw fake screenshots: no fake file manager, fake LinkedIn page, fake spreadsheet with invented rows, fake terminal with invented filenames or fake analytics. Diagrams are abstract drawings of the real stages only. If a UI surface appears it may contain only the exact copy above.
+>
+> TRENDING MATERIAL AND LIGHT (2026). Use current award-winning language: liquid glass and frosted acrylic with specular rims, soft refraction and layered depth; 3D extruded tiles and clay or glass icon objects with ambient occlusion and soft shadows; shader and aurora gradient fields with fine grain; iridescent, duotone or chromatic accents; kinetic variable type and marquee strips; broken-grid editorial composition; dark luminous panels where the direction calls for one. Material must communicate hierarchy and depth, never decoration. Quality bar: a senior product designer's 2026 portfolio, not a template, not a SaaS dashboard.
+>
+> PALETTE. Paper #f4f0e6; white #ffffff; hairline #e2e0d8; ink #17191e; navy #13213c; muted #565a63; signal blue #1d4ed8; brass #a16207; teal #0e7490. You may add luminous or iridescent tints and a dark field as a section device. Source Serif 4 for display; Inter for body; JetBrains Mono for labels and numbers.
+>
+> MOTION CUES. Show the resting state but leave it visibly motion-ready: scroll rise and fade once, icons draw, rails connect, scan sweep / fingerprint / target lock move once, nodes fire in order, split-flap numbers, one slow sheen. On hover a node lifts, its plate gains an accent ring and its diagram brightens. Reduced motion shows the final state.
+>
+> RESPONSIVE. 1280 desktop first. 768 stacks full width. 375 single column with a 20px gutter; icons never hidden or below 24px. No horizontal overflow at 320.
+>
+> NON-NEGOTIABLES. Icon-first. Every stage, spec row, data-path node and pipeline step has its own meaningful icon. Exact facts. Two projects plus the GitHub row. One clear hierarchy, not two identical boxes. Instantly scannable, premium, credible for an entry-level analyst. Trending 2026 art direction. No invented data, no fake screenshots, no fake charts, no extra paragraphs, no text-only cards.
+>
+> OUTPUT. One complete 1280px desktop section, rendered at 2560px wide. Never output a 512x512 texture, a material swatch, an icon sheet or a square asset. If the direction mentions a material, apply it inside the full section composition.
+
+**Direction paragraphs (verbatim, final versions):**
+
+> **Liquid Glass.** DIRECTION: LIQUID GLASS. Generate the complete 1280px desktop section, not a texture and not a square asset. Design it as a floating liquid-glass instrument panel over a soft luminous gradient field. The warm paper page stays visible at the edges; the section field is a gentle iridescent wash (pale blue, pearl, a hint of brass) with fine grain. FileFlow is a large frosted-glass slab with a specular rim, inner glow and soft refraction; n8n is a narrower glass slab beside it, offset in depth. Icon medallions become glass orbs: 56-64px frosted discs with a thin luminous rim, a crisp line glyph and a soft coloured shadow. The two-phase rail and the five-stage ladder read as etched light traces through the glass. Specification is a frosted key row. The GitHub row is a slim glass bar. Layer two or three translucent planes with parallax offset. Calm, expensive, luminous, legible — Apple Liquid Glass used for hierarchy, not decoration.
+
+> **Isometric 3D System.** DIRECTION: ISOMETRIC 3D SYSTEM. Design the section as two isometric 3D system boards floating on the paper page with soft ambient shadows. FileFlow is a large extruded rounded board; its four stages are 3D clay or glass tiles standing on the board, connected by a raised track with chevrons; the two phases are shallow trays. The specification is a row of small 3D key tiles. n8n is a narrower vertical board with a three-node data path as floating 3D objects (briefcase, CPU, spreadsheet) and a five-step staircase or track of 3D stage tiles. Icons are extruded 3D objects with soft lighting, not flat lines. Use depth of field, occlusion, one warm key light and a cool fill. Premium product-render aesthetic, tactile and instantly readable. Keep all text flat and crisp on the boards.
+
+> **Kinetic Editorial.** DIRECTION: KINETIC EDITORIAL. Design the section as a kinetic editorial spread with brutalist-luxury energy and broken-grid composition. Oversized Source Serif display, tight leading, huge index numerals, duotone grain, a marquee strip, split-flap numerals and horizontal scroll bands. FileFlow occupies a wide band: four large icon medallions sit on a bold horizontal track with phase brackets above and the specification as a four-column key below. n8n is a stacked band: three data-path medallions, then five stage medallions on a vertical ticker with numbers in a tabular column. High-contrast ink on paper with one electric signal-blue and one brass accent; halftone grain; registration marks; kinetic ticker and arrows. Motion-forward, loud but controlled, still scannable in ten seconds.
+
+> **Luminous Neo-Bento.** DIRECTION: LUMINOUS NEO-BENTO. Generate the complete 1280px desktop section, not a texture and not a square asset. Design it as a dark luminous bento board — a section device, not a full page. Deep navy-to-black field (#0a0f1c to #070a12) with slow aurora light glows in blue, teal and brass, plus fine grain. Asymmetric glass bento tiles with hairline luminous edges: FileFlow is a dominant tile with four glowing icon stations on a light trace and the specification as a four-item key row; n8n is a tall tile with three data-path nodes and a five-stage vertical trace; a slim tile holds the GitHub row. Icons are luminous glass orbs with a crisp glyph and a soft halo. Add small status ticks, coordinate marks and a faint grid. AI-native console, premium and calm, not a game HUD. High contrast, accessible text, all copy legible.
+
+> **Editorial Collage.** DIRECTION: EDITORIAL COLLAGE. Design the section as a layered editorial collage — 2026 maximalism, but controlled and premium. Torn paper edges, halftone dots, tape strips, sticker-like icon medallions, oversized numerals, mixed serif / sans / mono, registration marks and warm paper grain. FileFlow is a large collage sheet: four big sticker icon medallions on a printed rail, phase labels as stamped tabs, the specification as a legend key, a halftone accent panel. n8n is an overlapping narrower sheet with a five-stage sticker ladder and three data-path stickers. Depth comes from real paper layers and soft shadows. Bold, tactile, art-directed, still fully legible and honest.
+
+**Owner prompt (verbatim, sent on its own):**
+
+> An ultra-modern, trendy, and sophisticated next-level engineering portfolio website section based on 2c4642cabc91.png, reimagined in a cutting-edge minimalist tech aesthetic. High-end modern UI/UX design with subtle glassmorphic depth, soft micro-shadows, refined typography hierarchy, and glowing accents on a clean, warm off-white #F8FAFC canvas with delicate micro-grid details.
+>
+> Top header: "01 / SELECTED WORK" in tiny monospace text on the left. High-contrast bold editorial headline "Selected projects" in a refined modern serif, with the clean sans-serif subtitle "These are personal projects, not client work. Each page covers what the project does and the tools I used."
+>
+> Two side-by-side elevated project card containers with soft rounded corners (16px), subtle border glows, and frosted-glass card styling:
+>
+> Left Card (01 / FileFlow):
+> - Header: "01" on left, "PYTHON • PERSONAL PROJECT" in a sleek blue-tinted micro pill badge on right.
+> - Title: Bold, vibrant cobalt blue typography "FileFlow" with a small technical workflow icon.
+> - Body: Crisp, highly legible description: "A Python tool that organizes files by type and date, flags duplicates with SHA-256 hashing and reads EXIF data from images. It runs a two-phase organize-and-verify pass with error handling, then writes its own log and report."
+> - Workflow visual: "FIG. 01 / TWO-PHASE WORKFLOW — 04 STAGES" rendered as a sleek visual pipeline with connected rounded badge nodes and micro-icons: [01 Scan -> 02 Organize] (Organize Pass) connected to [03 Verify -> 04 Report] (Verify Pass), with clear flow arrows, glowing micro-indicators, and small captions.
+> - Specification table: Clean, high-tech spec list with subtle divider lines, minimal icons, and right-aligned text: SORT — Type + date | DUPLICATES — SHA-256 | METADATA — EXIF | OUTPUT — Log + report.
+> - Footer: "Error handling • automated log and report" on left, and an interactive pill button on right "Read case study →" with subtle blue accent.
+>
+> Right Card (02 / n8n AI Career Platform v2):
+> - Header: "02" on left, "N8N • OLLAMA • GOOGLE SHEETS • PERSONAL PROJECT" in sleek technical tags.
+> - Title: Bold serif-meets-sans "n8n AI Career Platform v2" with subtle visual weight.
+> - Body: Clean technical text describing the job search automation pipeline.
+> - Data Path: "FIG. 02 / FIVE-STAGE PIPELINE — 05 STAGES". Visual horizontal data path nodes: [LinkedIn SOURCE] → [Ollama MODEL] → [Google Sheets OUTPUT] with modern platform icons and glowing connector lines.
+> - Vertical pipeline timeline labeled "THE PIPELINE" featuring 5 sleek numbered milestone nodes: 01 Search parameter generation, 02 Job parsing, 03 Deduplication, 04 AI match scoring, 05 Google Sheets logging.
+> - Footer: "Prompt engineering • code-level filtering" on left, "Read case study →" interactive button on right.
+>
+> Bottom horizontal banner: "MORE ON GITHUB" on top left, bold "Additional Python practice projects" below, and on the right a sleek clickable button with GitHub logo: "[github.com/koushik-exe](https://github.com/koushik-exe) ↗".
+>
+> Style: Premium Web UI screenshot, dribbble/behance editorial tech aesthetic, soft natural shadows, micro-interactions, cohesive blue and steel gray accents, crisp vector-like typography, 4k quality, UI design showcase.
+
+### Honesty notes
+
+- No screen prints a percentage, a user count, a download count, a date, a testimonial or a fake
+  chart. All six rendered HTMLs were read back and checked.
+- The owner-prompt screen adds a Stitch-invented site navbar ("Work / Case Studies / About /
+  Resume / Contact") and footer ("© 2025 Data & Analytics Portfolio", "GitHub / Email / Resume").
+  These are page chrome outside the section and must not be built.
+- The owner-prompt screen's `verified` string is a Material icon ligature, not a claim.
+- No mock uses real project screenshots, which is correct: `PROFILE.md` has no screenshots and no
+  measured results. Diagrams are abstract stage drawings only.
+
+### Review
+
+| File | Concept | Screen |
+| --- | --- | --- |
+| `01-liquid-glass.png` | Liquid Glass | `…/screens/273a137f48704fdeaa57dd05c926f75d` |
+| `02-isometric-3d.png` | Isometric 3D System | `…/screens/80240060dd6c49ecbfe8f3c5bd466c26` |
+| `03-kinetic-editorial.png` | Kinetic Editorial | `…/screens/2f9220b4bbf642bb9cac00c47e440267` |
+| `04-luminous-neo-bento.png` | Luminous Neo-Bento | `…/screens/91937362a76a486abbd65bd670d2497c` |
+| `05-editorial-collage.png` | Editorial Collage | `…/screens/429c26e1d0c34612b5aebabc0c4f29b6` |
+| `06-your-prompt-minimalist-tech.png` | Owner prompt — Minimalist Tech | `…/screens/d89e5d7724f74f89bdccb12e65538d71` |
+
+All PNGs are in `C:\Users\Koushik\Desktop\selected-work-trending-review-r1\`. The owner has not
+chosen a file yet. No screen was attached; a chosen one can be attached later with
+`npm run stitch:attach -- --project 5313950296464506741 --screen <resource>`.
+
+---
+
+## 2026-12-08 — Home "Selected work", icon motion storyboards — generated, not attached
+
+Owner decision: the current design is approved and will be kept. The request is only micro-motion
+for the small icons ("scanning logo ... needs to scan animation motion"). Stitch renders stills,
+so four motion specification sheets were generated as keyframe and timing references. Nothing was
+attached and no `src/` file changed.
+
+| Field | Value |
+| --- | --- |
+| Project | `projects/17625245887545107915` — "Koushik Portfolio — Icon Motion Spec" |
+| Design system | none passed |
+| Scan icon hero | `projects/17625245887545107915/screens/0ba98d63c1d94587add474c335b5fb69` — 2560×2048 |
+| FileFlow icon set | `projects/17625245887545107915/screens/25e14ed853a0490993f90f353eb3012c` — 2560×2476 |
+| n8n icon set | `projects/17625245887545107915/screens/9f170e56c4234aafa0e8ddacaad5201b` — 2560×2956 |
+| Section motion map | `projects/17625245887545107915/screens/4dbcd0e59d5049fe838f3c7357d5f7d5` — 2560×2826 |
+| Model | `GEMINI_3_8_FLASH`, `DESKTOP` |
+| Attached | no — reference only |
+| Review PNGs | `C:\Users\Koushik\Desktop\selected-work-motion-review-r1\` |
+| Owner review | pending |
+
+### Prompt construction
+
+Every call was one string: the common body below, immediately followed by that sheet's direction
+paragraph. No other text was added.
+
+**Common body (verbatim, all four):**
+
+> MOTION SPECIFICATION SHEET for the "Selected work" section of Koushik C's data-analyst portfolio. The section design is APPROVED and must NOT be redesigned. This is not a website page: do not draw a navbar, hero, footer or a new layout. Produce a motion design storyboard that an engineer will use to animate the existing small icons.
+>
+> Stitch renders still images, so represent motion with keyframes, ghost/trail frames, motion-path arrows, rotation/scale arcs and timing labels in milliseconds. Use a clean spec-sheet style: warm paper #f4f0e6 or white, ink #17191e, signal blue #1d4ed8, brass #a16207, teal #0e7490, hairline rules, JetBrains Mono labels, Inter captions. Every icon is a crisp line icon (1.5-2px stroke), recognisable at 24-32px. Label each step with timing and easing, e.g. "0ms", "120ms", "240ms", "360ms", "cubic-bezier(0.22,1,0.36,1)". Add a small reduced-motion note where relevant: "reduced motion → final frame".
+>
+> No fake data, no charts, no screenshots, no invented project facts. These are animation specifications only.
+
+**Direction paragraphs (verbatim):**
+
+> **Scan icon — hero motion.** DIRECTION: SCAN ICON — HERO MOTION SHEET. A large close-up study of the scan icon only, because this is the icon the owner cares about most. Show five keyframes left to right, large (about 160px each): 1) resting scan frame with four corner brackets and no sweep line; 2) a thin horizontal sweep line entering from the top; 3) the sweep line crossing the middle with a soft luminous trail and a faint scanline band; 4) the sweep line exiting the bottom and the corner brackets pulsing outward; 5) settled state with a small status dot. Under each frame print its timing (0ms, 120ms, 240ms, 360ms, 480ms) and a one-line motion note. Draw a motion-path arrow showing the sweep direction and a small easing curve graph. Add a loop/once toggle note. Make it the clearest, most beautiful sheet of the set.
+
+> **FileFlow icon set — motion storyboard.** DIRECTION: FILEFLOW ICON SET — MOTION STORYBOARD. A grid of the FileFlow icons, each with three keyframes (rest → active → settled) and a motion arrow. Icons: scan frame (sweep line travels down, brackets pulse), folder tree (tabs split and files slide into two groups), shield check plus fingerprint (shield stroke draws clockwise, check pops, ridges trace), scroll/log (ruled lines fill in sequence, check stamps), folder with two arrows (the arrows slide apart), overlapping fingerprints (two prints slide together, a match ring pulses), image frame with EXIF tag (frame draws, corner tag slides out), document with arrow (document lifts, arrow travels out). Under each icon print its name, a three-step timing (0ms / 160ms / 320ms) and one easing note. Group them under the caption "FIG. 01 / TWO-PHASE WORKFLOW — 04 STAGES". Keep it a spec sheet, not a card layout.
+
+> **n8n icon set — motion storyboard.** DIRECTION: N8N ICON SET — MOTION STORYBOARD. A grid of the n8n icons, each with three keyframes (rest → active → settled) and a motion arrow. Icons: briefcase (latch clicks, lid opens slightly), CPU chip (pins pulse inward, core glows), spreadsheet grid (cells fill in a wave), sliders (knobs slide to positions), document with extraction brackets (brackets close, a line extracts), stacked layers with fingerprint (layers collapse into one), target with spark (ring closes, spark ignites), spreadsheet with arrow entering (arrow enters, one row highlights). Under each icon print its name, a three-step timing (0ms / 160ms / 320ms) and an easing note. Group them under "FIG. 02 / FIVE-STAGE PIPELINE — 05 STAGES" and "DATA PATH / 03 NODES". Spec sheet, not a card layout.
+
+> **Section motion map.** DIRECTION: SECTION MOTION MAP. Reproduce the CURRENT approved two-card section at 1280px — FileFlow wide on the left, n8n narrow on the right, header above, GitHub row below — but as a motion-annotation overlay. Draw the layout faintly in hairline grey, then overlay numbered motion callouts with small arrows and timing badges: 01 scan sweep on the scan icon; 02 rail draws between stage nodes; 03 nodes fire in sequence with a 60ms stagger; 04 shield stroke draws; 05 fingerprint ridges trace; 06 spec rows stagger in; 07 data-path nodes light in order; 08 target ring closes; 09 spreadsheet cells fill; 10 hover lift plus accent ring on a node; 11 one slow sheen across the section. Add a legend and a short timeline strip from 0 to 1200ms. Do NOT redesign the section; it is the approved current layout with motion notes on top.
+
+### Honesty notes
+
+- The section map contains invented filler that is not from `PROFILE.md`: "Automated document
+  verification & pipeline", "Workflow & sheet sync", "CASE_01 / CASE_02", "LATENCY_TARGET <
+  120ms", "AUDIT_TRAIL — SHA-256 VERIFIED", "THROUGHPUT — 2,400 DOCS/MIN",
+  "github.com/koushik-c/fileflow-n8n-specs" and "VIEW_REPOSITORY". None of these would be built.
+- The n8n sheet prints "STATUS: VERIFIED" as a sheet label; drop it in the build.
+- Grouping labels on the icon sheets (INGEST, CATEGORIZE, DISTRIBUTE, etc.) are animation
+  grouping labels, not project stage names. The real stage names stay as they are.
+- The sheets are reference only; they do not change the section copy.
+
+### Review
+
+| File | Sheet | Screen |
+| --- | --- | --- |
+| `01-scan-icon-motion.png` | Scan icon hero | `…/screens/0ba98d63c1d94587add474c335b5fb69` |
+| `02-fileflow-icon-motion.png` | FileFlow icon set | `…/screens/25e14ed853a0490993f90f353eb3012c` |
+| `03-n8n-icon-motion.png` | n8n icon set | `…/screens/9f170e56c4234aafa0e8ddacaad5201b` |
+| `04-section-motion-map.png` | Section motion map | `…/screens/4dbcd0e59d5049fe838f3c7357d5f7d5` |
+
+All PNGs are in `C:\Users\Koushik\Desktop\selected-work-motion-review-r1\`. The owner has not asked
+for implementation yet. No screen was attached.
+
+---
+
+## 2026-12-08 — Home "Record", round 1 quiet review (generated, not attached)
+
+| Field    | Value                                                              |
+| -------- | ------------------------------------------------------------------ |
+| Project  | `projects/18371380308787968714` — "Koushik Portfolio — Home Record" |
+| Design   | `assets/d14cc6f7f3f546e4a8d924a23d7aa1cb` "Editorial Swiss Ledger"  |
+| Model    | `GEMINI_3_8_FLASH`, `DESKTOP`                                       |
+| Attached | no                                                                  |
+| Used for | design review only; superseded by round 2                           |
+
+### Prompts (verbatim)
+
+Each call sent exactly: the preamble below, then a blank line, then one direction paragraph.
+The preamble is stored once instead of five times; the directions are stored one per screen.
+
+```
+SECTION. A home-page "Record" section for Koushik C, a data analyst applying for entry-level Data Analyst, Business Analyst and MIS Analyst roles. Design this section only at 1280px wide, as a flat desktop still. Do not design a site navbar, hero, footer or full page.
+
+THE JOB. A recruiter skimming for ten seconds must see the current role and employer first, then the previous role, then the academic record and the certification. They should come away thinking "entry-level, credible, careful with detail, has real work experience and an MBA in Business Analytics". The section must not read as two generic white cards; it is one continuous record. It must feel like the continuation of the portfolio's working-paper language.
+
+THE PAGE SURFACE. Light theme: warm paper field #f4f0e6, pale signal-blue side bands #e3eaf5, warm ivory centre #fbf8f1, fine paper grain and a very slow drift. Dark theme: #070a12 with deep blue and teal folds. The section sits on this field. White cards are allowed only if they genuinely earn their place; a floating white rectangle pasted on the paper is the failure mode the owner has rejected before. Prefer an open ledger, a paper-on-paper wash, a single layered plate, an ink device, or a composition that belongs to the field.
+
+THE APPROVED REFERENCE. The portfolio's "At a glance" section: a navy ink identity block merged with a light evidence cluster, Source Serif 4 display, Inter reading text, JetBrains Mono labels, 1px hairlines, four accent channels (signal blue #1d4ed8, brass #a16207, teal #0e7490, graphite #565a63), registration crosses, a record stamp, calm density. The new Record section should be a sibling of that section and of "The Analyst Stack", not a different product. Do not duplicate the at-a-glance four-fact layout; this section carries chronology and duties.
+
+EXACT CONTENT. Use only this. Do not invent employers, dates, duties, metrics, grades, certifications, tools, testimonials or extra copy. Do not add a photo.
+- Section label: "03 / Record"
+- Heading: "Work and study"
+- Intro: "Two roles, two degrees and one certification, newest first."
+- Experience heading: "Experience"; index "01"
+- Role 1 date: "Aug 2026 – Present"
+- Role 1 title: "Junior Analyst"
+- Role 1 org: "ObjectWays · Karur (on-site)"
+- Role 1 bullet 1: "Annotate and review egocentric image and video data and NLP text data for AI training projects, following detailed project guidelines and annotation standards."
+- Role 1 bullet 2: "Run quality checks, identify inconsistencies and keep accuracy and consistency high across assigned tasks."
+- Role 2 date: "Aug 2025 – Jan 2026"
+- Role 2 title: "Business Associate"
+- Role 2 org: "Altruist Technologies Pvt. Ltd. · Client: Airtel, Bengaluru (on-site)"
+- Role 2 bullet 1: "Handled 30 to 100+ inbound calls a day, depending on call flow."
+- Role 2 bullet 2: "Resolved queries and complaints across four service lines: postpaid, prepaid, DTH, and Wi-Fi/broadband."
+- Experience link: "Full experience"
+- Education heading: "Education"; index "02"
+- Degree 1 date: "2023–2025"
+- Degree 1 title: "MBA, Business Analytics"
+- Degree 1 institution: "Rathinam Global University, Coimbatore"
+- Degree 1 note: "CGPA 7.64 · Marketing (secondary)"
+- Degree 2 date: "2020–2023"
+- Degree 2 title: "BBA"
+- Degree 2 institution: "Valluvar College of Science and Management, Karur"
+- Degree 2 note: "69.6%"
+- Certification label: "Certification"
+- Certification title: "Honor Diploma in Computer Application (HDCA)"
+- Certification institution: "Computer Software College · 2021"
+- Certification note: "Advanced Excel, SQL and MS Office"
+- Education link: "Education details"
+
+HONESTY. Micro-labels may only restate these facts. Safe design labels: "03 / RECORD", "EXPERIENCE", "EDUCATION", "01", "02", "2020–2026", "TWO ROLES", "TWO DEGREES", "ONE CERTIFICATION", "NEWEST FIRST", "CAREER RECORD", "ACADEMIC RECORD". Never invent a company, client, date, grade, percentage, promotion, project, metric, testimonial or skill. The CGPA is 7.64 with no scale: never print "/10" or "76.4%". The BBA score is "69.6%". Overlapping dates must be shown honestly, not smoothed into a single continuous bar. No fake company logos, no invented screenshots, no fake certificates.
+
+VISUAL LANGUAGE. Ink #17191e; navy #13213c; muted #565a63; signal blue #1d4ed8; brass #a16207; teal #0e7490; graphite #565a63; hairline #e2e0d8; light text on ink #fbf8f1. Source Serif 4 for the heading, role titles and figures; Inter for reading text; JetBrains Mono for dates, labels, categories, scores and annotations. 8px spacing grid. Hairline rules. No pills; no heavy drop shadows; no neon; no glassmorphism; no fake charts; no dark full-page panel. Use color with text, not alone.
+
+MOTION INTENT. The build handles motion; show the resting state with quiet cues. On scroll the record plate rises 8px and fades once; the two columns stagger; rules draw; the timeline ticks draw; small diagrams animate once; one slow quiet sheen. On hover a row tints and its date spine brightens. Reduced motion shows the final state immediately.
+
+RESPONSIVE INTENT. Design the 1280 desktop section first. At 768 it stacks into one column: experience first, education second, full width. At 375 the same single column with a 20px gutter; dates sit above titles; role titles stay at least 20px; body at least 15px; the long bullet lines wrap without overflow; links keep 44px targets; no horizontal overflow at 320. The mock is a flat still; responsiveness is described, not delegated.
+
+NON-NEGOTIABLES. Exactly these facts. Two roles, two degrees, one certification. Experience is dominant; education is secondary but fully readable. One continuous composition, not two identical boxes. Instantly scannable, premium, credible for an entry-level analyst. No invented data, no fake logos, no fake charts, no extra copy.
+```
+
+Directions, in the order generated:
+
+```
+DIRECTION: OPEN CAREER LEDGER. No card containers. Design the section as a full-width editorial ledger printed directly on the page field, with a shared masthead and a faint 12-column and baseline grid. A vertical date spine on the left connects the two roles with ticks; experience occupies 7-8 columns; education is a 4-5 column ruled academic ledger with score marks; the certification is a stamped footer. The band's top and bottom rules may fade into the field. Add crop marks and a small "03 / RECORD" index. Strong hierarchy: "Junior Analyst" is the largest type after the heading; "MBA, Business Analytics" is second. Make it feel like a personnel record from a well-made annual report.
+```
+
+```
+DIRECTION: INK DOSSIER. One solid navy ink block (#13213c) on the left, about 34-38% of the section width and full height: "03 / RECORD", a large "Koushik C", "Junior Analyst at ObjectWays", "Aug 2026 – Present", a small verified-record seal and "TWO ROLES · TWO DEGREES". On the paper right side: the heading "Work and study", the intro, the experience ledger (two roles with dates in a margin rail and the two bullets each), then education as a ruled lower band with MBA and BBA and the certification as a small ink-stamped strip. The ink block is flat and matte, not a card; the paper side belongs to the field. Do not duplicate the at-a-glance hero copy beyond the role and employer.
+```
+
+```
+DIRECTION: EDITORIAL CV SPREAD. A magazine spread with an oversized "03" folio in the margin, "Work and study" as a large serif masthead, and a 7/5 asymmetric split. Experience is the feature: each role opens with a huge date range and a thick-to-thin rule, the role title large, two bullets at readable measure, a timeline tick between roles. Education is the sidebar: a compact ruled table of degrees with years in a column, CGPA 7.64 and 69.6% treated as small serif figures, the certification as a colophon at the bottom. Running head, folio, marginal notes, paper grain. No cards; structure comes from rules and space.
+```
+
+```
+DIRECTION: TECHNICAL RECORD SHEET. An annotated specimen sheet: outer hairline frame, inner registration crosses, ruler ticks, dimension lines, small coordinate labels. Experience and education are two labelled specimen panels on the same sheet, divided by a hairline with crosshairs at the intersections. A timeline strip across the top shows 2020-2026 with two role bands (Aug 2025 – Jan 2026, Aug 2026 – Present) and the two degree spans, honestly overlapping. Mono annotations restate dates and counts: "TWO ROLES", "TWO DEGREES", "ONE CERTIFICATION", "2020-2026". One signal-blue accent channel, one brass channel, one teal channel, one graphite channel. Precise, engineered, no dashboard chrome.
+```
+
+```
+DIRECTION: TEMPORAL RAIL. A horizontal chronology across the section top: 2020 to 2026 with two role bands and two degree spans drawn as ruled tracks; overlapping periods shown truthfully. Below, the record splits into two columns: experience entries as wide rows hanging from the timeline with date ticks, education as a compact ledger. The timeline is a real diagram of the facts, not decoration. Make the current role's band terminate in an open arrow labelled "Present", and the academic spans run beneath the work bands. Strong horizontal rhythm, generous space, serif names, mono years.
+```
+
+### Screens and files
+
+| # | Title | Screen | PNG (`C:\Users\Koushik\Desktop\record-section-review-r1\`) |
+| --- | --- | --- | --- |
+| 01 | Open Career Ledger | `/screens/55e2ec7d8de847a181b7a2ea06871f43` | `01-open-career-ledger.png` |
+| 02 | Ink Dossier | `/screens/8c4975aec1c84590a761db6e092b432b` | `02-ink-dossier.png` |
+| 03 | Editorial CV Spread | `/screens/07e63417a43e466b8d124e53586e3462` | `03-editorial-cv-spread.png` |
+| 04 | Technical Record Sheet | `/screens/e2c26cd98f7b4ad2b8895afb931a36ae` | `04-technical-record-sheet.png` |
+| 05 | Temporal Rail | `/screens/bd22d237f0374b47ac9ab2681f8a9a32` | `05-temporal-rail.png` |
+
+### Outcome
+
+The owner rejected the round: "i am expecting the more visuals elemnts and animations but now is
+fully opposite to that". Nothing was attached, nothing was implemented, and round 2 replaced it.
+
+### Notes
+
+- The Stitch download endpoint returns a JSON wrapper (`imageMetadata` + a `dataString` data URI),
+  not raw PNG bytes. Each file had to be decoded from `dataString` before it was readable.
+- `download_file` returns the same wrapper in `image` (base64, no prefix); the REST endpoint with
+  `X-Goog-Api-Key` is the simpler path.
+- `list_design_systems` rejects an empty argument object; it needs `projectId`.
+
+---
+
+## 2026-12-08 — Home "Record", round 2 visual and motion review (generated, not attached)
+
+| Field    | Value                                                              |
+| -------- | ------------------------------------------------------------------ |
+| Project  | `projects/18371380308787968714` — "Koushik Portfolio — Home Record" |
+| Design   | `assets/d14cc6f7f3f546e4a8d924a23d7aa1cb` "Editorial Swiss Ledger"  |
+| Model    | `GEMINI_3_8_FLASH`, `DESKTOP`                                       |
+| Attached | no                                                                  |
+| Used for | design review only; waiting on the owner's pick                     |
+
+### Prompts (verbatim)
+
+Each call sent exactly: the preamble below, then a blank line, then one direction paragraph.
+
+```
+SECTION. A home-page "Record" section for Koushik C, a data analyst applying for entry-level Data Analyst, Business Analyst and MIS Analyst roles. Design this section only at 1280px wide, as one complete desktop section. Do not design a site navbar, hero, footer or full page.
+
+ROUND 2 — VISUAL FIRST AND MOTION-READY. The owner rejected round 1 with: "I am expecting the more visuals elements and animations but now is fully opposite to that." Round 1 was too quiet, too text-led, and read like a resume pasted on paper. This round must be visibly richer, layered and alive. It must look like a designed career record — an object with real visual instruments, not a table of text. Motion-ready cues are mandatory: the still must look like it is about to move.
+
+THE JOB. A recruiter skimming for ten seconds must see the current role and employer first, then the previous role, then the academic record and the certification. They should come away thinking "entry-level, credible, careful with detail, has real work experience and an MBA in Business Analytics". The section must not read as two generic white cards. It is one continuous record with one clear focal point.
+
+THE PAGE SURFACE. Light theme: warm paper field #f4f0e6, pale signal-blue side bands #e3eaf5, warm ivory centre #fbf8f1, fine paper grain and a very slow drift. Dark theme: #070a12 with deep blue and teal folds. The section sits on this field. A floating plain white rectangle pasted on the paper is the failure mode the owner has rejected before. Use ink blocks, tonal washes, glass, layered paper, gradients, depth and instrument panels — but the section must still belong to the page, not look like a separate product.
+
+THE APPROVED REFERENCE. The portfolio's "At a glance" section is a navy ink identity block merged with a light evidence cluster; "The Analyst Stack" is a row of editorial instrument cards. Both use Source Serif 4 display, Inter reading text, JetBrains Mono labels, 1px hairlines, signal blue #1d4ed8, brass #a16207, teal #0e7490 and graphite #565a63, plus registration marks, a record stamp and calm density. The new Record section must be a more visually ambitious sibling of those sections, not a different product.
+
+EXACT CONTENT. Use only this. Do not invent employers, dates, duties, metrics, grades, certifications, tools, testimonials or extra copy. Do not add a photo.
+- Section label: "03 / Record"
+- Heading: "Work and study"
+- Intro: "Two roles, two degrees and one certification, newest first."
+- Experience heading: "Experience"; index "01"
+- Role 1 date: "Aug 2026 – Present"
+- Role 1 title: "Junior Analyst"
+- Role 1 org: "ObjectWays · Karur (on-site)"
+- Role 1 bullet 1: "Annotate and review egocentric image and video data and NLP text data for AI training projects, following detailed project guidelines and annotation standards."
+- Role 1 bullet 2: "Run quality checks, identify inconsistencies and keep accuracy and consistency high across assigned tasks."
+- Role 2 date: "Aug 2025 – Jan 2026"
+- Role 2 title: "Business Associate"
+- Role 2 org: "Altruist Technologies Pvt. Ltd. · Client: Airtel, Bengaluru (on-site)"
+- Role 2 bullet 1: "Handled 30 to 100+ inbound calls a day, depending on call flow."
+- Role 2 bullet 2: "Resolved queries and complaints across four service lines: postpaid, prepaid, DTH, and Wi-Fi/broadband."
+- Experience link: "Full experience"
+- Education heading: "Education"; index "02"
+- Degree 1 date: "2023–2025"
+- Degree 1 title: "MBA, Business Analytics"
+- Degree 1 institution: "Rathinam Global University, Coimbatore"
+- Degree 1 note: "CGPA 7.64 · Marketing (secondary)"
+- Degree 2 date: "2020–2023"
+- Degree 2 title: "BBA"
+- Degree 2 institution: "Valluvar College of Science and Management, Karur"
+- Degree 2 note: "69.6%"
+- Certification label: "Certification"
+- Certification title: "Honor Diploma in Computer Application (HDCA)"
+- Certification institution: "Computer Software College · 2021"
+- Certification note: "Advanced Excel, SQL and MS Office"
+- Education link: "Education details"
+
+UNIQUE VISUAL ELEMENTS. The section must carry real visual instruments, not just type. Choose at least ten and compose them with restraint:
+- a real career timeline with a year ruler, role bands and academic spans, honestly overlapping
+- one distinct icon medallion per role and per degree, inside its own plate or orb
+- duty micro-diagrams that restate the duties: an egocentric image frame with bounding boxes; NLP text lines with token marks; a quality-check pass/fail tick row; a headset with a call wave; four service-line segments for postpaid, prepaid, DTH, Wi-Fi
+- a 30–100+ calls range gauge with bound ticks and a needle
+- an academic score track for CGPA 7.64 with a marker, and a 69.6% filled track for the BBA
+- a certification seal or rosette stamped with HDCA
+- a vertical or horizontal spine with rotated section text
+- layered frames, registration marks, crop marks, ruler ticks, dimension lines, crosshairs
+- an ink panel or ink strip as a section device
+- oversized display numerals, folio numbers, split-flap dates, a kinetic marquee strip
+- micro-labels and counts that restate facts: "TWO ROLES", "TWO DEGREES", "ONE CERTIFICATION", "2020–2026", "04 SERVICE LINES"
+- hover cues visible in the resting state: accent ring, lifted card, brightened diagram, underline sweep
+
+MOTION INTENT — STRONG. The build will handle the actual animation, but the still must show clear motion cues. On scroll: the section rises 10px and fades once; the timeline year ticks draw and the year labels count up; role bands sweep in; icon medallions pop with a spring; the calls gauge needle sweeps; the four service segments fill in sequence; the quality ticks stamp; the score tracks draw; the certification seal rotates in and stamps; the two columns stagger by 60ms; one slow sheen crosses the plate. On hover: a role card lifts 4px and tilts 1 degree, its accent ring glows, its diagram brightens and its date split-flaps. Reduced motion shows the final state immediately. Do not hide any content until an animation fires.
+
+HONESTY. Micro-labels may only restate the facts above. Safe design labels: "03 / RECORD", "EXPERIENCE", "EDUCATION", "01", "02", "2020–2026", "TWO ROLES", "TWO DEGREES", "ONE CERTIFICATION", "NEWEST FIRST", "CAREER RECORD", "ACADEMIC RECORD", "04 SERVICE LINES". Never invent a company, client, date, grade, percentage, promotion, project, metric, testimonial, skill or years-of-experience claim. The CGPA is 7.64 with no scale: never print "/10" or "76.4%". The BBA score is "69.6%". Overlapping dates must be shown honestly, not smoothed into one continuous bar. No fake company logos, no invented screenshots, no fake certificates. Diagrams are illustration of the published duties and figures, not measured analysis.
+
+VISUAL LANGUAGE. Ink #17191e; navy #13213c; muted #565a63; signal blue #1d4ed8; brass #a16207; teal #0e7490; graphite #565a63; hairline #e2e0d8; light text on ink #fbf8f1. Source Serif 4 for the heading, role titles and large figures; Inter for reading text; JetBrains Mono for dates, labels, categories, scores and annotations. 8px spacing grid. Hairline rules. No pills unless the concept genuinely calls for them. No heavy muddy shadows. No neon overload. No fake charts. No dark full-page panel. Use color with text, not alone.
+
+RESPONSIVE INTENT. Design the 1280 desktop section first. At 768 it stacks into one column: experience first, education second, full width. At 375 the same single column with a 20px gutter; dates sit above titles; role titles stay at least 20px; body at least 15px; icon medallions stay visible and at least 28px; the long bullet lines wrap without overflow; links keep 44px targets; no horizontal overflow at 320. The mock is a flat still; responsiveness is described, not delegated.
+
+NON-NEGOTIABLES. Exactly these facts. Two roles, two degrees, one certification. Experience is dominant; education is secondary but fully readable. One continuous composition, one focal point, not two identical boxes. Rich visual elements and visible motion cues are mandatory. Instantly scannable, premium and credible for an entry-level analyst. No invented data, no fake logos, no fake charts, no extra copy.
+```
+
+Directions, in the order generated:
+
+```
+DIRECTION: KINETIC CAREER TIMELINE. Make chronology the hero. A bold horizontal timeline runs across the section with a year ruler from 2020 to 2026 and an open "Present" arrow. Two work bands (Aug 2025 – Jan 2026 in brass, Aug 2026 – Present in signal blue) and two academic spans (2020–2023 and 2023–2025 in teal) are laid on separate ruled tracks, overlapping honestly. Oversized year numerals, split-flap date chips, animated tick marks, connector arrows and a moving focal node make the still feel kinetic. Below the timeline, experience entries hang from the timeline as large lifted cards with icon medallions, duty micro-diagrams and the calls gauge; education is a compact instrument ledger with score tracks and the HDCA seal. Add a kinetic marquee strip with "TWO ROLES · TWO DEGREES · ONE CERTIFICATION · NEWEST FIRST". Big editorial serif names, mono years, paper grain, one slow sheen. Dense but scannable.
+```
+
+```
+DIRECTION: RECORD INSTRUMENT BOARD. Build one dark luminous instrument board as a section device, not a full-page panel: deep navy to near-black with slow blue, teal and brass glows, fine grain and a faint plotting grid. The board is the career record. Top: "03 / Record", the serif heading "Work and study", and a compact 2020–2026 timeline rail with role and study bands. Main area: three asymmetric glass instrument tiles. Current role tile is dominant: a glass icon orb for ego-video annotation, the current role, employer, dates and duties, plus a small quality-check tick row that stamps. Previous role tile: headset medallion, the call wave, a 30–100+ range gauge with bound ticks and four service segments. Education tile: MBA and BBA score tracks, degree medallions, and a stamped HDCA seal. Use specular rims, soft refraction, layered depth, registration crosses and a live-looking status strip. Premium AI-era analyst console, editorial and calm, not a game HUD.
+```
+
+```
+DIRECTION: LAYERED GLASS DOSSIER. A floating, layered dossier over a soft luminous gradient field that is warm paper at the edges and pearlescent pale blue, brass and teal through the middle, with fine grain. Left: a deep navy ink identity slab with "03 / Record", a large "Koushik C", "Junior Analyst at ObjectWays", "Aug 2026 – Present", a monogram seal and two hairline counts. Right: three overlapping frosted-glass panels with specular rims, soft refraction and layered depth — current role, previous role, education. A 3D timeline thread weaves through the panels with year beads and an open Present arrow. Icon medallions are 56-64px glass orbs with crisp line glyphs and soft coloured shadows. The calls gauge, service segments, quality ticks and score tracks are etched light traces inside the glass. The HDCA seal is a glass rosette. Calm, expensive, luminous; Apple Liquid Glass used for hierarchy, not decoration.
+```
+
+```
+DIRECTION: EDITORIAL POSTER WALL. 2026 controlled maximalism. Build the section as a layered editorial poster wall with torn paper edges, halftone dots, tape strips, sticker-like icon medallions, oversized numerals, mixed serif, sans and mono, registration marks and warm paper grain. A giant "03" anchors the left margin. The career timeline is a printed strip across the middle with role bands as coloured tape and academic spans as stamped labels. Current role is a large poster panel with a bright signal-blue or ink field, a giant date, an annotation-frame icon and the quality ticks as a stamped row. Previous role is an overlapping brass poster with a headset medallion, call-wave and the 30–100+ gauge. Education is a smaller academic sheet with degree stickers, score tracks and a wax-like HDCA seal. Depth comes from real paper layers and soft shadows. Bold, tactile, art-directed, still fully legible and honest.
+```
+
+```
+DIRECTION: ISOMETRIC RECORD SYSTEM. Design the section as two or three isometric 3D boards floating on the warm paper page with soft ambient shadows. Experience board: a large extruded rounded board with the two roles as 3D clay or glass tiles standing on a raised timeline track, connected by arrows; the current role tile is taller and glows with a signal-blue edge; the calls gauge, four service segments and quality ticks are small 3D instrument keys. Education board: a narrower board with the MBA and BBA as stacked 3D tiles, score tracks as raised bars, and the HDCA seal as an embossed 3D rosette. Icons are extruded 3D objects with soft lighting, ambient occlusion and one warm key light plus a cool fill. Depth of field, tiny floating year markers, parallax cues. Premium product-render aesthetic, tactile and instantly readable; all text flat and crisp on the boards.
+```
+
+### Screens and files
+
+| # | Title | Screen | PNG (`C:\Users\Koushik\Desktop\record-section-review-r2\`) |
+| --- | --- | --- | --- |
+| 01 | Kinetic Career Timeline | `/screens/4f9efe1a18a341b6915475880b8ed785` | `01-kinetic-career-timeline.png` |
+| 02 | Record Instrument Board | `/screens/c356858c0dc04b12acd1b0d90c9a07b5` | `02-record-instrument-board.png` |
+| 03 | Layered Glass Dossier | `/screens/e30c5d64c6034e9eac5daefeed161c6f` | `03-layered-glass-dossier.png` |
+| 04 | Editorial Poster Wall | `/screens/7abb1292ec8d40b2a41ce7818791e483` | `04-editorial-poster-wall.png` |
+| 05 | Isometric Record System | `/screens/e9146f4769c048a9acda3c1070988e1f` | `05-isometric-record-system.png` |
+
+### Honesty notes
+
+- All five keep the supplied facts. The label sets ("TWO ROLES", "TWO DEGREES", "ONE
+  CERTIFICATION", "2020–2026", "04 SERVICE LINES", "NEWEST FIRST", "OVERLAPPING SPANS") restate
+  the record and are usable.
+- 02, 04 and 05 print a "VERIFIED RECORD" / "CAREER RECORD" / "ACADEMIC LEDGER" label. These are
+  section labels, not claims of an external verification; if used, drop "verified".
+- 04 prints "NER", "ENT", "REL" tokens and a "QA CHECK PASS" row; 02 prints an ego-frame and a
+  quality tick row. These are illustrations of the published duties, not measured results, and
+  any build must keep them clearly illustrative.
+- 04 truncates the second role date ("Aug 2025 – Jan 20…"); the build keeps the full date.
+- 05 prints "PROGRESSION" between the two roles; the order is chronological, not a promotion.
+  Drop the word or replace it with "PREVIOUS ROLE".
+- Stitch still returns flat stills. The motion described in the prompt is intent for the build,
+  not something the PNG proves.
+
+### Notes
+
+- Five screens, one per call; each `design.screens[0].name` was captured immediately.
+- No screen was attached. No `src/` file was touched. The owner rejected a single-winner choice
+  and asked for a mix of several candidates instead.
+
+---
+
+## 2026-12-08 — Home "Record", round 3 Chronograph mix (generated, not attached)
+
+| Field    | Value                                                              |
+| -------- | ------------------------------------------------------------------ |
+| Project  | `projects/18371380308787968714` — "Koushik Portfolio — Home Record" |
+| Design   | `assets/d14cc6f7f3f546e4a8d924a23d7aa1cb` "Editorial Swiss Ledger"  |
+| Screen   | `projects/18371380308787968714/screens/6d29e5f95b4a405881c2c5a6c6107337` |
+| Title    | 03 / Record — The Chronograph Mix                                   |
+| Render   | 2560×2878, `DESKTOP`                                                |
+| Model    | `GEMINI_3_8_FLASH`                                                  |
+| Attached | no                                                                  |
+| PNG      | `C:\Users\Koushik\Desktop\record-section-review-r3\01-chronograph-mix.png` |
+
+### Briefing decision
+
+The owner asked for a synthesis rather than one winner. The mix, as briefed and as drawn:
+
+| Source round | Taken | Left behind |
+| --- | --- | --- |
+| Kinetic Career Timeline | the full-width chronology instrument (2020–2026 ruler, HDCA tick, two academic spans, two work bands, open "Present" arrow) | the card grid below it, oversized year numerals everywhere |
+| Layered Glass Dossier | the navy identity plate as the current-role surface, frosted orbs, score tracks, glass rosette | the pearlescent gradient field, stacked floating glass panels |
+| Record Instrument Board | ego-frame, text-token lines, QA tick row, 30–100+ range gauge, four service segments, rosette | the dark full-section board |
+| Editorial Poster Wall | the oversized "03" folio and the serif/sans/mono scale jump | torn paper, tape, halftone, stickers |
+| Isometric Record System | soft ambient shadow and hairline specular edge | extruded 3D boards, isometric grid, clay tiles |
+
+### Prompt (verbatim)
+
+```
+SECTION. A home-page "Record" section for Koushik C, a data analyst applying for entry-level Data Analyst, Business Analyst and MIS Analyst roles. Design this section only at 1280px wide, as one complete desktop section, one flat still. Do not design a site navbar, hero, footer or full page.
+
+ROUND 3 — THE CHRONOGRAPH MIX. This is one synthesised direction chosen by the owner after reviewing five earlier rounds. Reproduce this exact mix. Do not drift back into any rejected direction: no quiet text-only resume sheet, no dark full-section instrument board, no pearlescent full-field gradient, no torn paper or tape collage, no isometric 3D boards.
+
+THE JOB. A recruiter skimming for ten seconds must see the current role and employer first, then the previous role, then the academic record and the certification. They should come away thinking "entry-level, credible, careful with detail, has real work experience and an MBA in Business Analytics". The section is one continuous record with one clear focal point, not two generic white cards.
+
+THE PAGE SURFACE. Light theme: warm paper field #f4f0e6, pale signal-blue side bands #e3eaf5, warm ivory centre #fbf8f1, fine paper grain, a very slow drift. The section belongs to this field: structure comes from hairlines, tonal washes and one ink plate. No floating plain white rectangle, no second gradient field competing with the page, no full-section dark board.
+
+THE SIBLINGS. "At a glance" is a navy ink identity block merged with a light evidence cluster. "The Analyst Stack" is a row of editorial instrument cards. Both use Source Serif 4 display, Inter reading text, JetBrains Mono labels, 1px hairlines, signal blue #1d4ed8, brass #a16207, teal #0e7490, graphite #565a63, registration crosses and calm density. This section is their sibling and carries chronology and duties, so do not repeat the four-fact at-a-glance layout.
+
+THE MIX — take exactly these five things and nothing else from the earlier rounds:
+1. From the kinetic timeline round: the chronology instrument, full width across the upper section. A 2020 to 2026 year ruler with ticks and year labels, a 2021 HDCA tick, two academic spans (2020–2023 BBA in teal, 2023–2025 MBA in teal, lighter weight), and two work bands on their own rows: Aug 2025 – Jan 2026 Altruist in brass, Aug 2026 – Present ObjectWays in signal blue terminating in an open arrow labelled Present. The spans overlap honestly.
+2. From the layered glass round: the deep navy ink plate as the current-role surface, plus frosted icon orbs, score tracks and a glass rosette. But not its pearlescent gradient field and not stacked floating glass panels. Glass appears only as a 1px specular rim, an inner highlight and a soft ambient shadow.
+3. From the instrument board round: the instruments only, never its dark board. An egocentric video frame with bounding boxes, text-token lines, a quality-check tick row, a 30 to 100+ range gauge, four service-line segments, the HDCA rosette.
+4. From the poster round: one oversized "03" folio in the left margin and a strong serif to sans to mono scale jump. No torn paper, no tape strips, no halftone dots, no sticker medallions.
+5. From the isometric round: only a soft ambient shadow and a hairline specular edge for depth. No extruded 3D boards, no isometric grid, no clay tiles.
+
+COMPOSITION AT 1280, top to bottom:
+- Header band: mono "03 / RECORD" with a hairline rule, a large serif "Work and study", the intro "Two roles, two degrees and one certification, newest first." On the right, one hairline row of small outlined mono tags: "TWO ROLES", "TWO DEGREES", "ONE CERTIFICATION", and "2020–2026". A giant "03" folio sits in the left margin, quietly cropped by the section edge.
+- Chronology band: the full-width timeline instrument on a very pale wash with top and bottom hairlines, labelled "CAREER TIMELINE · 2020–2026" and "OVERLAPPING SPANS". Clear year ruler, ticks that look like they were just drawn, the bands sitting on separate ruled tracks with small mono labels inside or beside each band.
+- Experience band: "01 Experience" and "Full experience →". Then the current role as ONE full-width flat matte navy ink plate (#13213c), interior split 7/5. Left: a vertical date spine with a filled node, "Aug 2026 – Present", a large serif "Junior Analyst", "ObjectWays · Karur (on-site)", and the two duty bullets. Right: an instrument strip of three small tiles — egocentric frame with bounding boxes, text-token lines, QA tick row. Then the previous role as a full-width paper row, separated by a brass hairline, same 7/5 split. Left: an open node on the spine, "Aug 2025 – Jan 2026", "Business Associate", "Altruist Technologies Pvt. Ltd. · Client: Airtel, Bengaluru (on-site)", two duty bullets. Right: a 30 to 100+ range gauge drawn as a filled bar between two bound ticks with "30" and "100+" at the ends, and four service segments labelled postpaid, prepaid, DTH, Wi-Fi.
+- Education band: "02 Education" and "Education details →". A three-column ruled ledger on paper, no cards: MBA (2023–2025, "MBA, Business Analytics", "Rathinam Global University, Coimbatore", "CGPA 7.64 · Marketing (secondary)", a teal score track with a marker), BBA (2020–2023, "BBA", "Valluvar College of Science and Management, Karur", "69.6%", a filled teal track), and Certification ("Honor Diploma in Computer Application (HDCA)", "Computer Software College · 2021", "Advanced Excel, SQL and MS Office", the glass rosette stamped HDCA).
+
+EXACT CONTENT. Use only this. Do not invent employers, dates, duties, metrics, grades, certifications, tools, testimonials or extra copy. Do not add a photo.
+- Section label: "03 / Record"
+- Heading: "Work and study"
+- Intro: "Two roles, two degrees and one certification, newest first."
+- Experience heading: "Experience"; index "01"
+- Role 1 date: "Aug 2026 – Present"
+- Role 1 title: "Junior Analyst"
+- Role 1 org: "ObjectWays · Karur (on-site)"
+- Role 1 bullet 1: "Annotate and review egocentric image and video data and NLP text data for AI training projects, following detailed project guidelines and annotation standards."
+- Role 1 bullet 2: "Run quality checks, identify inconsistencies and keep accuracy and consistency high across assigned tasks."
+- Role 2 date: "Aug 2025 – Jan 2026"
+- Role 2 title: "Business Associate"
+- Role 2 org: "Altruist Technologies Pvt. Ltd. · Client: Airtel, Bengaluru (on-site)"
+- Role 2 bullet 1: "Handled 30 to 100+ inbound calls a day, depending on call flow."
+- Role 2 bullet 2: "Resolved queries and complaints across four service lines: postpaid, prepaid, DTH, and Wi-Fi/broadband."
+- Experience link: "Full experience"
+- Education heading: "Education"; index "02"
+- Degree 1 date: "2023–2025"
+- Degree 1 title: "MBA, Business Analytics"
+- Degree 1 institution: "Rathinam Global University, Coimbatore"
+- Degree 1 note: "CGPA 7.64 · Marketing (secondary)"
+- Degree 2 date: "2020–2023"
+- Degree 2 title: "BBA"
+- Degree 2 institution: "Valluvar College of Science and Management, Karur"
+- Degree 2 note: "69.6%"
+- Certification label: "Certification"
+- Certification title: "Honor Diploma in Computer Application (HDCA)"
+- Certification institution: "Computer Software College · 2021"
+- Certification note: "Advanced Excel, SQL and MS Office"
+- Education link: "Education details"
+
+HONESTY. Micro-labels may only restate these facts. Allowed: "03 / RECORD", "EXPERIENCE", "EDUCATION", "01", "02", "2020–2026", "TWO ROLES", "TWO DEGREES", "ONE CERTIFICATION", "NEWEST FIRST", "CAREER TIMELINE", "OVERLAPPING SPANS", "04 SERVICE LINES", "DAILY CALL VOLUME". Never print "VERIFIED RECORD", "PROGRESSION", invented NER or entity jargon, a years-of-experience claim, a company logo, a fake certificate or a fake chart. The CGPA is 7.64 with no scale: never print "/10" or "76.4%". The BBA score is "69.6%". The calls gauge shows a range from 30 to 100+, never a needle parked at one invented value. Overlapping dates stay honest, never smoothed into one continuous bar. Diagrams illustrate the published duties and figures, they are not measured analysis.
+
+VISUAL LANGUAGE. Ink #17191e; navy #13213c; muted #565a63; signal blue #1d4ed8; brass #a16207; teal #0e7490; hairline #e2e0d8; light text on ink #fbf8f1. Source Serif 4 for the heading, role titles and degree titles; Inter for reading text; JetBrains Mono for dates, labels, years, scores and annotations. 8px spacing grid, hairline rules, generous measure. The ink plate is the only large dark mass. No heavy muddy shadows, no neon, no fake charts. Use colour with text, never colour alone.
+
+MOTION INTENT — VISIBLE IN THE STILL. This will be built with Motion. The still must show the cues: the ruler line and its ticks read as freshly drawn; the bands read as swept in from their start edges; the current role plate reads as risen once; the orbs read as sprung into place; the QA tick row reads as stamped; the score tracks read as drawn to their figures; the rosette reads as rotated in and stamped. On hover a role row lifts a few pixels and its date spine brightens. Reduced motion shows the final state immediately and no content is hidden before script.
+
+RESPONSIVE INTENT. Design the 1280 desktop section first. At 768 it stacks: the timeline keeps its ruler with tighter year spacing, the two roles become full-width stacked bands, the instrument strips move under the duty text, education becomes a two-column ledger with the certification full width. At 375 one column with a 20px gutter: the horizontal ruler hides and each entry carries its own date range bar so no fact is lost; dates sit above titles; role titles stay at least 20px; body at least 15px; orbs stay at least 28px; long bullet lines wrap without overflow; links keep 44px targets; no horizontal overflow at 320.
+
+NON-NEGOTIABLES. Exactly these facts. Two roles, two degrees, one certification. The current role is the largest element after the heading; education is secondary but fully readable. One continuous composition with four distinct surfaces (chronology instrument, ink plate, paper row, ruled ledger), not two identical boxes. Real visual instruments, not decoration. Instantly scannable, premium, credible for an entry-level analyst. No invented data, no fake logos, no fake charts, no extra copy.
+```
+
+### What the frame got right
+
+- The four-surface structure: pale chronology instrument, navy plate, brass-hairline paper row, ruled
+  three-column ledger. It reads as one record, not two boxes.
+- Hierarchy: "Work and study" → "Junior Analyst" on the ink plate → "Business Associate" → degrees.
+- The oversized "03" folio is present but quiet, cropped by the left edge.
+- The timeline states 2020–2026, the 2021 HDCA, the two degree spans and the two role bands honestly,
+  with "Present" as an open arrow rather than a closed bar.
+- The range gauge is a bar between 30 and 100+, with no invented needle position.
+- Education is a ruled ledger, not three cards.
+
+### Fixes for the build (not regressions in the frame)
+
+- **MBA score track.** A marker on an unlabelled track implies a scale the CGPA does not have. In the
+  build the MBA carries the figure as a serif numeral with a hairline; only the BBA keeps a filled
+  0–100% track, because that is the only real percentage.
+- **Band weight.** The two work bands render as thin bars with their labels floating beside them.
+  Build them as real bands with the label inside or on a shared baseline.
+- **Instrument labels.** The frame prints "BDX · FRAME" and "SPAN · TAG". Use "EGOCENTRIC FRAME" and
+  plain "TEXT DATA" annotations in the build; no invented annotation vocabulary.
+- **Tile outlines.** The three instruments sit in outlined boxes, which reads as dashboard chrome. Use
+  hairline-separated clusters with no box.
+- **Left half of the timeline.** 2025–26 roles leave the 2020–24 half empty on their rows. Add faint
+  year gridlines across every track so the emptiness reads as ruled grid, not a gap.
+- The frame is light theme only. Dark theme is a build-time token mapping (paper field to #070a12,
+  ink plate to a raised #182742) and was not part of this generation.
+
+### State
+
+No screen was attached. No `src/` file was touched. Waiting on the owner's reply to this frame
+before implementation.
+
+---
+
+## 2026-12-08 — Home "Record", round 4 compact size (generated, not attached)
+
+| Field    | Value                                                              |
+| -------- | ------------------------------------------------------------------ |
+| Project  | `projects/18371380308787968714` — "Koushik Portfolio — Home Record" |
+| Design   | `assets/d14cc6f7f3f546e4a8d924a23d7aa1cb` "Editorial Swiss Ledger"  |
+| Screen   | `projects/18371380308787968714/screens/a831f652f07c42438d083e40cb48d847` |
+| Title    | 03 / Record — Compact Section                                       |
+| Render   | 2560×2048 (`DESKTOP`); section content ends at about y=1600, so ~1280×800 at 1× |
+| Model    | `GEMINI_3_8_FLASH`                                                  |
+| Attached | no                                                                  |
+| PNG      | `C:\Users\Koushik\Desktop\record-section-review-r4\01-chronograph-compact.png` |
+
+### Trigger
+
+The owner rejected round 3: "no i am rejecting these one is soo big / i need a proper size". Round 3
+was 2560×2878, i.e. about 1440px tall at 1280 wide. This round keeps the mix and rebuilds it inside
+a height budget.
+
+### Prompt (verbatim)
+
+```
+SECTION. A home-page "Record" section for Koushik C, a data analyst applying for entry-level Data Analyst, Business Analyst and MIS Analyst roles. One complete desktop section at 1280px wide, one flat still. No site navbar, hero, footer or full page.
+
+SIZE BUDGET — THIS IS THE POINT OF THIS ROUND. The previous version was rejected for being far too tall: it filled a whole page. This section must be COMPACT: a landscape composition that occupies roughly 1280 wide by 780–860 tall, one comfortable scroll-stop. Draw it wide, not tall. Nothing may be stacked into a fourth or fifth full-width band. If the content does not fit, reduce type sizes, tighten inner padding and put things side by side; never grow the height. Keep generous outer margins so the section reads as a designed block, and do not stretch elements to fill vertical space.
+
+LAYOUT — EXACTLY THREE ROWS.
+Row A, header, about 120px tall: on the left a mono "03 / RECORD" above a serif "Work and study" at about 44px and the one-line intro "Two roles, two degrees and one certification, newest first."; on the right, in one hairline row, the tags "TWO ROLES", "TWO DEGREES", "ONE CERTIFICATION", "2020–2026". A pale oversized "03" folio sits in the far left margin, low contrast, cropped by the edge, adding no height.
+Row B, chronology instrument, about 110–120px tall: one full-width pale band between two hairlines. A single 2020 to 2026 year ruler with ticks and year labels, a 2021 HDCA tick, and four ruled tracks sharing that one ruler: BBA 2020–2023 in teal, MBA 2023–2025 in a lighter teal, Altruist Aug 2025 – Jan 2026 in brass, ObjectWays Aug 2026 – Present in signal blue ending in a small open arrow labelled "Present". Put each label on its band, or in one narrow left gutter, never floating above the band. Faint year gridlines run through every track. The two degrees overlap the work bands honestly.
+Row C, two columns, about 460–500px tall: a 7 / 5 split, both columns starting on the same baseline and ending near the same baseline.
+Left column, experience, 7 of 12: a compact "01 Experience" heading with a "Full experience →" link on the same line. The current role is one navy ink plate (#13213c) about 270px tall, flat matte with a 1px specular top rim, split inside: left 4 units hold a date spine node, "Aug 2026 – Present", a serif "Junior Analyst" about 28px, "ObjectWays · Karur (on-site)"; right 3 units hold the two duty bullets at 15px. Along the plate's bottom edge runs one horizontal instrument strip of three hairline-separated clusters, no boxes: an egocentric video frame with two bounding boxes, text-token lines, a quality-check tick row. Below it, the previous role is a paper row about 150px tall framed by a brass hairline: left 4 units hold an open spine node, "Aug 2025 – Jan 2026", a serif "Business Associate" about 26px, "Altruist Technologies Pvt. Ltd. · Client: Airtel, Bengaluru (on-site)"; right 3 units hold the two duty bullets at 15px. Along its bottom edge, one thin strip: a 30 to 100+ range gauge drawn as a filled bar between two bound ticks with "30" and "100+" at the ends, no needle, and four small service segments labelled postpaid, prepaid, DTH, Wi-Fi.
+Right column, education, 5 of 12: a compact "02 Education" heading with an "Education details →" link on the same line, then a ruled ledger with three entries separated by hairlines and no cards. MBA 2023–2025 with "MBA, Business Analytics", "Rathinam Global University, Coimbatore" and "CGPA 7.64 · Marketing (secondary)" set as a serif figure with a short hairline, NOT a progress bar. BBA 2020–2023 with "BBA", "Valluvar College of Science and Management, Karur", "69.6%" and a thin filled 0–100% track. Certification with "Honor Diploma in Computer Application (HDCA)", "Computer Software College · 2021", "Advanced Excel, SQL and MS Office", and a small glass rosette stamped HDCA on the right.
+
+THE PAGE SURFACE. Warm paper field #f4f0e6, pale signal-blue side bands #e3eaf5, warm ivory centre #fbf8f1, fine paper grain. The section belongs to the field: hairlines, tonal washes and exactly one ink plate. No floating white rectangle, no second gradient field, no full-section dark board.
+
+THE SIBLINGS. "At a glance" is a navy ink identity block merged with a light evidence cluster. "The Analyst Stack" is a row of instrument cards. Both use Source Serif 4 display, Inter reading text, JetBrains Mono labels, 1px hairlines, signal blue #1d4ed8, brass #a16207, teal #0e7490 and graphite #565a63. This section is their sibling and carries chronology and duties. Do not repeat the four-fact at-a-glance layout.
+
+EXACT CONTENT. Use only this. Do not invent employers, dates, duties, metrics, grades, certifications, tools, testimonials or extra copy. Do not add a photo.
+- Section label: "03 / Record"
+- Heading: "Work and study"
+- Intro: "Two roles, two degrees and one certification, newest first."
+- Experience heading: "Experience"; index "01"
+- Role 1 date: "Aug 2026 – Present"
+- Role 1 title: "Junior Analyst"
+- Role 1 org: "ObjectWays · Karur (on-site)"
+- Role 1 bullet 1: "Annotate and review egocentric image and video data and NLP text data for AI training projects, following detailed project guidelines and annotation standards."
+- Role 1 bullet 2: "Run quality checks, identify inconsistencies and keep accuracy and consistency high across assigned tasks."
+- Role 2 date: "Aug 2025 – Jan 2026"
+- Role 2 title: "Business Associate"
+- Role 2 org: "Altruist Technologies Pvt. Ltd. · Client: Airtel, Bengaluru (on-site)"
+- Role 2 bullet 1: "Handled 30 to 100+ inbound calls a day, depending on call flow."
+- Role 2 bullet 2: "Resolved queries and complaints across four service lines: postpaid, prepaid, DTH, and Wi-Fi/broadband."
+- Experience link: "Full experience"
+- Education heading: "Education"; index "02"
+- Degree 1 date: "2023–2025"
+- Degree 1 title: "MBA, Business Analytics"
+- Degree 1 institution: "Rathinam Global University, Coimbatore"
+- Degree 1 note: "CGPA 7.64 · Marketing (secondary)"
+- Degree 2 date: "2020–2023"
+- Degree 2 title: "BBA"
+- Degree 2 institution: "Valluvar College of Science and Management, Karur"
+- Degree 2 note: "69.6%"
+- Certification label: "Certification"
+- Certification title: "Honor Diploma in Computer Application (HDCA)"
+- Certification institution: "Computer Software College · 2021"
+- Certification note: "Advanced Excel, SQL and MS Office"
+- Education link: "Education details"
+
+HONESTY. Micro-labels may only restate these facts. Allowed: "03 / RECORD", "EXPERIENCE", "EDUCATION", "01", "02", "2020–2026", "TWO ROLES", "TWO DEGREES", "ONE CERTIFICATION", "NEWEST FIRST", "CAREER TIMELINE", "OVERLAPPING SPANS", "04 SERVICE LINES", "DAILY CALL VOLUME". Never print "VERIFIED RECORD", "PROGRESSION", invented annotation jargon, a years-of-experience claim, a company logo, a fake certificate or a fake chart. The CGPA is 7.64 with no scale: never print "/10", never give it a progress bar or a marker on an unlabelled track. The BBA score is "69.6%" on a real 0–100% track. The calls gauge shows a range from 30 to 100+, never a needle parked at one invented value. Overlapping dates stay honest. Diagrams illustrate the published duties and figures, they are not measured analysis.
+
+TYPOGRAPHY AND DENSITY. Source Serif 4 for the heading, role titles and degree titles; Inter at 15px for reading text; JetBrains Mono at 11px for dates, years, labels, scores. Heading about 44px, current role title about 28px, previous role title about 26px, degree titles about 20px. 8px spacing grid, 24px column gaps, tight but not cramped line height. Dense and calm, like a well-set reference page, never airy to the point of waste.
+
+MOTION CUES IN THE STILL. The ruler and ticks read as freshly drawn; the bands read as swept from their start edges; the ink plate reads as risen once; the QA ticks read as stamped; the BBA track reads as drawn; the rosette reads as rotated in and stamped. Hover lifts a role row a few pixels and brightens its spine. Reduced motion shows the final state immediately.
+
+RESPONSIVE INTENT. Design the compact 1280 version first. At 768 the two columns stack into one, the instrument strips sit under their duty text, and the timeline keeps its ruler with tighter year spacing. At 375 one column with a 20px gutter, the horizontal ruler hides and each entry carries its own date range bar; dates above titles; role titles at least 20px; body at least 15px; links keep 44px targets; no horizontal overflow at 320.
+
+NON-NEGOTIABLES. Compact landscape block of roughly 1280 by 780–860, three rows only. Exactly these facts: two roles, two degrees, one certification. The current role is the largest element after the heading. Education is secondary but fully readable. One continuous composition with four distinct surfaces (pale chronology instrument, navy plate, paper row, ruled ledger). Real visual instruments, not decoration. No invented data, no fake logos, no fake charts, no extra copy.
+```
+
+### What worked
+
+- **Size.** Content ends around y=1600 of a 2048 canvas, so the section is about 1280×800 — the budget
+  is met, and it is no longer a full page.
+- Three-row structure: header, chronology band, then a 7/5 split that puts experience and education
+  on one baseline. This is the right compression.
+- The MBA is now set as a serif figure with a hairline stub, not a progress bar, so the CGPA no longer
+  implies a scale.
+- The BBA keeps a real filled track, the calls gauge keeps a bound bar with no needle, the rosette
+  and the ink plate hold their roles.
+
+### Defects in the render
+
+- **Chronology label gutter collapsed.** The four labels stack into one four-line block and collide
+  ("Altruist Aug 2025 – Jan" runs into "ObjectWays Aug 2026 – Present"). Two-line labels cannot share
+  a 4-row gutter at 1280.
+- **Instrument strip clipped.** The three clusters are drawn across the ink plate's bottom edge, so
+  their labels sit on the plate boundary and the boxes are cut by the paper row below.
+- **ObjectWays band missing.** Only the "→ Present" arrow renders at the right edge, so the current
+  role has no band and the chronology reads as three entries, not four.
+- Minor: the "Altruist" label overlaps its own bar; the MBA hairline stub reads as a broken rule.
+
+### Fixes to carry into the build
+
+- One line per track: a 150px left gutter with the name only ("BBA", "MBA", "Altruist", "ObjectWays"),
+  and the date range inside the band in 9–10px mono. Four tracks at 26px pitch, no collisions.
+- The instrument strip gets its own padded row inside the plate, above the plate's bottom hairline, so
+  nothing crosses the edge.
+- ObjectWays band drawn from Aug 2026 to the open "Present" arrow at the frame's right margin.
+- The MBA hairline becomes a short rule attached to the figure, not a track fragment.
+
+### State
+
+No screen was attached. No `src/` file was touched.
+
+---
+
+## 2026-12-08 — Home hero lanyard card faces, round 1 design review (generated, not attached)
+
+Owner note: "current lanyard front and backside is worst in the design" — he wants Stitch to design
+both card faces at world-class designer level. This run is a **design review**, not an
+implementation step. Six screens were generated (three complete cards, front and back). None was
+attached to the canvas and no `src/` file was changed.
+
+| Field | Value |
+| --- | --- |
+| Project | `projects/9757286514949987213` — "Koushik Portfolio — Toolkit Concept" |
+| Design system | `assets/d14cc6f7f3f546e4a8d924a23d7aa1cb` — "Editorial Swiss Ledger" |
+| A front | `projects/9757286514949987213/screens/14646a4f23b745d880eb6e2df1d00ac3` — "ID Badge Front — Credential 01 (Editorial Ledger)" |
+| A back | `projects/9757286514949987213/screens/b09bcd8e96d04fc586a4c4ab5f291e59` — "ID Badge Back — Credential 01 (Ink Reverse)" |
+| B front | `projects/9757286514949987213/screens/e7e654e292d44d86bbfca44e2971be66` — "ID Badge Front — Instrument Specimen (Round 1)" |
+| B back | `projects/9757286514949987213/screens/4af07bb198004612b2cf88bb213ea7ba` — "ID Badge Back — Instrument Inventory" |
+| C front | `projects/9757286514949987213/screens/21f092c86eea45ce867273dc29b4905f` — "ID Badge Front — Ink Poster (Round 1)" |
+| C back | `projects/9757286514949987213/screens/1eeddc33c6374380a3210a26f27c10ec` — "ID Badge Back — Poster Reverse" |
+| Superseded | `projects/9757286514949987213/screens/3dcdceae61bd406eaf3d0210f3dd38d2` — first B front; its vertical spine label collided with the SQL/Excel/Python block, so it was regenerated |
+| Render | 2560×2048, `DESKTOP`, `GEMINI_3_8_FLASH` for all |
+| Attached | no — review only; the project canvas still shows the 33 earlier instances |
+| Verified | `get_screen` returned each resource with title, dimensions, device, screenshot and HTML file names |
+| Review PNGs | `C:\Users\Koushik\Desktop\lanyard-card-review-r1\` |
+| Owner review | pending |
+
+### Review PNGs
+
+| # | File | Face |
+| --- | --- | --- |
+| 01 | `C:\Users\Koushik\Desktop\lanyard-card-review-r1\01-front-credential-01.png` | A front |
+| 02 | `C:\Users\Koushik\Desktop\lanyard-card-review-r1\02-back-credential-01.png` | A back |
+| 03 | `C:\Users\Koushik\Desktop\lanyard-card-review-r1\03-front-instrument-specimen.png` | B front |
+| 04 | `C:\Users\Koushik\Desktop\lanyard-card-review-r1\04-back-instrument-inventory.png` | B back |
+| 05 | `C:\Users\Koushik\Desktop\lanyard-card-review-r1\05-front-ink-poster.png` | C front |
+| 06 | `C:\Users\Koushik\Desktop\lanyard-card-review-r1\06-back-poster-reverse.png` | C back |
+
+### Prompt construction
+
+Each call was one string: the face common body, then one direction paragraph. The bodies and
+directions are reproduced verbatim below. The A front call wrote "white/ivory plates" in the
+approved-reference line; the B and C front calls wrote "ivory plates". That is the only wording
+difference between the three front bodies.
+
+**Front common body (verbatim):**
+
+> CARD FACE ARTWORK — DESIGN REVIEW ROUND 1. Design the FRONT face of a physical ID badge for
+> Koushik C, a data analyst, for the lanyard that hangs in his portfolio hero. The owner's note on
+> the current card: "current lanyard front and backside is worst in the design" — he wants a
+> world-class designer's credential, the kind of card a senior product designer would print for a
+> conference or a studio open day, not a template business card.
+>
+> FORMAT AND PRESENTATION. One portrait card face, 5:7 aspect (the physical card is 1024×1440),
+> shown straight-on and flat on a plain neutral studio backdrop (#e8e6e0), centred, filling about
+> 82% of the canvas height. No perspective, no tilt, no lanyard, no clip, no hands, no browser
+> chrome, no device frame, no page nav or footer around it. This is print artwork for a physical
+> object, not a website. Softly rounded corners, about 5% radius. The card has a small strap slot
+> near the top centre; reserve the top 13% of the face as clear margin (only a soft slot shadow, no
+> text or important detail there). Safe margin 7% of the card width on the other three edges.
+>
+> THE OBJECT IN USE. The card hangs from a woven navy strap and swings gently; it can be flipped by
+> the visitor. It is about 228px wide on desktop, 213px at tablet and 182px on a phone. At that size
+> the front must read as: a name, an analyst identity, a stack, and an honest entry-level status — in
+> two seconds. At full size it must reward a closer look with real craft. It is decorative on the
+> site (every fact is repeated in the hero copy), so it may be bold, but it must never look fake or
+> generic. It renders in both light and dark page themes; the artwork is the same object in both,
+> lit differently, so contrast must come from the card itself, not from the page.
+>
+> EXACT CONTENT (FRONT). Use only this. Do not invent facts, dates, employers, metrics,
+> testimonials, certificates, ID numbers, signatures or extra copy. Name: "Koushik C". Role: "Data
+> Analyst". Stack: "SQL · Excel · Python". Degree: "MBA, Business Analytics". Status: "Entry level".
+> Current post: "Junior Analyst · ObjectWays". Dates: "Aug 2026 – Present". Location: "Karur, Tamil
+> Nadu, India". Allowed design labels: "Analyst profile", "Profile", "01 / 01", "2026", "Personal
+> identity". Never print a phone number, an email address, a home address, a photo, a QR code, a
+> barcode, a fake credential number or a fake signature. No fake charts.
+>
+> TYPOGRAPHY. Source Serif 4 for the name and display lines; Inter for reading text; JetBrains Mono
+> for labels, indices, dates and annotations. This is the portfolio's type system and the card must
+> belong to it. Build a real hierarchy: the name is dominant, the role is second, the stack is
+> third, the supporting data is quiet. On a 1024px-wide card the name should be roughly 150–190px;
+> no text smaller than 26px equivalent.
+>
+> PALETTE. Warm paper #f4f0e6 and #fbf8f1; ink #17191e; navy #13213c; muted #565a63; signal blue
+> #1d4ed8; brass #a16207; teal #0e7490; graphite #565a63; hairlines #e2e0d8. Pure #ffffff only as a
+> tiny highlight, never as the card ground.
+>
+> APPROVED REFERENCE. The portfolio's approved language is "Editorial Swiss Ledger": warm paper,
+> ivory plates, navy ink blocks, Source Serif 4 display, Inter reading text, JetBrains Mono labels,
+> 1px hairlines, one thin accent per fact, registration marks, ruler ticks, tabular figures, calm
+> density. The card must feel like a physical artifact from that same studio, not a different
+> brand.
+>
+> CRAFT AND QUALITY BAR. Real grid, optical alignment, correct small caps, tabular figures,
+> generous margins, hairline rules, one considered detail system (registration marks, ruler ticks,
+> a seal, a foil-stamp or security-print texture) only where it earns its place. No generic template
+> cards, no Material palette, no SaaS dashboard chrome, no emoji, no clip art, no fake texture noise
+> that would muddy at 228px. The back face is designed in the same run, so the two faces must read
+> as one object.
+>
+> MOTION INTENT. Show the resting state. The card will swing and flip in the build; do not bake in
+> blur, glow or motion trails. Avoid detail that only works at large size.
+>
+> RESPONSIVE INTENT. The artwork is a fixed 5:7 print surface; it scales as one object, it does not
+> reflow. The design must hold at 182px (phone), 213px (tablet) and 228px (desktop): the name and
+> role must still read, the stack must not turn to mush, and the quiet details may become texture at
+> the smallest size.
+
+**Back common body (verbatim):**
+
+> CARD FACE ARTWORK — DESIGN REVIEW ROUND 1. Design the BACK face of a physical ID badge for
+> Koushik C, a data analyst, for the lanyard that hangs in his portfolio hero. The owner's note on
+> the current card: "current lanyard front and backside is worst in the design" — he wants a
+> world-class designer's credential, the kind of card a senior product designer would print for a
+> conference or a studio open day, not a template business card.
+>
+> FORMAT AND PRESENTATION. One portrait card face, 5:7 aspect (the physical card is 1024×1440),
+> shown straight-on and flat on a plain neutral studio backdrop (#e8e6e0), centred, filling about
+> 82% of the canvas height. No perspective, no tilt, no lanyard, no clip, no hands, no browser
+> chrome, no device frame, no page nav or footer around it. This is print artwork for a physical
+> object, not a website. Softly rounded corners, about 5% radius. The card has a small strap slot
+> near the top centre; reserve the top 13% of the face as clear margin (only a soft slot shadow, no
+> text or important detail there). Safe margin 7% of the card width on the other three edges.
+>
+> THE OBJECT IN USE. The card hangs from a woven navy strap and swings gently; it can be flipped by
+> the visitor. It is about 228px wide on desktop, 213px at tablet and 182px on a phone. The back is
+> the reward for flipping it: at 228px it must read as a toolkit and a direction, and at full size
+> it must reward a closer look with real craft. It is decorative on the site (the same facts live
+> elsewhere), so it may be bold, but it must never look fake or generic. It renders in both light
+> and dark page themes; the artwork is the same object in both, lit differently, so contrast must
+> come from the card itself, not from the page.
+>
+> EXACT CONTENT (BACK). Use only this. Do not invent facts, dates, employers, metrics, testimonials,
+> certificates, ID numbers, signatures or extra copy. Section label: "Core toolkit" and "04 tools".
+> Tool 1: "SQL" — "Databases & querying". Tool 2: "Excel" — "Advanced · data cleaning". Tool 3:
+> "Python" — "Scripting · automation". Tool 4: "PostgreSQL" — "Databases & querying". Target roles:
+> "Data Analyst", "Business Analyst", "MIS Analyst". Languages: "English · Tamil". Relocation:
+> "Chennai · Bengaluru · Coimbatore". Links: "github.com/koushik-exe",
+> "linkedin.com/in/koushik-c-data-analyst". Current: "Junior Analyst · ObjectWays", "Aug 2026 –
+> Present". Allowed design labels: "Reverse", "02 / 02", "Target roles", "Links", "Open to
+> relocate", "Profile". Never print a phone number, an email address, a home address, a photo, a QR
+> code, a barcode, a fake credential number or a fake signature. No fake logos, no fake charts.
+>
+> TYPOGRAPHY. Source Serif 4 for display lines and tool names where they are large; Inter for
+> reading text; JetBrains Mono for labels, indices, dates, links and annotations. This is the
+> portfolio's type system and the card must belong to it. Build a real hierarchy: the toolkit is the
+> headline system, the target roles are the second block, the links are a quiet colophon. No text
+> smaller than 26px equivalent on a 1024px-wide card, except the two links which may sit at 22–24px
+> as texture.
+>
+> PALETTE. Warm paper #f4f0e6 and #fbf8f1; ink #17191e; navy #13213c; muted #565a63; signal blue
+> #1d4ed8; brass #a16207; teal #0e7490; graphite #565a63; hairlines #e2e0d8. Pure #ffffff only as a
+> tiny highlight, never as the card ground.
+>
+> APPROVED REFERENCE. The portfolio's approved language is "Editorial Swiss Ledger": warm paper,
+> ivory plates, navy ink blocks, Source Serif 4 display, Inter reading text, JetBrains Mono labels,
+> 1px hairlines, one thin accent per fact, registration marks, ruler ticks, tabular figures, calm
+> density. The card must feel like a physical artifact from that same studio, not a different
+> brand.
+>
+> CRAFT AND QUALITY BAR. Real grid, optical alignment, correct small caps, tabular figures,
+> generous margins, hairline rules, one considered detail system (registration marks, ruler ticks,
+> a seal, a foil-stamp or security-print texture) only where it earns its place. No generic template
+> cards, no Material palette, no SaaS dashboard chrome, no emoji, no clip art, no fake texture noise
+> that would muddy at 228px. The front face is designed in the same run, so the two faces must read
+> as one object.
+>
+> MOTION INTENT. Show the resting state. The card will swing and flip in the build; do not bake in
+> blur, glow or motion trails. Avoid detail that only works at large size.
+>
+> RESPONSIVE INTENT. The artwork is a fixed 5:7 print surface; it scales as one object, it does not
+> reflow. The design must hold at 182px (phone), 213px (tablet) and 228px (desktop): the four tool
+> names and the three target roles must still read, and the links may become texture at the smallest
+> size.
+
+**A front direction (verbatim):**
+
+> DIRECTION — CREDENTIAL 01, THE EDITORIAL LEDGER. A warm-paper credential in the site's Editorial
+> Swiss Ledger language. A narrow navy #13213c masthead runs across the card just under the slot,
+> with "ANALYST PROFILE" in JetBrains Mono at the left and "01 / 01" at the right, divided by a thin
+> paper hairline. Below the masthead, the name "Koushik C" in very large Source Serif 4, tight
+> tracking, near-black ink, with a thin navy rule under it. Then "Data Analyst" as a confident Inter
+> caps line with a short signal-blue accent bar. A three-row ruled data ledger follows, each row a
+> mono caption and a value: "STACK" / "SQL · Excel · Python"; "DEGREE" / "MBA, Business Analytics";
+> "STATUS" / "Entry level". At the bottom, above a final hairline, the current post "Junior Analyst
+> · ObjectWays" and "Aug 2026 – Present" on the left, the location "Karur, Tamil Nadu, India" on the
+> right, and a small "KC" monogram square or a circular seal in the corner. One accent only: signal
+> blue. Calm, precise, expensive; the sibling of the site's ink-ledger "At a glance" plate.
+
+**A back direction (verbatim):**
+
+> DIRECTION — CREDENTIAL 01, THE INK REVERSE. The back is the navy #13213c reverse of the paper
+> front: a solid ink field with warm-paper #fbf8f1 type, like the site's ink poster. A mono header
+> row reads "CORE TOOLKIT" at the left and "04 TOOLS" at the right under a light hairline. Below
+> it, a ruled table of four tools, each row an index "01"–"04" in signal blue, the tool name large,
+> and a mono descriptor: "SQL" / "DATABASES & QUERYING"; "Excel" / "ADVANCED · DATA CLEANING";
+> "Python" / "SCRIPTING · AUTOMATION"; "PostgreSQL" / "DATABASES & QUERYING". Then a hairline and a
+> "TARGET ROLES" block with "Data Analyst", "Business Analyst", "MIS Analyst" as three ruled rows.
+> At the bottom, a quiet footer with "English · Tamil", "Chennai · Bengaluru · Coimbatore" and the
+> two links in mono, plus "Junior Analyst · ObjectWays" and "Aug 2026 – Present". One signal-blue or
+> brass accent, no second accent. No fake logos. It must feel like the same physical card as the
+> warm-paper front, just turned over.
+
+**B front direction (verbatim, the regenerated call):**
+
+> DIRECTION — INSTRUMENT SPECIMEN. The front is a technical specimen sheet, printed on warm paper,
+> for an analyst's credential. No solid masthead band. A fine 8-column grid is visible only at the
+> edges; small registration crosses sit at the corners; ruler ticks run down the right edge. A
+> vertical spine label "PERSONAL IDENTITY SYSTEM" runs up the FAR-LEFT margin, outside the content
+> column, rotated 90 degrees, and it must never overlap the name, the channels or any other text.
+> The name "Koushik C" is the dominant specimen, set large in Source Serif 4, with a tiny
+> superscript index "01" before it, and "Data Analyst" beneath in mono with a hairline underline.
+> Below, the stack is drawn as three labelled channels — SQL, Excel, Python — each with a tiny
+> bespoke instrument glyph, a channel letter, and a thin rule, like a calibration certificate, in
+> signal blue, brass and teal. The bottom block carries "MBA, Business Analytics", the "Entry level"
+> status as a small stamped tag, and "Junior Analyst · ObjectWays" with "Aug 2026 – Present", then
+> "Karur, Tamil Nadu, India" as a quiet mono footer. Ink #17191e on paper, navy rules, one accent per
+> channel. Engineered, annotated, precise; not a dashboard, not a form.
+
+The superseded first B front used the same paragraph without the far-left-margin sentence; its
+spine label landed on top of the SQL row.
+
+**B back direction (verbatim):**
+
+> DIRECTION — INSTRUMENT INVENTORY. The back is the paper technical inventory that completes the
+> specimen sheet. Keep the warm paper, the fine edge grid, the registration crosses, the ruler
+> ticks, and a vertical spine label in the FAR-LEFT margin only, rotated, never overlapping
+> content. A mono header reads "CORE TOOLKIT" at the left and "04 TOOLS" at the right under a
+> hairline. The four tools are measured rows in a ruled table: index "01"–"04", the tool name large,
+> its mono descriptor, and a tiny bespoke instrument glyph with a short tick scale per row, one
+> accent per tool — signal blue, brass, teal, graphite. Then "TARGET ROLES" as three ruled rows:
+> "Data Analyst", "Business Analyst", "MIS Analyst". Then a compact two-column colophon:
+> "LANGUAGES" / "English · Tamil" and "OPEN TO RELOCATE" / "Chennai · Bengaluru · Coimbatore"; below
+> it, "Junior Analyst · ObjectWays" / "Aug 2026 – Present"; at the very bottom, the two links in
+> small mono. Engineered and annotated, not a form, not a dashboard.
+
+**C front direction (verbatim):**
+
+> DIRECTION — INK POSTER. The front is a bold ink poster printed on the card: a full navy #13213c
+> field edge to edge, with a very subtle security-print texture. An oversized warm-paper "Koushik C"
+> is the hero, set in Source Serif 4, with a tiny mono superscript "01". "Data Analyst" sits in a
+> narrow warm-paper band that crosses the card below the name, with navy text and a short brass
+> rule. A huge ghosted "KC" monogram is embossed into the navy as a tonal watermark behind the name,
+> subtle enough to read as texture. Near the bottom, a warm-paper strip carries "SQL · Excel ·
+> Python" in mono, and a small paper tag carries "ENTRY LEVEL"; below the strip, "MBA, Business
+> Analytics", then "Junior Analyst · ObjectWays", "Aug 2026 – Present" and "Karur, Tamil Nadu, India"
+> in light mono on the navy. One signal-blue or brass foil accent line. High contrast, confident,
+> poster-like, still restrained. It must not look like a dark dashboard or a night-mode website.
+
+**C back direction (verbatim):**
+
+> DIRECTION — POSTER REVERSE. The reverse is warm paper with a bold editorial poster layout that
+> answers the ink front. A mono header reads "CORE TOOLKIT" at the left and "04 TOOLS" at the right
+> over a heavy-to-thin rule. Below it, four oversized rows: a huge Source Serif 4 numeral "01"–"04"
+> in navy at the left, the tool name large in Source Serif 4, and the mono descriptor beneath it —
+> "SQL" / "Databases & querying"; "Excel" / "Advanced · data cleaning"; "Python" / "Scripting ·
+> automation"; "PostgreSQL" / "Databases & querying". The rows are divided by thick-thin rules, not
+> boxes. A navy #13213c band fills the lower third: inside it, "TARGET ROLES" in light mono, the
+> three roles "Data Analyst", "Business Analyst", "MIS Analyst" in warm-paper serif, then "English ·
+> Tamil" and "Chennai · Bengaluru · Coimbatore" in small light mono, and the two links in signal
+> blue at the very bottom. Just above the band, in ink, sits "Junior Analyst · ObjectWays" and "Aug
+> 2026 – Present". One brass accent rule. Poster energy, editorial order, no dashboard chrome.
+
+### Honesty notes
+
+- All three backs print only published facts. No mock invents an employer, date, metric, client,
+  credential or logo.
+- `01 / 01`, `01`, `02 / 02`, `REVERSE`, `CH · A/B/C`, `04 TOOLS` and `PERSONAL IDENTITY SYSTEM`
+  are design labels, not facts.
+- No mock prints a phone number, email address or home address. The location is the published
+  `Karur, Tamil Nadu, India`.
+- The cards are decorative; the same facts stay in the hero copy, so nothing on the card is the only
+  place a keyboard or screen-reader user can read it.
+
+### State
+
+No screen was attached. No `src/` file was touched. The owner has not chosen a pair yet.
+
+---
+
+## 2026-12-08 � Home hero lanyard card faces, round 3 freehand (generated, not attached)
+
+Owner note: the round 2 pair was "soo worst". His instruction was to stop constraining the model:
+"use a freedom prompt, just give the full freedom to the stitch to design, dont mention any color
+anything � dont use lot of rules means it will restrict and then quality will damage". So round 3
+drops the palette, typography, grid, detail-layer and vertical-budget sections entirely and keeps
+only the object, the facts, the portrait space and the employer logo space.
+
+Four complete pairs were generated (eight screens). None was attached and no `src/` file changed.
+
+| Pair | Front | Back | Design system |
+| --- | --- | --- | --- |
+| A freehand | `screens/55b2c814b09a4645a330dd31e787579c` | `screens/01f2300c70b44161a24cf1df82085422` | Editorial Swiss Ledger |
+| B sculptural | `screens/92b50a8f9c1a44a8865569bce5e2542b` | `screens/bec64a48fe814cbab93e8d15729eaf60` | Editorial Swiss Ledger |
+| C quiet | `screens/bc10b7480f97412790d0805888b772d5` | `screens/f2632416e4a94e599e629c21d2808496` | Editorial Swiss Ledger |
+| D unconstrained | `screens/9509eb6b673e4d8aa8f184ed64854b0f` | `screens/11c78c310cdd49458ac63cbfe13cd26a` | none attached |
+
+Render 2560�2048, `DESKTOP`, `GEMINI_3_8_FLASH`. Attached: no. Review PNGs:
+`C:\Users\Koushik\Desktop\lanyard-card-review-r3\`.
+
+### Review PNGs
+
+| # | File | Face |
+| --- | --- | --- |
+| 01 | `01-front-freehand.png` | A front |
+| 02 | `02-back-freehand.png` | A back |
+| 03 | `03-front-sculptural.png` | B front |
+| 04 | `04-back-sculptural.png` | B back |
+| 05 | `05-front-quiet.png` | C front |
+| 06 | `06-back-quiet.png` | C back |
+| 07 | `07-front-no-system.png` | D front |
+| 08 | `08-back-no-system.png` | D back |
+
+### Prompts (verbatim)
+
+**Shared facts block, used by all four pairs:**
+
+> Facts you may print, and nothing else invented:
+> Front � Koushik C � Data Analyst � SQL � Excel � Python � MBA, Business Analytics � Entry level �
+> Junior Analyst at Objectways Technologies � Aug 2026 � Present � Karur, Tamil Nadu, India.
+> Back � Core toolkit: SQL, Excel, Python, PostgreSQL � Target roles: Data Analyst, Business
+> Analyst, MIS Analyst � English, Tamil � Open to Chennai, Bengaluru, Coimbatore �
+> github.com/koushik-exe � linkedin.com/in/koushik-c-data-analyst.
+>
+> No phone number, no email address, no home address, no fake ID numbers, no barcodes, no QR codes,
+> no invented logos, no made-up metrics.
+> His own photograph goes in the portrait area on the front � he will drop it in himself, so leave
+> that space and don't draw a realistic face. Reserve a small correct place for his employer
+> Objectways Technologies' logo; the real file replaces it later.
+> Show each face flat and straight-on as a portrait card artwork, 5:7.
+
+**A freehand � verbatim:**
+
+> Design a real physical ID badge for Koushik C, a data analyst � front and back � the badge that
+> hangs on the lanyard in his portfolio hero. This is his portfolio's most visible object, so make it
+> the most beautiful analyst credential you can imagine: world-class designer level, the kind of card
+> a great studio would print for its own people.
+>
+> You have complete creative freedom. Choose everything yourself � the layout, the grid, the type,
+> the colour, the material, the texture, the print techniques, the details. Take a real risk.
+> Surprise me. Don't imitate a template business card or a corporate security pass, and don't hold
+> back on richness or craft.
+>
+> The front should carry his face and his identity, and a large clear portrait area where his own
+> photograph will sit � he will drop it in himself, so leave the space for it and don't draw a
+> realistic face.
+>
+> [shared facts block]
+>
+> This screen is the FRONT face. / This screen is the BACK face.
+
+**B sculptural � verbatim:**
+
+> Design a real physical ID badge for Koushik C, a data analyst � front and back � the badge that
+> hangs on the lanyard in his portfolio hero. It is the most visible object in his portfolio. Make
+> this one daring and sculptural � a card that looks collected, not issued. Real print craft, texture
+> and one idea carried all the way through both faces. You have complete creative freedom over
+> layout, type, colour, material and detail. Take a real risk, surprise me, and don't imitate a
+> template business card or a corporate security pass.
+>
+> [shared facts block]
+>
+> This screen is the FRONT face. / This screen is the BACK face.
+
+**C quiet � verbatim:**
+
+> Design a real physical ID badge for Koushik C, a data analyst � front and back � the badge that
+> hangs on the lanyard in his portfolio hero. It is the most visible object in his portfolio. Make
+> this one quiet, precise and expensive � the credential of a design studio that never raises its
+> voice. Restraint is the flex: every millimetre considered, nothing extra, nothing missing. You have
+> complete creative freedom over layout, type, colour, material and detail. It should look
+> inevitable, like the only right answer.
+>
+> [shared facts block]
+>
+> This screen is the FRONT face. / This screen is the BACK face.
+
+**D unconstrained � verbatim:** the A paragraph, with the creative-freedom sentence shortened to
+"Complete creative freedom � layout, type, colour, material, print technique, detail. Take a real
+risk. Surprise me.", and **no** `designSystem` argument on the call.
+
+### What the renders show
+
+- A front: name pushed to the bottom, a large empty paper field above it, and the employer reduced
+  to a text row. Clean, but emptier than round 2.
+- A back: light-blue ground, a four-cell toolkit table, three chip-style target roles. Reads like a
+  web settings panel, not print.
+- B front: giant empty portrait box dominating the top half; body copy cramped into the bottom third.
+- B back: navy, four tools in a 2�2 cell table, everything low-density; no craft detail.
+- C front: a fair quiet layout, but the employer space is an empty dashed rectangle and the card has
+  no signature detail.
+- C back: a plain ruled list with the links wrapping mid-word.
+- D front: **clipped** � the location line and the last ledger row fall off the bottom edge.
+- D back: navy with numbered sections and a faint grid; the strongest of the eight, still a UI list.
+
+### Finding
+
+Dropping every constraint made the output *plainer*, not better. With no format sentence Stitch
+returns a web page layout at 5:7 proportions: boxes, chips, empty portrait frames, and in D an actual
+overflow. The card-like renders in rounds 1�2 came from the sentences that describe the object as
+print artwork; those are format instructions, not taste restrictions. Style freedom and format
+specificity are independent levers.
+
+### State
+
+No screen was attached. No `src/` file was touched. No pair chosen.
+
+---
+
+## 2026-12-08 - Home hero lanyard card faces, round 4 owner-supplied pair (authored, not generated)
+
+The owner stopped the Stitch rounds and supplied his own Stitch-made pair directly: two flat HTML
+files, one front and one back, with his own square photograph already placed in the front's portrait
+area. This run has **no MCP prompt, no screen resource and no attach step**. Nothing was generated and
+nothing was verified through `list_screens` or `get_project`; the source pair arrived in the chat, so
+this entry records what the build took from it, not a generation run.
+
+The sources were rebuilt, not shipped. The mock's Tailwind CDN, scripts, flip/copy buttons, hover
+states and page chrome were stripped, and the two faces were re-authored at the card's real CSS size
+(440 x 618.75) inside `scripts/lanyard-faces/`. Both faces render to 1024 x 1440 with Playwright and
+become the canvas textures at `public/lanyard/card-front.png` and `card-back.png`.
+
+| Item | Front | Back |
+| --- | --- | --- |
+| Surface | Porcelain mesh `#F8FAFC` | Deep navy `#070B14` |
+| Adopted | Arch portrait mask, 1:1 inner frame, top bar, grid, ID tags, `Data Analyst / SQL / Python` skill dock, `AUG 2026 -> PRESENT` | `OPEN TO ROLES`, the summary line, target-role ledger, tool ledger, printed GitHub / LinkedIn / previous-portfolio URLs, relocation footer |
+| Rejected | The mock's buttons, flip affordance, copy controls, page background, CDN scripts | The same interactive chrome; the illustrative username row that did not exist in `PROFILE.md` was replaced with the real printed URLs |
+| Facts | `Koushik C`, `Junior Analyst`, Karur, `AUG 2026 -> PRESENT`, MBA not printed on this face | `Data Analyst`, `Business Analyst`, `MIS Analyst`; `SQL`, `Python`, `Excel`, `PostgreSQL`; Chennai, Bengaluru, Coimbatore |
+
+Type stays Syne 800 / Inter / IBM Plex Mono in the face sources only; the fonts load during render and
+are not bundled at runtime. The 3D card owns the flip, so no face carries its own. The die-cut slot is
+cut by the card geometry, and the artwork keeps its top margin clear below 54px so the slot never
+crosses ink. The portrait frame normalises to `{x:0.2, y:0.2162, w:0.6, h:0.4267}` and the inner frame
+is authored 264 x 264, so a square photo is never stretched.
+
+### State
+
+Both faces are rendered and committed as PNGs; the raw `portrait.png` stays gitignored. The live hero
+was verified at 1280, 768 and 375 in both themes, including the front/back flip. There is no MCP screen
+resource for this pair and none is claimed.

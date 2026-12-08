@@ -78,6 +78,8 @@ export type HomeProofRail =
       count: number;
       start: string;
       end: string;
+      /** Short forms of the published five stages, in flow order. */
+      steps: readonly string[];
     }
   | { kind: "range"; start: string; end: string }
   | { kind: "services"; items: readonly string[] }
@@ -104,7 +106,13 @@ export const homeProof = [
     category: "Pipeline",
     value: "5",
     label: "stages in the n8n automation pipeline",
-    rail: { kind: "pipeline", count: 5, start: "Search", end: "Log" },
+    rail: {
+      kind: "pipeline",
+      count: 5,
+      start: "Search",
+      end: "Log",
+      steps: ["Search", "Parse", "Dedupe", "Match", "Log"],
+    },
   },
   {
     index: "02",

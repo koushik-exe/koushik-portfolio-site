@@ -336,9 +336,9 @@
 
 /*
  * At a glance detail layer (Home 3.13). These are one-off surface treatments,
- * not semantic tokens: paper grain, the specimen tick rail, a single-pass
- * sheen and the per-cell accent wash. Colours are derived from existing
- * tokens, so both themes follow without a second palette.
+ * not semantic tokens: paper grain, a single-pass sheen and the per-cell accent
+ * wash. Colours are derived from existing tokens, so both themes follow without
+ * a second palette.
  */
 /*
  * Round-5 merge: the band is a warm wash rather than a white card, and the
@@ -354,7 +354,7 @@
 }
 
 .dark .glance-ink {
-  background-color: var(--navy-800);
+  background-color: var(--night-700);
 }
 
 .glance-grain {
@@ -372,27 +372,6 @@
     color-mix(in oklab, var(--link) 7%, transparent),
     transparent 62%
   );
-}
-
-.glance-tick-rail {
-  background-image:
-    repeating-linear-gradient(
-      to right,
-      color-mix(in oklab, var(--foreground) 24%, transparent) 0 1px,
-      transparent 1px 8px
-    ),
-    repeating-linear-gradient(
-      to right,
-      color-mix(in oklab, var(--foreground) 40%, transparent) 0 1px,
-      transparent 1px 48px
-    );
-  background-repeat: repeat-x;
-  background-size:
-    100% 4px,
-    100% 8px;
-  background-position:
-    left top,
-    left top;
 }
 
 .glance-sheen {

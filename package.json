@@ -14,6 +14,7 @@
         "sync": "git pull origin main && npm install",
         "stitch:check": "node scripts/stitch-mcp-bridge.mjs --check",
         "stitch:attach": "node scripts/stitch-attach.mjs",
+        "lanyard:render": "node scripts/lanyard-faces/render.mjs",
         "check": "npx tsc --noEmit && npm run lint && npm run build"
     },
     "dependencies": {

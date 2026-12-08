@@ -101,10 +101,10 @@ export function LanyardStage() {
         {webgl ? (
           <div className="absolute -inset-x-5 -top-5 -bottom-9 sm:-inset-x-8 sm:-top-6">
             <Lanyard
-              frontImage="/lanyard/card-front.svg"
-              backImage="/lanyard/card-back.svg"
+              frontImage="/lanyard/card-front.png"
+              backImage="/lanyard/card-back.png"
               strapImage="/lanyard/strap.svg"
-              cardColor="#f6f4ee"
+              cardColor="#f8fafc"
               strapColor="#13213c"
               finish="matte"
               metal="silver"
@@ -153,9 +153,9 @@ function StaticBadge() {
             "0 1px 2px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.35)",
         }}
       />
-      <div className="relative -mt-[6px] w-[182px] overflow-hidden rounded-[18px] border border-border bg-card shadow-[0_30px_60px_-24px_rgb(19_33_60/0.45)] sm:w-[213px] md:w-[224px] lg:w-[228px] dark:shadow-[0_30px_60px_-20px_rgb(0_0_0/0.85)]">
+      <div className="relative -mt-[6px] w-[182px] overflow-hidden rounded-[18px] border border-border bg-[#f8fafc] shadow-[0_30px_60px_-24px_rgb(19_33_60/0.45)] sm:w-[213px] md:w-[224px] lg:w-[228px] dark:shadow-[0_30px_60px_-20px_rgb(0_0_0/0.85)]">
         <Image
-          src="/lanyard/card-front.svg"
+          src="/lanyard/card-front.png"
           alt=""
           width={1024}
           height={1440}

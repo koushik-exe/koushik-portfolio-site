@@ -1864,6 +1864,8 @@ plain-words description of the result.
 | 3.12 | 2026-12-07 | Home 3.12 replaces the 3.11 strip with the free Stitch result. Stitch was given only the canvas (1280×400), the two page backgrounds (#f4f0e6 / #070a12) and the four facts, then allowed to choose the layout. The result is a serif heading over a hairline and four equal cards with one figure, one label and one small drawing each: five pipeline dots, a segmented 30–100+ range bar, four service pills, and a 76.4% CGPA track. The light and dark screens supply the exact card, border, ink, label and marker colours, now theme tokens `--glance-*` and Tailwind colours. The section is 400px at 1280, uses 2×2 cards below `xl`, and is static. The CGPA caption drops Stitch's `/10` because PROFILE.md does not state the scale. 25.6 rewritten |
 | 3.13 | 2026-12-07 | Home 3.13 replaces the four-card strip with one merged Stitch plate. The owner chose "Crafted Editorial Ledger" and "Technical Specimen Sheet" and asked for a mingle; the build keeps the 5/7 identity + 2×2 proof split, spine, record stamp and per-fact accents from the first, and the tick rail, `Verified record` tag, `01 // Category` numbering, right-aligned annotations and crop marks from the second. A first build was 480px at 1280; after the owner's "looks soo big" review it was recomposed to 314px (332px at 1024) by moving the accent rule beside the figure, compacting cell padding, putting annotations on the header row and shrinking the figure to a 26–38px clamp. The `--glance-*` tokens are removed; the plate uses `--card`, `--border`, `--link` and `--record-1..4`. A `GlanceMotion` client island adds one entrance and a single-pass sheen. 25.6 rewritten |
 | 3.14 | 2026-12-08 | Home 3.14 replaces the specimen plate with the owner's chosen Stitch merge: the navy identity block of "Ink Poster on Paper" with the evidence cluster of "Instrument Plate R3". The left column keeps the existing ledger copy (`01 / At a glance`, `Verified record`, `The short version.`, three ruled rows, `From the record`) printed on ink; the right column becomes one dominant pipeline card over three instrument cards, with registration crosses. The white card is gone: `.glance-plate` is a 76% card wash over the Grainient and `.glance-ink` is `--navy-900` / `--navy-800`. 328px at 1280, 782px at 375. Service names now print at every width. 25.6 rewritten |
+| 3.15 | 2026-12-08 | Home 3.15 applies three owner review notes one at a time. The specimen tick rail above `Verified metrics` is deleted (class and usage). The dark-mode ink block moves from `--navy-800` to `--night-700` so it matches the right side's slate instead of reading as a bright blue panel. The pipeline track stops printing bare numerals: all five nodes are labelled `Search` / `Parse` / `Dedupe` / `Match` / `Log` from `PROFILE.md`, and the track becomes a `role="img"` so the stage list is announced once. No overlap at 1280, 768, 375 or 320; band is 329px at 1280. 25.6 updated |
+| 3.16 | 2026-12-08 | Home 3.16 replaces the lanyard's generated face textures with the owner's own Stitch ID-card pair, rebuilt script-free in `scripts/lanyard-faces/` and rendered by Playwright to 1024 x 1440 PNGs. Front is porcelain `#F8FAFC` with an arch mask over a 1:1 portrait frame carrying the owner's square photo; back is deep navy `#070B14` with the summary, target roles, toolkit, printed URLs and a relocation footer. The mock's buttons, flip controls, copy controls, CDN scripts and page chrome are gone; the 3D card owns the flip and the die-cut slot, and the artwork keeps the top margin clear. `cardColor` and the static fallback move to `#f8fafc`. 25.4 updated |
 
 ---
 
@@ -1952,6 +1954,20 @@ The hero is copy-led, not a card. The lanyard is the object; the words carry the
   runs vertically top-right in mono 9px; both are `aria-hidden`. The strap is 0.5 long and still
   on phones, 0.42 with a light breeze from `sm`. The SVG fallback uses the same card width and
   strap start as the 3D card so hydration does not jump.
+- Card faces: the 3D card paints two rendered textures, `public/lanyard/card-front.png` and
+  `card-back.png`, both 1024 x 1440 from a 440 x 618.75 artwork. The pair is the owner's own
+  Stitch ID-card design rebuilt script-free in `scripts/lanyard-faces/` (front.html / back.html,
+  re-rendered with `npm run lanyard:render`), so the faces are artwork, not live DOM. Front:
+  porcelain `#F8FAFC`, the top bar and ID tags, an arch mask over a 1:1 portrait frame carrying the
+  owner's square photo, `Data Analyst / SQL / Python`, `Koushik C`, `Junior Analyst`, Karur and
+  `AUG 2026 → PRESENT`. Back: deep navy `#070B14`, `OPEN TO ROLES`, the summary line, the three
+  target roles, the four tools, the printed GitHub / LinkedIn / previous-portfolio URLs and the
+  relocation footer. The card geometry cuts the die-cut slot and the artwork leaves the top margin
+  clear, so the slot never crosses ink. No face carries buttons, copy controls or its own flip:
+  the 3D card owns the flip, and both faces read as one physical object. Because the textures are
+  canvases, page fonts do not apply inside the card; Syne 800, Inter and IBM Plex Mono exist only
+  in the build-time face sources and are not bundled at runtime. The raw portrait stays gitignored;
+  only the rendered PNGs ship.
 
 ### 25.5 Current post
 
@@ -1984,8 +2000,9 @@ The card under the lanyard is a record entry, not a second identity card.
 - The band is one record, not a white card on the page. `.glance-plate` is
   `color-mix(in oklab, var(--card) 76%, transparent)`, so the Grainient shows faintly through;
   1px `--border`, 18px radius, no shadow. The left block is `.glance-ink`: `--navy-900` in light
-  and `--navy-800` in dark, with fixed light text (`#fbf8f1` heading, `#ecedef` values,
-  `#c9ced8` footer, `#d8dbe0` tag, `#a3a9b5` captions, `#c2d4ff` / `#9dbbff` accent).
+  and `--night-700` in dark, with fixed light text (`#fbf8f1` heading, `#ecedef` values,
+  `#c9ced8` footer, `#d8dbe0` tag, `#a3a9b5` captions, `#c2d4ff` / `#9dbbff` accent). Dark mode
+  matches the right side's dark slate so the two halves read as one surface.
 - Grid: `5fr / 8fr` from `lg`; below `lg` the ink block stacks above the proof cluster. The ink
   block and the paper side share one top and bottom edge, so the band reads as a single plate.
 - Height: 328px at 1280, 576px at 768 and 782px at 375 in the app's 1104px content column, with
@@ -1996,13 +2013,15 @@ The card under the lanyard is a record entry, not a second identity card.
   captions, and the footer pinned to the bottom: a `From the record` stamp with a small
   `#9dbbff` target, then `Actual figures, not targets.` The employer row drops the
   `· Karur (on-site)` suffix to keep one line at 1024.
-- Right column: a `Verified metrics` / `04 facts` header strip, a 6px tick rail in the top
-  gutter, then the dominant pipeline card and a row of three cards. Two hairline registration
-  crosses mark the intersections of the three-card row.
+- Right column: a flush `Verified metrics` / `04 facts` header strip (no tick rail; the owner
+  asked for the ruler line to go), then the dominant pipeline card and a row of three cards. Two
+  hairline registration crosses mark the intersections of the three-card row.
 - The pipeline card carries the only top-edge accent rule: `01 // Pipeline` on the left,
-  `Search → Log` on the right, the figure `5` beside its label, and a five-node track with
-  named `Search` / `Log` endpoints and `02` / `03` / `04` between them. It is roughly twice the
-  height of the cards beneath it, so the eye lands there first.
+  `Search → Log` on the right, the figure `5` beside its label, and a five-node track labelled
+  with the five published stages: `Search` / `Parse` / `Dedupe` / `Match` / `Log`. Every dot
+  carries its stage, so none is a bare numeral. The track is a `role="img"` labelled with the
+  stage list, so assistive tech reads the flow once. The card is roughly twice the height of the
+  cards beneath it, so the eye lands there first.
 - The three cards are `02 // Volume`, `03 // Scope` and `04 // Academic`, divided by 1px
   `--border` rules. Each has its index in the cell accent, the category in
   `--muted-foreground`, a right-aligned annotation and a 14px line icon, then a 20 × 2px accent
