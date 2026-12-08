@@ -1863,6 +1863,7 @@ plain-words description of the result.
 | 3.11 | 2026-12-07 | Home 3.11 replaces the record plate with one compact, theme-native strip: a 3/12 title block and four fact columns separated by `gap-px` hairlines, 2×2 below `xl` and 4 across from `xl`. The strip is 220px tall at 1280, 384px at 1024 and 481px at 375, down from 815–1248px. The deep navy surface, plotting grid, spotlight, pause control and all six loops are gone. Accents are the existing `--record-1..4` tokens, mapped into Tailwind as `--color-record-*`. 25.6 rewritten |
 | 3.12 | 2026-12-07 | Home 3.12 replaces the 3.11 strip with the free Stitch result. Stitch was given only the canvas (1280×400), the two page backgrounds (#f4f0e6 / #070a12) and the four facts, then allowed to choose the layout. The result is a serif heading over a hairline and four equal cards with one figure, one label and one small drawing each: five pipeline dots, a segmented 30–100+ range bar, four service pills, and a 76.4% CGPA track. The light and dark screens supply the exact card, border, ink, label and marker colours, now theme tokens `--glance-*` and Tailwind colours. The section is 400px at 1280, uses 2×2 cards below `xl`, and is static. The CGPA caption drops Stitch's `/10` because PROFILE.md does not state the scale. 25.6 rewritten |
 | 3.13 | 2026-12-07 | Home 3.13 replaces the four-card strip with one merged Stitch plate. The owner chose "Crafted Editorial Ledger" and "Technical Specimen Sheet" and asked for a mingle; the build keeps the 5/7 identity + 2×2 proof split, spine, record stamp and per-fact accents from the first, and the tick rail, `Verified record` tag, `01 // Category` numbering, right-aligned annotations and crop marks from the second. A first build was 480px at 1280; after the owner's "looks soo big" review it was recomposed to 314px (332px at 1024) by moving the accent rule beside the figure, compacting cell padding, putting annotations on the header row and shrinking the figure to a 26–38px clamp. The `--glance-*` tokens are removed; the plate uses `--card`, `--border`, `--link` and `--record-1..4`. A `GlanceMotion` client island adds one entrance and a single-pass sheen. 25.6 rewritten |
+| 3.14 | 2026-12-08 | Home 3.14 replaces the specimen plate with the owner's chosen Stitch merge: the navy identity block of "Ink Poster on Paper" with the evidence cluster of "Instrument Plate R3". The left column keeps the existing ledger copy (`01 / At a glance`, `Verified record`, `The short version.`, three ruled rows, `From the record`) printed on ink; the right column becomes one dominant pipeline card over three instrument cards, with registration crosses. The white card is gone: `.glance-plate` is a 76% card wash over the Grainient and `.glance-ink` is `--navy-900` / `--navy-800`. 328px at 1280, 782px at 375. Service names now print at every width. 25.6 rewritten |
 
 ---
 
@@ -1870,8 +1871,9 @@ plain-words description of the result.
 
 Status: built 2026-12-02 (Home 2.0), refined 2026-12-03 (Home 3.1), cover rebuilt 2026-12-07
 (Home 3.6), at-a-glance plate merged from two Stitch screens and compacted 2026-12-07 (Home
-3.13). This section describes the current home board. It replaces the retired Phase 11 bento /
-data-room spec. Other pages may use a card board too if it suits them.
+3.13), rebuilt as the ink ledger 2026-12-08 (Home 3.14). This section describes the current home
+board. It replaces the retired Phase 11 bento / data-room spec. Other pages may use a card board
+too if it suits them.
 
 ### 25.1 The card board
 
@@ -1964,73 +1966,79 @@ The card under the lanyard is a record entry, not a second identity card.
 - The three duties and the quality loop are not repeated here; they stay in the Record section
   (25.10) and on `/experience`.
 
-### 25.6 At a glance, the specimen plate
+### 25.6 At a glance, the ink ledger
 
 - Four facts only, each from one line: `5` stages (line 61), `30–100+` calls a day at Airtel Black
   (lines 46–48), `4` service lines (line 48), `7.64` MBA CGPA (line 70). Identity copy is
   `Junior Analyst at ObjectWays` (line 10), `MBA, Business Analytics` and `SQL · Excel · Python`
   (lines 27–28 and 69–70).
-- The section merges two approved Stitch screens in
-  `projects/9757286514949987213`: "Crafted Editorial Ledger"
-  (`screens/d0806aa973ee4ae7ad55decba0b2428a`) and "Technical Specimen Sheet"
-  (`screens/04be8231c8a347a7abefd50f82c551b7`). The first supplies the 5/7 split, spine, record
-  stamp and per-fact accents; the second supplies the tick rail, `Verified record` tag,
-  `01 // Category` numbering, right-aligned annotations and crop marks. Neither palette is
-  copied: the build uses `--card`, `--border`, `--link` and `--record-1..4`, and `--glance-*` is
-  retired.
-- One plate, not four cards. Outer card: `bg-card`, 1px `--border`, 18px radius, no shadow. A
-  24px (28px from `lg`) spine runs down the left with `S01`, a vertical `Koushik C · Record` and
-  a 6px `--link` square, all `aria-hidden`. Inside, a 12px-radius hairline frame holds the content.
-  A 6px tick rail sits in the top gutter, above the frame, and four 8px crop marks sit inside the
-  frame corners.
-- Height after the 2026-12-07 compaction: 314px at 1280, 332px at 1024, 571px at 768 and 568px at
-  375 in the app's 1104px content column. Before compaction the first build was 480px at 1280.
-  The split starts at `lg`; below it the identity stacks above the 2 × 2 grid, which stays 2 × 2
-  so the scan stays short.
-- Left column (5 of 12 from `lg`): a small `01 / At a glance` label in `--link`, a
-  `Verified record` hairline tag, then the serif `The short version.` at
-  `clamp(1.75rem, 2.8vw, 2.25rem)`. Three ruled rows follow, each a real value with a mono
-  `ROLE` / `DEGREE` / `STACK` caption at the right. The footer pins to the bottom: a
-  `From the record` stamp with a small `--link` target, then `Actual figures, not targets.`
-  The employer row drops the `· Karur (on-site)` suffix to keep one line at 1024.
-- Right column (7 of 12): a `Verified metrics` / `04 facts` header strip over a 2 × 2 grid. The
-  grid is divided by 1px `--border` rules and a small crosshair at the exact intersection.
-- Each cell: `01 // Pipeline` in mono 8px (index in the cell accent, category in
-  `--muted-foreground`), a right-aligned annotation and a 14px line icon. A 20 × 2px accent rule
-  sits beside the figure rather than above it, which saves a row of height. Figure: Source Serif 4
-  `clamp(1.625rem, 4.4vw, 2.375rem)`, weight 600, tabular numbers. Label: Inter 12–13px in
-  `--muted-foreground`, up to `40ch` so it stays one line at 1024. Cells are `p-3` / `p-3.5`.
-- Annotations only restate the fact: `Search → Log`, `Daily`, `4 lines`, `2023–2025`. They sit on
-  the cell's header row; below `sm` they are hidden so the phone cell keeps its width. The scope
-  meta is `4 lines`; the four published names are printed at 7px under their segments from `sm`.
+- The section is the owner's chosen merge of two Stitch screens in
+  `projects/9757286514949987213`: "Ink Poster on Paper"
+  (`screens/cdc9e831983b42348ef6463bd55e2edf`) supplies the navy identity block, and
+  "Instrument Plate R3" (`screens/f205a07cd17e45e894fad4784361ede2`) supplies the dominant
+  pipeline card over three instrument cards. The crafted render the build follows is
+  "Ink Poster × Instrument Plate R3 (Crafted)" (`screens/03655f105b6e490f980e81b72dbaa18e`),
+  attached to the project canvas at (2962, 7742). Neither mock's palette nor site chrome is
+  copied: the build uses `--card`, `--border`, `--link`, `--record-1..4` and the two one-off
+  surfaces below.
+- The band is one record, not a white card on the page. `.glance-plate` is
+  `color-mix(in oklab, var(--card) 76%, transparent)`, so the Grainient shows faintly through;
+  1px `--border`, 18px radius, no shadow. The left block is `.glance-ink`: `--navy-900` in light
+  and `--navy-800` in dark, with fixed light text (`#fbf8f1` heading, `#ecedef` values,
+  `#c9ced8` footer, `#d8dbe0` tag, `#a3a9b5` captions, `#c2d4ff` / `#9dbbff` accent).
+- Grid: `5fr / 8fr` from `lg`; below `lg` the ink block stacks above the proof cluster. The ink
+  block and the paper side share one top and bottom edge, so the band reads as a single plate.
+- Height: 328px at 1280, 576px at 768 and 782px at 375 in the app's 1104px content column, with
+  no horizontal overflow at 320.
+- Left column, printed on ink: the `01 / At a glance` mono label in `#c2d4ff`, a
+  `Verified record` hairline tag, the serif `The short version.` at
+  `clamp(1.75rem, 2.8vw, 2.25rem)`, three ruled rows with mono `ROLE` / `DEGREE` / `STACK`
+  captions, and the footer pinned to the bottom: a `From the record` stamp with a small
+  `#9dbbff` target, then `Actual figures, not targets.` The employer row drops the
+  `· Karur (on-site)` suffix to keep one line at 1024.
+- Right column: a `Verified metrics` / `04 facts` header strip, a 6px tick rail in the top
+  gutter, then the dominant pipeline card and a row of three cards. Two hairline registration
+  crosses mark the intersections of the three-card row.
+- The pipeline card carries the only top-edge accent rule: `01 // Pipeline` on the left,
+  `Search → Log` on the right, the figure `5` beside its label, and a five-node track with
+  named `Search` / `Log` endpoints and `02` / `03` / `04` between them. It is roughly twice the
+  height of the cards beneath it, so the eye lands there first.
+- The three cards are `02 // Volume`, `03 // Scope` and `04 // Academic`, divided by 1px
+  `--border` rules. Each has its index in the cell accent, the category in
+  `--muted-foreground`, a right-aligned annotation and a 14px line icon, then a 20 × 2px accent
+  rule beside the figure. Figures: Source Serif 4 `clamp(1.5rem, 3.6vw, 2rem)`, weight 600,
+  tabular numbers; the pipeline figure is `clamp(2rem, 4.5vw, 2.75rem)`. Labels are Inter
+  12–13px in `--muted-foreground`.
+- Annotations only restate the fact: `Search → Log`, `Daily`, `4 lines`, `2023–2025`.
 - One micro-diagram per fact, all `aria-hidden`, all illustration rather than charts:
-  - Pipeline: five evenly spaced nodes on a hairline; four hollow, the last solid in the accent.
-  - Volume: a 6px accent band between two bound ticks, with three hairline interior ticks. It
-    shows a range, not a plotted value.
+  - Pipeline: five evenly spaced nodes on a hairline, named endpoints, hollow middles.
+  - Volume: a 6px accent band between two bound ticks, with three hairline interior ticks.
   - Scope: four equal segments in rising accent tints, with `Postpaid / Prepaid / DTH / Wi-Fi`
-    printed beneath them from `sm`.
+    printed beneath them at every width in 8px mono.
   - Academic: a 76.4% fill on a ticked baseline and a 3px end marker. The figure prints `7.64`,
-    not `7.64 / 10`; `PROFILE.md` gives no denominator, so the fill is a decorative proportion of
-    the published figure.
-- Accents are the four existing record channels: blue, brass, teal and graphite. They colour the
-  index, the short rule, the icon and the diagram; the 8px index mixes 30% ink into its accent so
-  the brass channel clears 4.5:1, while rules and diagrams stay raw (graphics need 3:1). The
-  figure only takes its accent on hover, so colour is never the only carrier of meaning.
-- Detail layer: a 7% paper grain, a very soft `--link` top light, the tick rail, crop marks,
-  hairline crosshair, a `From the record` stamp and per-cell specimen annotations. There is no
-  heavy shadow, pill button or fake dashboard chrome.
+    not `7.64 / 10`; `PROFILE.md` gives no denominator, so the fill is a decorative proportion
+    of the published figure.
+- Accents are the four existing record channels: blue, brass, teal and graphite. They colour
+  the index, the short rule, the icon and the diagram; the 8px index mixes 30% ink into its
+  accent so the brass channel clears 4.5:1, while rules and diagrams stay raw (graphics need
+  3:1). The figure only takes its accent on hover, so colour is never the only carrier of
+  meaning.
+- Detail layer: a 7% paper grain, a very soft `--link` top light, the tick rail, registration
+  crosses and the ink block's hairline rows. There is no heavy shadow, pill button or fake
+  dashboard chrome.
 - Motion lives in `src/components/home/glance-motion.tsx`, a client island that wraps the
   server-rendered plate. It arms only when the plate starts fully below the fold and only after
-  mount; above-fold, no-JS and failed-hydration states keep the finished plate. On entry the plate
-  rises 8px and fades, the four cells stagger by 60ms, the accent rules and diagram bars draw, the
-  pipeline nodes fire and a single 1.2s sheen crosses the plate once. There is no loop, so WCAG
-  2.2.2 has nothing to pause. `prefers-reduced-motion: reduce` skips arming and disarms a run in
-  flight; the sheen is removed in CSS. All Motion controls, timers and observers are cleaned up on
-  unmount.
+  mount; above-fold, no-JS and failed-hydration states keep the finished plate. On entry the
+  plate rises 8px and fades, the four cells stagger by 60ms, the accent rules and diagram bars
+  draw, the pipeline nodes fire and a single 1.2s sheen crosses the plate once. There is no
+  loop, so WCAG 2.2.2 has nothing to pause. `prefers-reduced-motion: reduce` skips arming and
+  disarms a run in flight; the sheen is removed in CSS. All Motion controls, timers and
+  observers are cleaned up on unmount.
 - Accessibility: the section is labelled by its `h2`; the identity rows are a `dl` and the facts
-  an `ul`; every figure, label and annotation is real text; icons, diagrams, spine, rail and marks
-  are `aria-hidden`; there is no interactive element, so there is no focus order to manage. Both
-  themes use the existing token contrast, and the plate has no horizontal overflow at 320px.
+  an `ul`; every figure, label and annotation is real text; icons, diagrams, rail and crosses
+  are `aria-hidden`; there is no interactive element, so there is no focus order to manage. The
+  ink block's fixed light text clears 4.5:1 on `--navy-900` and `--navy-800`; both themes use
+  the existing token contrast, and the plate has no horizontal overflow at 320px.
 - No arrows, trend lines, invented chart or invented fact. A real chart drawn from real data is
   allowed from 3.3.
 

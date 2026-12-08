@@ -340,6 +340,23 @@
  * sheen and the per-cell accent wash. Colours are derived from existing
  * tokens, so both themes follow without a second palette.
  */
+/*
+ * Round-5 merge: the band is a warm wash rather than a white card, and the
+ * identity ledger is an ink block. Both are one-off surfaces for this section,
+ * so they stay here instead of becoming semantic tokens.
+ */
+.glance-plate {
+  background-color: color-mix(in oklab, var(--card) 76%, transparent);
+}
+
+.glance-ink {
+  background-color: var(--navy-900);
+}
+
+.dark .glance-ink {
+  background-color: var(--navy-800);
+}
+
 .glance-grain {
   background-image: radial-gradient(
     color-mix(in oklab, var(--foreground) 32%, transparent) 0.5px,
