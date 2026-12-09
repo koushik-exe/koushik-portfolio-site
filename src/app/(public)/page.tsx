@@ -1,8 +1,9 @@
-import { ContactSection } from "@/components/home/contact-section";
+import { ClosingCta } from "@/components/closing-cta";
 import { HomeBoard } from "@/components/home/home-board";
 import { RecordSection } from "@/components/home/record-section";
 import { SelectedWork } from "@/components/home/selected-work";
 import { ToolkitSection } from "@/components/home/toolkit-section";
+import { relocationLine } from "@/lib/home";
 import { createPageMetadata, createPersonJsonLd } from "@/lib/seo";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -30,7 +31,18 @@ export default function Home() {
       <SelectedWork />
       <ToolkitSection />
       <RecordSection />
-      <ContactSection />
+      <ClosingCta
+        headingId="contact-heading"
+        eyebrow={
+          <>
+            <span className="text-primary-foreground">04</span>
+            <span aria-hidden="true"> / </span>
+            Contact
+          </>
+        }
+        heading="Hiring for an analyst role?"
+        body={relocationLine}
+      />
     </>
   );
 }

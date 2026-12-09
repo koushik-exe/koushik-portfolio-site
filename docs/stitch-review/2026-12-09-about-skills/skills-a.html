@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>02 / Skills — Koushik C</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#96defa",
+            "surface-container": "#f2ede9",
+            "outline": "#8a726c",
+            "secondary": "#625e59",
+            "secondary-fixed-dim": "#ccc5bf",
+            "primary": "#7e240f",
+            "on-surface-variant": "#57423d",
+            "background": "#fdf8f5",
+            "surface-container-low": "#f8f3ef",
+            "on-surface": "#1c1b19",
+            "on-secondary-fixed-variant": "#4a4641",
+            "secondary-container": "#e5ded8",
+            "surface": "#fdf8f5",
+            "primary-fixed-dim": "#ffb4a3",
+            "on-tertiary-fixed-variant": "#004d61",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#88d1ec",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#b7eaff",
+            "inverse-surface": "#32302e",
+            "on-background": "#1c1b19",
+            "outline-variant": "#ddc0b9",
+            "on-secondary-fixed": "#1e1b17",
+            "surface-container-highest": "#e6e2de",
+            "primary-container": "#9e3b24",
+            "on-primary-fixed": "#3d0600",
+            "tertiary": "#004b5d",
+            "on-secondary-container": "#66625d",
+            "on-error": "#ffffff",
+            "tertiary-container": "#00647c",
+            "secondary-fixed": "#e8e1db",
+            "inverse-on-surface": "#f5f0ec",
+            "surface-dim": "#ded9d5",
+            "error": "#ba1a1a",
+            "primary-fixed": "#ffdad2",
+            "on-primary-fixed-variant": "#822712",
+            "on-primary-container": "#ffc7ba",
+            "surface-container-high": "#ece7e3",
+            "surface-tint": "#a23e27",
+            "surface-variant": "#e6e2de",
+            "inverse-primary": "#ffb4a3",
+            "surface-bright": "#fdf8f5",
+            "on-tertiary-fixed": "#001f28"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "3.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "margin": "2rem",
+            "space-lg": "2rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Newsreader"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Newsreader"],
+            "body-md": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"],
+            "headline-lg": ["Newsreader"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Newsreader"],
+            "label-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-sm": ["14px", { "lineHeight": "22px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "30px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-md": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    :root {
+      --paper: #F4F0E6;
+      --plate: #FDFCF8;
+      --navy: #13213C;
+      --secondary-ink: #565A63;
+      --hairline: #E2E0D8;
+      --ochre: #F5C97B;
+      --blue: #4A6AA8;
+      --brass: #B5833C;
+      --teal: #3C7C8C;
+      --graphite: #6A675F;
+    }
+    body {
+      background-color: var(--paper);
+      color: var(--navy);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif-editorial {
+      font-family: 'Source Serif 4', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    .font-mono-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .font-mono-spec {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .plate-surface {
+      background-color: var(--plate);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+    }
+    .hairline-rule {
+      border-color: var(--hairline);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center">
+<main class="w-full max-w-[75rem] mx-auto px-8 py-16">
+<!-- 1. Ruled Opener -->
+<header class="border-t hairline-rule pt-8 pb-10">
+<div class="grid grid-cols-12 gap-x-8 lg:gap-x-12 items-baseline">
+<div class="col-span-4">
+<span class="font-mono-label text-[#565A63] block">02 / Skills</span>
+</div>
+<div class="col-span-8">
+<h1 class="font-serif-editorial font-semibold text-[40px] leading-[1.12] text-[#13213C] mb-4">
+            A working toolkit
+          </h1>
+<p class="text-[17px] leading-[1.65] text-[#565A63] max-w-[60ch]">
+            The analyst core comes first: SQL, Python and Excel. Around it sit the automation tools and the communication habits that let the analysis reach a decision.
+          </p>
+</div>
+</div>
+</header>
+<!-- 2. Labelled Working-Loop Strip -->
+<section aria-label="Working method" class="border-y hairline-rule py-4 mb-12">
+<div class="grid grid-cols-12 gap-x-8 lg:gap-x-12 items-center">
+<div class="col-span-4">
+<span class="font-mono-label text-[#6A675F]">Method / Loop</span>
+</div>
+<div class="col-span-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+<span class="font-mono-label text-[#13213C]">raw data</span>
+<svg aria-hidden="true" fill="none" height="10" viewbox="0 0 24 10" width="24">
+<line stroke="#B5833C" stroke-width="1" x1="0" x2="21" y1="5" y2="5"></line>
+<polyline fill="none" points="17,2 21,5 17,8" stroke="#B5833C" stroke-width="1"></polyline>
+</svg>
+<span class="font-mono-label text-[#13213C]">clean</span>
+<svg aria-hidden="true" fill="none" height="10" viewbox="0 0 24 10" width="24">
+<line stroke="#B5833C" stroke-width="1" x1="0" x2="21" y1="5" y2="5"></line>
+<polyline fill="none" points="17,2 21,5 17,8" stroke="#B5833C" stroke-width="1"></polyline>
+</svg>
+<span class="font-mono-label text-[#13213C]">analyse</span>
+<svg aria-hidden="true" fill="none" height="10" viewbox="0 0 24 10" width="24">
+<line stroke="#B5833C" stroke-width="1" x1="0" x2="21" y1="5" y2="5"></line>
+<polyline fill="none" points="17,2 21,5 17,8" stroke="#B5833C" stroke-width="1"></polyline>
+</svg>
+<span class="font-mono-label text-[#13213C] bg-[#F5C97B]/35 px-2 py-0.5 rounded-[3px]">business insight</span>
+</div>
+</div>
+</section>
+<!-- 3. Toolkit Spec Sheet -->
+<section aria-label="Toolkit specification sheet" class="space-y-10 pb-14">
+<!-- Anchor Plate: Analyst Core (SQL, Python, Microsoft Excel) -->
+<div class="plate-surface p-8">
+<div class="grid grid-cols-12 gap-x-8 lg:gap-x-12 items-start">
+<!-- Left Spec Header -->
+<div class="col-span-4 border-r hairline-rule pr-6">
+<div class="flex items-center gap-2.5 mb-3">
+<span class="w-2 h-2 rounded-full bg-[#B5833C]"></span>
+<span class="font-mono-label text-[#13213C]">Analyst Core</span>
+</div>
+<p class="text-[15px] leading-[1.6] text-[#565A63]">
+              Primary instruments for querying relational tables, automating data preparation, and modelling business metrics.
+            </p>
+<div class="mt-6 pt-4 border-t hairline-rule flex items-center justify-between">
+<span class="font-mono-label text-[#6A675F]">Primary triad</span>
+<span class="font-mono-spec text-[11px] text-[#4A6AA8]">01 — 03</span>
+</div>
+</div>
+<!-- Right Core Instruments -->
+<div class="col-span-8 grid grid-cols-3 gap-6">
+<!-- Core 1: SQL -->
+<div class="border-l-2 border-[#4A6AA8] pl-4 flex flex-col justify-between">
+<div>
+<span class="font-mono-label text-[#4A6AA8] block mb-1.5">Querying</span>
+<h2 class="font-serif-editorial font-semibold text-[22px] text-[#13213C]">SQL</h2>
+</div>
+<div class="mt-5 pt-3 border-t hairline-rule">
+<svg aria-hidden="true" fill="none" height="26" viewbox="0 0 140 26" width="100%">
+<rect height="16" rx="2" stroke="#4A6AA8" stroke-width="1" width="28" x="1" y="5"></rect>
+<line stroke="#E2E0D8" stroke-width="1" x1="29" x2="54" y1="13" y2="13"></line>
+<rect height="16" rx="2" stroke="#13213C" stroke-width="1" width="32" x="54" y="5"></rect>
+<line stroke="#E2E0D8" stroke-width="1" x1="86" x2="110" y1="13" y2="13"></line>
+<circle cx="122" cy="13" r="6" stroke="#B5833C" stroke-width="1"></circle>
+</svg>
+<span class="font-mono-spec text-[10px] text-[#6A675F] block mt-1">Fig. 01 / Query path — Illustrative</span>
+</div>
+</div>
+<!-- Core 2: Python -->
+<div class="border-l-2 border-[#3C7C8C] pl-4 flex flex-col justify-between">
+<div>
+<span class="font-mono-label text-[#3C7C8C] block mb-1.5">Scripting</span>
+<h2 class="font-serif-editorial font-semibold text-[22px] text-[#13213C]">Python</h2>
+<p class="text-[14px] leading-[1.5] text-[#565A63] mt-1">scripting, automation, file handling</p>
+</div>
+<div class="mt-4 pt-3 border-t hairline-rule">
+<svg aria-hidden="true" fill="none" height="26" viewbox="0 0 140 26" width="100%">
+<line stroke="#3C7C8C" stroke-width="1.2" x1="2" x2="48" y1="7" y2="7"></line>
+<line stroke="#13213C" stroke-width="1" x1="14" x2="88" y1="13" y2="13"></line>
+<line stroke="#E2E0D8" stroke-width="1" x1="14" x2="66" y1="19" y2="19"></line>
+<circle cx="116" cy="13" fill="#3C7C8C" r="3"></circle>
+</svg>
+<span class="font-mono-spec text-[10px] text-[#6A675F] block mt-1">Routine / File pipeline</span>
+</div>
+</div>
+<!-- Core 3: Microsoft Excel (advanced) -->
+<div class="border-l-2 border-[#B5833C] pl-4 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<span class="font-mono-label text-[#B5833C]">Spreadsheets</span>
+<span class="font-mono-spec text-[10px] uppercase tracking-[0.12em] bg-[#F5C97B]/45 text-[#13213C] px-1.5 py-0.5 rounded-[3px]">advanced</span>
+</div>
+<h2 class="font-serif-editorial font-semibold text-[22px] text-[#13213C]">Microsoft Excel</h2>
+</div>
+<div class="mt-5 pt-3 border-t hairline-rule">
+<svg aria-hidden="true" fill="none" height="26" viewbox="0 0 140 26" width="100%">
+<rect height="20" stroke="#E2E0D8" stroke-width="1" width="136" x="1" y="3"></rect>
+<line stroke="#E2E0D8" stroke-width="1" x1="1" x2="137" y1="10" y2="10"></line>
+<line stroke="#E2E0D8" stroke-width="1" x1="1" x2="137" y1="17" y2="17"></line>
+<line stroke="#E2E0D8" stroke-width="1" x1="36" x2="36" y1="3" y2="23"></line>
+<line stroke="#E2E0D8" stroke-width="1" x1="84" x2="84" y1="3" y2="23"></line>
+<rect fill="#F5C97B" fill-opacity="0.45" height="7" stroke="#B5833C" stroke-width="0.8" width="48" x="36" y="10"></rect>
+</svg>
+<span class="font-mono-spec text-[10px] text-[#6A675F] block mt-1">Fig. 02 / Spreadsheet lattice — Illustrative</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 6 Skill Groups arranged as annotated instruments -->
+<div class="grid grid-cols-12 gap-x-8 lg:gap-x-12 gap-y-8">
+<!-- Group 1: Databases and querying -->
+<div class="col-span-4 plate-surface p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b hairline-rule pb-3 mb-4">
+<span class="font-mono-label text-[#4A6AA8]">01 / Databases and querying</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#4A6AA8]"></span>
+</div>
+<ul class="divide-y hairline-rule">
+<li class="py-2.5 flex items-center justify-between">
+<span class="text-[16px] font-medium text-[#13213C]">SQL</span>
+<span class="font-mono-spec text-[11px] text-[#6A675F]">Core</span>
+</li>
+<li class="py-2.5 flex items-center justify-between">
+<span class="text-[16px] font-medium text-[#13213C]">PostgreSQL</span>
+<span class="font-mono-spec text-[11px] text-[#6A675F]">RDBMS</span>
+</li>
+</ul>
+</div>
+<div class="mt-5 pt-3 border-t hairline-rule flex items-center justify-between">
+<span class="font-mono-spec text-[10px] text-[#6A675F]">Structured relational store</span>
+<span class="font-mono-spec text-[10px] text-[#4A6AA8]">[2]</span>
+</div>
+</div>
+<!-- Group 2: Programming -->
+<div class="col-span-4 plate-surface p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b hairline-rule pb-3 mb-4">
+<span class="font-mono-label text-[#3C7C8C]">02 / Programming</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#3C7C8C]"></span>
+</div>
+<div class="py-2.5">
+<div class="flex items-baseline justify-between">
+<span class="text-[16px] font-medium text-[#13213C]">Python</span>
+<span class="font-mono-spec text-[11px] text-[#6A675F]">Core</span>
+</div>
+<p class="text-[14px] text-[#565A63] mt-1">scripting, automation, file handling</p>
+</div>
+</div>
+<div class="mt-5 pt-3 border-t hairline-rule flex items-center justify-between">
+<span class="font-mono-spec text-[10px] text-[#6A675F]">Repeatable data routines</span>
+<span class="font-mono-spec text-[10px] text-[#3C7C8C]">[1]</span>
+</div>
+</div>
+<!-- Group 3: Data and spreadsheets -->
+<div class="col-span-4 plate-surface p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b hairline-rule pb-3 mb-4">
+<span class="font-mono-label text-[#B5833C]">03 / Data and spreadsheets</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#B5833C]"></span>
+</div>
+<ul class="divide-y hairline-rule">
+<li class="py-2 flex items-center justify-between">
+<span class="text-[16px] font-medium text-[#13213C]">Microsoft Excel</span>
+<span class="font-mono-spec text-[10px] uppercase tracking-[0.12em] bg-[#F5C97B]/45 text-[#13213C] px-1.5 py-0.5 rounded-[3px]">advanced</span>
+</li>
+<li class="py-2 text-[15px] text-[#13213C]">Google Sheets</li>
+<li class="py-2 text-[15px] text-[#13213C]">Data cleaning</li>
+<li class="py-2 text-[15px] text-[#13213C]">Data analysis</li>
+</ul>
+</div>
+<div class="mt-4 pt-3 border-t hairline-rule flex items-center justify-between">
+<span class="font-mono-spec text-[10px] text-[#6A675F]">Tabular modelling</span>
+<span class="font-mono-spec text-[10px] text-[#B5833C]">[4]</span>
+</div>
+</div>
+<!-- Group 4: Analytics and automation (with Fig. 03 Automation loop) -->
+<div class="col-span-5 plate-surface p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b hairline-rule pb-3 mb-4">
+<span class="font-mono-label text-[#3C7C8C]">04 / Analytics and automation</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#3C7C8C]"></span>
+</div>
+<ul class="divide-y hairline-rule">
+<li class="py-2.5 text-[16px] font-medium text-[#13213C]">Business analytics</li>
+<li class="py-2.5 flex items-baseline justify-between gap-4">
+<span class="text-[16px] font-medium text-[#13213C]">n8n</span>
+<span class="text-[14px] text-[#565A63]">workflow automation</span>
+</li>
+<li class="py-2.5 flex items-baseline justify-between gap-4">
+<span class="text-[16px] font-medium text-[#13213C]">Ollama</span>
+<span class="text-[14px] text-[#565A63]">local LLMs</span>
+</li>
+</ul>
+</div>
+<div class="mt-5 pt-3 border-t hairline-rule">
+<svg aria-hidden="true" fill="none" height="24" viewbox="0 0 260 24" width="100%">
+<circle cx="12" cy="12" r="4" stroke="#3C7C8C" stroke-width="1"></circle>
+<line stroke="#E2E0D8" stroke-width="1" x1="16" x2="72" y1="12" y2="12"></line>
+<rect height="12" rx="2" stroke="#13213C" stroke-width="1" width="44" x="72" y="6"></rect>
+<line stroke="#E2E0D8" stroke-width="1" x1="116" x2="172" y1="12" y2="12"></line>
+<rect height="12" rx="2" stroke="#3C7C8C" stroke-width="1" width="44" x="172" y="6"></rect>
+<path d="M216 12 H234 V20 H12 V16" fill="none" stroke="#B5833C" stroke-dasharray="2 2" stroke-width="0.9"></path>
+</svg>
+<span class="font-mono-spec text-[10px] text-[#6A675F] block mt-1">Fig. 03 / Automation loop — Illustrative</span>
+</div>
+</div>
+<!-- Group 5: Tools (with Document/Deck plate) -->
+<div class="col-span-3 plate-surface p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b hairline-rule pb-3 mb-4">
+<span class="font-mono-label text-[#6A675F]">05 / Tools</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#6A675F]"></span>
+</div>
+<ul class="divide-y hairline-rule">
+<li class="py-2.5 text-[15px] text-[#13213C]">MS Word</li>
+<li class="py-2.5 text-[15px] text-[#13213C]">MS PowerPoint</li>
+<li class="py-2.5 text-[15px] text-[#13213C]">Canva</li>
+</ul>
+</div>
+<div class="mt-5 pt-3 border-t hairline-rule">
+<svg aria-hidden="true" fill="none" height="24" viewbox="0 0 140 24" width="100%">
+<rect height="18" rx="1.5" stroke="#6A675F" stroke-width="1" width="26" x="2" y="3"></rect>
+<line stroke="#E2E0D8" stroke-width="1" x1="7" x2="23" y1="8" y2="8"></line>
+<line stroke="#E2E0D8" stroke-width="1" x1="7" x2="20" y1="12" y2="12"></line>
+<rect height="18" rx="1.5" stroke="#13213C" stroke-width="1" width="32" x="38" y="3"></rect>
+<rect fill="#F5C97B" fill-opacity="0.4" height="8" width="12" x="43" y="7"></rect>
+</svg>
+<span class="font-mono-spec text-[10px] text-[#6A675F] block mt-1">Document &amp; deck plate</span>
+</div>
+</div>
+<!-- Group 6: Soft skills -->
+<div class="col-span-4 plate-surface p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b hairline-rule pb-3 mb-4">
+<span class="font-mono-label text-[#13213C]">06 / Soft skills</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#13213C]"></span>
+</div>
+<ul class="divide-y hairline-rule">
+<li class="py-2 text-[15px] text-[#13213C]">Communication</li>
+<li class="py-2 text-[15px] text-[#13213C]">Problem solving</li>
+<li class="py-2 text-[15px] text-[#13213C]">Critical thinking</li>
+<li class="py-2 text-[15px] text-[#13213C]">Adaptability</li>
+<li class="py-2 text-[15px] text-[#13213C]">Time management</li>
+</ul>
+</div>
+<div class="mt-4 pt-3 border-t hairline-rule flex items-center justify-between">
+<span class="font-mono-spec text-[10px] text-[#6A675F]">Decision &amp; delivery habits</span>
+<span class="font-mono-spec text-[10px] text-[#13213C]">[5]</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Section Ending -->
+<footer class="border-t hairline-rule pt-6">
+<div class="grid grid-cols-12 gap-x-8 lg:gap-x-12 items-baseline">
+<div class="col-span-4">
+<span class="font-mono-label text-[#6A675F]">Inventory note</span>
+</div>
+<div class="col-span-8">
+<p class="text-[14px] leading-[1.6] text-[#565A63]">
+            Every skill listed here comes from the same inventory used across the site; nothing is rated beyond what the work demonstrates.
+          </p>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

@@ -61,6 +61,8 @@ export interface MarkerTextProps {
   onDrawn?: () => void;
   as?: ElementType;
   className?: string;
+  /** Optional id, so the element can be a page heading target. */
+  id?: string;
 }
 
 type Pt = [number, number];
@@ -447,6 +449,7 @@ export function MarkerText({
   onDrawn,
   as: Tag = "div",
   className,
+  id,
 }: MarkerTextProps) {
   const rootRef = useRef<HTMLElement>(null);
   const entries = useRef(new Map<string, Entry>());
@@ -646,7 +649,7 @@ export function MarkerText({
 
   return (
     <MarkerContext.Provider value={registry}>
-      <Tag className={cn("relative isolate", className)} ref={rootRef}>
+      <Tag id={id} className={cn("relative isolate", className)} ref={rootRef}>
         {layer(true)}
         {children}
         {layer(false)}

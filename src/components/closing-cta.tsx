@@ -1,11 +1,11 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { BentoCard } from "@/components/home/bento-card";
 import { ResumeAction } from "@/components/home/resume-action";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
-import { relocationLine } from "@/lib/home";
 import { siteConfig } from "@/lib/site";
 
 const socials = [
@@ -13,35 +13,46 @@ const socials = [
   { label: "LinkedIn", href: siteConfig.social.linkedin },
 ];
 
+type ClosingCtaProps = {
+  /** Id of the band heading; the section points its accessible name at it. */
+  headingId: string;
+  eyebrow: ReactNode;
+  heading: string;
+  body: string;
+};
+
 /**
- * The only large filled surface on the page. In dark mode the primary token
- * inverts, so the card becomes light paper with dark ink: the same hierarchy,
- * not a different brand.
+ * The closing contact band shared by Home and About.
+ *
+ * One component keeps the surface, the two actions and the social row
+ * identical across pages, so the site has one closing pattern instead of two
+ * copies of the same markup. Each page supplies its own eyebrow, heading and
+ * body, which is why the band does not read as the same sentence twice.
  */
-export function ContactSection() {
+export function ClosingCta({
+  headingId,
+  eyebrow,
+  heading,
+  body,
+}: ClosingCtaProps) {
   return (
-    <section
-      aria-labelledby="contact-heading"
-      className="pb-14 sm:pb-20 lg:pb-24"
-    >
+    <section aria-labelledby={headingId} className="pb-14 sm:pb-20 lg:pb-24">
       <Reveal>
         <div className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12">
           <BentoCard className="border-transparent bg-primary text-primary-foreground [--ring:var(--primary-foreground)]">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
               <div className="lg:col-span-7">
                 <p className="font-mono text-[0.6875rem] tracking-[0.16em] text-primary-foreground/70 uppercase">
-                  <span className="text-primary-foreground">04</span>
-                  <span aria-hidden="true"> / </span>
-                  Contact
+                  {eyebrow}
                 </p>
                 <h2
-                  id="contact-heading"
+                  id={headingId}
                   className="mt-4 font-heading text-3xl leading-[1.12] font-semibold tracking-[-0.015em] text-balance sm:text-4xl"
                 >
-                  Hiring for an analyst role?
+                  {heading}
                 </h2>
                 <p className="mt-4 max-w-[54ch] text-[0.9375rem] leading-relaxed text-pretty text-primary-foreground/80 sm:text-base">
-                  {relocationLine}
+                  {body}
                 </p>
               </div>
 

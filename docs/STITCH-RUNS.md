@@ -1631,11 +1631,11 @@ No screen was attached. No `src/` file was touched. The owner has not chosen a p
 
 ---
 
-## 2026-12-08 — Home hero lanyard card faces, round 3 freehand (generated, not attached)
+## 2026-12-08 ï¿½ Home hero lanyard card faces, round 3 freehand (generated, not attached)
 
 Owner note: the round 2 pair was "soo worst". His instruction was to stop constraining the model:
 "use a freedom prompt, just give the full freedom to the stitch to design, dont mention any color
-anything … dont use lot of rules means it will restrict and then quality will damage". So round 3
+anything ï¿½ dont use lot of rules means it will restrict and then quality will damage". So round 3
 drops the palette, typography, grid, detail-layer and vertical-budget sections entirely and keeps
 only the object, the facts, the portrait space and the employer logo space.
 
@@ -1648,7 +1648,7 @@ Four complete pairs were generated (eight screens). None was attached and no `sr
 | C quiet | `screens/bc10b7480f97412790d0805888b772d5` | `screens/f2632416e4a94e599e629c21d2808496` | Editorial Swiss Ledger |
 | D unconstrained | `screens/9509eb6b673e4d8aa8f184ed64854b0f` | `screens/11c78c310cdd49458ac63cbfe13cd26a` | none attached |
 
-Render 2560×2048, `DESKTOP`, `GEMINI_3_8_FLASH`. Attached: no. Review PNGs:
+Render 2560ï¿½2048, `DESKTOP`, `GEMINI_3_8_FLASH`. Attached: no. Review PNGs:
 `C:\Users\Koushik\Desktop\lanyard-card-review-r3\`.
 
 ### Review PNGs
@@ -1669,44 +1669,44 @@ Render 2560×2048, `DESKTOP`, `GEMINI_3_8_FLASH`. Attached: no. Review PNGs:
 **Shared facts block, used by all four pairs:**
 
 > Facts you may print, and nothing else invented:
-> Front — Koushik C · Data Analyst · SQL · Excel · Python · MBA, Business Analytics · Entry level ·
-> Junior Analyst at Objectways Technologies · Aug 2026 – Present · Karur, Tamil Nadu, India.
-> Back — Core toolkit: SQL, Excel, Python, PostgreSQL · Target roles: Data Analyst, Business
-> Analyst, MIS Analyst · English, Tamil · Open to Chennai, Bengaluru, Coimbatore ·
-> github.com/koushik-exe · linkedin.com/in/koushik-c-data-analyst.
+> Front ï¿½ Koushik C ï¿½ Data Analyst ï¿½ SQL ï¿½ Excel ï¿½ Python ï¿½ MBA, Business Analytics ï¿½ Entry level ï¿½
+> Junior Analyst at Objectways Technologies ï¿½ Aug 2026 ï¿½ Present ï¿½ Karur, Tamil Nadu, India.
+> Back ï¿½ Core toolkit: SQL, Excel, Python, PostgreSQL ï¿½ Target roles: Data Analyst, Business
+> Analyst, MIS Analyst ï¿½ English, Tamil ï¿½ Open to Chennai, Bengaluru, Coimbatore ï¿½
+> github.com/koushik-exe ï¿½ linkedin.com/in/koushik-c-data-analyst.
 >
 > No phone number, no email address, no home address, no fake ID numbers, no barcodes, no QR codes,
 > no invented logos, no made-up metrics.
-> His own photograph goes in the portrait area on the front — he will drop it in himself, so leave
+> His own photograph goes in the portrait area on the front ï¿½ he will drop it in himself, so leave
 > that space and don't draw a realistic face. Reserve a small correct place for his employer
 > Objectways Technologies' logo; the real file replaces it later.
 > Show each face flat and straight-on as a portrait card artwork, 5:7.
 
-**A freehand — verbatim:**
+**A freehand ï¿½ verbatim:**
 
-> Design a real physical ID badge for Koushik C, a data analyst — front and back — the badge that
+> Design a real physical ID badge for Koushik C, a data analyst ï¿½ front and back ï¿½ the badge that
 > hangs on the lanyard in his portfolio hero. This is his portfolio's most visible object, so make it
 > the most beautiful analyst credential you can imagine: world-class designer level, the kind of card
 > a great studio would print for its own people.
 >
-> You have complete creative freedom. Choose everything yourself — the layout, the grid, the type,
+> You have complete creative freedom. Choose everything yourself ï¿½ the layout, the grid, the type,
 > the colour, the material, the texture, the print techniques, the details. Take a real risk.
 > Surprise me. Don't imitate a template business card or a corporate security pass, and don't hold
 > back on richness or craft.
 >
 > The front should carry his face and his identity, and a large clear portrait area where his own
-> photograph will sit — he will drop it in himself, so leave the space for it and don't draw a
+> photograph will sit ï¿½ he will drop it in himself, so leave the space for it and don't draw a
 > realistic face.
 >
 > [shared facts block]
 >
 > This screen is the FRONT face. / This screen is the BACK face.
 
-**B sculptural — verbatim:**
+**B sculptural ï¿½ verbatim:**
 
-> Design a real physical ID badge for Koushik C, a data analyst — front and back — the badge that
+> Design a real physical ID badge for Koushik C, a data analyst ï¿½ front and back ï¿½ the badge that
 > hangs on the lanyard in his portfolio hero. It is the most visible object in his portfolio. Make
-> this one daring and sculptural — a card that looks collected, not issued. Real print craft, texture
+> this one daring and sculptural ï¿½ a card that looks collected, not issued. Real print craft, texture
 > and one idea carried all the way through both faces. You have complete creative freedom over
 > layout, type, colour, material and detail. Take a real risk, surprise me, and don't imitate a
 > template business card or a corporate security pass.
@@ -1715,11 +1715,11 @@ Render 2560×2048, `DESKTOP`, `GEMINI_3_8_FLASH`. Attached: no. Review PNGs:
 >
 > This screen is the FRONT face. / This screen is the BACK face.
 
-**C quiet — verbatim:**
+**C quiet ï¿½ verbatim:**
 
-> Design a real physical ID badge for Koushik C, a data analyst — front and back — the badge that
+> Design a real physical ID badge for Koushik C, a data analyst ï¿½ front and back ï¿½ the badge that
 > hangs on the lanyard in his portfolio hero. It is the most visible object in his portfolio. Make
-> this one quiet, precise and expensive — the credential of a design studio that never raises its
+> this one quiet, precise and expensive ï¿½ the credential of a design studio that never raises its
 > voice. Restraint is the flex: every millimetre considered, nothing extra, nothing missing. You have
 > complete creative freedom over layout, type, colour, material and detail. It should look
 > inevitable, like the only right answer.
@@ -1728,8 +1728,8 @@ Render 2560×2048, `DESKTOP`, `GEMINI_3_8_FLASH`. Attached: no. Review PNGs:
 >
 > This screen is the FRONT face. / This screen is the BACK face.
 
-**D unconstrained — verbatim:** the A paragraph, with the creative-freedom sentence shortened to
-"Complete creative freedom — layout, type, colour, material, print technique, detail. Take a real
+**D unconstrained ï¿½ verbatim:** the A paragraph, with the creative-freedom sentence shortened to
+"Complete creative freedom ï¿½ layout, type, colour, material, print technique, detail. Take a real
 risk. Surprise me.", and **no** `designSystem` argument on the call.
 
 ### What the renders show
@@ -1739,18 +1739,18 @@ risk. Surprise me.", and **no** `designSystem` argument on the call.
 - A back: light-blue ground, a four-cell toolkit table, three chip-style target roles. Reads like a
   web settings panel, not print.
 - B front: giant empty portrait box dominating the top half; body copy cramped into the bottom third.
-- B back: navy, four tools in a 2×2 cell table, everything low-density; no craft detail.
+- B back: navy, four tools in a 2ï¿½2 cell table, everything low-density; no craft detail.
 - C front: a fair quiet layout, but the employer space is an empty dashed rectangle and the card has
   no signature detail.
 - C back: a plain ruled list with the links wrapping mid-word.
-- D front: **clipped** — the location line and the last ledger row fall off the bottom edge.
+- D front: **clipped** ï¿½ the location line and the last ledger row fall off the bottom edge.
 - D back: navy with numbered sections and a faint grid; the strongest of the eight, still a UI list.
 
 ### Finding
 
 Dropping every constraint made the output *plainer*, not better. With no format sentence Stitch
 returns a web page layout at 5:7 proportions: boxes, chips, empty portrait frames, and in D an actual
-overflow. The card-like renders in rounds 1–2 came from the sentences that describe the object as
+overflow. The card-like renders in rounds 1ï¿½2 came from the sentences that describe the object as
 print artwork; those are format instructions, not taste restrictions. Style freedom and format
 specificity are independent levers.
 
@@ -1791,3 +1791,368 @@ is authored 264 x 264, so a square photo is never stretched.
 Both faces are rendered and committed as PNGs; the raw `portrait.png` stays gitignored. The live hero
 was verified at 1280, 768 and 375 in both themes, including the front/back flip. There is no MCP screen
 resource for this pair and none is claimed.
+
+---
+
+## 2026-12-09 - About cover, open commission (two runs, owner supplied the chosen markup)
+
+Two `generate_screen_from_text` calls in one exploration, both desktop, both sent the same brief. The
+owner then supplied a third composition as raw HTML in chat (`implement these design ...`). That
+markup, not either saved render, is what the build follows, and it has **no screen resource**; none is
+claimed here.
+
+| Field    | Run A                                                                                 | Run B                                                                                                                       |
+| -------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Project  | `projects/6933515575429052811` - "Koushik Portfolio - About Cover"                     | `projects/2023924977042587867` - "Koushik Portfolio - About Cover Study" (created by the call)                                |
+| Screen   | `projects/6933515575429052811/screens/a94cbfe05f284000b02293ac4b25c978`                | `projects/2023924977042587867/screens/1a19cb2b189440e5abae6b7b2173c1c6`                                                      |
+| Render   | 2560x2048, `DESKTOP`, `GEMINI_3_8_FLASH`                                               | 2560x2048, `DESKTOP`, `GEMINI_3_8_FLASH`                                                                                     |
+| Attached | `npm run stitch:attach`, label "About Cover - Open Commission", 1280 wide              | `npm run stitch:attach`, label "About Opening - Freedom", 1280 wide                                                           |
+| Verified | `list_screens` and `get_project` agreed before the attach was claimed                  | same                                                                                                                         |
+| Saved as | `docs/stitch-review/2026-12-09-about-cover-freedom/about-cover-freedom.png` / `.html`  | `docs/stitch-review/2026-12-09-about-cover-freedom/freedom-study.png` / `.html`                                               |
+
+### Prompt (verbatim, run A)
+
+> OPEN COMMISSION â€” COMPLETE CREATIVE FREEDOM.
+>
+> You are one of the world's best editorial designers and art directors, working at the level of the strongest independent studios and an Awwwards Site of the Day jury. This is not a template exercise. You have complete freedom over layout, colour, typography, texture, composition and visual metaphor. Invent the idea that makes this person memorable and credible. Surprise me.
+>
+> === THE WORK ===
+> Design the opening section of a personal About page for Koushik C, an entry-level data analyst in Karur, Tamil Nadu, India. The audience is recruiters and hiring managers. The tone is credible, precise and quietly confident â€” not flashy, not corporate stock, not a startup landing page.
+>
+> === THE JOB OF THIS SECTION ===
+> It is the first thing a recruiter reads on the About page. It answers one question â€” how does this person work? â€” and it makes them want to read the four parts that follow: 01 Experience, 02 Skills, 03 Education, 04 Selected work.
+>
+> === WHAT IS TRUE (use only these facts; invent nothing) ===
+> - Koushik C, entry-level data analyst, Karur, Tamil Nadu, India.
+> - Junior Analyst at ObjectWays, Karur (Aug 2026 â€“ present, on-site), working on AI data annotation and quality for egocentric (first-person image and video) and NLP text projects.
+> - MBA in Business Analytics; earlier a B.Com in Computer Applications.
+> - Tools: SQL, PostgreSQL, Python, advanced Microsoft Excel, Power BI basics; n8n, Ollama, Google Sheets.
+> - Earlier role: Client Support Associate for Airtel, Bengaluru â€” 30 to 100+ inbound calls a day across four service lines: postpaid, prepaid, DTH, Wi-Fi/broadband.
+> - Published projects: FileFlow (Python file organiser with duplicate detection and automated reports), AI Career Platform v2 (n8n + Ollama job-search automation), Developer portfolio (HTML + Tailwind).
+> - Open to relocate to Chennai, Bengaluru and Coimbatore.
+> - Never include a phone number, a personal email, a home address, invented metrics, invented employers or testimonials.
+>
+> === EXACT COPY (must appear verbatim) ===
+> Masthead: "About" Â· "Koushik C" Â· "Open to relocate"
+> Headline: "I check the data first, then build the analysis on top of it."
+> Lead: "Junior Analyst at ObjectWays in Karur, working on AI data annotation and quality across egocentric image, video and NLP projects. MBA in Business Analytics, with hands-on SQL, Excel and Python."
+>
+> === HARD NO ===
+> - No terminal, no code editor, no command line, no console window, no dark developer-tool panel, no syntax-highlighted code, no monospace console blocks. This person is not a developer and the design must not read as software.
+> - No giant name poster, no role line, no target-role chips, no call-to-action buttons.
+> - No stock photography, no avatars, no AI-generated portraits.
+> - No emoji as icons, no lorem ipsum, no purple gradient blobs, no floating glass cards, no three-feature icon row.
+> - No text below 12px except small uppercase meta labels.
+>
+> === DESIGN LAW (accessibility and quality, non-negotiable) ===
+> 1. Accessibility: contrast at least 4.5:1 for text, visible keyboard focus, semantic heading order.
+> 2. Touch and interaction: 44x44px minimum targets, 8px+ spacing between controls.
+> 3. Performance: no layout shift; reserve space for anything that loads.
+> 4. Style: one coherent visual system; icons as SVG only.
+> 5. Layout: no horizontal scroll at any width; no fixed pixel page width.
+> 6. Typography and colour: body text at 16px or larger; semantic colour roles; no grey-on-grey.
+> 7. Motion: restrained and meaningful; the static frame must read correctly with motion switched off.
+> 8. Navigation: predictable and uncluttered.
+> 9. Data: any chart, number or diagram must be honestly labelled.
+>
+> === RESPONSIVE BEHAVIOUR ===
+> Design for 1280, and describe how the idea collapses to 768 and 375 without losing its character: a single column on small screens, a smaller type scale, no horizontal page scroll, the same content.
+>
+> === DELIVERABLE ===
+> One desktop screen, 1280px wide, showing only this opening section of the About page. It can be tall, but it is one section â€” not a full page. Choose the theme that best serves the idea: a warm printed page or a night-ink page are both allowed, but if you go dark it must feel like print or ink, never like software.
+
+Run B sent this text character for character - 4,308 characters in both, compared before this entry was
+written. Only the call wrapper differs, because B created its own project first.
+
+### What the brief got wrong, and what the mocks inherited
+
+The "what is true" list above carried two facts that `PROFILE.md` does not support: `Power BI basics` on
+the tools line, and `a B.Com in Computer Applications` on the education line. Both renders repeated them,
+and run B also invented an `anomaly screening` step. The build drops all three; the toolkit chip is
+`Google Sheets` and the education line comes from `PROFILE.md` lines 69-71.
+
+### Owner-supplied composition and what the build took
+
+The pasted markup ran on the Tailwind CDN, Material Symbols and Google Fonts, and wrapped its own hero
+in `min-h-screen`. It contributed the strongest idea of the three: a warm paper cover with a serif
+headline under an ochre marker pass, a three-fact row, a single CTA, a skills bento card with a cadence
+strip, and a 01-04 section nav at the foot.
+
+- Adopted: the masthead, the `KC` badge, the marker on "the analysis", the ochre-ruled lead, the
+  current-role / degree / location row, the card header, the 14-column cadence strip, the grouped
+  toolkit, and the bottom index.
+- Rejected: the CDN Tailwind runtime, Material Symbols, the Google Fonts links, the "GitHub & Technical
+  Skills" framing and its `ACTIVE REPO` pill (nothing here is a repository), the per-cell tooltips that
+  named invented counts ("2 QA checks", "19 annotations", "14 Python runs"), the `Power BI` chip,
+  `min-h-screen` with `justify-between`, and the duplicate index that the page already rendered.
+- Rebuilt in this stack: theme tokens instead of raw hexes (`--primary`, `--border`, `--highlight`,
+  `--heat-0..3`, with `.dark` values), `lucide-react` in place of Material Symbols, and the card retitled
+  "Technical skills" with an "Open to work" pill. The cadence strip is now a labelled illustration: an
+  `role="img"` label, an "Illustrative" tag, and a visible "Sample pattern - not activity data" line,
+  with no numeric tooltips and no GitHub or commit claim. The section takes its height from content rather
+  than a viewport minimum, so a tall desktop window does not open a dead gap above the section nav, and
+  the 01-04 nav replaces the separate `AboutIndex` component.
+
+### State
+
+`src/components/about/about-hero.tsx` is the built cover; `src/components/about/about-index.tsx` and
+`src/components/about/workbench.tsx` (the abandoned terminal direction, never imported) are deleted.
+`npx tsc --noEmit`, `npm run lint` and `npm run build` pass. The built `/about` HTML carries one `h1`,
+no "Power BI", one "Illustrative" strip, and working anchors to all four parts. Both themes were
+screenshotted at 375, 768 and 1280 (`impl-*.png` beside the references) with no horizontal overflow; the
+dark marker uses `--ochre-700` under slate text at 4.2:1 on a 34px+ heading.
+
+
+## 2026-12-09 - About part 01, Experience (two runs; owner supplied the chosen markup)
+
+Two `generate_screen_from_text` calls in one exploration, both desktop, both sent the same brief, then
+attached back-to-back. The owner then pasted a third composition as raw HTML in chat. That markup, not
+either saved render, is the build source, and it has **no screen resource**; none is claimed here.
+
+| Field         | Run A                                                                         | Run B                                                                          |
+| ------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Project       | `projects/2023924977042587867` - "Koushik Portfolio - About Cover Study"      | same                                                                           |
+| Design system | `assets/70799de3bb45410d925481803ddc40ad`                                     | same                                                                           |
+| Screen        | `projects/2023924977042587867/screens/a781084132464897af7897a4fecac26a`       | `projects/2023924977042587867/screens/1590532a888d4585b3b52bd0d8d08dbb`        |
+| Render        | 2560x2550 saved PNG, `DESKTOP`                                                | 2560x2420 saved PNG, `DESKTOP`                                                 |
+| Attached      | `npm run stitch:attach`, label "About 01 Experience - A", 1280 wide           | `npm run stitch:attach`, label "About 01 Experience - B", 1280 wide            |
+| Verified      | `list_screens` and `get_project` agreed before the attach was claimed         | same                                                                           |
+| Saved as      | `docs/stitch-review/2026-12-09-about-experience/experience-a.png` / `.html`   | `docs/stitch-review/2026-12-09-about-experience/experience-b.png` / `.html`    |
+
+### Prompt (verbatim, run A)
+
+> MASSIVE BRIEF â€” ABOUT PAGE, PART 01: EXPERIENCE
+>
+> You are designing ONE section of a personal portfolio site for Koushik C, an entry-level data analyst in Karur, Tamil Nadu, India. The audience is recruiters and hiring managers for Data Analyst, Business Analyst and MIS Analyst roles. This is a design-review exploration: the strongest interpretation of the section, not a variation of a generic card grid.
+>
+> === WHERE THIS SECTION SITS ===
+> The screen is part 01 of four on the About page, directly below an approved cover that already belongs to this project's design system: warm paper, a navy serif headline with an ochre italic marker, a technical-skills card, and a numbered 01â€“04 index at its foot. Your section must read as the next spread of the same printed record. Below it come 02 Skills, 03 Education, 04 Selected work. Do not repeat the cover, do not repeat the index at the bottom, and do not restate the profile summary.
+>
+> === THE SECTION'S JOB ===
+> Make two short employments read as one credible working record: what each role was, where, when, and what the day-to-day work actually involved. A recruiter should grasp the whole career in about ten seconds and still be able to read every responsibility without hunting. This is an entry-level profile: the design must feel precise and well-kept, never inflated into seniority.
+>
+> === EXACT COPY (use verbatim) ===
+> Label: "01 / Experience"
+> Heading: "Two roles, one throughline"
+> Intro: "Annotation quality at ObjectWays, and a customer-facing record at Altruist: both are about listening closely, following a standard and keeping detail consistent."
+>
+> Role one
+> Category: "Analyst"
+> Status: "Current"
+> Title: "Junior Analyst"
+> Organisation: "ObjectWays Â· Karur (on-site)"
+> Dates: "Aug 2026 â€“ Present"
+> Responsibilities:
+> 1. "Annotate and review egocentric image and video data and NLP text data for AI training projects, following detailed project guidelines and annotation standards."
+> 2. "Run quality checks, identify inconsistencies and keep accuracy and consistency high across assigned tasks."
+> 3. "Work to daily quality and productivity targets, coordinating with the team to meet project deadlines."
+>
+> Role two
+> Category: "Customer-facing"
+> Status: "Past"
+> Title: "Business Associate"
+> Organisation: "Altruist Technologies Pvt. Ltd. Â· Client: Airtel, Bengaluru (on-site)"
+> Dates: "Aug 2025 â€“ Jan 2026"
+> Responsibilities:
+> 1. "Handled 30 to 100+ inbound calls a day, depending on call flow."
+> 2. "Resolved queries and complaints across four service lines: postpaid, prepaid, DTH, and Wi-Fi/broadband."
+> 3. "Trained on the email support process before moving to voice. The role strengthened communication, active listening and problem solving under pressure."
+>
+> "Analyst" and "Customer-facing" are the only categories that exist.
+>
+> === WHAT IS TRUE ===
+> Only the copy above. There are exactly two roles, two employers, those dates, and those responsibilities. Do not invent metrics, team sizes, promotions, tools, certifications, clients or outcomes. "30 to 100+ calls a day" is the only number. No company marks or logos: Altruist and Airtel are real trademarks and must not be drawn, approximated or imitated.
+>
+> === VISUAL SYSTEM (approved) ===
+> Warm printed page, not a SaaS dashboard. Light surface paper #F4F0E6, cards #FDFCF8, navy ink #13213C, secondary ink #565A63, hairline #E2E0D8, ochre highlight #F5C97B. Section accents drawn from the same record palette: blue #4A6AA8, brass #B5833C, teal #3C7C8C, graphite #6A675F. Headings in a Source Serif 4 semibold with tight tracking; body in Inter at 15â€“17px; labels in JetBrains Mono 11px, uppercase, 0.16em tracking. 6px radius, 1px hairlines, almost no shadow. 12-column grid, 75rem max width, 20/32/48px gutters. A matching night-ink theme exists (#070A12 ground, #12161E cards, #ECEDEF text, #A3A9B5 secondary, deep ochre accent); the light paper is the render.
+>
+> === COMPOSITION ===
+> Open with the same ruled opener as the approved cover: the label in the left margin, the heading beginning at column 5, the intro beneath it. Then present the two roles as ONE continuous record rather than two identical boxes. The current role must dominate; the earlier role stays fully readable but secondary. A dated spine, a ledger with generous rules, or an asymmetric two-part composition are all valid; a two-card grid is the baseline to beat, not the target. The eye should travel in a clear chronological direction, and the section should end on a quiet full-width rule, not a floating card.
+>
+> === WHAT TO AVOID ===
+> No invented facts, no skill bars, no fake charts, no logos, no photographs, no avatars, no testimonials, no glassmorphism, no purple gradients, no terminal or code-editor imagery, no lorem ipsum, no emoji, no giant name poster, no duplicate 01â€“04 index, no call-to-action unless it is honest.
+>
+> === MOTION INTENT ===
+> Show the resting state with quiet cues. On scroll, the rules draw, rows settle a few pixels, and the current-role date marker brightens once. No loops, no parallax, no scroll-jacking. Reduced motion shows the final state immediately.
+>
+> === RESPONSIVE INTENT ===
+> Design for 1280 first. At 768 it becomes one column: dates above titles, both roles full width, the opener label above the heading. At 375 the same single column with a 20px gutter, body at 15px or larger, no horizontal overflow at 320, 44px targets for anything interactive. The mock is a flat still; responsiveness is described, not delegated.
+>
+> === DELIVERABLE ===
+> One desktop screen, 1280px wide, showing only the Experience section of the About page (opener plus both roles). It can be tall; it is one section, not a full page. Light paper theme.
+
+### What the brief got wrong, and what the mocks inherited
+
+- The brief's exact copy is PROFILE-accurate: both roles, both employers, the two date ranges and all six
+  responsibilities. "30 to 100+ calls a day" is the only number, and both mocks kept it as a range.
+- Neither mock invented a metric, employer, client, tool or outcome. Both kept the categories to
+  "Analyst" and "Customer-facing".
+- Both mocks avoided the two-equal-card baseline: A set the current role in a wide card with a left
+  metadata rail and left the past role as a ruled row; B nested the current role in a bordered sheet with
+  the organisation at the foot. Both were closer to one continuous record than to a grid, and neither
+  added a filter, quick stats or disclosure panels.
+
+### Owner-supplied composition and what the build took
+
+The pasted markup is a third composition, not a saved candidate: a quick-stats strip, a
+filter row (All Roles / Current / Past), two equal cards, skill tags and "View Role Details & Tools"
+panels. The build follows its structure with these corrections:
+
+- Adopted: the shared ruled opener used by the other About sections (part label in the left margin,
+  heading and intro starting at column 5), the filter row, the two-column card pair, numbered
+  responsibility rows and short static tag rows.
+- Rejected: the quick-stats strip ("2 Roles", Current / Focus / Status and "Open to Relocate" - the last
+  belongs to the cover), the `2 / 1 / 1` counts inside the filter pills, the "View Role Details & Tools"
+  disclosures and their detail rows ("Client segment", "Channels"), the Material Symbols icons, the CDN
+  Tailwind runtime and the raw Material blues.
+- All six responsibility lines are the published `experience` bullets. The six tags are short
+  paraphrases of the same lines ("Egocentric image & video", "NLP text annotation", "Quality checks",
+  "30-100+ calls a day", "Voice & email support", "Active listening"); they are static labels, not
+  buttons, so nothing pretends to be interactive.
+- Rebuilt in this stack: site tokens (`--primary`, `--border`, `--muted-foreground`, `--highlight`,
+  `--warning`), `lucide-react`, `aria-pressed` filter buttons and a `role="status"` line that announces
+  "Showing N of 2 roles". The filter only hides a card on request; both roles are in the HTML before any
+  script runs, so the no-JS view still shows the full record.
+- Two deliberate divergences, both for consistency with the rest of the page: the opener uses the shared
+  `AboutSectionHeader` instead of the pasted pill label, so Experience reads like Skills, Education and
+  Selected work; and the cards stay a two-card grid, so "the current role must dominate" is carried by
+  the ochre Current pill and the blue numerals rather than an ink plate. The owner chose the pasted
+  filter-and-cards composition over both mocks.
+
+### State
+
+`src/components/about/experience-dossier.tsx` is the built section, between the cover and Skills.
+`npx tsc --noEmit`, `npm run lint` and `npm run build` pass. The built `/about` HTML carries one `h1`,
+both roles, six numbered responsibilities and no "Power BI", no invented counts and no disclosure panels.
+The section was screenshotted in both themes at 375, 768 and 1280 (`build-*.png` beside the references)
+with no horizontal overflow; at 1280 the cards sit in two 544px columns, at 768 and 375 they stack. The
+filter drops the view from two cards to one and flips all three `aria-pressed` states; with JavaScript
+off the server HTML still shows two cards and six bullets; reduced motion removes the Current ping. The
+tag row wraps to two lines at 375 by design.
+
+## 2026-12-09 - About part 02, Skills (two runs; owner supplied the chosen markup)
+
+Two `generate_screen_from_text` calls in one exploration, both desktop, both sent the same brief, then
+attached back-to-back. The owner then pasted a third composition as raw HTML in chat. That markup, not
+either saved render, is the build source, and it has **no screen resource**; none is claimed here.
+
+| Field         | Run A                                                                         | Run B                                                                          |
+| ------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Project       | `projects/2023924977042587867` - "Koushik Portfolio - About Cover Study"      | same                                                                           |
+| Design system | `assets/70799de3bb45410d925481803ddc40ad`                                     | same                                                                           |
+| Screen        | `projects/2023924977042587867/screens/85f92aef50d845359e73d6bbc2ab40af`       | `projects/2023924977042587867/screens/bf6f5645aa144d33b9c80ffe573af28f`        |
+| Title         | "Koushik C â€” About Part 02: Skills"                                           | "Koushik C â€” About Part 02: Skills (Spec Sheet)"                               |
+| Render        | 2560x3012 saved PNG, `DESKTOP`                                                | 2560x2742 saved PNG, `DESKTOP`                                                 |
+| Attached      | `npm run stitch:attach`, label "About 02 Skills - A", 1280 wide               | `npm run stitch:attach`, label "About 02 Skills - B", 1280 wide                |
+| Verified      | `list_screens` and `get_project` agreed; both screens on the canvas           | same                                                                           |
+| Saved as      | `docs/stitch-review/2026-12-09-about-skills/skills-a.png` / `.html`           | `docs/stitch-review/2026-12-09-about-skills/skills-b.png` / `.html`            |
+
+### Prompt (verbatim, run A)
+
+> MASSIVE BRIEF â€” ABOUT PAGE, PART 02: SKILLS
+>
+> You are designing ONE section of a personal portfolio for Koushik C, an entry-level data analyst in Karur, Tamil Nadu, India, targeting Data Analyst, Business Analyst and MIS Analyst roles. The audience is recruiters and hiring managers. This is a design-review exploration: the strongest interpretation of this section, not a restyled list.
+>
+> === WHERE THIS SECTION SITS ===
+> Part 02 of four on the About page. Above it is the approved Experience record: two roles as a ruled dossier with blue and brass figure plates. Above that, an approved cover: warm paper, navy serif headline with an ochre marker, a technical-skills card, and a numbered 01â€“04 index. Below this section: 03 Education and languages, 04 Selected work. Your section must read as the next spread of the same printed record, not a new template. Do not repeat the cover, the index or the role facts.
+>
+> === THE SECTION'S JOB ===
+> Make a flat skill list feel like a real working toolkit: what Koushik works with, how the pieces fit, and where the analyst core sits. A recruiter should see the analyst core at a glance (SQL, Python, Excel), see PostgreSQL, Sheets and the automation tools as supporting instruments, and read every item without a legend. It must feel precise, annotated and well-kept, never inflated.
+>
+> === EXACT COPY (verbatim) ===
+> Label: "02 / Skills"
+> Heading: "A working toolkit"
+> Intro: "The analyst core comes first: SQL, Python and Excel. Around it sit the automation tools and the communication habits that let the analysis reach a decision."
+>
+> Group 1 â€” "Databases and querying": "SQL", "PostgreSQL"
+> Group 2 â€” "Programming": "Python" with detail "scripting, automation, file handling"
+> Group 3 â€” "Data and spreadsheets": "Microsoft Excel" with detail "advanced", "Google Sheets", "Data cleaning", "Data analysis"
+> Group 4 â€” "Analytics and automation": "Business analytics", "n8n" with detail "workflow automation", "Ollama" with detail "local LLMs"
+> Group 5 â€” "Tools": "MS Word", "MS PowerPoint", "Canva"
+> Group 6 â€” "Soft skills": "Communication", "Problem solving", "Critical thinking", "Adaptability", "Time management"
+>
+> Footer note: "Every skill listed here comes from the same inventory used across the site; nothing is rated beyond what the work demonstrates."
+>
+> === WHAT IS TRUE ===
+> Only the copy above. "advanced" applies only to Microsoft Excel and is the only qualifier. There are no proficiency scores, percentages, years of experience per tool, certifications, course counts, tool counts or project outcomes to show. Do not add a project, employer, client or testimonial. No real logos or brand marks: draw type, rules and abstract plates only. Languages are taught by section 03, so do not add them here.
+>
+> === VISUAL SYSTEM (approved) ===
+> Warm printed page, not a SaaS dashboard. Surface paper #F4F0E6; cards #FDFCF8; navy ink #13213C; secondary ink #565A63; hairline #E2E0D8; ochre highlight #F5C97B; record accents blue #4A6AA8, brass #B5833C, teal #3C7C8C, graphite #6A675F. Headings in Source Serif 4 semibold, tight tracking; body Inter 15â€“17px; labels JetBrains Mono 11px uppercase 0.16em. 6px radius, 1px hairlines, almost no shadow, 12-column grid, 75rem max width, 20/32/48px gutters. A night-ink theme exists; render the light paper.
+>
+> === COMPOSITION ===
+> Open with the approved ruled opener: label in the left margin, heading beginning at column 5, intro beneath. Then build a toolkit spec sheet, not a card wall. Give the analyst core a large, deliberate anchor, and let the supporting groups read as annotated instruments around it. Small, precise plate details are the point: ruled figure captions, tiny node-and-connector diagrams, a spreadsheet lattice, a document/deck plate, an automation loop, tick marks, brackets, key lines, short spec rows. These plates are illustrations of the toolkit, never measured data, and must be captioned as such ("Fig. 01 / Query path", "Illustrative"). A working-loop strip (raw data â†’ clean â†’ analyse â†’ business insight) is welcome as a labelled method line, using words already in the profile.
+>
+> One continuous composition, equal left and right edges, section ending on a full-width rule then the quiet footer note. A three-identical-card grid, a chip wall, or six equal rows are baselines to beat, not the target.
+>
+> === WHAT TO AVOID ===
+> No skill bars, gauges, percentages, star ratings, radar or spider charts, score dials, leaderboards, heatmaps that imply activity. No invented counts or metrics. No logos, brand marks, software screenshots, terminal or code-editor imagery, purple gradients, glassmorphism, emoji, lorem ipsum. No duplicate 01â€“04 index, no call-to-action that isn't honest, no fake interactivity (no filter pills or tabs that do nothing).
+>
+> === MOTION INTENT ===
+> Design the resting state with quiet cues: rules draw once, plates settle a few pixels, the core anchor gets one restrained emphasis. No loops, no parallax, no scroll-jacking. Reduced motion shows the final state immediately.
+>
+> === RESPONSIVE INTENT ===
+> Design for 1280 first. At 768 the anchor and the supporting groups become one column with the opener label above the heading. At 375 the same single column, 20px gutter, body 15px or larger, no horizontal overflow at 320, 44px targets for anything interactive. The mock is a flat still; responsiveness is described, not delegated.
+>
+> === DELIVERABLE ===
+> One desktop screen, 1280px wide, showing only the Skills section of the About page (opener, toolkit, footer note). It can be tall; it is one section, not a full page. Light paper theme.
+
+### What the two mocks inherited
+
+- Both mocks kept the published inventory exactly: six groups, every item, and "advanced" as the only
+  qualifier, on Microsoft Excel. Neither added languages, scores, percentages, tool counts or logos.
+- Both opened with the ruled opener (label in the left margin, heading at column 5), kept the
+  `raw data â†’ clean â†’ analyse â†’ business insight` method line and closed on the inventory note.
+- A anchored the core in a full-width panel, then repeated SQL, Python and Excel inside six group cards.
+  It also added descriptors that are not in PROFILE: "Primary instruments", "RDBMS", "Structured
+  relational store", "Tabular modelling", "Decision & delivery habits", plus `[2] / [1] / [4] / [5]`
+  counts.
+- B built an asymmetric spec sheet: a left core stack and a right rail of groups 01, 02, 03, 05 and 06,
+  which silently drops 04 to the left column. Its plates added "TABLES â†’ JOIN / CTE â†’ AGGREGATE VIEW",
+  "EVENT / FLOW / OUT" and an unlabelled "spreadsheet lattice"; none of those are profile facts.
+- The method line itself is safe: PROFILE already describes "turning raw data into business insights".
+
+### Owner-supplied composition and what the build took
+
+The pasted markup is a third composition, not a saved candidate: a header card with a pill label and two
+quick-inventory tiles, an interactive "Method Pipeline" with a stage inspector, category filter tabs, a
+three-card analyst-core bento with micro-diagrams and "How I use it" accordions, six group cards and an
+inventory-note footer. The build follows its structure with these corrections:
+
+- Adopted: the shared ruled opener used by the other About sections, the two summary tiles, the four-stage
+  method strip, the filter row, the three-card analyst-core bento with captioned plate figures, the six
+  group cards (ruled rows for the data groups, chips for Tools and Soft skills) and the closing note.
+- Adopted the interaction that does real work: the filter narrows the listed groups, exposes
+  `aria-pressed` on five buttons and announces "Showing N of 6 skill groups" through a `role="status"`
+  line. The analyst core stays visible for "All skills" and "Analyst core" only.
+- Rejected the stage inspector, the "How I use it" accordions, the "Quality Gate" and "Output Artifact"
+  micro-cards and the per-stage tool lists. Their copy ("Structuring multi-table joins, CTEs, and window
+  aggregations in PostgreSQL", "Deduplicate & normalize", "Executive Summary", tool-to-stage sets) is
+  not in PROFILE and would invent practice (rank 2). The static method strip keeps the shape without the
+  claims.
+- Rejected the `Core / 3 Instruments` tile wording, the Material Symbols icons, the CDN Tailwind runtime,
+  the raw Material blues (`#3b82f6`, `#f8f9fa`), the 24px radii and the lifted shadows. The tiles now read
+  "Core instruments 03" and "Skill groups 06", which are counts of the listed items, not proficiency.
+- Every group note under a card is a short paraphrase of the group's published contents ("Scripts that
+  remove repeated manual work" beside the published Python detail "scripting, automation, file
+  handling"); no note adds a tool, employer, project or outcome.
+- The three plates are illustrations, captioned `Fig. 01 / Query path`, `Fig. 02 / File pipeline` and
+  `Fig. 03 / Sheet lattice`, each marked "Illustrative". They carry no numbers.
+
+### State
+
+`src/components/about/skills-matrix.tsx` is the built section, between the Experience dossier and
+Education. `npx tsc --noEmit`, `npm run lint` and `npm run build` pass. The built `/about` HTML carries
+one `h1`, the opener `h2`, nine `h3` cards (three core, six groups), all 18 published items and no
+invented descriptor.
+
+The section was screenshotted in both themes at 375, 768 and 1280 (`build-*.png` beside the references)
+with no horizontal overflow at 320, 375, 768 or 1280. The grid runs one column at 375, two at 768 and
+three at 1280, with equal left and right edges at every width; the opener label starts at 20/32/88px and
+the heading at column 5. Filter buttons are 44px tall at every width. Contrast was measured against
+composited backgrounds: the lowest light-theme pair is the active plate node at 5.03:1, every other
+sampled label is 5.89:1 or higher, and the lowest dark-theme pair is 7.68:1. The focus ring is visible on
+the filter buttons in both themes.
+
+The filter drops the view from nine cards to three (Analyst core), three (Data & code), two (Automation &
+tools) or one (Soft skills) and flips all five `aria-pressed` states; with JavaScript off the server HTML
+still shows three core cards, six group cards and all 18 items. Reduced motion removes the hover lift.
