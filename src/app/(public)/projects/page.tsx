@@ -1,6 +1,6 @@
-import { ProjectList } from "@/components/projects/project-list";
+import { ProjectsShowcase } from "@/components/projects/projects-showcase";
 import { getPublishedProjects } from "@/lib/data/projects";
-import { projectsIntro } from "@/lib/projects";
+import type { ProjectCardData } from "@/lib/project-tools";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -12,30 +12,25 @@ export const metadata = createPageMetadata({
 
 export default async function Projects() {
   const projects = await getPublishedProjects();
+
+  const cards: ProjectCardData[] = projects.map((project) => ({
+    slug: project.slug,
+    title: project.title,
+    summary: project.summary,
+    tools: [...project.tools],
+    status: project.status,
+    live: project.live,
+    repository: project.repository,
+  }));
+
   return (
     <section
       aria-labelledby="projects-heading"
       id="projects"
       className="border-t border-border"
     >
-      <div className="mx-auto w-full max-w-content px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
-        <header className="grid gap-x-8 gap-y-4 lg:grid-cols-12">
-          <p className="font-mono text-[0.6875rem] tracking-[0.16em] text-muted-foreground uppercase lg:col-span-3 lg:pt-2">
-            Projects
-          </p>
-          <div className="lg:col-span-8 lg:col-start-5">
-            <h1
-              id="projects-heading"
-              className="font-heading text-4xl leading-[1.1] font-semibold tracking-[-0.02em] text-balance text-foreground sm:text-5xl"
-            >
-              Projects
-            </h1>
-            <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-pretty text-muted-foreground">
-              {projectsIntro}
-            </p>
-          </div>
-        </header>
-        <ProjectList projects={projects} />
+      <div className="mx-auto w-full max-w-content px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
+        <ProjectsShowcase projects={cards} />
       </div>
     </section>
   );

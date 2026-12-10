@@ -4,8 +4,8 @@ Source of truth for every phase of the build. If this file and the code disagree
 ships — update this file to match. Prefer tokens for anything reused, but a one-off colour, font,
 radius, spacing or motion value is allowed. Record new patterns in section 21.1 when they repeat.
 
-Version: 3.9
-Status: Phase 11 built. Home 3.1 rebuilds both project cards around a shared meta band and figure plate. 3.2 allowed animation site-wide. 3.3 removed every visual restriction. 3.4 ranks what is left: privacy is rank 1, honesty rank 2, accessibility and motion safety rank 3 as technical gates, and every UI/UX choice is free (rank 4). 3.5 replaces the CSS ambient background with a theme-aware Grainient WebGL surface. 3.6 rebuilds the home hero as a copy-led cover with the lanyard as a right-hand artifact, a 3-cell practical band and a flat serif proof ledger. 3.7 sharpens the hero copy: a hand-drawn highlighter on the statement, a split summary with a Background row, and target roles as a ruled ledger. 3.8 turns the proof ledger into a live record plate: four colour-keyed channels, bespoke diagrams, a plotting grid and six reduced-motion-safe loops. 3.9 audits the plate's colour: dedicated OKLCH `--record-*` channels with fixed hue identity across themes, brass instead of muddy ochre, stone instead of invisible navy and no lavender, 1px rules and an honest four-quarter ring. Each channel also gets its own graphic form and motion: a chain that fires, a gauge that sweeps, a ring that orbits and a ruler that draws. 3.10–3.11 explored fixed dark consoles and a compact strip, both rejected; 3.12 is the free Stitch at-a-glance strip, built from two screens that were given only the canvas, background and facts. Lighthouse is a manual launch check.
+Version: 3.15
+Status: Phase 11 built. Home 3.1 rebuilds both project cards around a shared meta band and figure plate. 3.2 allowed animation site-wide. 3.3 removed every visual restriction. 3.4 ranks what is left: privacy is rank 1, honesty rank 2, accessibility and motion safety rank 3 as technical gates, and every UI/UX choice is free (rank 4). 3.5 replaces the CSS ambient background with a theme-aware Grainient WebGL surface. 3.6 rebuilds the home hero as a copy-led cover with the lanyard as a right-hand artifact, a 3-cell practical band and a flat serif proof ledger. 3.7 sharpens the hero copy: a hand-drawn highlighter on the statement, a split summary with a Background row, and target roles as a ruled ledger. 3.8 turns the proof ledger into a live record plate: four colour-keyed channels, bespoke diagrams, a plotting grid and six reduced-motion-safe loops. 3.9 audits the plate's colour: dedicated OKLCH `--record-*` channels with fixed hue identity across themes, brass instead of muddy ochre, stone instead of invisible navy and no lavender, 1px rules and an honest four-quarter ring. Each channel also gets its own graphic form and motion: a chain that fires, a gauge that sweeps, a ring that orbits and a ruler that draws. 3.10–3.11 explored fixed dark consoles and a compact strip, both rejected; 3.12 is the free Stitch at-a-glance strip, built from two screens that were given only the canvas, background and facts. 3.13 rebuilds the projects index as a filter-dock bento archive with three sample panels. 3.14 rebuilds the FileFlow project page as the owner's explanation layout: hero and four spec tiles, a before/after flow, a five-step inspector with a labelled code sketch, reliability and module cards, and a next-project strip. 3.15 rebuilds the n8n project page the same way: hero and spec tiles, an honest five-stage band, a node graph and payload inspector, a labelled scorer and sheet preview, three architecture notes, and a previous/next strip. Lighthouse is a manual launch check.
 Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 ---
@@ -707,7 +707,7 @@ These are the current build's alignment habits. Any alignment is allowed.
 |---|---|---|
 | Home | `/` | working paper board: identity (7), current (5), proof ledger (12), then FileFlow (7) and n8n (5) with the GitHub row (12), toolkit (12), record (7 + 5) and the ink contact card (12); see section 25 |
 | Inner | `/about`, `/experience` | page header, sections on the spine |
-| Index | `/projects`, `/blog` | page header, filter bar, ruled list |
+| Index | `/projects`, `/blog` | page header, filter dock or bar, bento cards or ruled list |
 | Detail | `/projects/[slug]`, `/blog/[slug]` | page header, meta row, article body, related |
 | Form | `/contact` | page header, form column, alternative contact column |
 | Admin | `/admin/*` | separate shell, see section 17 |
@@ -893,16 +893,20 @@ paths show the same content without pinning.
 - A mono label at the top (for example `Note` or `Limitation`).
 - Used in case studies for limitations and assumptions. It may also appear on the home page.
 
-### 7.8 Filter bar (Projects index)
+### 7.8 Filter dock (Projects index)
 
-- A single row of text buttons above the list, with the active item underlined by 1px.
-- Each control is at least 44px high. The row scrolls horizontally on small screens with no
-  visible scrollbar clipping the focus ring.
-- The active filter is announced to assistive technology with `aria-pressed` or `aria-current`.
-- Filtering may fade or stagger rows in, 150–200ms, once per filter change. It must not animate the
-  list height, and reduced motion swaps instantly.
-- The count of visible items is shown as a mono label, for example `3 projects`.
-- Filtering is by tool or topic. Do not invent categories that no project uses.
+- A hairline panel above the list, holding one button per published tool plus an `All` control.
+  Each tool button carries its mark and its name; colour is never the only cue.
+- The dock is a 3-column grid below `sm` and a 6-column row from `sm`. `All` sits in the panel
+  header with the project count.
+- The active tool is announced with `aria-pressed`, a 1px `--link` border and an `--accent` fill.
+  Clicking the active tool clears the filter.
+- Every control is at least 44px high. The tool buttons are 56px, so the marks stay legible.
+- A spec line under the dock names the active tool's role in the builds; it is a polite live
+  region. The visible count (`visible/total`) is mono and tabular.
+- Filtering hides cards with the `hidden` attribute. It does not animate the list height, and a
+  visually hidden status announces `Showing X of Y projects`.
+- Filtering is by tool. Do not invent categories that no project uses.
 
 ### 7.9 Empty and missing content
 
@@ -1336,18 +1340,46 @@ Used on `/contact` in Phase 5 and in the admin area in Phase 7.
 - A short note beside the form says the message is used only to reply and is not shared.
   Keep it truthful. Do not collect anything beyond the three fields.
 
+### 14.6 Contact page layout (2026-12-10)
+
+The owner supplied a full contact-page mock; it is rebuilt in the site system, not pasted.
+
+- `/contact` is a 5/7 split at `lg`. Left: availability pill, `Start a conversation` h1,
+  relocation sentence with the amber mark, two honest fact tiles, a form-only reply card,
+  base/relocation/local-time definition list, and the GitHub/LinkedIn rows. Right: the
+  validated form card with a 4px primary top rule.
+- Mode control: `Message` and `Request intro` are pressable buttons with `aria-pressed`, not
+  ARIA tabs. Intro mode reveals three preferred windows (weekday morning, afternoon, evening;
+  IST) and changes the submit label. The selected window is a preference appended to the
+  message so the request carries it. Nothing is booked and no reply time is promised.
+- Topic chips set the optional subject only. They use the three target-role names plus
+  `Project question`.
+- The mock's published email + copy control and its `Replies within 24-48h` tile are removed.
+  DESIGN 14.4 and 20 keep the address out of the page, and rank 2 forbids invented response
+  times. The email block becomes a form-only `Replies by email` link to `#contact-form`.
+- The message counter caps the UI at 500 characters; the shared schema still accepts 2000.
+- The IST clock is a client island; server HTML shows `IST (UTC+5:30)`. Both columns settle
+  once at 240ms under `no-preference` and render final under reduced motion.
+
 ---
 
 ## 15. Projects and case studies
 
 ### 15.1 Projects index
 
-- Page header, then a filter bar (section 7.8), then a ruled list of projects.
-- Each row follows the home page row: index number and tool tags in the margin, title and
-  summary in the content column, an arrow action at the far right. The whole row is a link.
-- Rows are ordered by relevance to analyst roles, not by date.
-- On the home page only, featured projects are single-anchor bento cards (section 25.5), not
-  rows. This index keeps the ruled rows in the current build. The two patterns may be mixed.
+- Page header with a mono eyebrow, the `Projects index` h1, the published intro, and the filter
+  dock in the right column from `lg` (7.8).
+- Below it, one bento card per published project. Each card is an article, not a single anchor:
+  it contains real tool-filter controls and a sample panel, so the titled CTA is the route to
+  `/projects/[slug]`.
+- FileFlow spans the full width as a 5/7 split: narrative and spec chips on the left, a three-view
+  sample workbench on the right. The workbench is labelled as a sample with synthetic names.
+- n8n spans the full width with its narrative and tool chips on top and the five-stage pipeline
+  below. The inspector describes the selected stage; it shows no invented score or timing.
+- The earlier portfolio uses a 6/6 split, with a decorative interactive grid labelled as an
+  illustration.
+- The dock and the tool chips on each card drive the same filter. Cards are ordered by relevance
+  to analyst roles, not by date.
 
 ### 15.2 Project detail
 
@@ -1363,6 +1395,9 @@ Meta row (mono labels): Type, Tools, Status, Links. Then the body in this order:
 
 Each section is an h2 with the section opener pattern. Mark missing facts as TODO during
 development. A TODO must never ship.
+
+`/projects/fileflow` and `/projects/n8n-ai-career-platform` use the owner-supplied explanation
+layouts in 15.6 and 15.7. Every other slug keeps the ruled body above.
 
 ### 15.3 Honest framing
 
@@ -1384,6 +1419,63 @@ development. A TODO must never ship.
 - Screenshots show real output where they claim to. Crop to the relevant area. Add alt text and a
   caption.
 - Stock imagery and device mockups are allowed as decoration.
+
+### 15.6 FileFlow explanation page
+
+`/projects/fileflow` only. The owner supplied a complete page and asked for it as-is; the site's
+header, breadcrumb and footer stay, and the mock's own header, segmented nav, theme toggle, back
+link and footer are not duplicated.
+
+- **Hero.** Two mono badges (`01 · File automation`, the published status), a Python badge, the
+  h1 `FileFlow explanation`, the published summary, a jump link to the walkthrough, four spec
+  tiles (SHA-256, EXIF, two-phase verify, log + report) and a record line with status, result and
+  tool. The record line carries the honest `No measured result yet.` from the database.
+- **Before and after.** A sample inbox, a two-phase hub and the sorted tree. A toggle highlights
+  the duplicate pair by border colour, with no motion. Names are synthetic, and the caption says
+  so; file sizes are shown as type tags instead.
+- **Five-step inspector.** WAI-ARIA tabs (vertical, roving tabindex, arrow/Home/End keys). Each
+  step shows a file name, a badge, a five-segment progress rail, a Python sketch, sample output,
+  and the visible note `Illustrative sketch of the approach, not the submitted source.` No run
+  count, timing or version number appears.
+- **Reliability and modules.** A two-phase explanation with a sample error state (`PermissionError`,
+  original kept) and a labelled `Sample state` caption. A module chip row drives a live readout;
+  the panel is labelled `Illustrative module sketch.`
+- **Next project.** Derived from the published `sortOrder`, so it stays correct when the archive
+  grows.
+- **Copy rules.** All prose restates `PROFILE.md`; implementation detail lives only inside the
+  labelled sketches. Nothing in the page may claim a measured result.
+
+### 15.7 n8n AI Career Platform explanation page
+
+`/projects/n8n-ai-career-platform` only. The same rules as 15.6 apply: the owner supplied the
+layout, the site header, breadcrumb and footer stay, and the mock's own header, nav, theme toggle
+and footer are not duplicated.
+
+- **Hero.** Two mono badges (`02 · Automation & local AI`, `5-stage pipeline · Local model`), the
+  published tool pills (n8n, Ollama, Google Sheets), the h1, the published summary, a jump link to
+  the walkthrough, four spec tiles (orchestration, local inference, deduplication, destination) and
+  a record line with status, result and tools.
+- **Five-stage band.** The mock's measured-impact proof numbers and timed before/after chart are
+  replaced by an honest "One run, five stages" card and a qualitative "Review effort" card. The
+  comparison carries a caption saying it is not a measured time saving.
+- **Workflow and inspector.** Five WAI-ARIA tabs (horizontal on desktop, stacked on mobile, roving
+  tabindex, arrow/Home/End keys). The node graph, a sample funnel with no counts, a channel/output
+  detail card and a JSON payload sketch share one tabpanel. Visible notes:
+  `Illustrative funnel shape for one run. No counts are shown.` and
+  `Illustrative sketch of the pipeline, not captured output.`
+- **Scorer and sheet.** Three sample listings drive a live readout with a score bar and skill
+  chips. The sheet preview lists the same synthetic rows. Both are captioned:
+  `Sample listings and scores are synthetic. No measured results are shown.` and
+  `Illustrative sheet preview with synthetic rows.`
+- **Architecture notes.** Three cards (local model over cloud API, company + role dedupe, Google
+  Sheets as the review surface), limited to the published approach.
+- **Navigation.** The shared `src/components/projects/project-nav.tsx` derives the previous and
+  next project from `sortOrder`; FileFlow falls back to `All projects` because it has no
+  predecessor.
+- **Copy rules.** No run counts, timings, cost figures, model versions, score thresholds or
+  "production" claims. The mock's "Llama 3.1", "50 scraped", "11 dupes", "39 scored", "14 logged",
+  "Row #148", "95%", "1.4s", "$0.00" and "fit score ≥ 75" are not published facts and must not
+  reappear. All prose restates `PROFILE.md`.
 
 ---
 
@@ -1630,6 +1722,7 @@ item by syncing the code and the file, then delete the row.
 | Phase 6 â€” Vercel setup | added 2026-11-25 | Vercel env: `DATABASE_URL` (pooled), `DATABASE_URL_UNPOOLED` (direct); `prisma.config.ts` reads `DATABASE_URL_UNPOOLED`; `prebuild` runs `prisma generate`; `src/generated/` gitignored |
 | Vitest setup | added 2026-11-24 | `vitest.config.ts`, `vitest run` script, schema tests in `src/lib/schemas/contact.test.ts` (12 passing) |
 | Phase 5 â€” /contact | new | /contact + ContactForm (src/components/contact/contact-form.tsx): per 14, labels above fields, 44px inputs, errors via ria-describedby + live region, focus to first invalid field, sending/success/failure states; honeypot hidden from people and AT; CONTACT_FROM is Resend default test sender (verified domain required before sending to anyone else) |
+| Contact page rebuild | decided 2026-12-10 | Owner-supplied mock rebuilt in the site system per 14.6; email card and 24-48h claim removed (privacy 1, honesty 2), mode control uses buttons, intro windows are preferences only; interaction fix: RHF `setFocus` replaces local refs that blocked field registration |
 | Home action group (Â§8.5) | decided | Button scale rebuilt, single focus ring, hero action group + closing CTA applied, new Â§8.5 |
 | Phase 7 â€” auth | new | `next-auth@beta` 5.0.0-beta.32: GitHub OAuth allow-listed on `ADMIN_GITHUB_ID`, JWT sessions, no adapter; `pages.signIn` and `pages.error` point to `/admin/signin`; `trustHost: true` because the site sits behind Vercel's trusted proxy; Next 16 `src/proxy.ts` (renamed from middleware) redirects logged-out `/admin/*`, and every admin Server Action/data function also calls `requireAdmin()` |
 | Phase 7 â€” admin shell | new | second root layout `src/app/admin/layout.tsx` (includes `<html>`/`<body>`), no public header/footer, `noindex`; header shows the signed-in GitHub name and sign out; top tabs are Projects, Posts, Testimonials, Messages; the sign-in page renders alone, without admin chrome |
@@ -1665,7 +1758,11 @@ item by syncing the code and the file, then delete the row.
 | Home 3.1 - project plates | decided 2026-12-03 | Both cards share a two-line meta band and a `Fig. 01`/`Fig. 02` figure plate. FileFlow enlarges the two-phase flow and turns the spec rail into a ruled sheet; n8n gains a three-node data path and an icon pipeline (25.7). Copy, grid spans and content stay unchanged |
 | Phase 9 - selected work | retired 2026-12-02 | The GSAP home reveal was removed with Home 2.0; `/` uses `Reveal` only (25.12) |
 | About cover - GitHub card | decided 2026-12-10 | The owner-supplied revision adds a "GitHub & technical skills" card header with a real profile link, a blue-only "Commit & QA cadence" illustration (labelled, no counts), signal-blue marker/CTA/`KC` badge and rounded skill pills. Geist, Material Symbols, Power BI, "Active repo" and the invented per-cell counts are rejected (1.3.1 ranks 2-3) |
-| About 03 - education record | decided 2026-12-10 | The Aura Skill exploration is adopted as structure, not as a second design language: one bento sheet where the MBA is a spine card with a blue leading edge, BBA and HDCA are half cards, languages sit in a side register and the footer note closes on a full-width rule. Results stay read-outs ("CGPA 7.64", "69.6%") with no scale, bar or score (1.3.1 rank 2). The mock's filter pills, view switch, accordions, invented focus-area copy and 4-of-5 language segments are rejected |
+| About 03 - education record | decided 2026-12-10 | The owner asked for the Aura Skill exploration "as it is" after the first structural pass, so About 03 now carries the mock's full interaction set: editorial opener with filter pills, bento/timeline switch, copy-to-clipboard actions, per-card detail accordions and an expandable language register. The structure stays bento-first (MBA spine card, BBA and HDCA half cards, languages side register) and the timeline is a view of the same cards. Honesty corrections survive: the invented focus-area list becomes PROFILE.md's "Business Analytics (primary), Marketing (secondary)", the invented "academic format" tile becomes the published stage, and the CGPA bar plus the 4-of-5 language segments are gone. Native buttons, `aria-pressed`/`aria-expanded`, `inert` closed panels and the global reduced-motion path carry the interaction |
+| Projects index - filter dock bento | decided 2026-12-10 | The owner supplied a projects-page HTML design and asked for it in the project page. `/projects` now opens with the editorial masthead and an interactive stack dock (one 56px button per published tool, `All` in the header, a live spec line and `visible/total`). Below it, FileFlow is a 5/7 split with a three-view sample workbench; n8n is full width with a five-stage inspector; the earlier portfolio is a 6/6 split with a decorative grid. The mock's top bar, ⌘K palette and explanation modals are not rebuilt: the site header and the existing `/projects/[slug]` routes already cover navigation. Invented scores, counts and timings are dropped; every sample panel is labelled synthetic or illustrative (rank 2) |
+| Projects index - tool marks | decided 2026-12-10 | Six inline SVG marks (Python, n8n, Ollama, Sheets, HTML, Tailwind) live in `tool-icon.tsx`; no icon package was added. Each drawing reads `--tool-a/b/c`, set per tool in `globals.css` from the existing `--link`, `--warning`, `--success` and `--foreground` tokens, so both themes follow without a second palette. The marks are decorative and always sit beside the tool's text label. Database tool names are normalised in `src/lib/project-tools.ts` ("Google Sheets" → Sheets, "Tailwind CSS" → Tailwind) and an unknown tool falls back to a neutral dot mark |
+| FileFlow explanation page | decided 2026-12-10 | The owner supplied a full FileFlow explanation page and asked for it inside the project route. `/projects/fileflow` now renders `fileflow-case-study.tsx`: hero with four spec tiles and an honest record line, before/after flow with a duplicate-highlight toggle, five-step inspector with a code sketch and sample output, reliability and module cards, and a next-project strip derived from `sortOrder`. Every other slug keeps `project-detail.tsx` (15.2). The site header, breadcrumb and footer stay; the mock's own header, nav, theme toggle, back link and footer are not duplicated (rank 4 vs the existing navigation). Honesty corrections (rank 2): "Python 3.12" is just "Python", the "Verified" badge is the database status, run counts and file sizes are gone (type tags instead), every panel is labelled synthetic or illustrative, and the page states "No measured result yet." The mock's dark-first palette maps to the existing tokens (canvas, surface, hairline, success, warning, link); no third palette or new font was added |
+| n8n explanation page | decided 2026-12-10 | The owner supplied the matching n8n explanation page and asked for it too. `/projects/n8n-ai-career-platform` renders `n8n-case-study.tsx`: hero and four spec tiles, an honest "One run, five stages" band with a qualitative before/after card, a five-node workflow whose WAI-ARIA tabs drive a payload inspector, a labelled sample scorer and sheet preview, three architecture notes, and a previous/next strip. The site header, breadcrumb and footer stay; the mock's own header, nav, theme toggle and footer are not duplicated. Honesty corrections (rank 2): the measured-impact numbers (95% time saved, $0, 1.4s, 0 dupes), run counts (50 scraped, 11 dupes, 39 scored, 14 logged), "Row #148", "Production Daily Run", "Llama 3.1", the 0–100 threshold and the priced API claim are gone; the scorer and sheet are labelled synthetic, the payloads are labelled sketches, and the page states "No measured result yet." The shared `project-nav.tsx` now takes previous and next from the published order; FileFlow falls back to "All projects" |
 
 ### 21.1 Recorded arbitrary values
 
@@ -1727,6 +1824,9 @@ Scale-aligned arbitrary values (`leading-[1.05]`, `leading-[1.15]`, `tracking-[-
 | `z-index: -10` + `data-site-background` | fixed Grainient page surface (`site-background.tsx`), above the body gradient and below content (2.9) |
 | `dpr 1.25`, 30fps | Grainient page surface (2.9) |
 | `angle 112`, mirrored Grainient hex ramps | theme presets in `src/lib/background-presets.ts` (2.9) |
+| `grid-cols-[minmax(0,1fr)_auto]` | FileFlow sample row, name and result (15.1) |
+| `tracking-[0.08em]` | "Sample run · synthetic names" label (15.1) |
+| `tracking-[0.12em]` | FileFlow spec chips (15.1) |
 
 ---
 
@@ -1870,6 +1970,7 @@ plain-words description of the result.
 | 3.14 | 2026-12-08 | Home 3.14 replaces the specimen plate with the owner's chosen Stitch merge: the navy identity block of "Ink Poster on Paper" with the evidence cluster of "Instrument Plate R3". The left column keeps the existing ledger copy (`01 / At a glance`, `Verified record`, `The short version.`, three ruled rows, `From the record`) printed on ink; the right column becomes one dominant pipeline card over three instrument cards, with registration crosses. The white card is gone: `.glance-plate` is a 76% card wash over the Grainient and `.glance-ink` is `--navy-900` / `--navy-800`. 328px at 1280, 782px at 375. Service names now print at every width. 25.6 rewritten |
 | 3.15 | 2026-12-08 | Home 3.15 applies three owner review notes one at a time. The specimen tick rail above `Verified metrics` is deleted (class and usage). The dark-mode ink block moves from `--navy-800` to `--night-700` so it matches the right side's slate instead of reading as a bright blue panel. The pipeline track stops printing bare numerals: all five nodes are labelled `Search` / `Parse` / `Dedupe` / `Match` / `Log` from `PROFILE.md`, and the track becomes a `role="img"` so the stage list is announced once. No overlap at 1280, 768, 375 or 320; band is 329px at 1280. 25.6 updated |
 | 3.16 | 2026-12-08 | Home 3.16 replaces the lanyard's generated face textures with the owner's own Stitch ID-card pair, rebuilt script-free in `scripts/lanyard-faces/` and rendered by Playwright to 1024 x 1440 PNGs. Front is porcelain `#F8FAFC` with an arch mask over a 1:1 portrait frame carrying the owner's square photo; back is deep navy `#070B14` with the summary, target roles, toolkit, printed URLs and a relocation footer. The mock's buttons, flip controls, copy controls, CDN scripts and page chrome are gone; the 3D card owns the flip and the die-cut slot, and the artwork keeps the top margin clear. `cardColor` and the static fallback move to `#f8fafc`. 25.4 updated |
+| 3.17 | 2026-12-10 | About 03 adopts the owner-supplied Aura Skill education design in full: opener with filter pills and a bento/timeline switch, copy summaries, per-card accordions and an expandable language register on native buttons, with `edu-disclosure`/`edu-spine` in `globals.css`. Facts stay on PROFILE.md: the invented focus areas become Business Analytics (primary) / Marketing (secondary), the invented academic-format tile becomes the published stage, and the CGPA bar and 4-of-5 language segments are removed. 21 updated |
 
 ---
 

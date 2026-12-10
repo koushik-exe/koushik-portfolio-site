@@ -591,6 +591,111 @@
     0 12px 30px -18px rgb(0 0 0 / 0.24);
 }
 
+/*
+ * Education record (About 03). The disclosure sheet animates the row track,
+ * never the content, so the copy stays in the document and a closed card only
+ * clips its own track. `inert` in the component removes the closed copy from
+ * the tab order and the accessibility tree; reduced motion lands on the final
+ * state through the global 0.01ms override below.
+ */
+.edu-disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-disclosure[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.edu-disclosure > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Timeline view: a single hairline spine with a node per credential. */
+.edu-spine {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.edu-spine::before {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 0.4375rem;
+  width: 1px;
+  background-color: var(--border);
+  content: "";
+}
+
+.edu-spine > article {
+  position: relative;
+}
+
+.edu-spine > article::before {
+  position: absolute;
+  top: 1.625rem;
+  left: -1.8125rem;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--border);
+  border-radius: 9999px;
+  background-color: var(--card);
+  content: "";
+}
+
+.edu-spine > article[data-lead="true"]::before {
+  border-color: var(--card);
+  background-color: var(--link);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--link) 18%, transparent);
+}
+
+/*
+ * Education entrance (About 03). A single settle on the section container,
+ * completed before the section usually reaches the viewport. Motion is opt-in
+ * and the reduced-motion query below renders the final state immediately.
+ */
+@keyframes edu-settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .edu-settle {
+    animation: edu-settle 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/*
+ * Contact entrance (Contact 01). Both columns settle once on first paint,
+ * mirroring the owner-supplied design. Content is already in the HTML; the
+ * animation only moves and fades it, and reduced motion renders it final.
+ */
+@keyframes contact-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-enter {
+    animation: contact-enter 240ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glance-sheen {
     display: none;
@@ -651,4 +756,54 @@
   100% {
     opacity: 0;
   }
+}
+
+/*
+ * Projects index tool marks (2026-12-10). Decorative brand recollections for
+ * the six published tools. Each mark reads three custom properties, so the
+ * same drawing follows both themes and no second palette is introduced.
+ * Colour is never the only cue: every mark sits beside its text label.
+ */
+.project-tool-mark {
+  --tool-a: var(--foreground);
+  --tool-b: var(--foreground);
+  --tool-c: var(--muted-foreground);
+}
+
+.project-tool-python {
+  --tool-a: var(--link);
+  --tool-b: var(--warning);
+}
+
+.project-tool-n8n {
+  --tool-a: var(--warning);
+  --tool-b: var(--success);
+  --tool-c: var(--muted-foreground);
+}
+
+.project-tool-ollama {
+  --tool-a: var(--foreground);
+  --tool-b: var(--success);
+}
+
+.project-tool-sheets {
+  --tool-a: var(--success);
+}
+
+.project-tool-html {
+  --tool-a: var(--warning);
+}
+
+.project-tool-tailwind {
+  --tool-a: var(--link);
+}
+
+/*
+ * FileFlow explanation page (2026-12-10). The dotted ground behind the code
+ * sketch and the flow diagram is drawn from the `--border` token, so it
+ * follows both themes without a second colour.
+ */
+.case-dot-grid {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
