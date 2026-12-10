@@ -2,14 +2,18 @@
 
 import {
   ArrowRight,
+  BadgeCheck,
   BookOpenCheck,
+  ChevronDown,
   ChevronRight,
   CreditCard,
+  History,
   ListFilter,
   MapPin,
   Satellite,
   ScanEye,
   ShieldCheck,
+  SlidersHorizontal,
   Smartphone,
   Wifi,
 } from "lucide-react";
@@ -26,6 +30,8 @@ type RoleMeta = {
   category: string;
   status: "Current" | "Past";
   filter: Exclude<RoleFilter, "all">;
+  /** Static scan keywords, each a short paraphrase of a published bullet. */
+  tags: readonly string[];
   figure: {
     index: string;
     label: string;
@@ -44,6 +50,11 @@ const roleMeta: readonly RoleMeta[] = [
     category: "Analyst",
     status: "Current",
     filter: "current",
+    tags: [
+      "Egocentric image & video",
+      "NLP text annotation",
+      "QA & consistency",
+    ],
     figure: {
       index: "Fig. 01",
       label: "Duty sequence",
@@ -55,6 +66,7 @@ const roleMeta: readonly RoleMeta[] = [
     category: "Customer-facing",
     status: "Past",
     filter: "past",
+    tags: ["30–100+ calls a day", "Voice & email support", "Active listening"],
     figure: {
       index: "Fig. 02",
       label: "Service lines",
@@ -91,11 +103,37 @@ const serviceLines = [
   { label: "Wi-Fi/broadband", icon: Wifi },
 ] as const;
 
-const filters: readonly { id: RoleFilter; label: string; dot?: string }[] = [
-  { id: "all", label: "All roles" },
-  { id: "current", label: "Current", dot: "bg-[var(--heat-1)]" },
-  { id: "past", label: "Past", dot: "bg-[var(--heat-2)]" },
+const filters: readonly {
+  id: RoleFilter;
+  label: string;
+  shortLabel: string;
+  dot?: string;
+}[] = [
+  { id: "all", label: "All roles", shortLabel: "All" },
+  {
+    id: "current",
+    label: "Current",
+    shortLabel: "Current",
+    dot: "bg-[var(--heat-1)]",
+  },
+  { id: "past", label: "Past", shortLabel: "Past", dot: "bg-[var(--heat-2)]" },
 ];
+
+/**
+ * The three at-a-glance facts above the record. Each one restates the published
+ * roles: how many there are, the current title, and the published focus on AI
+ * data annotation and quality. "Open to relocate" already appears twice on the
+ * cover, so it is not repeated here.
+ */
+const facts = [
+  {
+    label: "Roles",
+    value: String(experience.length).padStart(2, "0"),
+    icon: History,
+  },
+  { label: "Current", value: experience[0].title, icon: BadgeCheck },
+  { label: "Focus", value: "AI data quality", icon: ScanEye },
+] as const;
 
 const focusRing =
   "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -111,7 +149,7 @@ function RoleFigure({ meta }: { meta: RoleMeta }) {
     "text-[color-mix(in_oklab,var(--role-accent)_68%,var(--foreground))]";
 
   return (
-    <figure className="mt-5 border-t border-border/60 pt-4">
+    <figure className="pt-2">
       <figcaption className="flex items-baseline justify-between gap-3 font-mono text-[0.6875rem] leading-none tracking-[0.12em] uppercase">
         <span className="flex min-w-0 items-baseline gap-2">
           <span className={cn("shrink-0 tabular-nums", accentText)}>
@@ -250,6 +288,12 @@ export function ExperienceDossier() {
     .map((meta, index) => ({ meta, role: experience[index] }))
     .filter(({ meta }) => filter === "all" || meta.filter === filter);
 
+  const counts: Record<RoleFilter, number> = {
+    all: experience.length,
+    current: roleMeta.filter((meta) => meta.filter === "current").length,
+    past: roleMeta.filter((meta) => meta.filter === "past").length,
+  };
+
   return (
     <section
       aria-labelledby="about-experience-heading"
@@ -264,7 +308,31 @@ export function ExperienceDossier() {
           intro="Annotation quality at ObjectWays, and a customer-facing record at Altruist: both are about listening closely, following a standard and keeping detail consistent."
         />
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 lg:mt-10">
+        <ul className="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          {facts.map((fact) => (
+            <li
+              key={fact.label}
+              className="flex items-center gap-3 rounded-lg border border-border bg-card/70 px-3.5 py-3"
+            >
+              <span
+                aria-hidden="true"
+                className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-muted/50 text-link"
+              >
+                <fact.icon className="size-4" strokeWidth={1.6} />
+              </span>
+              <div className="min-w-0">
+                <p className="font-mono text-[0.625rem] leading-none tracking-[0.12em] text-muted-foreground uppercase">
+                  {fact.label}
+                </p>
+                <p className="mt-1 text-[0.9375rem] leading-snug font-medium text-foreground">
+                  {fact.value}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 lg:mt-8">
           <div className="flex items-center gap-2 font-mono text-[0.6875rem] leading-none tracking-[0.12em] text-muted-foreground uppercase">
             <ListFilter aria-hidden="true" className="size-4 text-link" />
             Filter roles
@@ -272,7 +340,7 @@ export function ExperienceDossier() {
           <div
             role="group"
             aria-label="Filter experience roles"
-            className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/60 p-1"
+            className="grid w-full grid-cols-3 items-center gap-1 rounded-full border border-border bg-muted/60 p-1 sm:inline-flex sm:w-auto"
           >
             {filters.map((item) => {
               const active = item.id === filter;
@@ -283,7 +351,7 @@ export function ExperienceDossier() {
                   aria-pressed={active}
                   onClick={() => setFilter(item.id)}
                   className={cn(
-                    "inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 font-mono text-[0.6875rem] leading-none tracking-[0.06em] transition-colors duration-150 ease-out",
+                    "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 font-mono text-[0.6875rem] leading-none tracking-[0.06em] whitespace-nowrap transition-colors duration-150 ease-out sm:px-3.5",
                     active
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground",
@@ -296,7 +364,16 @@ export function ExperienceDossier() {
                       className={cn("size-1.5 rounded-full", item.dot)}
                     />
                   ) : null}
-                  {item.label}
+                  <span className="min-[360px]:hidden">{item.shortLabel}</span>
+                  <span className="hidden min-[360px]:inline">
+                    {item.label}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="ml-1 border-l border-current/30 pl-1.5 text-[0.625rem] tabular-nums"
+                  >
+                    {counts[item.id]}
+                  </span>
                 </button>
               );
             })}
@@ -399,9 +476,44 @@ export function ExperienceDossier() {
                         </li>
                       ))}
                     </ol>
+
+                    <ul
+                      aria-label={`${role.title} highlights`}
+                      className="mt-5 flex flex-wrap gap-2 border-t border-border/60 pt-4"
+                    >
+                      {meta.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="inline-flex items-center rounded-lg border border-border bg-muted/40 px-2.5 py-1 text-[0.8125rem] leading-snug text-foreground"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <RoleFigure meta={meta} />
+                  <details className="group mt-5 border-t border-border/60 pt-2">
+                    <summary
+                      className={cn(
+                        "flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-md text-[0.8125rem] leading-none font-medium text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground [&::-webkit-details-marker]:hidden",
+                        focusRing,
+                      )}
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <SlidersHorizontal
+                          aria-hidden="true"
+                          className="size-4 text-link"
+                          strokeWidth={1.6}
+                        />
+                        Role details
+                      </span>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="size-4 transition-transform duration-200 ease-out group-open:rotate-180 motion-reduce:transition-none"
+                      />
+                    </summary>
+                    <RoleFigure meta={meta} />
+                  </details>
                 </article>
               </li>
             );

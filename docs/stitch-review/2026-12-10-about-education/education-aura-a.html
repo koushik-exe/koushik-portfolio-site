@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>03 / Education â€” Analyst Monograph</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#f7f2f2",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed-variant": "#004f58",
+            "primary-container": "#0034b5",
+            "outline": "#747685",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#00210b",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#a2effc",
+            "surface": "#fdf8f8",
+            "on-surface-variant": "#444654",
+            "on-background": "#1c1b1b",
+            "error": "#ba1a1a",
+            "on-tertiary-container": "#76c186",
+            "tertiary-container": "#004f24",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#0737b8",
+            "surface-variant": "#e6e1e1",
+            "surface-dim": "#ddd9d8",
+            "secondary-container": "#9fecfa",
+            "inverse-surface": "#313030",
+            "surface-bright": "#fdf8f8",
+            "on-surface": "#1c1b1b",
+            "secondary": "#026874",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "primary-fixed-dim": "#b8c4ff",
+            "on-primary-fixed": "#001354",
+            "on-primary-container": "#9badff",
+            "surface-container-highest": "#e6e1e1",
+            "outline-variant": "#c4c5d6",
+            "tertiary": "#003616",
+            "tertiary-fixed": "#a6f4b5",
+            "on-tertiary-fixed-variant": "#005226",
+            "surface-container": "#f1edec",
+            "surface-container-high": "#ece7e7",
+            "surface-tint": "#3052d0",
+            "background": "#fdf8f8",
+            "primary-fixed": "#dde1ff",
+            "on-secondary-container": "#0e6d79",
+            "inverse-primary": "#b8c4ff",
+            "tertiary-fixed-dim": "#8bd79b",
+            "inverse-on-surface": "#f4f0ef",
+            "on-secondary-fixed": "#001f24",
+            "primary": "#002280",
+            "secondary-fixed-dim": "#86d2e0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "mono-metric": ["JetBrains Mono"],
+            "label-lg": ["Geist"],
+            "mono-label": ["JetBrains Mono"],
+            "body-md": ["Geist"],
+            "body-lg": ["Geist"],
+            "display-md-mobile": ["Geist"],
+            "display-lg": ["Geist"],
+            "display-md": ["Geist"],
+            "headline-md": ["Geist"],
+            "card-title": ["Geist"],
+            "display-lg-mobile": ["Geist"],
+            "label-sm": ["Geist"]
+          },
+          "fontSize": {
+            "mono-metric": ["24px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "mono-label": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "display-md-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "display-lg": ["56px", { "lineHeight": "62px", "letterSpacing": "-0.03em", "fontWeight": "400" }],
+            "display-md": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.03em", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "card-title": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.03em", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes settleOnce {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .settle-in {
+        animation: settleOnce 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<main class="max-w-7xl mx-auto px-margin py-space-xl">
+<section aria-labelledby="education-heading" class="settle-in">
+<!-- 1. RULED OPENER -->
+<div class="border-t border-outline-variant pt-space-lg pb-space-xl">
+<div class="grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-gutter items-baseline">
+<div class="col-span-4 lg:col-span-4">
+<span class="font-mono-label text-mono-label text-on-surface-variant tracking-wider">03 / Education</span>
+</div>
+<div class="col-span-4 md:col-span-8 lg:col-span-8">
+<h1 class="font-display-md text-display-md text-on-surface" id="education-heading">Education and languages</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-sm max-w-2xl">
+              The academic record behind the analyst work, and the language levels exactly as the profile states them.
+            </p>
+</div>
+</div>
+</div>
+<!-- 2. ACADEMIC RECORD & LANGUAGE REGISTER -->
+<div class="grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-gutter pb-space-xl">
+<!-- Left / Main Pane: The Academic Spine (Columns 1-8) -->
+<div class="col-span-4 md:col-span-8 lg:col-span-8 flex flex-col gap-space-md">
+<!-- Entry 1: Primary Spine -->
+<article class="bg-surface-container-lowest border border-outline-variant border-l-2 border-l-primary-container rounded-xl p-space-lg">
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-space-md items-baseline">
+<div class="sm:col-span-3">
+<span class="font-mono-label text-mono-label text-on-surface-variant tabular-nums">2023â€“2025</span>
+</div>
+<div class="sm:col-span-6">
+<h2 class="font-card-title text-card-title text-on-surface">MBA, Business Analytics</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Rathinam Global University, Coimbatore</p>
+</div>
+<div class="sm:col-span-3 sm:text-right">
+<span class="font-mono-label text-mono-label text-primary-container font-medium tabular-nums">CGPA 7.64</span>
+</div>
+</div>
+</article>
+<!-- Entry 2: Undergraduate foundation -->
+<article class="border-t border-b border-outline-variant py-space-lg px-space-lg">
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-space-md items-baseline">
+<div class="sm:col-span-3">
+<span class="font-mono-label text-mono-label text-on-surface-variant tabular-nums">2020â€“2023</span>
+</div>
+<div class="sm:col-span-6">
+<h2 class="font-card-title text-card-title text-on-surface">BBA</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Valluvar College of Science and Management, Karur</p>
+</div>
+<div class="sm:col-span-3 sm:text-right">
+<span class="font-mono-label text-mono-label text-on-surface tabular-nums">69.6%</span>
+</div>
+</div>
+</article>
+<!-- Entry 3: Practical diploma -->
+<article class="bg-surface-container border border-outline-variant rounded-xl p-space-lg">
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-space-md items-baseline">
+<div class="sm:col-span-3">
+<span class="font-mono-label text-mono-label text-on-surface-variant tabular-nums">2021</span>
+</div>
+<div class="sm:col-span-9">
+<h2 class="font-card-title text-card-title text-on-surface">Honor Diploma in Computer Application (HDCA)</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Computer Software College</p>
+<p class="font-mono-label text-mono-label text-on-surface-variant mt-space-sm pt-space-sm border-t border-outline-variant">
+                  Advanced Excel, SQL and MS Office
+                </p>
+</div>
+</div>
+</article>
+</div>
+<!-- Right / Side Register: Quiet Language Register (Columns 9-12) -->
+<aside class="col-span-4 md:col-span-8 lg:col-span-4">
+<div class="bg-surface-container border border-outline-variant rounded-xl p-space-lg h-full">
+<h2 class="font-mono-label text-mono-label text-on-surface-variant pb-space-md border-b border-outline-variant">Languages</h2>
+<dl class="divide-y divide-outline-variant">
+<div class="py-space-md flex justify-between items-baseline gap-space-md">
+<dt class="font-body-md text-body-md text-on-surface font-medium">English</dt>
+<dd class="font-mono-label text-mono-label text-on-surface-variant text-right">Professional working</dd>
+</div>
+<div class="py-space-md flex justify-between items-baseline gap-space-md">
+<dt class="font-body-md text-body-md text-on-surface font-medium">Tamil</dt>
+<dd class="font-mono-label text-mono-label text-on-surface-variant text-right">Native</dd>
+</div>
+</dl>
+</div>
+</aside>
+</div>
+<!-- 3. FOOTER RULE & NOTE -->
+<div class="border-t border-outline-variant pt-space-md">
+<p class="font-mono-label text-mono-label text-on-surface-variant">
+          Levels as stated in the profile. No proficiency score is invented.
+        </p>
+</div>
+</section>
+</main>
+</body></html>

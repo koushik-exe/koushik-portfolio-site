@@ -2156,3 +2156,251 @@ the filter buttons in both themes.
 The filter drops the view from nine cards to three (Analyst core), three (Data & code), two (Automation &
 tools) or one (Soft skills) and flips all five `aria-pressed` states; with JavaScript off the server HTML
 still shows three core cards, six group cards and all 18 items. Reduced motion removes the hover lift.
+
+## 2026-12-10 - About part 01, Experience, second owner-supplied screen (authored, not generated)
+
+The owner pasted another Experience composition as raw HTML in chat and asked for it to be
+implemented. No Stitch generation was made for this revision, so it has **no screen resource**;
+none is claimed here. It supersedes the "no disclosure panels" state recorded in the 2026-12-09
+Experience entry.
+
+### What the screen proposed
+
+A 7/5 opener with a pill label, a four-tile quick-stats strip (`2 Roles`, `Junior Analyst`,
+`AI Data & QA`, `Open to Relocate`), a tablist filter with per-role counts, two role cards with
+click-to-highlight detail rows, toggleable skill-tag buttons and a "View Role Details & Tools"
+disclosure, in a Geist/cobalt Material palette. No figure plates.
+
+### What the build took
+
+- Adopted the three role facts as tiles: `Roles 02`, `Current Junior Analyst`, `Focus AI data
+  quality`. The Focus value restates the published AI annotation and quality work, in the same
+  wording the cover already uses.
+- Adopted the result counts in the filter (`All roles 2`, `Current 1`, `Past 1`), hidden from the
+  accessible name; the `role="status"` line still announces "Showing N of 2 roles".
+- Adopted the highlight chips as static list items, not buttons: "Egocentric image & video",
+  "NLP text annotation", "QA & consistency"; "30–100+ calls a day", "Voice & email support",
+  "Active listening". Each is a paraphrase of a published bullet; the range is the only number.
+- Adopted the disclosure, but as a native `<details>` labelled "Role details" that opens the
+  existing figure plate (duty rail + daily targets / service lines + call range). It keeps the
+  cards compact at rest (553px at 1280, 703px open) and shows the diagram rather than repeating
+  the bullets in text. The summary is 44px and the chevron rotates on open.
+- Kept the shared ruled opener, the blue/brass role accents, the filter with `aria-pressed`, the
+  two-card grid and the closing "Full experience" link.
+
+### What was rejected, and why
+
+- The fourth tile, `Status / Open to Relocate`: the cover already states relocation twice (header
+  and stats row), so a third mention adds nothing. It is true, just redundant.
+- The `View Role Details & Tools` label and its text panel ("Core Workflows", "Key Focus", "Work
+  Mode", "Service Lines", "Channels", "Core Strengths"): no tools are listed anywhere in PROFILE,
+  so the label promised something the panel did not contain, and the rows restated the bullets.
+- The click-to-highlight detail rows and the toggling skill tags: they changed only their own
+  colour, which is fake interactivity. The rows are plain list items and the tags are static.
+- The `role="tablist"` filter: these buttons filter a list, they do not switch tab panels, so the
+  existing `role="group"` + `aria-pressed` stays.
+- Geist, Material Symbols, the CDN Tailwind runtime, the cobalt palette and the h1/h2 role titles:
+  rebuilt with the site's type scale, tokens, `lucide-react` and an h2/h3 hierarchy. The 7/5 opener
+  and the pill label were replaced by the shared `AboutSectionHeader`, so Experience still reads
+  like Skills and Education.
+
+### State
+
+`src/components/about/experience-dossier.tsx` now carries the three-fact strip, the counted filter,
+the static chips and the native details disclosure around the existing figure plates.
+`npx tsc --noEmit`, `npm run lint` and `npm run build` pass; the built HTML still has one `h1`,
+one section `h2`, two role `h3`s, six published bullets, six chips and both plates.
+
+Screenshotted in both themes at 320, 375, 768 and 1280 (`build-exp-*.png` in
+`docs/stitch-review/2026-12-09-about-experience/`) with no horizontal overflow at 320. The fact strip
+is three stacked tiles below `sm` and one 361px row at 1280; the cards are 553px at rest and 703px open
+at 1280, stacking at 768, 375 and 320. Below `sm` the filter becomes a full-width three-column
+segmented control, which fits its 280px track at 320 without clipping; the `All roles` label shortens
+to `All` below 360px. The filter still drops the view from two cards to one, flips all three
+`aria-pressed` states and announces the result. With JavaScript off both cards, six bullets, six chips
+and both plates are in the HTML, and the native disclosure still opens. The summary opens with click or
+Enter and is focus-visible; under reduced motion the chevron skips its transition and shows the open
+state immediately. Contrast on composited backgrounds: 6.63:1 for the fact labels (7.93:1 dark), 6.02:1
+for the inactive filter labels and counts (7.75:1 dark), 16.67:1 for chips.
+
+## 2026-12-10 - About cover, owner-supplied GitHub card revision
+
+The owner pasted another cover composition as raw HTML in chat and asked for it to be implemented. No
+Stitch generation was made, so it has **no screen resource**; none is claimed. This revision changes
+only the cover's right-hand card and accent treatment; the rest of the cover and the four parts below
+are unchanged.
+
+### What the screen proposed
+
+A masthead, a serif/sans headline with a cobalt marker, a cobalt call to action, and a right-hand
+bento card headed "GitHub & Technical Skills" with an "Active repo" pill, a "Commit & QA cadence"
+heatmap, per-cell tooltips with invented counts ("2 QA checks", "19 annotations", "14 Python runs")
+and three skill groups including Power BI. Geist, Material Symbols and the Tailwind CDN runtime.
+
+### What the build took
+
+- Kept the existing cover structure, masthead, stats row, call to action and 01-04 nav.
+- Adopted the GitHub-card header, the "Commit & QA cadence" label, the 14x3 strip, the Less/More
+  legend, the rounded skill pills and a blue-only cadence ramp.
+- Replaced "Active repo" with a real "Public profile" link to `github.com/koushik-exe` (44px target,
+  focus ring, external-link icon).
+- Kept the published toolkit: SQL, PostgreSQL, Advanced Excel and Google Sheets; Python (FileFlow),
+  n8n workflows and Ollama; egocentric image, video and NLP annotation. No Power BI, because
+  `PROFILE.md` does not list it.
+- Labelled the strip "Illustrative" and "Sample pattern · not GitHub activity". No per-cell tooltips
+  and no counts, because those were invented (rank 2).
+- Rebuilt the cobalt marker, call to action and `KC` badge with `--link` (the site's signal blue) so
+  both themes follow; kept Source Serif 4, Inter and JetBrains Mono instead of Geist; used lucide
+  `CodeXml` instead of Material Symbols; no CDN and no new dependency.
+
+### State
+
+`src/components/about/about-hero.tsx` is the revised cover. `src/app/globals.css` gains
+`.cobalt-marker` and a cooler `about-wash`, and drops the unused ochre marker and `--marker-fill`
+tokens. `npx tsc --noEmit`, `npm run lint` and `npm run build` pass.
+
+Checked at 320, 375, 768 and 1280 in both themes: no horizontal overflow, one `h1`, one card `h2`, 42
+cadence cells, the GitHub link resolves to the published profile, and the marker text clears 4.76:1
+light / 6.41:1 dark on its bar (large text). Screenshots are in
+`docs/stitch-review/2026-12-10-about-cover-github/cover-*.png`.
+
+## 2026-12-10 - About part 03, Education and languages (Aura Skill, one run)
+
+One `generate_screen_from_text` call, desktop, with the owner's Aura Skill design system applied.
+This is a design review: nothing was implemented, `src/` is untouched, and the owner chooses the
+candidate.
+
+| Field          | Value                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------- |
+| Project        | `projects/6283382241486641099` - "Koushik Portfolio - About Part 03: Education"              |
+| Design system  | `assets/5343607000916893883` ("Aura Skill")                                                  |
+| Model / device | `GEMINI_3_8_FLASH`, `DESKTOP`                                                                |
+| Screen         | `projects/6283382241486641099/screens/1c3d31d766354f219102c91afa3387c9`                      |
+| Title          | "About Page — Part 03: Education and Languages"                                              |
+| Render         | 2560x2048 saved PNG                                                                          |
+| Attached       | auto-attached on generation; `npm run stitch:attach` reported "already on the canvas", 2 instances, no write |
+| Verified       | `list_screens` lists the screen and `get_project.screenInstances` contains it at 1280x1024   |
+| Saved as       | `docs/stitch-review/2026-12-10-about-education/education-aura-a.png` / `.html`               |
+
+### Prompt (verbatim)
+
+```text
+MASSIVE BRIEF — ABOUT PAGE, PART 03: EDUCATION AND LANGUAGES
+
+You are designing ONE section of a personal portfolio for Koushik C, an entry-level data analyst in Karur, Tamil Nadu, India, targeting Data Analyst, Business Analyst and MIS Analyst roles. The audience is recruiters and hiring managers who skim. This is a design-review exploration: the strongest interpretation of this section, not a restyled list.
+
+=== DESIGN SYSTEM: AURA SKILL (MANDATORY) ===
+Use the Aura Skill design system that is attached to this project. It is the visual authority for this exploration. Carry its grammar:
+- Warm off-white canvas #FCF9F8; pure white #FFFFFF and surface-container #F0EDEC panels; ink #1C1B1B; secondary ink #434655; outline #C4C5D8; 1px hairlines.
+- 12-column fluid grid, 1280px max container, 24px gutters, generous outer margins, strict 4px baseline.
+- 12px card radius, flat resting surfaces, no gradients, no glassmorphism, no heavy shadow. One cobalt accent (#0034B5 deep / #1A4BE0 active) may do the work; teal #016874 and emerald #166534 exist for quiet status only.
+- Geist typographic hierarchy: display 40–56px at weight 400 with tight tracking (-0.025em to -0.035em), card titles 18px/600, body 14–16px, labels 11–13px, mono only for numerals and technical metadata. Calm, editorial, scannable.
+- 44px minimum touch target for anything interactive; visible focus ring in cobalt.
+
+=== WHERE THIS SECTION SITS ===
+Part 03 of four on the About page. Above it is Part 02 Skills, an approved working-toolkit spec sheet: shared ruled opener, a filter row, an analyst-core anchor and captioned figure plates. Above that is Part 01 Experience: two roles as a ruled dossier with blue and brass figure plates. Above everything is the approved cover: warm paper, navy serif headline with an ochre marker, a technical-skills card and a numbered 01–04 index. Below this section: 04 Selected work. Your section must read as the next spread of the same printed record, not a new template. Do not repeat the cover, the index, the role facts or the skills inventory.
+
+=== THE SECTION'S JOB ===
+Answer two questions in ten seconds: what did he study, and can he communicate? Show the academic spine behind the analyst work — MBA in Business Analytics, then BBA, then the practical HDCA diploma — with institutions, years and the exact published results, and set the two language levels beside it. This is a record, not a scoreboard. It must feel precise, annotated and well-kept, calm enough to read on a laptop in a bright office or a phone between calls.
+
+=== EXACT COPY (verbatim, nothing else may appear as fact) ===
+Label: "03 / Education"
+Heading: "Education and languages"
+Intro: "The academic record behind the analyst work, and the language levels exactly as the profile states them."
+
+Entry 1
+Qualification: "MBA, Business Analytics"
+Institution: "Rathinam Global University, Coimbatore"
+Years: "2023–2025"
+Result: "CGPA 7.64"
+
+Entry 2
+Qualification: "BBA"
+Institution: "Valluvar College of Science and Management, Karur"
+Years: "2020–2023"
+Result: "69.6%"
+
+Entry 3
+Qualification: "Honor Diploma in Computer Application (HDCA)"
+Institution: "Computer Software College"
+Years: "2021"
+Result: "Advanced Excel, SQL and MS Office"
+
+Languages
+"English" — "Professional working"
+"Tamil" — "Native"
+
+Footer note: "Levels as stated in the profile. No proficiency score is invented."
+
+=== WHAT IS TRUE ===
+Only the copy above. There is no other degree, university, certification, award, class rank, honours list, scholarship, thesis, course list, credit count, duration in years, language test score or CEFR level. Do not add a "/10" or "/4" to the CGPA and do not invent a scale; show "CGPA 7.64" exactly. "Advanced Excel, SQL and MS Office" is the published content of the HDCA, not a second qualification. No university logos, crests, seals, campus photography or stock graduation photos. Abstract rules, brackets, dots, ticks and type-only plates are welcome; anything that could read as measured data must be captioned "Illustrative" and carry no numbers.
+
+=== COMPOSITION ===
+Open with the page's ruled opener: "03 / Education" in the left margin, the heading beginning at column 5, the intro beneath. Then design the record itself. A record can look like many things: a ruled transcript, a dated index, an annotated dossier, a three-tier stack where the MBA is the obvious foundation, a two-pane sheet with the qualifications on the left and the languages as a quiet side register, a numbered ledger with exact alignment. Make the MBA read as the spine — business analytics is why the analyst work makes sense — and let the HDCA read as a practical diploma beside it, not a third degree. Dates must scan in mono tabular figures. The results are exact values, not progress bars.
+
+One continuous composition with equal left and right edges, ending on a full-width rule and the quiet footer note. A three-identical-card grid or three equal rows is the baseline to beat, not the target. Keep the density calm: tall enough to breathe, never padded with empty gutter.
+
+=== WHAT TO AVOID ===
+No progress bars, gauges, rings, percentages for the languages, star ratings, CEFR levels, flags, maps, origin labels or proficiency chips. No invented GPA scale or class rank. No fake transcript rows, fake course lists, fake honours. No duplicate 01–04 index. No fake interactivity: no tabs, pills or filters that change nothing. No emoji, lorem ipsum, purple gradients, glassmorphism, dark neon. No oversized decorative numbers that compete with the record.
+
+=== MOTION INTENT ===
+Design the resting state with at most one quiet cue: a rule drawing once, or a value settling a few pixels. No loops, no parallax, no scroll-jacking. Reduced motion shows the final state immediately.
+
+=== ACCESSIBILITY ===
+WCAG 2.2 AA: body text 4.5:1, large text and focus 3:1, 44px targets, visible focus rings, all text in the HTML and readable with scripts off, no layout shift.
+
+=== RESPONSIVE INTENT ===
+Design for 1280 first.
+- 1280: opener label in the left margin, heading at column 5; the record uses the full 12 columns; languages can sit beside the record as a quiet register.
+- 768: one column, opener label above the heading, 24px gutters; record rows stack and stay scannable.
+- 375: one column, 16px gutters, dates above the qualification, body 15px minimum, labels never below 11px, no horizontal overflow at 320; the result aligns to the same left edge as the qualification.
+The mock is a flat still: responsiveness is described, not delegated.
+
+=== DELIVERABLE ===
+One desktop screen, 1280px wide, light Aura theme, showing only the About page's section 03 — opener, academic record, languages and footer note. It can be tall; it is one section, not a full page. Render real copy, never lorem ipsum.
+```
+
+### What the mock did
+
+- Aura Skill palette and grid held: off-white canvas, white and surface-container panels, hairline rules, one
+  cobalt left bar on the MBA row and cobalt for the CGPA value. Geist throughout, labels in Geist/JetBrains
+  Mono, tabular dates.
+- The opener follows the plan: "03 / Education" in the left margin, the heading at column 5 with the intro
+  under it. The academic record runs columns 1-8 as three entries; languages sit as a side register in
+  columns 9-12; a full-width rule and the footer note close the section.
+- All facts appear exactly as listed, with no invented degree, scale, course list, score or language level.
+  "CGPA 7.64" and "69.6%" are read-outs, not bars. The HDCA's "Advanced Excel, SQL and MS Office" sits under
+  a hairline inside its panel.
+- The record uses three different treatments: the MBA in a raised white card with a cobalt left bar, the BBA as
+  a plain ruled row, the HDCA in a surface-container card. The MBA reads as the spine by weight and accent.
+
+### Review notes
+
+- The languages panel is `h-full`, so on a 2048px canvas it stretches to the bottom of the record and leaves a
+  large empty block under "Tamil". A shorter register or a second small block would use that space.
+- The BBA row has no container while the MBA and HDCA do, so the left and right edges of the record are not
+  consistent across the three rows at 1280.
+- The section uses Geist and cobalt, so it is an Aura reinterpretation, not the About page's Source Serif 4 /
+  navy / ochre printed record. The heading also arrives as an `h1` in the mock; the built page must keep one
+  `h1` per page and make this an `h2`.
+- Bottom third of the render is empty canvas, not section padding.
+
+### State
+
+Adopted 2026-12-10 with the owner's instruction "implement these design in the about page". The build keeps
+the bento structure (MBA spine card, BBA and HDCA half cards, languages register, footer note) and the cobalt
+accent, and drops everything in the mock that was not in `PROFILE.md`:
+
+| Mock element                                             | Build decision                                                                                     |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Bento grid, cobalt left bar on MBA, read-out chips        | Kept, rebuilt in the site's own tokens (`link`, `success`, `card`, `border`) and serif heading      |
+| Filter pills (All / Degrees / Certifications), view switch | Rejected: they only reshuffle three static rows, and the section brief bans controls that change nothing |
+| Accordions with "Focus Areas", "Academic Format", "Location" | Rejected: the panel text ("Quantitative Modeling, Decision Science", "Full-time Postgraduate Program") is invented, rank 2 |
+| Language proficiency segments (4/5 and 5/5)               | Rejected: invented scores, and they contradict the section's own footer note, rank 2                |
+| Copy-to-clipboard buttons and toast                       | Rejected: convenience chrome the section does not need; adds a client island and a 24px target      |
+| `CGPA 7.64` with a 76.4% completion bar                    | Rejected: the profile publishes no scale, so the build prints "CGPA 7.64" with no bar               |
+| `h1` heading, Geist type, Material Symbols                | Rebuilt as `h2` in the page's `font-heading`, icons from lucide-react                              |
+
+Gates run on the build: `npx tsc --noEmit`, `npm run lint`, `npm run build` all pass; section screenshots at
+375/768/1280 in both themes sit in `docs/stitch-review/2026-12-10-about-education/build-*.png`; measured text
+contrast 5.58-17.14:1 light and 7.64-16.89:1 dark, no horizontal overflow, one `h1` and one `h2` on the page.

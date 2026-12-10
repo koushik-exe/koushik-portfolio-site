@@ -1664,6 +1664,8 @@ item by syncing the code and the file, then delete the row.
 | Home 3.0 - FileFlow card | decided 2026-12-03 | FileFlow gets a four-cell spec rail and a two-phase flow with icon nodes, a 1px rail and a muted chevron; n8n keeps the generic card and vertical list (25.7). The mechanics are restatements of the published summary, not metrics |
 | Home 3.1 - project plates | decided 2026-12-03 | Both cards share a two-line meta band and a `Fig. 01`/`Fig. 02` figure plate. FileFlow enlarges the two-phase flow and turns the spec rail into a ruled sheet; n8n gains a three-node data path and an icon pipeline (25.7). Copy, grid spans and content stay unchanged |
 | Phase 9 - selected work | retired 2026-12-02 | The GSAP home reveal was removed with Home 2.0; `/` uses `Reveal` only (25.12) |
+| About cover - GitHub card | decided 2026-12-10 | The owner-supplied revision adds a "GitHub & technical skills" card header with a real profile link, a blue-only "Commit & QA cadence" illustration (labelled, no counts), signal-blue marker/CTA/`KC` badge and rounded skill pills. Geist, Material Symbols, Power BI, "Active repo" and the invented per-cell counts are rejected (1.3.1 ranks 2-3) |
+| About 03 - education record | decided 2026-12-10 | The Aura Skill exploration is adopted as structure, not as a second design language: one bento sheet where the MBA is a spine card with a blue leading edge, BBA and HDCA are half cards, languages sit in a side register and the footer note closes on a full-width rule. Results stay read-outs ("CGPA 7.64", "69.6%") with no scale, bar or score (1.3.1 rank 2). The mock's filter pills, view switch, accordions, invented focus-area copy and 4-of-5 language segments are rejected |
 
 ### 21.1 Recorded arbitrary values
 
@@ -1708,6 +1710,8 @@ Scale-aligned arbitrary values (`leading-[1.05]`, `leading-[1.15]`, `tracking-[-
 | `text-[0.875rem]` (14px) | project summaries |
 | `text-[0.75rem]` (12px) | pipeline stage names, record organization lines |
 | `max-w-[24ch]` | hero statement |
+| `text-[36px]` / `md:text-[44px]` / `lg:text-[52px]` | About cover h1 (2026-12-10) |
+| `max-w-[16ch]` | About cover h1 (2026-12-10) |
 | `max-w-[58ch]` | hero summary, section intros |
 | `max-w-[52ch]` | hero background-row value |
 | `var(--highlight)` | hand-drawn highlighter ink, both themes |
