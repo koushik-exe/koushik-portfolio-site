@@ -14,11 +14,13 @@ export const metadata = createPageMetadata({
 export const revalidate = 300;
 
 /**
- * The blog index as an ink masthead broadside: a navy masthead carries the
- * label, heading, intro and the real entry count; the paper field below holds
- * the topics ledger, the empty (or populated) register and the exit row.
- * Nothing here invents a post: the register renders only what the database
- * returns, and the empty state is the honest resting state.
+ * The blog index as an ink masthead broadside: the masthead is an inset card
+ * using the same surface contract as the closing contact band (navy on paper in
+ * light mode, paper on night in dark mode), so it never bleeds to the viewport
+ * edges. It carries the label, heading, intro and the real entry count; the
+ * paper field below holds the topics ledger, the empty (or populated) register
+ * and the exit row. Nothing here invents a post: the register renders only what
+ * the database returns, and the empty state is the honest resting state.
  */
 export default async function Blog() {
   const posts = await getPublishedPosts();
@@ -26,25 +28,11 @@ export default async function Blog() {
 
   return (
     <section aria-labelledby="blog-heading" id="blog">
-      <header className="relative w-full overflow-hidden bg-[var(--navy-900)] text-[var(--paper-50)] dark:bg-[var(--night-700)]">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(120% 140% at 18% -20%, color-mix(in oklab, var(--paper-50) 9%, transparent), transparent 58%)",
-          }}
-        />
-
-        <div className="relative mx-auto w-full max-w-content px-5 pt-8 pb-12 sm:px-8 sm:pt-10 sm:pb-16 lg:px-12 lg:pt-12 lg:pb-20">
+      <div className="mx-auto w-full max-w-content px-5 pt-6 sm:px-8 sm:pt-8 lg:px-12 lg:pt-10">
+        <header className="relative overflow-hidden rounded-2xl bg-primary px-5 py-7 text-primary-foreground sm:px-7 sm:py-9 lg:px-9 lg:py-10">
           <div className="flex items-center justify-between gap-6 font-mono text-[0.6875rem] tracking-[0.16em] uppercase">
-            <p
-              style={{
-                color:
-                  "color-mix(in oklab, var(--paper-50) 72%, transparent)",
-              }}
-            >
-              <span className="text-[var(--paper-50)]">01</span>
+            <p className="text-primary-foreground/70">
+              <span className="text-primary-foreground">01</span>
               <span aria-hidden="true"> / </span>
               Blog
             </p>
@@ -55,31 +43,17 @@ export default async function Blog() {
 
           <h1
             id="blog-heading"
-            className="mt-8 font-heading text-[3.25rem] leading-[0.95] font-semibold tracking-[-0.025em] text-balance sm:mt-10 sm:text-[4.5rem] lg:text-[5.75rem]"
+            className="mt-5 font-heading text-[2.5rem] leading-[0.98] font-semibold tracking-[-0.025em] text-balance sm:mt-6 sm:text-[3.25rem] lg:text-[4rem]"
           >
             Blog
           </h1>
-          <p
-            className="mt-4 max-w-[46ch] text-base leading-relaxed text-pretty sm:text-lg"
-            style={{
-              color: "color-mix(in oklab, var(--paper-50) 82%, transparent)",
-            }}
-          >
+          <p className="mt-3 max-w-[46ch] text-base leading-relaxed text-pretty text-primary-foreground/80 sm:text-lg">
             Notes on SQL, Excel, Python and data analysis.
           </p>
-        </div>
+        </header>
+      </div>
 
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-px"
-          style={{
-            backgroundColor:
-              "color-mix(in oklab, var(--paper-50) 18%, transparent)",
-          }}
-        />
-      </header>
-
-      <div className="mx-auto w-full max-w-content px-5 pt-8 pb-20 sm:px-8 sm:pt-10 sm:pb-24 lg:px-12 lg:pb-28">
+      <div className="mx-auto w-full max-w-content px-5 pt-10 pb-20 sm:px-8 sm:pt-12 sm:pb-24 lg:px-12 lg:pt-14 lg:pb-28">
         <div className="lg:grid lg:grid-cols-[2.5rem_minmax(0,1fr)] lg:gap-10">
           <Spine />
 

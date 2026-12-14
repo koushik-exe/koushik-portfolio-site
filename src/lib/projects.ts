@@ -44,14 +44,6 @@ export const featuredProjects: readonly FeaturedProject[] = [
       "End-to-end job search automation: it scrapes LinkedIn listings, extracts resume data and scores each listing’s fit with a model running locally. Five stages — search parameters, job parsing, deduplication, AI match scoring, Google Sheets logging.",
     home: true,
   },
-  {
-    slug: "developer-portfolio-website",
-    title: "Developer Portfolio Website",
-    tools: ["HTML", "Tailwind CSS"],
-    summary:
-      "The earlier version of this site, built in HTML and Tailwind CSS with an interactive grid, animated background and scroll-based reveals, then fixed across browsers.",
-    home: false,
-  },
 ];
 
 export const projectsIntro =
@@ -86,21 +78,6 @@ export const projects: readonly Project[] = [
     result: "No measured result yet.",
     learned: null,
     links: { repository: null, live: null },
-  },
-  {
-    slug: "developer-portfolio-website",
-    title: "Developer Portfolio Website",
-    type: null,
-    status: "Personal project",
-    tools: ["HTML", "Tailwind CSS"],
-    summary:
-      "The earlier version of this site, built in HTML and Tailwind CSS with an interactive grid, animated background and scroll-based reveals, then fixed across browsers.",
-    problem: null,
-    approach:
-      "Built in HTML and Tailwind CSS with a custom glassmorphism UI; interactive grid, animated background and scroll-based reveals; cross-browser fixes.",
-    result: "No measured result yet.",
-    learned: null,
-    links: { repository: null, live: "https://koushik-exe.github.io/portfolio" },
   },
 ];
 

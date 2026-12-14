@@ -1,5 +1,5 @@
 /**
- * Phase 6: idempotent seed. Upserts the three Projects by `slug`; never deletes rows.
+ * Phase 6: idempotent seed. Upserts the Projects by `slug`; never deletes rows.
  * Sources the data from `src/lib/projects.ts` (the canonical copy, kept until pages match).
  * Includes a read-only count query to prove the connection before writing anything.
  */

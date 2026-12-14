@@ -2558,7 +2558,7 @@ not part of these five generations.
 
 - Built in `src/app/(public)/blog/page.tsx`, `src/components/blog/post-list.tsx`,
   `src/components/blog/blog-topics.tsx` and `src/components/blog/blog-close.tsx`.
-- Adopted: the full-bleed navy masthead with the mono `01 / BLOG` label, the true entry count, the
+- Adopted: the full-width masthead band with the mono `01 / BLOG` label, the true entry count, the
   large light serif heading and the intro; the paper-field broadsheet with the four-subject topic
   index; the five-column register (`ENTRY / TITLE / DATE / READ / TAGS`) with the blue-bracket
   `AWAITING FIRST ENTRY` note, the dashed count seal and three empty specimen rows; the ruled
@@ -2573,9 +2573,17 @@ not part of these five generations.
   title, date, reading time, description and tags from `PostModel`, so no title, date, read time,
   tag, author or metric is hard-coded. The four topics come from the published skills and the
   fixed intro.
-- Tokens/type: `--navy-900` / `--paper-50` (and `--night-700` in dark), `--foreground`,
-  `--muted-foreground`, `--border`, `--link`, `--record-1` and `--record-2`; Source Serif 4 / Inter /
-  JetBrains Mono. No new dependency, no Stitch HTML, no shadcn change.
+- Tokens/type: `--primary` / `--primary-foreground` for the masthead, so it inverts exactly like the
+  closing contact band (navy on paper in light, paper on night in dark); `--foreground`,
+  `--muted-foreground`, `--border`, `--link`, `--record-1` and `--record-2` below; Source Serif 4 /
+  Inter / JetBrains Mono. No new dependency, no Stitch HTML, no shadcn change.
+- Revision (2026-12-14, owner feedback): after the first build the owner found the solid masthead
+  too tall and too heavy, asked for the home page contact pattern — dark surface in light mode and
+  a light surface in dark mode — and then said the band must not run edge to edge. The masthead is
+  now an inset `rounded-2xl` block on `bg-primary text-primary-foreground`, inside the same
+  `max-w-content` container as the closing contact band, with opacity steps for the label and
+  intro. At 1280 it sits 88px in from each edge (the body's own gutter) and is 225px tall; the
+  heading is 64px at 1280.
 - Responsive: 1280 uses the rail and the five register columns; 768 moves the topics to two
   columns and the register to entry + title with a meta line; 375 is one column with a 20px gutter,
   a hidden rail and seal, and no horizontal overflow at 320. The masthead is full-bleed at every

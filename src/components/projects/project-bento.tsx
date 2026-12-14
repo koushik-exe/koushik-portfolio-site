@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 
 import { CareerPipeline } from "./career-pipeline";
 import { FileFlowWorkbench } from "./fileflow-workbench";
-import { GridSandbox } from "./grid-sandbox";
 import { ToolIcon } from "./tool-icon";
 
 type ProjectBentoProps = {
@@ -200,52 +199,6 @@ function CareerBody({ project, index, activeTool, onFilter, titleId }: CardBodyP
   );
 }
 
-function PortfolioBody({ project, index, activeTool, onFilter, titleId }: CardBodyProps) {
-  return (
-    <div className="grid items-start gap-8 lg:grid-cols-12">
-      <div className="flex flex-col gap-6 lg:col-span-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Category index={index} tone="link">
-            Frontend &amp; scroll effects
-          </Category>
-          <div className="flex flex-wrap gap-2">
-            {project.tools.map((tool) => (
-              <ToolChip
-                key={tool}
-                tool={tool}
-                activeTool={activeTool}
-                onFilter={onFilter}
-              />
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <h2
-            id={titleId}
-            className="font-heading text-3xl leading-[1.15] font-semibold tracking-[-0.015em] text-balance text-foreground"
-          >
-            {project.title}
-          </h2>
-          <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-pretty text-muted-foreground">
-            {project.summary}
-          </p>
-        </div>
-
-        <div>
-          <CardCta slug={project.slug}>
-            Read the portfolio case study
-          </CardCta>
-        </div>
-      </div>
-
-      <div className="lg:col-span-6">
-        <GridSandbox />
-      </div>
-    </div>
-  );
-}
-
 function GenericBody({ project, index, activeTool, onFilter, titleId }: CardBodyProps) {
   return (
     <div className="flex flex-col gap-6">
@@ -293,8 +246,6 @@ export function ProjectBento(props: ProjectBentoProps) {
       <FileFlowBody {...props} titleId={titleId} />
     ) : project.slug === "n8n-ai-career-platform" ? (
       <CareerBody {...props} titleId={titleId} />
-    ) : project.slug === "developer-portfolio-website" ? (
-      <PortfolioBody {...props} titleId={titleId} />
     ) : (
       <GenericBody {...props} titleId={titleId} />
     );

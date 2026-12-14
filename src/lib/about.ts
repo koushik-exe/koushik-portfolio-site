@@ -15,7 +15,7 @@ export const aboutHero = {
   lead: "Junior Analyst at ObjectWays in Karur, working on AI data annotation and quality across egocentric image, video and NLP projects. MBA in Business Analytics, with hands-on SQL, Excel and Python.",
 } as const;
 
-/** PROFILE.md lines 52–66. The three published projects, in file order. */
+/** PROFILE.md lines 52–66. The two published projects, in file order. */
 export type AboutProject = {
   index: string;
   kicker: string;
@@ -51,18 +51,6 @@ export const aboutProjects: readonly AboutProject[] = [
     steps: ["Search", "Parse", "Dedupe", "Score", "Log"],
     stepLabel: "Five-stage pipeline",
     accent: "var(--record-3)",
-    ink: false,
-  },
-  {
-    index: "03",
-    kicker: "HTML + Tailwind",
-    title: "Developer portfolio",
-    slug: "developer-portfolio-website",
-    description:
-      "A custom portfolio with an animated background, interactive grid, scroll-based reveals and cross-browser fixes. Live at koushik-exe.github.io/portfolio.",
-    steps: ["Design", "Build", "Animate", "Ship"],
-    stepLabel: "Built and shipped",
-    accent: "var(--record-2)",
     ink: false,
   },
 ] as const;

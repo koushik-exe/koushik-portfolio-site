@@ -6,7 +6,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Projects",
   description:
-    "Personal projects by Koushik C: FileFlow file automation, an n8n AI career platform, and the earlier portfolio site, with tools and lessons for each.",
+    "Personal projects by Koushik C: FileFlow file automation and an n8n AI career platform, with tools and lessons for each.",
   path: "/projects",
 });
 

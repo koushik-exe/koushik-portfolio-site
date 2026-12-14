@@ -31,7 +31,7 @@ export function AboutProjects() {
           </Link>
         </AboutSectionHeader>
 
-        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12">
           {aboutProjects.map((project) => (
             <li key={project.title} className="min-w-0">
               <Link

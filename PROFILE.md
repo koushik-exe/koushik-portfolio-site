@@ -60,10 +60,7 @@ Client: Airtel, Bengaluru (on-site)
    - 5-stage pipeline: search parameter generation, job parsing, deduplication, AI match scoring,
      Google Sheets logging.
    - Prompt engineering and code-level filtering to make AI keyword extraction more consistent.
-3. Developer Portfolio Website (HTML, Tailwind CSS, personal project)
-   - Custom glassmorphism UI, animated backgrounds, interactive grid layout, scroll-based reveals,
-     cross-browser fixes. Live at koushik-exe.github.io/portfolio
-4. Additional Python practice projects: github.com/koushik-exe
+3. Additional Python practice projects: github.com/koushik-exe
 
 ## Education
 - MBA, Rathinam Global University, Coimbatore (2023-2025). Business Analytics (primary),

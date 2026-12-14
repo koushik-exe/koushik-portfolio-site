@@ -350,7 +350,7 @@ function CoreCard({
   return (
     <article
       className={cn(
-        "about-bento-card flex h-full flex-col p-5 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgb(0_0_0/0.24)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-6",
+        "about-bento-card flex h-full w-full flex-col p-5 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgb(0_0_0/0.24)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:min-h-[17.75rem] md:p-6",
         matched && "skills-stage-match",
       )}
     >
@@ -416,7 +416,7 @@ function GroupCard({
   return (
     <article
       className={cn(
-        "about-bento-card flex h-full flex-col p-5 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgb(0_0_0/0.24)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:p-6",
+        "about-bento-card flex h-full w-full flex-col p-5 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgb(0_0_0/0.24)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 md:min-h-[17.75rem] md:p-6",
         matched && "skills-stage-match",
       )}
     >
@@ -830,7 +830,7 @@ export function SkillsMatrix() {
                 Primary instruments
               </p>
             </div>
-            <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-4 grid grid-cols-1 gap-4 md:auto-rows-fr md:grid-cols-2 lg:grid-cols-3">
               {core.map((entry) => (
                 <li key={entry.item.name} className="flex">
                   <CoreCard meta={entry} activeStage={activeStage} />
@@ -852,7 +852,7 @@ export function SkillsMatrix() {
                   : visibleGroups.map((entry) => entry.index).join(" · ")}
               </p>
             </div>
-            <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-4 grid grid-cols-1 gap-4 md:auto-rows-fr md:grid-cols-2 lg:grid-cols-3">
               {visibleGroups.map((entry) => (
                 <li key={entry.group.label} className="flex">
                   <GroupCard meta={entry} activeStage={activeStage} />
