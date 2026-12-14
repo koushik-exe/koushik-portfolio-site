@@ -2404,3 +2404,186 @@ accent, and drops everything in the mock that was not in `PROFILE.md`:
 Gates run on the build: `npx tsc --noEmit`, `npm run lint`, `npm run build` all pass; section screenshots at
 375/768/1280 in both themes sit in `docs/stitch-review/2026-12-10-about-education/build-*.png`; measured text
 contrast 5.58-17.14:1 light and 7.64-16.89:1 dark, no horizontal overflow, one `h1` and one `h2` on the page.
+
+
+---
+
+## 2026-12-14 — Blog index, empty-state review (generated, auto-attached)
+
+The blog page has zero published posts. This round designs the empty index honestly and defines
+the register that will hold real rows later. This is a **design review**: `src/` is untouched, no
+winner is chosen, and the owner picks a file.
+
+| Field | Value |
+| --- | --- |
+| Project | `projects/9757286514949987213` — "Koushik Portfolio — Toolkit Concept" |
+| Design system | `assets/d14cc6f7f3f546e4a8d924a23d7aa1cb` — "Editorial Swiss Ledger" |
+| Model / device | `GEMINI_3_8_FLASH`, `DESKTOP` for all five |
+| 01 Working Register | `projects/9757286514949987213/screens/6dcb376b8b9649838a303e2801f22481` — "Blog — Working Register", 2560×2048 |
+| 02 Open Notebook Spread | `projects/9757286514949987213/screens/c0bc3df2bcc944edafeaa40fe8c8f4fc` — "Blog — Open Notebook Spread", 2560×2048 |
+| 03 Ink Masthead Broadside | `projects/9757286514949987213/screens/ab50d2de202042aca0521a15bae866b3` — "Blog — Ink Masthead Broadside", 2560×2206 |
+| 04 Index Card Catalogue | `projects/9757286514949987213/screens/6f6191145ce84c54977a97477e0ecc29` — "Blog — Index Card Catalogue", 2560×2048 |
+| 05 Field Log Instrument | `projects/9757286514949987213/screens/68e5bea48e374124a1e0163db289e353` — "Blog — Field Log Instrument", 2560×2598 |
+| Attached | auto-attached on generation; `get_project` holds five blog instances at 1280 wide |
+| Verified | `list_screens` lists 50 screens and all five resources; `get_project` holds 53 instances including these five |
+| Review PNGs | `C:\Users\Koushik\Desktop\blog-review-r1\` |
+| Owner review | 2026-12-14 — chose `03-ink-masthead-broadside.png` ("Ink Masthead Broadside") |
+
+### Prompt construction
+
+Every call was one string made of two parts: the common body below, immediately followed by that
+direction's paragraph. No other text was added or removed. The calls carried the project's existing
+"Editorial Swiss Ledger" design system.
+
+### Common body (verbatim, all five)
+
+```text
+Design a world-class Blog index page for the personal portfolio of Koushik C, a data analyst. This is design review round 1. The page is completely empty right now: zero posts are published. The design must look intentional, finished and premium on an empty page, without inventing a single post.
+
+WHO IT IS FOR. Koushik C, Junior Analyst at ObjectWays, Karur. MBA in Business Analytics. Skills SQL, Excel, Python. Audience: recruiters and hiring managers looking at entry-level Data Analyst, Business Analyst and MIS Analyst roles. The site is a working paper, not a startup landing page.
+
+THE JOB. In five seconds a visitor must understand: this is Koushik's working notebook on SQL, Excel, Python and data analysis; nothing is published yet; here is where the writing will live; here is where to go now. It must feel like the index page of a well-kept analyst's notebook, not a broken template or a placeholder screen.
+
+PAGE SURFACE. The site background is an atmospheric warm paper field: base #f4f0e6, pale signal-blue bands #e3eaf5 at the sides, a warm ivory centre #fbf8f1, fine paper grain and a very slow drift. The page must sit on this field. Do not design one big white card pasted on the page; use hairlines, ruled bands, paper-on-paper layers and the page itself.
+
+EXACT CONTENT. Use only this. Do not invent facts, post titles, dates, reading times, authors, tags, counts, subscribers, metrics, testimonials or extra paragraphs.
+- Page label: "Blog"
+- Page heading: "Blog"
+- Intro: "Notes on SQL, Excel, Python and data analysis."
+- Empty state: "No posts published yet. The first write-up will appear here."
+- Topics (from the intro and the published skills): SQL, Excel, Python, data analysis
+- Navigation links that are real on this site: Projects, Contact
+- A true counter is allowed: 00 entries
+Micro-labels may only restate these words. Safe examples: "INDEX", "ENTRY", "DATE", "READ", "TAGS", "AWAITING FIRST ENTRY", "TOPICS", "FIELD NOTES", "00 ENTRIES", "01 / BLOG".
+
+HONESTY GATE. There are zero posts. Never render a row, card, headline or date that looks like a real published post. If the layout needs to show the shape of a future post, show empty ruled fields with field labels only (TITLE, DATE, READ, TAGS) and the honest empty-state line. No fake article title, no invented date, no "5 min read", no fake tag words, no fake thumbnails, no avatars, no subscriber numbers, no fake charts.
+
+STRUCTURE TO SOLVE. A masthead with the label, the large serif heading, the intro and an honest 00-entries counter. A register or index that is visibly empty now and will hold real post rows later. A topics ledger for SQL, Excel, Python and data analysis. A designed empty state that is the focal object of the page. One closing exit row with Projects and Contact. You may add a quiet "what will be published" line using only the four topics.
+
+VISUAL LANGUAGE. Ink #17191e; navy #13213c; muted #565a63; signal blue #1d4ed8; brass #a16207; teal #0e7490; graphite #565a63; hairlines #e2e0d8; card white #ffffff used sparingly; light text on navy #fbf8f1. Source Serif 4 for the heading and any figures; Inter for body and links; JetBrains Mono for eyebrows, counters, column heads, annotations and dates. 8px spacing grid, 8 to 18px radii, hairline rules, generous whitespace, quiet density. It must feel like the same family as the portfolio's "The Analyst Stack" and "At a glance" sections: warm paper, editorial Swiss ledger, no heavy shadows, no glassmorphism, no neon, no generic SaaS dashboard chrome.
+
+DETAIL LAYER. Choose at least ten and compose them with restraint, so the page feels engineered and alive rather than busy: a faint 12-column or baseline grid visible only at the edges; registration marks and crop marks; ruler ticks; a vertical spine label; a section index "01 / BLOG"; tabular figures; small caps and mono annotations; one small stamp or seal; paper grain; a very soft top light; one layered frame or inset hairline frame; crosshairs at rule intersections; dotted leader lines; a perforated or ticket edge; a thin accent bracket framing the register; one small delicate diagram of an empty register or ruled page; hover cues visible in the resting state (corner brackets, accent underline, a lifted index).
+
+RESPONSIVE INTENT. Design the 1280 desktop page first, as a flat still. At 768 the masthead stacks above the register and the topics become two columns. At 375 it is one column with a 20px gutter, compact ruled rows, and no horizontal overflow at 320. The mock is a flat still; responsiveness is described, not delegated.
+
+MOTION INTENT (the build will handle it; show the resting state). The masthead fades and rises 8px once; the rules draw; register rows stagger; the stamp presses once; hover tints a row and slides its index. Reduced motion shows the final state immediately.
+
+NON-NEGOTIABLES. Honest empty state, zero invented posts, exact copy only. No big white card page. No fake article content. No generic dashboard chrome. No invented counts beyond the true 00 entries. One strong focal point. Extremely readable and credible for an entry-level analyst. It must feel like a page of the site itself, not a template.
+
+FULL CREATIVE FREEDOM. Reinterpret the composition, type scale, layering, register and micro-detail. Surprise me with your strongest, most crafted concept. Every detail must earn its place.
+```
+
+### Directions (verbatim)
+
+#### 01 Working Register
+
+```text
+DIRECTION: WORKING REGISTER. Treat the whole page as an analyst's working ledger printed directly on the paper field. A large serif "Blog" masthead sits left with the mono label, the intro and a true "00 entries" counter at the right of a ruled header band. Beneath it, a full-width register with clear column heads (INDEX, DATE, ENTRY, READ, TAGS) and four or five empty ruled rows, each row a thin hairline with dotted leaders, tiny field labels and no fake content. The first empty row carries the designed empty state as a stamped note: "No posts published yet. The first write-up will appear here." A narrow side index lists SQL, Excel, Python and data analysis as ruled topics with small mono counts of zero. The page closes on a ruled exit row with Projects and Contact and a quiet line about the topics. No cards, no white panels: rules, space and the paper field only. A vertical spine label, registration crosses and a small seal complete it.
+```
+
+#### 02 Open Notebook Spread
+
+```text
+DIRECTION: OPEN NOTEBOOK SPREAD. Build the page as a two-page working notebook opened on the paper field, with a visible stitched spine, a slight centre fold and two soft cut-paper page layers in warm ivory and pale paper tones (no bright white card). The left page is the log's title page: the mono label, a large serif "Blog", the intro, a ruled "Topics" list (SQL, Excel, Python, data analysis), and a small "00 entries" stamp at the foot. The right page is the empty register: ruled entry lines, a column head row, and the honest empty-state line written as a real notebook entry across the first rule, with the date field left blank and a dotted leader to "AWAITING FIRST ENTRY". Page numbers, a margin rule, a pencil-thin accent underline and a tiny index tab on the outer edge add craft. The exit row sits below the spread on the page field with Projects and Contact.
+```
+
+#### 03 Ink Masthead Broadside
+
+```text
+DIRECTION: INK MASTHEAD BROADSIDE. Open the page with one solid navy ink masthead band (#13213c) across the full width, sharp-edged and matte, not a card: a mono eyebrow "01 / BLOG" and a true "00 ENTRIES" at the far right, a very large Source Serif 4 "Blog" in light type, the intro line in light Inter, and one light hairline under the masthead. Below, on the warm paper field, build a broadsheet ledger: a four-column topic index (SQL, Excel, Python, data analysis), then a wide empty register with column heads and ruled empty rows, and the honest empty-state line set as a stamped notice pinned to the first row with a thin bracket. Add a narrow vertical margin column with tick marks and small annotations, register crosses, a quiet seal, and one very soft top light. Close with a ruled exit row for Projects and Contact. The ink band is a masthead device only, never a full-page dark panel.
+```
+
+#### 04 Index Card Catalogue
+
+```text
+DIRECTION: INDEX CARD CATALOGUE. Design the empty blog as a physical card catalogue on the paper field. The left half is the catalogue header: mono label, a large serif "Blog", the intro, a true "00 entries" counter and a small ruled topic index (SQL, Excel, Python, data analysis) like drawer labels. The right half is the open drawer: four divider tabs labelled SQL, Excel, Python and DATA, slightly staggered and cut from warm paper, with one blank ruled index card standing in front. That blank card is the empty state: ruled lines, a brass label holder with "AWAITING FIRST ENTRY", the honest line "No posts published yet. The first write-up will appear here.", and empty field labels DATE / READ / TAGS with dotted leaders. A fine drawer shadow, deckled paper edges, a catalogue stamp and one registration cross add depth; nothing is a white card pasted on the page. The exit row with Projects and Contact sits beneath, on the field.
+```
+
+#### 05 Field Log Instrument
+
+```text
+DIRECTION: FIELD LOG INSTRUMENT. Design the page as a technical field log on the paper field. A masthead band carries the mono label "01 / BLOG", a large serif "Blog", the intro, and a prominent true "00" with "ENTRIES" beneath it as an instrument readout. The body is a vertical log rail down the left with five or six empty entry nodes: each node is a small hollow circle on a hairline, with an empty ruled line for a future title and field labels DATE / READ / TAGS, no fake content. The first node carries the honest empty-state line inside a small bracketed notice, and the rail ends in a quiet terminal mark. A right-hand legend lists the four topics with tiny instrument glyphs and zero counts. Add ruler ticks, dimension lines, registration marks, a faint baseline grid, a specimen stamp and tabular figures. The exit row for Projects and Contact is a ruled instrument footer. Keep the page airy and precise, never a dashboard.
+```
+
+### What each mock did
+
+- **01 Working Register.** The strongest fit for the empty blog: a ruled working ledger on the
+  paper field, column heads INDEX / DATE / ENTRY / READ / TAGS, one stamped
+  "AWAITING FIRST ENTRY" note carrying the honest empty line, four empty specimen rows, a true
+  "00 entries" register count, a four-row topics index (SQL, Excel, Python, data analysis) and a
+  ruled exit row. Spine label, ruler ticks and registration crosses. No card surfaces at all.
+- **02 Open Notebook Spread.** A two-page notebook with a stitched spine and a slight fold. Left
+  page: label, serif "Blog", intro, topics with 01–04 indices and a "00 entries" stamp. Right page:
+  the empty register with empty field labels and dotted leaders. Page numbers and a cover tab.
+- **03 Ink Masthead Broadside.** A navy ink masthead band carries "01 / BLOG", the large light
+  serif "Blog", the intro and "00 ENTRIES"; below it a paper broadsheet with a four-column topic
+  index, an empty register and a "00 ENTRIES" seal. Closest to the approved "At a glance" ink plate
+  while staying a page header, not a full-page dark panel.
+- **04 Index Card Catalogue.** A physical catalogue: header and topics on the left, four divider
+  tabs (SQL / Excel / Python / DATA) and one blank ruled index card standing in the open drawer.
+  The card is the empty state, with a brass "AWAITING FIRST ENTRY" holder and DATE / READ / TAGS
+  field lines. The only candidate built around a card object rather than the page field.
+- **05 Field Log Instrument.** A more technical specimen: masthead with a "00 ENTRIES" readout and
+  a vertical log rail of six empty entry nodes, empty title rules and field labels, a topic legend
+  with zero counts and an instrument footer. Longest and airiest of the five.
+
+### Honesty notes for implementation
+
+- Every render states the true count (`00`), because the database has no published posts today. The
+  build must compute that number from `getPublishedPosts()`, never hard-code `00`.
+- No render invents a post title, date, reading time, tag word, author, subscriber count or chart.
+  Future rows show field labels only (`DATE / TITLE / READ / TAGS`), so the register can be wired to
+  `PostModel` without redrawing the design.
+- Design labels, not facts: `FIELD NOTES · KOUSHIK C`, `STATUS: OPEN`, `04 SUBJECTS`,
+  `1280PX GRID`, `STATUS: STANDBY`, `INSTRUMENT EXIT`, `SPECIMEN`, `INDEX CARD // 00`. They may
+  be dropped or kept as labels; none is published data.
+- Mock chrome is not adopted: "Analyst Portfolio", the nav label "Writing" / "Stack", the footer
+  "© 2025 Analyst Portfolio" and "Full inventory / GitHub / Resume". The build uses the real site
+  header, the real nav label "Blog", the real footer and `/projects` + `/contact`.
+- 02 repeats the intro line in its exit row and 04 shortens "data analysis" to "DATA"; both are
+  copy-level fixes, not new facts.
+- No new dependency and no Stitch HTML is used. When chosen, the page is rebuilt with the existing
+  tokens (`--background`, `--card`, `--border`, `--muted-foreground`, `--link`, `--record-1..4`),
+  Source Serif 4 / Inter / JetBrains Mono and the real `PostList` data contract.
+
+### Review
+
+The owner chose **03 Ink Masthead Broadside** on 2026-12-14 and asked for it to be implemented. The
+screen resource is `projects/9757286514949987213/screens/ab50d2de202042aca0521a15bae866b3`. The
+review PNGs remain in `C:\Users\Koushik\Desktop\blog-review-r1\`. This round does not claim the
+other "Blog — Aura Skill" / "Bento Grid" screens that appeared in the project afterwards; they were
+not part of these five generations.
+
+### Implementation (2026-12-14)
+
+- Built in `src/app/(public)/blog/page.tsx`, `src/components/blog/post-list.tsx`,
+  `src/components/blog/blog-topics.tsx` and `src/components/blog/blog-close.tsx`.
+- Adopted: the full-bleed navy masthead with the mono `01 / BLOG` label, the true entry count, the
+  large light serif heading and the intro; the paper-field broadsheet with the four-subject topic
+  index; the five-column register (`ENTRY / TITLE / DATE / READ / TAGS`) with the blue-bracket
+  `AWAITING FIRST ENTRY` note, the dashed count seal and three empty specimen rows; the ruled
+  `CONTINUE` row with Projects and Contact; the margin rail with registration crosses, ruler ticks
+  and the `FIELD NOTES // 01` / `REG. 01` labels.
+- Not adopted: the mock's "Analyst Portfolio" masthead, the "Writing" / "Stack" nav labels, the
+  "© 2025 Analyst Portfolio" footer and "Full inventory / GitHub / Resume". The build uses the real
+  site header, the real `Blog` nav label, the real footer, `/projects` and `/contact`.
+- Honesty: the masthead count is `String(posts.length).padStart(2, "0")` from
+  `getPublishedPosts()`; the register count and the seal use the same number. The empty state
+  renders only when `posts.length === 0`. When posts exist the same register renders their real
+  title, date, reading time, description and tags from `PostModel`, so no title, date, read time,
+  tag, author or metric is hard-coded. The four topics come from the published skills and the
+  fixed intro.
+- Tokens/type: `--navy-900` / `--paper-50` (and `--night-700` in dark), `--foreground`,
+  `--muted-foreground`, `--border`, `--link`, `--record-1` and `--record-2`; Source Serif 4 / Inter /
+  JetBrains Mono. No new dependency, no Stitch HTML, no shadcn change.
+- Responsive: 1280 uses the rail and the five register columns; 768 moves the topics to two
+  columns and the register to entry + title with a meta line; 375 is one column with a 20px gutter,
+  a hidden rail and seal, and no horizontal overflow at 320. The masthead is full-bleed at every
+  width.
+- Accessibility/motion: one `h1`, `h2` for Topics and Index, real links with visible focus rings,
+  decorative rail/rows/seal marked `aria-hidden`, content server-rendered, `Reveal` on the body
+  only (the page header stays instant), and reduced motion shows the final state. axe-core 4.12.1
+  reports 0 WCAG 2.0/2.1 A/AA violations in both themes.
+- Gates: `npx tsc --noEmit`, `npm run lint` and `npm run build` pass. Screenshots at 375 / 768 /
+  1280 in light and dark, plus a reduced-motion pass, are in
+  `C:\Users\Koushik\AppData\Local\Temp\opencode\blog-build-r1\` (temporary; not committed).
