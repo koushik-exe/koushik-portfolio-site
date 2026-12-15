@@ -171,6 +171,126 @@ export async function deleteProject(formData: FormData): Promise<AdminActionResu
   }
 }
 
+/** Revalidation shared by the inline list controls. */
+function revalidateProjectSurfaces(slug: string) {
+  revalidatePath("/");
+  revalidatePath("/projects");
+  revalidatePath(`/projects/${slug}`);
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/admin/projects");
+}
+
+/** Publish or unpublish from the admin projects list. */
+export async function setProjectPublished(
+  formData: FormData,
+): Promise<AdminActionResult> {
+  await requireAdmin();
+  const id = idFrom(formData);
+  if (id === null) {
+    return { status: "error", message: "Project not found." };
+  }
+  const published = check(formData, "published");
+  try {
+    const project = await prisma.project.findUnique({ where: { id } });
+    if (!project) {
+      return { status: "error", message: "Project not found." };
+    }
+    await prisma.project.update({ where: { id }, data: { published } });
+    revalidateProjectSurfaces(project.slug);
+    return {
+      status: "saved",
+      message: published
+        ? `"${project.title}" is live.`
+        : `"${project.title}" moved to drafts.`,
+    };
+  } catch {
+    return { status: "error", message: GENERIC_ERROR };
+  }
+}
+
+/** Feature or unfeature from the admin projects list. */
+export async function setProjectFeatured(
+  formData: FormData,
+): Promise<AdminActionResult> {
+  await requireAdmin();
+  const id = idFrom(formData);
+  if (id === null) {
+    return { status: "error", message: "Project not found." };
+  }
+  const featured = check(formData, "featured");
+  try {
+    const project = await prisma.project.findUnique({ where: { id } });
+    if (!project) {
+      return { status: "error", message: "Project not found." };
+    }
+    await prisma.project.update({ where: { id }, data: { featured } });
+    revalidateProjectSurfaces(project.slug);
+    return {
+      status: "saved",
+      message: featured
+        ? `"${project.title}" is featured.`
+        : `"${project.title}" removed from featured.`,
+    };
+  } catch {
+    return { status: "error", message: GENERIC_ERROR };
+  }
+}
+
+/**
+ * Move one project one place earlier or later. The list is renumbered from
+ * zero in a single transaction, so equal seed values cannot stall a move.
+ */
+export async function moveProject(formData: FormData): Promise<AdminActionResult> {
+  await requireAdmin();
+  const id = idFrom(formData);
+  if (id === null) {
+    return { status: "error", message: "Project not found." };
+  }
+  const direction = text(formData, "direction");
+  if (direction !== "up" && direction !== "down") {
+    return { status: "error", message: "Unknown move direction." };
+  }
+
+  try {
+    const projects = await prisma.project.findMany({
+      orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
+    });
+    const index = projects.findIndex((project) => project.id === id);
+    if (index === -1) {
+      return { status: "error", message: "Project not found." };
+    }
+    const target = direction === "up" ? index - 1 : index + 1;
+    if (target < 0 || target >= projects.length) {
+      return {
+        status: "error",
+        message:
+          direction === "up"
+            ? "This project is already first."
+            : "This project is already last.",
+      };
+    }
+
+    const reordered = [...projects];
+    [reordered[index], reordered[target]] = [
+      reordered[target],
+      reordered[index],
+    ];
+    await prisma.$transaction(
+      reordered.map((project, position) =>
+        prisma.project.update({
+          where: { id: project.id },
+          data: { sortOrder: position },
+        }),
+      ),
+    );
+
+    revalidateProjectSurfaces(projects[index].slug);
+    return { status: "saved", message: "Order updated." };
+  } catch {
+    return { status: "error", message: GENERIC_ERROR };
+  }
+}
+
 /* Posts ------------------------------------------------------------------- */
 
 function postData(formData: FormData) {

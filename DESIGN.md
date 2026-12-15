@@ -1566,6 +1566,70 @@ revalidates `/`.
 - One `Save status` button and a polite live region that reports success or the first error,
   with focus moved to the first invalid field.
 
+### 17.2 Projects workspace
+
+`/admin/projects` is a workspace, not a table. Every number and control reads real data:
+nothing is mocked, and no status text is invented.
+
+- KPI strip of four tiles (total, published, featured, drafts) counted from the rows; the
+  published tile prints the real "N% live" (or `None yet` when the list is empty). 2 x 2 below
+  `lg`, four across from `lg`.
+- One toolbar: segmented `All / Published / Featured` chips with counts, a search field that
+  matches title or slug, an `Order: Asc/Desc` sort toggle and a grid/list switch. Search focuses
+  on `Ctrl K` / `⌘ K`; the hint label follows the platform through `useSyncExternalStore`, so it
+  never causes a hydration mismatch.
+- Filtering and sorting are pure functions in `src/lib/admin/project-list.ts`, covered by
+  `project-list.test.ts`; they run in the browser and never hit the database.
+- Card: a wireframe preview strip (a file tree for FileFlow, a node path for the n8n workflow, a
+  neutral page otherwise — decorative, `aria-hidden`, labelled by the heading), live/draft pill,
+  copyable path, status and tools line, order stepper, publish and featured switches, edit link
+  and a confirming delete dialog.
+- The stepper calls `moveProject`, which renumbers the whole list in one transaction; it is
+  disabled while a search or filter is active, because moving a filtered list would be ambiguous.
+- The publish and featured switches call `setProjectPublished` / `setProjectFeatured` and refresh
+  the route, so the public pages and the KPI strip update together. One polite live region
+  reports the result; the toast is never the only feedback.
+- Grid is one column below `md` and two above. List keeps a 256px thumbnail rail from `sm` and
+  stacks the same content otherwise. The dashed "New project" row closes the list in both views.
+
+### 17.3 Sign-in
+
+`/admin/signin` is a split card: a brand header with the theme toggle, a dark information panel
+(always dark — navy in the light theme, night in the dark theme) listing the modules, the
+GitHub-only access and the no-index rule, and a plain form panel with the GitHub button, the
+access-denied alert, a short note that the button reveals nothing until GitHub confirms the
+account, and a back link. No security claim, badge or lock icon appears unless it is true of this
+build.
+
+### 17.4 Project editor
+
+`/admin/projects/new` and `/admin/projects/[id]/edit` render one client island
+(`src/components/admin/project-form.tsx`) in a studio layout built on the admin tokens.
+
+- Header: back link, title and subtitle, Cancel and Save, then a readiness row. The three
+  section dots follow the card headings (Core Identity, Narrative, Links & Publish) and switch
+  on with content; the bar and `n/4 required` count only the four required fields (title, slug,
+  summary, result).
+- Two columns from `lg` (8 / 4). Left: Core Identity (title, slug, status, type, tools), Case
+  Study Narrative (five counted textareas) and Links & References. Right: Publishing &
+  Visibility, Live Card Preview and the save/cancel bar; sticky from `lg`, stacked otherwise.
+- Typing the title generates the slug until the slug field is edited; clearing it restores
+  generation.
+- Status is a native radio group styled as four pills (plus the stored value when a row holds a
+  custom status), so there is one real control for pointer, keyboard and screen reader. Tools are
+  chips added with Enter or comma, removed with Backspace or the chip button, and sent as the
+  existing comma list. Type suggestions fill the field; they never add a fact on their own.
+- Published and featured are native checkboxes with `role="switch"` and a CSS track; sort order
+  is a 0-999 stepper. All three submit through `saveProject` and the shared Zod schema.
+- The preview reads live form values, never stored content: status, featured star, title,
+  `/projects/<slug>` and the tool chips. Its wireframe banner is decorative and `aria-hidden`.
+  The narrative card carries a `Plain text` chip because those columns render as plain text on
+  the public page; it does not claim Markdown support.
+- Client validation prints one message per field and focuses the first invalid one. The summary
+  alert is reserved for errors returned by the Server Action, so no fake "saved" toast appears.
+- `src/lib/admin/project-form.ts` holds `slugifyProjectTitle`, `countWords` and
+  `projectReadiness`, covered by `project-form.test.ts`.
+
 ---
 
 ## 18. Status pages and states
@@ -1971,6 +2035,8 @@ plain-words description of the result.
 | 3.15 | 2026-12-08 | Home 3.15 applies three owner review notes one at a time. The specimen tick rail above `Verified metrics` is deleted (class and usage). The dark-mode ink block moves from `--navy-800` to `--night-700` so it matches the right side's slate instead of reading as a bright blue panel. The pipeline track stops printing bare numerals: all five nodes are labelled `Search` / `Parse` / `Dedupe` / `Match` / `Log` from `PROFILE.md`, and the track becomes a `role="img"` so the stage list is announced once. No overlap at 1280, 768, 375 or 320; band is 329px at 1280. 25.6 updated |
 | 3.16 | 2026-12-08 | Home 3.16 replaces the lanyard's generated face textures with the owner's own Stitch ID-card pair, rebuilt script-free in `scripts/lanyard-faces/` and rendered by Playwright to 1024 x 1440 PNGs. Front is porcelain `#F8FAFC` with an arch mask over a 1:1 portrait frame carrying the owner's square photo; back is deep navy `#070B14` with the summary, target roles, toolkit, printed URLs and a relocation footer. The mock's buttons, flip controls, copy controls, CDN scripts and page chrome are gone; the 3D card owns the flip and the die-cut slot, and the artwork keeps the top margin clear. `cardColor` and the static fallback move to `#f8fafc`. 25.4 updated |
 | 3.17 | 2026-12-10 | About 03 adopts the owner-supplied Aura Skill education design in full: opener with filter pills and a bento/timeline switch, copy summaries, per-card accordions and an expandable language register on native buttons, with `edu-disclosure`/`edu-spine` in `globals.css`. Facts stay on PROFILE.md: the invented focus areas become Business Analytics (primary) / Marketing (secondary), the invented academic-format tile becomes the published stage, and the CGPA bar and 4-of-5 language segments are removed. 21 updated |
+| 3.18 | 2026-12-15 | Admin adopts the owner-supplied mockups. `/admin/signin` becomes a split card with an always-dark information panel and a themed form panel; the signed-in header gains the theme toggle. `/admin/projects` becomes a workspace: live KPI strip, counted filters, search with `Ctrl/⌘K`, sort and grid/list switches, wireframe preview strips, order steppers, publish/featured switches wired to Server Actions and a confirming delete. 17.2 and 17.3 added |
+| 3.19 | 2026-12-15 | Admin project editor adopts the owner-supplied studio mockup: page header with readiness bar, 8/4 card layout, status pills, tools chips, counted narrative fields, publish/featured switches, sort stepper and a live card preview. The mock's Markdown claim is dropped because those fields render as plain text; the preview reads form state, never stored content. 17.4 added |
 
 ---
 

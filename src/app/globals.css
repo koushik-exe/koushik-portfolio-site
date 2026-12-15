@@ -807,3 +807,52 @@
   background-image: radial-gradient(var(--border) 1px, transparent 1px);
   background-size: 24px 24px;
 }
+
+/*
+ * Admin sign-in (2026-12-15). One-off dark plate for the signed-out shell:
+ * navy behind the light theme, night behind the dark one, with a masked grid
+ * and a single blue bloom. Local token overrides keep every child readable on
+ * that plate without a second palette; the form pane stays on `--card`.
+ */
+.admin-auth-panel {
+  --foreground: var(--slate-100);
+  --muted-foreground: var(--slate-300);
+  --border: rgb(255 255 255 / 0.14);
+  --link: var(--blue-200);
+  --ring: var(--blue-200);
+  background-color: var(--navy-900);
+  background-image: radial-gradient(
+    120% 90% at 100% 0%,
+    color-mix(in oklab, var(--blue-600) 32%, transparent),
+    transparent 60%
+  );
+  color: var(--foreground);
+}
+
+.dark .admin-auth-panel {
+  background-color: var(--night-700);
+  background-image: radial-gradient(
+    120% 90% at 100% 0%,
+    color-mix(in oklab, var(--blue-200) 16%, transparent),
+    transparent 60%
+  );
+}
+
+.admin-auth-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: linear-gradient(
+    150deg,
+    rgb(0 0 0 / 0.9) 0%,
+    rgb(0 0 0 / 0.4) 52%,
+    transparent 82%
+  );
+  mask-image: linear-gradient(
+    150deg,
+    rgb(0 0 0 / 0.9) 0%,
+    rgb(0 0 0 / 0.4) 52%,
+    transparent 82%
+  );
+}

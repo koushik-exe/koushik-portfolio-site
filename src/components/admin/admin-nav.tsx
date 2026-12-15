@@ -14,8 +14,11 @@ const items = [
 export function AdminNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Admin" className="border-b border-border">
-      <ul className="mx-auto flex min-h-12 max-w-content flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2 sm:gap-x-6 sm:px-8 lg:px-12">
+    <nav
+      aria-label="Admin"
+      className="sticky top-16 z-30 border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/80"
+    >
+      <ul className="mx-auto flex max-w-content flex-wrap items-stretch gap-x-5 px-5 sm:px-8 lg:px-12">
         {items.map((item) => {
           const active = pathname === item.href;
           return (
@@ -23,7 +26,11 @@ export function AdminNav() {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap font-mono text-[0.6875rem] uppercase tracking-[0.14em] ${active ? "text-foreground" : "text-muted-foreground"}`}
+                className={`inline-flex min-h-12 items-center border-b-2 pt-0.5 font-mono text-[0.6875rem] tracking-[0.14em] uppercase transition-colors ${
+                  active
+                    ? "border-link text-link"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
+                }`}
               >
                 {item.label}
               </Link>

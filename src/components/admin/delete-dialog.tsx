@@ -2,6 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import type { AdminActionResult } from "@/lib/actions/admin";
@@ -16,11 +17,15 @@ export function DeleteDialog({
   itemLabel,
   itemName,
   action,
+  triggerClassName,
+  withIcon = false,
 }: {
   id: number;
   itemLabel: string;
   itemName: string;
   action: (formData: FormData) => Promise<AdminActionResult>;
+  triggerClassName?: string;
+  withIcon?: boolean;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [error, setError] = useState<string | null>(null);
@@ -57,7 +62,14 @@ export function DeleteDialog({
 
   return (
     <>
-      <Button type="button" variant="ghost" size="sm" onClick={open}>
+      <Button
+        type="button"
+        variant="ghost"
+        size="sm"
+        className={triggerClassName}
+        onClick={open}
+      >
+        {withIcon ? <Trash2 aria-hidden="true" className="size-3.5" /> : null}
         Delete
       </Button>
       <dialog

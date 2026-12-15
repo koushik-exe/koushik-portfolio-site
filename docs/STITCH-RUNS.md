@@ -2595,3 +2595,97 @@ not part of these five generations.
 - Gates: `npx tsc --noEmit`, `npm run lint` and `npm run build` pass. Screenshots at 375 / 768 /
   1280 in light and dark, plus a reduced-motion pass, are in
   `C:\Users\Koushik\AppData\Local\Temp\opencode\blog-build-r1\` (temporary; not committed).
+
+---
+
+## 2026-12-15 - Experience page, owner-supplied Work Experience screen (authored, not generated)
+
+The owner pasted a complete Stitch export (Tailwind CDN HTML, Material palette, Geist, Material
+Symbols) in chat and asked for the `/experience` page to be rebuilt to it. No Stitch call was made
+for this revision, so there is **no prompt and no screen resource**; none is claimed here. It
+supersedes the 2026-12-10 `/experience` layering but keeps its privacy and honesty decisions.
+
+### What the screen proposed
+
+A cover card with an availability pill, "Work Experience" headline, summary, resume and contact
+actions; a filter + summary-metrics bar; a current-role card with a four-step pipeline, three
+bento duty cards and three disclosures; a previous-role card with a service-line explorer
+(Postpaid / Prepaid / DTH / Wi-Fi) and three disclosures; page-level anchor nav and footer.
+
+### What the build took
+
+- Adopted the whole composition: cover card, filter/metrics bar, two role cards, four-step
+  pipeline, three bento duty cards, role disclosures and the explorer. Same radius, hairline,
+  tinted final step and dense 11-13px supporting copy as the screen.
+- Adopted the page's sans hierarchy (headings `font-semibold tracking-tight`) through a local
+  `ExperienceSectionOpener`, so cover, roles, education and skills share one scale. The rest of
+  the site keeps its Source Serif openers.
+- Rebuilt with this project's tokens: `bg-card`, `border-border`, `bg-muted/40`, `bg-accent`,
+  `text-link`, `--record-3` for the availability dot and check marks. Both themes follow; the
+  screen is light-only. The mock's cobalt `#1a4be0`, `#f8f9fa` surfaces and Material Symbols are
+  not imported (lucide-react is the icon set).
+- Kept the real actions: contact goes to `/contact`, the resume button only renders when
+  `RESUME_URL` is set. There is no modal and no printed address.
+- Kept the four-step pipeline as a restatement of the three published ObjectWays duties: data
+  scope, annotation standard, quality check, daily target. No accuracy percentage or tool named.
+- The service-line explorer keeps its tablist and keyboard support (arrows, Home/End), but the
+  tabs are the three published duties ("Calls", "Service lines", "Email to voice"); each panel
+  repeats the exact PROFILE.md line, with the 30-100+ range as a From/To pair and the four lines
+  as static chips.
+- Added a mono `01 / Experience` kicker so the `02 Education` and `03 Toolkit` openers stay
+  consistent.
+
+### What was rejected, and why
+
+- The modal with `koushik.c.analytics@example.com` and a "copy email" button: privacy rank 1.
+  Contact stays on the validated form.
+- The invented per-line copy (international roaming, Xstream Fiber, router configuration,
+  technician dispatch), "first-call resolution standards", "inter-annotator agreement",
+  "multi-pass audits", "taxonomy rules", "boundary precision" and "high-precision AI pipelines":
+  none of these appear in PROFILE.md (honesty rank 2).
+- The fake resume alert ("Preparing ... for download"): the resume CTA stays env-gated.
+- The "Full-time" badge: PROFILE.md publishes on-site, not a contract type. The badge reads
+  "On-site".
+- The duplicate sticky header and footer from the export: the site's own header and footer stay.
+- Card-level entrance animation, which the owner did not ask for; only the availability signal
+  keeps the existing `animate-signal`, and reduced motion renders it static.
+
+### Verification
+
+- `npx tsc --noEmit`, `npm run lint`, `npm run build`: pass.
+- 375 / 768 / 1280 light and dark: no horizontal overflow; filter targets 44px; focus ring 3px;
+  the hidden role leaves the accessibility tree (`hidden`); no `@` or example email in the
+  rendered text.
+- Reduced motion: the availability signal's animation duration resolves to 0.00001s (static).
+- Screenshots: `docs/stitch-review/2026-12-15-experience/` (`build-{375,768,1280}-{light,dark}.png`,
+  `filter-altruist-1280-light.png`, `tabs-and-disclosure-1280-light.png`,
+  `reduced-motion-1280-light.png`). Re-runnable via `node shots-experience.mjs` and
+  `node check-experience.mjs`.
+
+### Revision (2026-12-15, owner feedback)
+
+The owner asked for the screen **as it is**: Education, Skills and the closing CTA are not in the
+export, so they were removed from `/experience` and the page now ends after the two role cards.
+The three section components and the local opener were deleted; education and skills still live
+on `/about`.
+
+The remaining deviation from the first pass was copy, not layout. The step, bento and disclosure
+headings now match the screen - "Egocentric frame & NLP input", "Precision annotation", "QA &
+consistency audit", "Model-ready output"; "Multimodal annotation", "Quality assurance", "Delivery
+& targets"; "Project scope & standards", "QA & accuracy workflow", "Team & collaboration";
+"Email-to-voice transition", "High-volume resolution", "Stakeholder & customer communication".
+The bodies still restate PROFILE.md and drop the screen's invented detail (multi-pass audits,
+inter-annotator agreement, taxonomy rules, first-call resolution, per-line billing/roaming/fiber
+claims).
+
+The service-line explorer is back to the screen's four tabs (Postpaid / Prepaid / DTH / Wi-Fi /
+Broadband) with the icon, title and "Primary focus" box. Each panel restates the published
+sentence for that line instead of the invented per-line billing, roaming, channel-pack and router
+copy, and keeps the published 30-100+ call range in the pill.
+
+The `01 / Experience` kicker added in the first pass was removed: the screen has no section label
+between the cover and the filter bar.
+
+Re-verified: axe-core 4.12.1 reports no WCAG 2.0/2.1/2.2 A/AA violations at 375 and 1280 in both
+themes; no horizontal overflow; 44px filter targets; keyboard tabs; reduced motion static; the
+same screenshot set was regenerated in `docs/stitch-review/2026-12-15-experience/`.
