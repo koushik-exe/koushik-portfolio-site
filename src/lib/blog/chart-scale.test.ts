@@ -21,6 +21,10 @@ describe("axisTicks", () => {
     expect(axisTicks(10)).toEqual([0, 2, 4, 6, 8, 10]);
     expect(axisTicks(250)).toEqual([0, 50, 100, 150, 200, 250]);
   });
+
+  it("strips binary floating point noise from the labels", () => {
+    expect(axisTicks(2)).toEqual([0, 0.4, 0.8, 1.2, 1.6, 2]);
+  });
 });
 
 describe("scaleY", () => {

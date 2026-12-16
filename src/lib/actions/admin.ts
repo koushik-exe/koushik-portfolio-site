@@ -395,6 +395,45 @@ export async function deletePost(formData: FormData): Promise<AdminActionResult>
   }
 }
 
+/** Publish or unpublish from the admin posts workspace. */
+export async function setPostPublished(
+  formData: FormData,
+): Promise<AdminActionResult> {
+  await requireAdmin();
+  const id = idFrom(formData);
+  if (id === null) {
+    return { status: "error", message: "Post not found." };
+  }
+  const published = check(formData, "published");
+  try {
+    const post = await prisma.post.findUnique({ where: { id } });
+    if (!post) {
+      return { status: "error", message: "Post not found." };
+    }
+    // The first publish stamps the date; later unpublishes keep it so the
+    // post can return without claiming a new publication day.
+    await prisma.post.update({
+      where: { id },
+      data: {
+        published,
+        publishedAt: published ? (post.publishedAt ?? new Date()) : post.publishedAt,
+      },
+    });
+    revalidatePath("/blog");
+    revalidatePath(`/blog/${post.slug}`);
+    revalidatePath("/sitemap.xml");
+    revalidatePath("/admin/posts");
+    return {
+      status: "saved",
+      message: published
+        ? `"${post.title}" is live on /blog.`
+        : `"${post.title}" moved to drafts.`,
+    };
+  } catch {
+    return { status: "error", message: GENERIC_ERROR };
+  }
+}
+
 /* Testimonials ------------------------------------------------------------ */
 
 function testimonialData(formData: FormData) {

@@ -21,7 +21,12 @@ export function niceMax(value: number): number {
 
 /** `intervals + 1` evenly spaced ticks from 0 to max. */
 export function axisTicks(max: number, intervals = 5): number[] {
-  return Array.from({ length: intervals + 1 }, (_, index) => (max / intervals) * index);
+  const step = max / intervals;
+  return Array.from({ length: intervals + 1 }, (_, index) =>
+    // 2 / 5 * 3 is 1.2000000000000002 in binary floating point; the tick
+    // labels print the value, so trim that noise at the source.
+    Number((step * index).toPrecision(12)),
+  );
 }
 
 /** Map a value to an SVG y coordinate where zero is at the bottom. */

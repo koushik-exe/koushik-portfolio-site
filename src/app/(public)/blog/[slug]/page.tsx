@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { PostArticle } from "@/components/blog/post-article";
 import { ReadingProgress } from "@/components/blog/reading-progress";
+import { ViewBeacon } from "@/components/blog/view-beacon";
 import { renderMdx } from "@/lib/blog/render-mdx";
 import { getPostBySlug, getPublishedPostSlugs } from "@/lib/data/posts";
 import { createPageMetadata } from "@/lib/seo";
@@ -52,6 +53,7 @@ export default async function PostPage({ params }: PageProps) {
   return (
     <>
       <ReadingProgress />
+      <ViewBeacon slug={post.slug} />
       <PostArticle post={post}>{body}</PostArticle>
     </>
   );

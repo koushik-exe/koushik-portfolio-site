@@ -56,9 +56,24 @@ model Post {
   published   Boolean   @default(false)
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
+  views       PostView[]
 
   @@index([published])
   @@index([publishedAt])
+}
+
+// DESIGN 17.6: one aggregate row per post per day. The public post page fires
+// a beacon that increments `count`; no IP, user agent or referrer is stored,
+// so the table holds counts only and never identifies a reader.
+model PostView {
+  id     Int      @id @default(autoincrement())
+  postId Int
+  post   Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  day    DateTime @db.Date
+  count  Int      @default(0)
+
+  @@unique([postId, day])
+  @@index([day])
 }
 
 // Phase 6: testimonials. consent + published (user revision).

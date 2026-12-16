@@ -2689,3 +2689,169 @@ between the cover and the filter bar.
 Re-verified: axe-core 4.12.1 reports no WCAG 2.0/2.1/2.2 A/AA violations at 375 and 1280 in both
 themes; no horizontal overflow; 44px filter targets; keyboard tabs; reduced motion static; the
 same screenshot set was regenerated in `docs/stitch-review/2026-12-15-experience/`.
+
+---
+
+## 2026-12-16 — Admin posts workspace (compared, no generation)
+
+| Field    | Value                                                                                                                                                          |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Project  | `projects/7500363567332011898` — "Koushik Portfolio — Experience Page" (the owner's existing project)                                                         |
+| Screen   | `projects/7500363567332011898/screens/73d46a87d1514e4ebd4b0849348a6c04`                                                                                       |
+| Title    | Admin Posts — Koushik C (UI/UX Pro Max Studio)                                                                                                                |
+| Render   | 2560×2196 `DESKTOP`; screenshot retrieved at 1280×1079                                                                                                        |
+| Attached | already attached on the canvas at (1152, 18895), 1280×1024; `list_screens` and `get_project` agree                                                           |
+| Model    | none — no generation, screenshot read with `get_screen`                                                                                                       |
+| Verified | `get_project` lists the instance; `list_screens` lists the screen; the file download returned a `dataString` envelope, decoded to JPEG                      |
+| Used for | the owner's post-build comparison of `/admin/posts`                                                                                                          |
+
+### Prompt
+
+None. The owner supplied the screen and asked for a comparison after the build; no prompt was
+sent and no quota was spent.
+
+### What the comparison changed
+
+- The build keeps the screen's composition: header, four KPI cards, toolbar, dot-grid empty state,
+  copy and primary CTA.
+- The screen's own render dropped the filter pills, the "SQL Case Study" chip and the three
+  wireframe tiles inside the preview card. The build renders all of them, so nothing was adopted
+  from those gaps.
+- "Blog Sync" was renamed "Public blog" and its pill "Ready to publish" became "None live" /
+  "Live on /blog" from the real count, because this build has no sync and no queue.
+- The build keeps this project's tokens, the platform shortcut label (`Ctrl K` on Windows,
+  `⌘K` on macOS) and both themes; the screen is a single light render.
+
+### Screenshots
+
+- `docs/stitch-review/2026-12-16-admin-posts/stitch-admin-posts-1280.jpg`
+- `docs/stitch-review/2026-12-16-admin-posts/build-posts-empty-1280-light.png`
+- `docs/stitch-review/2026-12-16-admin-posts/build-posts-empty-1280-dark.png`
+- `docs/stitch-review/2026-12-16-admin-posts/build-posts-empty-375-dark.png`
+- `docs/stitch-review/2026-12-16-admin-posts/build-posts-list-1280-light.png`
+
+---
+
+## 2026-12-16 — Admin posts analytics (compared, no generation)
+
+| Field    | Value                                                                                                                                        |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Project  | `projects/7500363567332011898` — "Koushik Portfolio — Experience Page"                                                                       |
+| Screen   | `projects/7500363567332011898/screens/fb87089dbcde4c8b8b59d76bbce81910`                                                                     |
+| Title    | Admin Posts — Real-Time Data Analyst Dashboard (Koushik C)                                                                                    |
+| Render   | 2560×3020 `DESKTOP`; screenshot retrieved at 1280×1079                                                                                      |
+| Attached | instance at (2496, 18895), 1280×1510; `get_project.screenInstances` and `list_screens` agree                                               |
+| Model    | none — no generation, the owner supplied the link and the screen was read with `get_screen`                                                 |
+| Verified | `get_project` lists the instance, `list_screens` lists the screen, and the screenshot download decoded from its `dataString` envelope      |
+| Used for | the owner's comparison of the live analytics panel against the mock                                                                          |
+
+### Prompt
+
+None. The owner pasted the same page as HTML and then linked this rendered screen; no prompt was
+sent and no quota was spent.
+
+### What the comparison changed
+
+- **Adopted:** the two-card charts row above a full-width ledger, the axis-label gutter, the
+  dashed gridlines, the caption-under-title pattern, the mono figures, the peak pill and the
+  compact status badges.
+- **Adopted with different content:** the mock's "Engagement by Post & Category" became
+  **Views by post**, and "Real-Time Traffic & Throughput" became **Views per day** over 30 days.
+  The shape survives; the numbers now come from `PostView` rows.
+- **Rejected — no source:** "14,820" total views, "+18.4%", "Peak: 1,420/hr", "Real-time" with its
+  pulsing dot, 7D/30D/90D viewed windows, avg read time as a measured value, and the "Engagement %"
+  column with its progress bars. Nothing in this project measures sessions per hour or engagement,
+  so those would be invented.
+- **Rejected — scope:** the mock replaces the post cards with the ledger. The owner chose to keep
+  the cards (publish switch, preview, edit, delete) and let the panel sit above them, so the table
+  is a five-row "Recent posts" widget rather than the whole list.
+- **Renamed:** "Blog Sync" stays "Public blog" with a real `/blog` link, since there is no sync.
+- The mock's own header, footer, "© 2025" line and Tailwind CDN config are omitted; the admin
+  shell in `src/app/admin/layout.tsx` supplies the chrome.
+
+### Screenshots
+
+- `docs/stitch-review/2026-12-16-admin-posts-live/stitch-admin-posts-live-1280.png`
+- `docs/stitch-review/2026-12-16-admin-posts-live/build-analytics-1280-light.png`
+- `docs/stitch-review/2026-12-16-admin-posts-live/build-analytics-1280-dark.png`
+- `docs/stitch-review/2026-12-16-admin-posts-live/build-analytics-375-dark.png`
+- `docs/stitch-review/2026-12-16-admin-posts-live/build-analytics-empty-1280-light.png`
+
+---
+
+## 2026-12-16 - Admin new post studio (implemented, no generation)
+
+| Field    | Value                                                                                          |
+| -------- | ---------------------------------------------------------------------------------------------- |
+| Project  | `projects/7500363567332011898` - "Koushik Portfolio - Experience Page"                         |
+| Screen   | `projects/7500363567332011898/screens/fd1957e1a3ab46f0a9f703bde45e1557`                       |
+| Title    | Admin New Post - Koushik C (Interactive MDX Studio)                                            |
+| Render   | 2560x3032 `DESKTOP`; screenshot retrieved at 1280                                              |
+| Attached | instance at (5184, 18895); `get_project.screenInstances` and `list_screens` agree              |
+| Model    | none - the owner supplied the link and asked for the screen to be implemented                  |
+| Verified | screen read with `get_screen`, screenshot downloaded and decoded, full HTML saved for analysis |
+| Used for | rebuilding `/admin/posts/new` and `/admin/posts/[id]/edit`                                     |
+
+### Prompt
+
+None. The owner linked the screen and asked for it to be implemented as it is; no prompt was sent
+and no quota was spent.
+
+### What was adopted
+
+- The whole-page composition: back link, "New post" heading with Cancel/Save at the top right, a
+  three-step strip with a required-field meter, and the 8/4 studio grid.
+- The identity card: title, `/blog/`-prefixed slug, description with a live character counter and
+  progress bar.
+- The source card: Write / Split Preview control, `+ DataTable` / `+ BarChart` / `+ LineChart`
+  insert pills, word and read-time readout, bordered code editor, side-by-side preview, the
+  "MDX & GFM supported" pill and the import/rejection note.
+- The publishing card: Published switch, published date and tag chips.
+- The "Live Blog Card Preview" panel with its Draft/Published badge and browser-chrome drawing.
+- The duplicate Save/Cancel stack at the foot of the right column.
+
+### Rebuild decisions (not copied)
+
+- The split preview renders from a small local Markdown parser
+  (`src/lib/admin/post-editor.ts`). `DataTable`, `BarChart` and `LineChart` are read from the
+  snippet's own literal props and drawn with the real blog components, so an insert pill produces
+  the same table or chart the post will publish; a snippet whose props are variables falls back to
+  a labelled placeholder instead of guessing. The mock's benchmark figures (420 ms, 1,240,000 rows,
+  +24%) are not reproduced because they would be invented facts.
+- Insert snippets are valid component skeletons with obvious placeholder values, never measured
+  results, and the existing MDX guard still compiles the source before saving.
+- Tags are a real chip input bound to the existing comma-separated field; the switch is a
+  `role="switch"` button bound to `published`; the title writes the slug until the slug is edited
+  by hand.
+- The form keeps `react-hook-form` + `postSchema` + the `savePost` Server Action (validation,
+  error announcement, redirect to `/admin/posts`). No dependency was added.
+- The mock's header and page shell are omitted because `src/app/admin/layout.tsx` already supplies
+  them. The right rail is not sticky here: with three cards it is taller than a 900px viewport, so
+  pinning it would hide the bottom actions.
+- 44px primary controls, visible focus rings, `aria-invalid` and error ids, reduced-motion final
+  state and both themes use the project tokens.
+
+### Verified
+
+- `npx tsc --noEmit`, `npm run lint`, `npm test` (177 tests) and `npm run build` are clean.
+- Create -> save -> edit -> delete was exercised through the real form and Server Action; no rows
+  are left behind.
+- 375 / 768 / 1280 in light and dark with no horizontal overflow, and zero running animations
+  under `prefers-reduced-motion: reduce`.
+- `axisTicks` now trims binary floating-point noise, so chart labels read `1.2` instead of
+  `1.2000000000000002`; this also fixes the public blog charts, not only the preview.
+
+### Screenshots
+
+- `docs/stitch-review/2026-12-16-admin-new-post/stitch-admin-new-post-1280.png`
+- `docs/stitch-review/2026-12-16-admin-new-post/build-studio-1280-light.png`
+- `docs/stitch-review/2026-12-16-admin-new-post/build-studio-1280-dark.png`
+- `docs/stitch-review/2026-12-16-admin-new-post/build-studio-375-light.png`
+- `docs/stitch-review/2026-12-16-admin-new-post/build-studio-768-light.png`
+- `docs/stitch-review/2026-12-16-admin-new-post/build-studio-filled-split-1280-light.png`
+- `docs/stitch-review/2026-12-16-admin-new-post/build-studio-datatable-1280-light.png`
+- `docs/stitch-review/2026-12-16-admin-new-post/build-studio-barchart-1280-light.png`
+- `docs/stitch-review/2026-12-16-admin-new-post/build-studio-linechart-1280-light.png`
+- `docs/stitch-review/2026-12-16-admin-new-post/build-studio-components-1280-dark.png`
+- `docs/stitch-review/2026-12-16-admin-new-post/build-studio-datatable-375-light.png`
+- `docs/stitch-review/2026-12-16-admin-new-post/build-edit-1280-light.png`

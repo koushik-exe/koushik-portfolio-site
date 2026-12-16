@@ -1630,6 +1630,70 @@ build.
 - `src/lib/admin/project-form.ts` holds `slugifyProjectTitle`, `countWords` and
   `projectReadiness`, covered by `project-form.test.ts`.
 
+### 17.5 Posts workspace
+
+`/admin/posts` renders one client island (`src/components/admin/posts-workspace.tsx`) over the
+rows returned by `getAdminPosts()`.
+
+- Header: title and the real rule ("Published posts appear on the public blog"), plus `New post`
+  with a visible `N` key. `N` opens the editor unless focus is in a field, a dialog is open, or a
+  modifier is held; `Ctrl/⌘ K` focuses the search.
+- Four KPI cards: total, published (with `None live` or `Live on /blog`), drafts (`In progress`),
+  and a `Public blog` card with a real link to `/blog`. No number is invented; a zero count says
+  so.
+- Toolbar: status pills with live counts, search over title, slug and tags, a native sort select
+  (newest, oldest, title A–Z) and a grid/list switch. Pills are a pressed-button group rather than
+  tabs, because there are no tab panels behind them.
+- Empty state follows the mock: dot-grid panel holding a decorative MDX wireframe card
+  (`aria-hidden`, with sample table/bar/line tiles) and a visible
+  `Illustration · sample components, not live data` caption, then the copy, four template chips
+  and a primary CTA. Each chip opens `/admin/posts/new?template=…` and prefills a section outline
+  from `src/lib/admin/post-starters.ts`; the outline is prompts, not claims.
+- Cards (grid from `md`, list below) show the MDX badge, date, title, description, up to four
+  tags and `/blog/<slug>`, a publish switch wired to `setPostPublished`, plus Preview, Edit and a
+  confirming Delete. Published rows also link to the live post.
+- `setPostPublished` stamps `publishedAt` on the first publish and keeps it on unpublish, then
+  revalidates `/blog`, the post, the sitemap and the admin list. Dates are formatted from the
+  stored `YYYY-MM-DD` in `src/lib/admin/post-list.ts`, so server and client print the same string.
+- Filtering, sorting and date formatting live in `post-list.ts`, covered by
+  `post-list.test.ts`.
+
+### 17.6 Blog analytics panel
+
+Once `/admin/posts` has at least one row, a server-rendered panel
+(`src/components/admin/post-analytics-panel.tsx`) takes the slot above the cards. With zero posts
+the illustration and template chips stay, because a chart of an empty blog is not a reading aid.
+The panel is not a client island: it renders on the server, needs no hydration and works with
+scripts off.
+
+- **Views by post** — bars for the five most-read published posts, all-time. Axis labels are the
+  real max, half and zero; each bar carries the full title in its `title` attribute and the figure
+  has an `aria-label` listing every value.
+- **Views per day** — one line for the last 30 days, drawn as an inline SVG with
+  `vector-effect="non-scaling-stroke"` so the stroke stays 2px at any width. Straight segments,
+  not a smoothed curve, so a peak sits where the data puts it. Peak day and window total are
+  printed above and below.
+- **Recent posts** — five rows of Title & slug, Tags, Status, Views, Est. read, Published and
+  Edit/open actions. The table scrolls inside its own card; the page never scrolls sideways.
+- Zero data is a message, never a flat line: "No views recorded yet", "Nothing in the last 30
+  days", "No posts published yet". Each is a sentence about the actual state.
+- `Est. read` is the only derived number. It comes from `proseWordCount()` on the stored MDX
+  (frontmatter, fenced code, JSX tags and import/export lines removed) at 200 words per minute,
+  and the table footnote says so. There is no engagement percentage and no real-time figure,
+  because nothing measures them.
+- Counting: `PostView` holds one row per post per day (`@@unique([postId, day])`, cascade on
+  delete). `POST /api/views/[slug]` upserts `count + 1` for a published slug only, and
+  `ViewBeacon` fires it once per browser session after mount. A Server Component render cannot
+  count, because a prefetch, a refresh and a build-time prerender would each register as a reader.
+  No address, agent, referrer or identifier is stored; repeated calls from the same session are
+  suppressed with a `sessionStorage` flag on the reader's own device.
+- Before the migration runs, the table is missing and the query returns `P2021`; the panel then
+  says the counter has not started instead of breaking `/admin/posts`. The migration is
+  `prisma/migrations/20261216120000_add_post_views`.
+- Aggregation, date bucketing and formatting live in `post-analytics.ts`, covered by
+  `post-analytics.test.ts`: gap-filled day series, month/year rollover, `formatCount` boundaries,
+  prose word counting and the peak day.
+
 ---
 
 ## 18. Status pages and states
@@ -2037,6 +2101,8 @@ plain-words description of the result.
 | 3.17 | 2026-12-10 | About 03 adopts the owner-supplied Aura Skill education design in full: opener with filter pills and a bento/timeline switch, copy summaries, per-card accordions and an expandable language register on native buttons, with `edu-disclosure`/`edu-spine` in `globals.css`. Facts stay on PROFILE.md: the invented focus areas become Business Analytics (primary) / Marketing (secondary), the invented academic-format tile becomes the published stage, and the CGPA bar and 4-of-5 language segments are removed. 21 updated |
 | 3.18 | 2026-12-15 | Admin adopts the owner-supplied mockups. `/admin/signin` becomes a split card with an always-dark information panel and a themed form panel; the signed-in header gains the theme toggle. `/admin/projects` becomes a workspace: live KPI strip, counted filters, search with `Ctrl/⌘K`, sort and grid/list switches, wireframe preview strips, order steppers, publish/featured switches wired to Server Actions and a confirming delete. 17.2 and 17.3 added |
 | 3.19 | 2026-12-15 | Admin project editor adopts the owner-supplied studio mockup: page header with readiness bar, 8/4 card layout, status pills, tools chips, counted narrative fields, publish/featured switches, sort stepper and a live card preview. The mock's Markdown claim is dropped because those fields render as plain text; the preview reads form state, never stored content. 17.4 added |
+| 3.20 | 2026-12-16 | `/admin/posts` adopts the owner-supplied posts mockup: KPI strip, counted status pills, search with `Ctrl/⌘K`, sort select, grid/list switch, and the wireframe empty state with template chips that prefill real MDX outlines. The mock's "Blog Sync" claim becomes an honest `Public blog` link, the fake sample tiles are labelled as illustration, and publishing is wired to a new `setPostPublished` action. 17.5 added |
+| 3.21 | 2026-12-16 | The decorative table/bar/line tiles become a real analytics panel once posts exist: views per post, views per day and a recent-posts ledger, all from a new `PostView` table fed by a session-scoped beacon. The mock's 14,820 views, +18.4%, "Real-time" badge, "Peak 1,420/hr", avg read time and engagement percentage are dropped — none had a source. Reading time survives as a labelled 200 wpm estimate. 17.6 added |
 
 ---
 
