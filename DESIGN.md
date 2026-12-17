@@ -1678,9 +1678,10 @@ scripts off.
 - Zero data is a message, never a flat line: "No views recorded yet", "Nothing in the last 30
   days", "No posts published yet". Each is a sentence about the actual state.
 - `Est. read` is the only derived number. It comes from `proseWordCount()` on the stored MDX
-  (frontmatter, fenced code, JSX tags and import/export lines removed) at 200 words per minute,
-  and the table footnote says so. There is no engagement percentage and no real-time figure,
-  because nothing measures them.
+  (frontmatter, imports and exports removed, then the public blog's `countProseWords`: fenced
+  code, JSX tags, link URLs and Markdown syntax dropped) at 200 words per minute, and the table
+  footnote says so. There is no engagement percentage and no real-time figure, because nothing
+  measures them.
 - Counting: `PostView` holds one row per post per day (`@@unique([postId, day])`, cascade on
   delete). `POST /api/views/[slug]` upserts `count + 1` for a published slug only, and
   `ViewBeacon` fires it once per browser session after mount. A Server Component render cannot
@@ -1693,6 +1694,41 @@ scripts off.
 - Aggregation, date bucketing and formatting live in `post-analytics.ts`, covered by
   `post-analytics.test.ts`: gap-filled day series, month/year rollover, `formatCount` boundaries,
   prose word counting and the peak day.
+
+### 17.7 Post editor, the MDX studio
+
+`/admin/posts/new` and `/admin/posts/[id]/edit` share one client island
+(`src/components/admin/post-form.tsx`) laid out as an 8/4 studio over the existing
+`react-hook-form` + `postSchema` + `savePost` path.
+
+- Header: back link, title ("New post" / "Edit post" or the starter note), the one-line rule and
+  Cancel/Save at the top right; the same pair repeats under the right rail. One submit path, and
+  every button is disabled while pending.
+- Step strip: the three section labels (Post Identity, Metadata & Tags, MDX Content) and a live
+  `N/3 required` meter over title, description and source. Labels gain weight as their section
+  fills. It is an orientation strip, not a wizard: every field is on the same page.
+- Identity card: the title writes the slug until the slug field is edited by hand; the slug input
+  carries a static `/blog/` prefix; the description shows a 160-character counter, a `maxLength`
+  cap and an `aria-hidden` progress bar (the count is the accessible value).
+- Source card: Write / Split Preview pressed-button group, `+ DataTable` / `+ BarChart` /
+  `+ LineChart` insert pills that place a valid skeleton at the caret, and a live
+  word/read-time readout from `proseWordCount` and the 200 wpm estimate; the counter reuses the
+  public blog's `countProseWords`, so editor, admin panel and published post agree.
+- Split preview: `previewBlocks()` parses headings, paragraphs, flat lists, quotes, fences and
+  the three components; `previewComponent()` reads each component's own literal props and draws
+  it with the real blog component, so the preview shows what will publish. A snippet with
+  variables, calls, spreads or template strings renders a labelled placeholder instead of
+  guessed data. The parser never evaluates JSX.
+- Publishing card: a `role="switch"` button bound to `published` with an expanded hit area, a
+  native date input, and a tag chip input backed by the comma-separated field (Enter or comma
+  adds, Backspace removes the last, the chip's button removes one).
+- Live blog card preview: title, `/blog/<slug>`, description and tags read from form state; empty
+  fields show "Untitled post" and the blog-index summary copy. It is a preview of the card, not
+  a stored record.
+- No dependency was added. The right rail is not sticky because three cards are taller than a
+  900px viewport and pinning it would hide the bottom actions.
+- Pure helpers live in `post-editor.ts` and `component-preview.ts`, covered by
+  `post-editor.test.ts` and `component-preview.test.ts`.
 
 ---
 
@@ -2103,6 +2139,7 @@ plain-words description of the result.
 | 3.19 | 2026-12-15 | Admin project editor adopts the owner-supplied studio mockup: page header with readiness bar, 8/4 card layout, status pills, tools chips, counted narrative fields, publish/featured switches, sort stepper and a live card preview. The mock's Markdown claim is dropped because those fields render as plain text; the preview reads form state, never stored content. 17.4 added |
 | 3.20 | 2026-12-16 | `/admin/posts` adopts the owner-supplied posts mockup: KPI strip, counted status pills, search with `Ctrl/⌘K`, sort select, grid/list switch, and the wireframe empty state with template chips that prefill real MDX outlines. The mock's "Blog Sync" claim becomes an honest `Public blog` link, the fake sample tiles are labelled as illustration, and publishing is wired to a new `setPostPublished` action. 17.5 added |
 | 3.21 | 2026-12-16 | The decorative table/bar/line tiles become a real analytics panel once posts exist: views per post, views per day and a recent-posts ledger, all from a new `PostView` table fed by a session-scoped beacon. The mock's 14,820 views, +18.4%, "Real-time" badge, "Peak 1,420/hr", avg read time and engagement percentage are dropped — none had a source. Reading time survives as a labelled 200 wpm estimate. 17.6 added |
+| 3.22 | 2026-12-16 | The post editor adopts the owner-supplied "Interactive MDX Studio" mockup: 8/4 layout, step strip with required meter, slug that follows the title until edited, chip tag input, publish switch, live blog card preview, and a Write / Split Preview toggle with component insert pills. The split preview parses the source locally and renders literal-props snippets with the real DataTable/BarChart/LineChart components; the mock's 420 ms / 1.24M rows / +24% figures are not reproduced. 17.7 added |
 
 ---
 

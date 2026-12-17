@@ -6,6 +6,8 @@
  * count of the stored MDX source.
  */
 
+import { countProseWords } from "@/lib/blog/reading-time";
+
 const MONTH_LABELS = [
   "Jan",
   "Feb",
@@ -43,19 +45,18 @@ export function dayToDate(day: string): Date {
 }
 
 /**
- * Words in an MDX source, ignoring fenced code, import/export lines, JSX tags
- * and the frontmatter block. A rough count is enough for a reading estimate.
+ * Words in an MDX source for the admin reading estimate. Reuses the public
+ * blog's `countProseWords` so the editor readout, the admin panel and the
+ * published post never show two different reading times for one source; the
+ * frontmatter block and import/export lines are stripped first.
  */
 export function proseWordCount(source: string): number {
   const withoutFrontmatter = source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
-  const withoutCode = withoutFrontmatter.replace(/```[\s\S]*?```/g, " ");
-  const withoutJsx = withoutCode.replace(/<[^>]+>/g, " ");
-  const withoutMeta = withoutJsx
+  const withoutMeta = withoutFrontmatter
     .split(/\r?\n/)
     .filter((line) => !/^\s*(import|export)\s/.test(line))
     .join("\n");
-  const words = withoutMeta.trim();
-  return words === "" ? 0 : words.split(/\s+/).length;
+  return countProseWords(withoutMeta);
 }
 
 /** Estimated reading time in whole minutes; a non-empty post reads as 1. */

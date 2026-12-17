@@ -52,6 +52,12 @@ describe("proseWordCount", () => {
     expect(proseWordCount("")).toBe(0);
     expect(proseWordCount("```\nonly code\n```")).toBe(0);
   });
+
+  it("ignores Markdown syntax and URLs like the public reading time", () => {
+    const source =
+      "## Heading\n\nRead the [notes](https://example.com/a) and **check** this.";
+    expect(proseWordCount(source)).toBe(7);
+  });
 });
 
 describe("estimateReadMinutes", () => {

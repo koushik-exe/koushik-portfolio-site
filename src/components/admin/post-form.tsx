@@ -32,13 +32,12 @@ import {
   slugify,
   type PreviewBlock,
 } from "@/lib/admin/post-editor";
-import { estimateReadMinutes } from "@/lib/admin/post-analytics";
+import { estimateReadMinutes, proseWordCount } from "@/lib/admin/post-analytics";
 import { previewComponent } from "@/lib/admin/component-preview";
 import { savePost } from "@/lib/actions/admin";
 import { BarChart } from "@/components/blog/bar-chart";
 import { DataTable } from "@/components/blog/data-table";
 import { LineChart } from "@/components/blog/line-chart";
-import { countProseWords } from "@/lib/blog/reading-time";
 import {
   parseCommaList,
   postSchema,
@@ -139,7 +138,7 @@ export function PostForm({
   const published = useWatch({ control, name: "published" }) ?? false;
 
   const tags = useMemo(() => parseCommaList(tagsValue), [tagsValue]);
-  const words = useMemo(() => countProseWords(source), [source]);
+  const words = useMemo(() => proseWordCount(source), [source]);
   const minutes = estimateReadMinutes(words);
   const required = requiredCount({ title, description, source });
   const blocks = useMemo(
