@@ -130,6 +130,16 @@ export const statusSchema = z.object({
 
 export type StatusFormValues = z.infer<typeof statusSchema>;
 
+export const messageReplySchema = z.object({
+  body: z
+    .string()
+    .trim()
+    .min(1, { message: "Write a reply first." })
+    .max(5000, { message: "Keep the reply under 5000 characters." }),
+});
+
+export type MessageReplyValues = z.infer<typeof messageReplySchema>;
+
 /** "SQL, Excel, Python" -> ["SQL", "Excel", "Python"] */
 export function parseCommaList(value: string): string[] {
   return value

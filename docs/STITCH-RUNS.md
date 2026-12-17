@@ -2855,3 +2855,188 @@ and no quota was spent.
 - `docs/stitch-review/2026-12-16-admin-new-post/build-studio-components-1280-dark.png`
 - `docs/stitch-review/2026-12-16-admin-new-post/build-studio-datatable-375-light.png`
 - `docs/stitch-review/2026-12-16-admin-new-post/build-edit-1280-light.png`
+
+## 2026-12-17 - Admin testimonials workspace (implemented, no generation)
+
+| Field    | Value                                                                                          |
+| -------- | ---------------------------------------------------------------------------------------------- |
+| Project  | `projects/7500363567332011898` - "Koushik Portfolio - Experience Page"                         |
+| Screen   | `projects/7500363567332011898/screens/9c9b828f0c7d4ddfb82af27c1e43e7cb`                       |
+| Title    | Admin Testimonials - Koushik C (Interactive Studio)                                            |
+| Render   | 2560x2186 `DESKTOP`; screenshot retrieved at 1280 (1280x1093 rendered)                         |
+| Attached | canvas instance at (3834, 20654); screen already on the Stitch canvas                          |
+| Model    | none - the owner supplied the link and asked for the screen to be implemented as it is         |
+| Verified | screen metadata read with `get_screen`, screenshot downloaded and decoded, full HTML saved     |
+| Used for | rebuilding `/admin/testimonials`                                                               |
+
+### Prompt
+
+None. The owner linked the screen in Stitch and asked for it to be implemented as it is; no
+prompt was sent and no quota was spent.
+
+### What was adopted
+
+- The whole-page composition: title, subtitle and "New testimonial" button in the header row;
+  four equal KPI cards (Total Testimonials, Published, Pending Consent, Public Page) with icon
+  tiles, value readouts, status pills and progress bars.
+- The toolbar: All / Published / Pending Consent filter pills with counts on the left, search
+  with shortcut hint and sort select on the right.
+- The empty state: dot-grid preview panel with the Empty State / Preview Sample toggle, wireframe
+  testimonial card, then the centered "No testimonials yet" copy and "Add first testimonial"
+  button. Search, filter and sort update the empty-state copy as in the mock.
+- The sample card shape (quote tile, Consent Verified pill, quote, divider, avatar, name/role,
+  Published toggle) and the Cmd/Ctrl+K search shortcut.
+
+### Rebuild decisions (not copied)
+
+- **Honesty (DESIGN 1.3.1 rank 2).** The mock's "Preview Sample" card shows an invented
+  testimonial ("Ananya Rao, VP of Engineering, Vercel") and appends a nonexistent engagement.
+  The rebuild keeps the sample-card toggle but shows synthetic placeholder copy ("Sample preview
+  only...", "Sample name", "Role, company") and a visible "Illustration - sample layout, not a
+  real testimonial or live data" caption. No invented person, quote or company ships.
+- The dashboard is wired to real data: `getAdminTestimonials` counts drive the KPI cards, pill
+  counts, bars and Public Page state (published AND consent, the same rule as the public page).
+- Filters, search and sort keep the mock's visual language and work on the real rows; the sort
+  select keeps a native `<select>` with an accessible label. Filtered-to-nothing results show a
+  clear-filters panel instead of pretending the whole table is empty.
+- With rows present, each testimonial renders a card with Edit and the shared confirm Delete
+  dialog, plus a `role="switch"` publish toggle backed by the new `setTestimonialPublished`
+  Server Action (which says when consent is still missing). A dashed "New testimonial" card
+  closes the grid.
+- The mock's admin header, footer and copyright line are omitted because
+  `src/app/admin/layout.tsx` already supplies the header, nav and shell; the public footer links
+  belong to the public site, not the admin.
+- Rebuilt with project tokens (light and dark), lucide-react icons and existing shadcn Button;
+  no Stitch HTML and no dependency added. The mock's Material palette is mapped to `--link`,
+  `--success`, `--warning`, `--destructive`, `--card`, `--muted` and `--border`.
+- 36px+ admin controls, visible 2px focus outlines, reduced-motion-safe pulse, aria-live
+  announcements for result counts and the toast.
+
+### Verified
+
+- `npx tsc --noEmit`, `npm run lint`, `npx vitest run` (192 tests) and `npm run build` are
+  clean.
+- 375 / 768 / 1280 in light and dark: no horizontal overflow (`scrollWidth === innerWidth`),
+  no console errors.
+- Ctrl+K focuses the search field; the preview toggle, sample publish toggle, filter/search/sort
+  empty-state copy and sample illustration caption all work; keyboard tab order reaches every
+  control with a 2px solid focus outline.
+- A temporary QA row was created through the real form, its card, Edit link and publish toggle
+  were exercised, the confirm Delete dialog removed it and the list is back to zero rows.
+- Reduced motion at 375 shows the final state (the pulse renders as a still dot).
+
+### Screenshots
+
+- `docs/stitch-review/2026-12-17-admin-testimonials/stitch-admin-testimonials-1280.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-1280-light.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-1280-dark.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-768-light.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-768-dark.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-375-light.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-375-dark.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-sample-1280-light.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-sample-1280-dark.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-sample-draft-1280-light.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-empty-filtered-1280-light.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-sample-375-light-reduced.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-row-1280-light.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-row-published-1280-light.png`
+- `docs/stitch-review/2026-12-17-admin-testimonials/build-testimonials-row-375-light.png`
+
+## 2026-12-17 - Admin status editor (implemented, revised screen, no generation)
+
+| Field    | Value                                                                                                  |
+| -------- | ------------------------------------------------------------------------------------------------------ |
+| Project  | `projects/7500363567332011898` - "Koushik Portfolio - Experience Page"                                 |
+| Screen   | `projects/7500363567332011898/screens/a2628eb6405143a1abd22cd4b2b22c04`                               |
+| Title    | Admin Status — Koushik C (Premium Interactive Studio)                                                  |
+| Render   | 2560x2048 `DESKTOP`; screenshot saved at 1280 (1280x1024)                                              |
+| Attached | canvas instance at (576, 23321) 1280x1024; `list_screens` and `get_project` agree                      |
+| Model    | none - the owner supplied the link and a revised capture                                               |
+| Verified | screen metadata read with `get_screen`; screenshot and 36,857-char HTML downloaded and decoded         |
+| Used for | rebuilding `/admin/status`                                                                             |
+
+### Prompt
+
+None. The owner linked the screen in Stitch, asked for it to be implemented as it is, then edited
+the visuals and asked for it to be inspected again. No prompt was sent and no quota was spent.
+
+### Assets
+
+- `docs/stitch-review/2026-12-17-admin-status/stitch-admin-status-1280.jpg`
+- `docs/stitch-review/2026-12-17-admin-status/stitch-admin-status.html`
+
+### What was adopted
+
+- The page header: serif "Status" title, the availability line, and Reset / Save status buttons
+  on the right.
+- The two-column studio layout (7 / 5 from `lg`, stacked below) with Card 01 Status
+  Configuration (numbered badge, activity icon, Presets pill, labelled `Status line (Required)`
+  field with `n / 60` counter and progress bar, hint, and the four inline quick-fill chips in a
+  wrapped row) and Card 02 Lamp Tone & Visibility (three tone cards with icon, tone dot,
+  description and selected check; visibility row with native switch).
+- The sticky right preview card: `Live Home Cover Preview` (or `Home Cover Preview` when hidden
+  or empty), `Home cover` tag, Live / Hidden chip, dot-grid backdrop, miniature cover header
+  (`Profile` + tone dot + uppercase line), skeleton placeholders, explanatory line, `Public
+  header bar` footer and full-width Save status button.
+- The success toast at the bottom right.
+
+### Rebuild decisions (not copied)
+
+- **Honesty (DESIGN 1.3.1 rank 2).** The mock's inline chips and preset samples include lines not
+  in `PROFILE.md` ("Available for full-time", "Interviewing — open to offers", "Open to remote
+  & hybrid", "Available for freelance data projects", "Currently heads down on research"). The
+  rebuild's chips use only profile facts: Open to Data Analyst roles, Open to Business Analyst
+  roles, Open to MIS Analyst roles and Working at ObjectWays (each sets a matching tone); the
+  Presets cycle uses the default entry-level line, Working at ObjectWays and the relocation
+  cities line. The preview footer replaces the mock's `koushikc.dev` domain with a real
+  `View home` link to `/`; the mock's invented footer links and `© 2025` line are omitted.
+- **Data wiring.** The page still reads `getAdminStatus` and writes through the existing
+  `saveStatus` Server Action with the shared `statusSchema` (trimmed, required, max 60, tone
+  enum, boolean). Both Save buttons submit the same react-hook-form; server field errors map to
+  inputs and focus the first invalid field; Reset restores the saved server values; success shows
+  the toast for 4 seconds, clears its timer on unmount and calls `router.refresh()`.
+- The preview's Live/Hidden chip, heading and `Profile` line react to the edited values; turning
+  visibility off leaves only `Profile`. Empty text reads `No status set`.
+- The mock's admin header, nav, footer and copyright line are omitted because
+  `src/app/admin/layout.tsx` already supplies the shell.
+- Rebuilt with project tokens in both themes, lucide-react icons and the existing shadcn `Button`;
+  native radio inputs, a labelled `fieldset`/`legend` and a native `role="switch"` checkbox keep
+  keyboard and screen-reader behaviour. One new presentation class, `.status-dot-grid`, lives in
+  `src/app/globals.css`; no dependency was added.
+- 36px+ admin controls, visible 2px focus outlines, `aria-live` / `role="status"` feedback and
+  reduced-motion final states (transitions off; no looping animations).
+
+### Verified
+
+- `npx tsc --noEmit` clean; `npm run lint` clean; `npm test -- --run` 23 files / 204 tests
+  passed; `npm run build` clean.
+- 375 / 768 / 1280 in light and dark: `scrollWidth === innerWidth` at every width, zero console
+  errors, four suggestion chips rendered.
+- Interactions at 1280 light: Presets cycles the label + tone and updates the preview; a chip
+  fills label/tone/counter/preview; Working at ObjectWays selects the Working tone; the Closed
+  radio card selects; visibility off flips the chip to Hidden and removes the status after
+  Profile while keeping the form row; Reset restores the server values; Save returns the toast
+  "Status saved. The home page is updated."; an empty label shows `Enter a status line.`, marks
+  `aria-invalid`, announces via `role="alert"` and focuses `#status-label`.
+- Keyboard: tab order reaches header, navigation, Reset, Save, Presets, the status input, all
+  four chips, tone radios, the visibility switch, View home and the bottom Save with visible 2px
+  focus outlines. Reduced motion at 375 shows zero running animations and the final layout.
+- Stitch canvas verified: `list_screens` lists the screen and `get_project` contains its
+  1280x1024 instance at (576, 23321).
+
+### Screenshots
+
+- `docs/stitch-review/2026-12-17-admin-status/stitch-admin-status-1280.jpg`
+- `docs/stitch-review/2026-12-17-admin-status/build-status-1280-light.png`
+- `docs/stitch-review/2026-12-17-admin-status/build-status-1280-dark.png`
+- `docs/stitch-review/2026-12-17-admin-status/build-status-768-light.png`
+- `docs/stitch-review/2026-12-17-admin-status/build-status-768-dark.png`
+- `docs/stitch-review/2026-12-17-admin-status/build-status-375-light.png`
+- `docs/stitch-review/2026-12-17-admin-status/build-status-375-dark.png`
+- `docs/stitch-review/2026-12-17-admin-status/build-status-preset-1280-light.png`
+- `docs/stitch-review/2026-12-17-admin-status/build-status-chip-1280-light.png`
+- `docs/stitch-review/2026-12-17-admin-status/build-status-hidden-1280-light.png`
+- `docs/stitch-review/2026-12-17-admin-status/build-status-saved-1280-light.png`
+- `docs/stitch-review/2026-12-17-admin-status/build-status-error-1280-light.png`
+- `docs/stitch-review/2026-12-17-admin-status/build-status-375-light-reduced.png`

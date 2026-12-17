@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { Resend } from "resend";
 import type { ZodError } from "zod";
 
 import { requireAdmin } from "@/lib/admin";
@@ -9,6 +10,7 @@ import { prisma } from "@/lib/db";
 import {
   dateOrNull,
   emptyToUndefined,
+  messageReplySchema,
   parseCommaList,
   postSchema,
   projectSchema,
@@ -445,6 +447,15 @@ function testimonialData(formData: FormData) {
   };
 }
 
+/** Revalidation shared by the testimonial form and inline controls. */
+function revalidateTestimonialSurfaces() {
+  revalidatePath("/testimonials");
+  revalidatePath("/admin/testimonials");
+  revalidatePath("/sitemap.xml");
+  // The public layout checks whether the testimonials nav entry should show.
+  revalidatePath("/", "layout");
+}
+
 export async function saveTestimonial(
   formData: FormData,
 ): Promise<AdminActionResult> {
@@ -465,11 +476,7 @@ export async function saveTestimonial(
     return { status: "error", message: GENERIC_ERROR };
   }
 
-  revalidatePath("/testimonials");
-  revalidatePath("/admin/testimonials");
-  revalidatePath("/sitemap.xml");
-  // The public layout checks whether the testimonials nav entry should show.
-  revalidatePath("/", "layout");
+  revalidateTestimonialSurfaces();
   return { status: "saved", message: "Testimonial saved." };
 }
 
@@ -483,11 +490,45 @@ export async function deleteTestimonial(
   }
   try {
     await prisma.testimonial.delete({ where: { id } });
-    revalidatePath("/testimonials");
-    revalidatePath("/admin/testimonials");
-    // The public layout checks whether the testimonials nav entry should show.
-    revalidatePath("/", "layout");
+    revalidateTestimonialSurfaces();
     return { status: "deleted", message: "Testimonial deleted." };
+  } catch {
+    return { status: "error", message: GENERIC_ERROR };
+  }
+}
+
+/**
+ * Publish or unpublish from the admin testimonials workspace. A row still
+ * needs consent to appear publicly; the message says so when it does not.
+ */
+export async function setTestimonialPublished(
+  formData: FormData,
+): Promise<AdminActionResult> {
+  await requireAdmin();
+  const id = idFrom(formData);
+  if (id === null) {
+    return { status: "error", message: "Testimonial not found." };
+  }
+  const published = check(formData, "published");
+  try {
+    const testimonial = await prisma.testimonial.findUnique({ where: { id } });
+    if (!testimonial) {
+      return { status: "error", message: "Testimonial not found." };
+    }
+    await prisma.testimonial.update({ where: { id }, data: { published } });
+    revalidateTestimonialSurfaces();
+    if (!published) {
+      return {
+        status: "saved",
+        message: `"${testimonial.name}" moved to drafts.`,
+      };
+    }
+    return {
+      status: "saved",
+      message: testimonial.consent
+        ? `"${testimonial.name}" is live on /testimonials.`
+        : `"${testimonial.name}" is marked published, but stays hidden until consent is recorded.`,
+    };
   } catch {
     return { status: "error", message: GENERIC_ERROR };
   }
@@ -529,6 +570,66 @@ export async function deleteMessage(formData: FormData): Promise<AdminActionResu
     revalidatePath("/admin/messages");
     return { status: "deleted", message: "Message deleted." };
   } catch {
+    return { status: "error", message: GENERIC_ERROR };
+  }
+}
+
+/**
+ * Quick reply from the messages workspace. Sends a real email to the sender
+ * through Resend with the same server-only environment as the contact form,
+ * then archives the message as replied. The sender address is never exposed
+ * to the client; only its validated body travels from the workspace.
+ */
+export async function sendMessageReply(
+  formData: FormData,
+): Promise<AdminActionResult> {
+  await requireAdmin();
+  const id = idFrom(formData);
+  if (id === null) {
+    return { status: "error", message: "Message not found." };
+  }
+  const parsed = messageReplySchema.safeParse({ body: text(formData, "body") });
+  if (!parsed.success) {
+    return { status: "invalid", errors: fieldErrors(parsed.error) };
+  }
+
+  const contactEmail = process.env.CONTACT_EMAIL;
+  const contactFrom = process.env.CONTACT_FROM;
+  const resendApiKey = process.env.RESEND_API_KEY;
+  if (!contactEmail || !contactFrom || !resendApiKey) {
+    return { status: "error", message: "Email is not configured yet." };
+  }
+
+  try {
+    const message = await prisma.message.findUnique({ where: { id } });
+    if (!message) {
+      return { status: "error", message: "Message not found." };
+    }
+    const resend = new Resend(resendApiKey);
+    const { error } = await resend.emails.send({
+      to: message.email,
+      from: contactFrom,
+      replyTo: contactEmail,
+      subject: message.subject?.trim()
+        ? `Re: ${message.subject.trim()}`
+        : "Re: Your message",
+      text: parsed.data.body,
+    });
+    if (error) {
+      console.error(
+        "admin reply: Resend send failed",
+        error.name ?? "unknown",
+      );
+      return { status: "error", message: GENERIC_ERROR };
+    }
+    await prisma.message.update({ where: { id }, data: { read: true } });
+    revalidatePath("/admin/messages");
+    return { status: "saved", message: `Reply sent to ${message.name}.` };
+  } catch (error) {
+    console.error(
+      "admin reply: failed",
+      error instanceof Error ? error.name : typeof error,
+    );
     return { status: "error", message: GENERIC_ERROR };
   }
 }

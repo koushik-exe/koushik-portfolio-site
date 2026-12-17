@@ -1550,21 +1550,38 @@ and footer are not duplicated.
 
 `/admin/status` edits the single row that feeds the home cover header (25.4). One `SiteStatus`
 row (`id = 1`) holds `label`, `tone`, `visible` and `updatedAt`; `saveStatus` upserts it and
-revalidates `/`.
+revalidates `/`. The route is rebuilt from the owner-supplied Stitch screen "Admin Status —
+Koushik C (Premium Interactive Studio)" (`a2628eb6405143a1abd22cd4b2b22c04`, revised capture
+2026-12-17) as one client island (`src/components/admin/status-form.tsx`) over the existing
+`getAdminStatus` read and `saveStatus` Server Action. No dependency was added.
 
-- One column, capped at 672px, same 14px type and 44px inputs as the rest of the admin.
-- Preview block first: a `Preview` / `Home cover` label pair above a ruled line that reproduces
-  the real header, `Profile` and the live lamp, driven by the form values. It states that only
-  this header line changes, so the owner knows the card is not being rebuilt.
-- `Status line` input, `maxLength` 60, with a live `33/60` counter and a hint that gives two
-  real examples. Trimmed and required; the Zod schema is shared with the Server Action.
-- `Tone` as three radio cards (Available / Working / Closed), each with a 8px tone dot, the
-  tone name and a one-line description. The selected card takes a `--foreground` border and a
-  `--muted` wash; the group is a `fieldset` with a `legend`.
-- `Show this line on the home page` checkbox. Off leaves `Profile` alone in the header; the row
+- Header: serif "Status" title, the availability line, Reset and Save status buttons.
+- Two-column studio grid from `lg` (7 / 5), stacked below. Left Card 01 Status Configuration:
+  numbered `01` badge, activity icon, Presets pill, `Status line (Required)` input with a live
+  `n / 60` counter and progress bar, the "Shown after Profile" hint, then four inline quick-fill
+  chips in a labelled group. The mock's unsupported chips ("Available for full-time",
+  "Interviewing — open to offers", "Open to remote & hybrid") and preset samples ("Available for
+  freelance data projects", "Currently heads down on research") are replaced with `PROFILE.md`
+  facts: Open to Data Analyst / Business Analyst / MIS Analyst roles and Working at ObjectWays.
+  A chip fills the line and sets a matching tone (Working for ObjectWays, Available for the
+  open-to lines); Presets cycles the three compact profile lines including the relocation cities
+  line.
+- Card 02 Lamp Tone & Visibility: three native radio tone cards (Available / Working / Closed),
+  each with an icon, 8px tone dot, description and selected check, plus a native
+  `role="switch"` visibility checkbox. Off leaves only `Profile` in the preview header; the row
   is kept.
-- One `Save status` button and a polite live region that reports success or the first error,
-  with focus moved to the first invalid field.
+- Right sticky preview from `lg` (`top-32` clearing the admin chrome): `Live Home Cover
+  Preview` (or `Home Cover Preview` when hidden/empty), `Home cover` tag and Live / Hidden chip,
+  dot-grid backdrop (`status-dot-grid` in `globals.css`), miniature cover header with `Profile /
+  dot + uppercase line`, skeleton placeholders, the explanatory line, and a footer with `Public
+  header bar` and a real `View home` link to `/` (the mock's `koushikc.dev` domain is not
+  reproduced), then the full-width Save status button.
+- Both Save buttons submit the same react-hook-form + shared `statusSchema` (trimmed required,
+  max 60 characters). Server field errors map back to inputs and focus the first invalid field;
+  the polite toast (4s, cleaned up on unmount) announces success and calls `router.refresh()`.
+  Reset restores the saved server values. Reduced motion disables the progress and card-shadow
+  transitions. The mock's header and footer are omitted because `src/app/admin/layout.tsx`
+  already supplies the admin shell.
 
 ### 17.2 Projects workspace
 
@@ -1729,6 +1746,47 @@ scripts off.
   900px viewport and pinning it would hide the bottom actions.
 - Pure helpers live in `post-editor.ts` and `component-preview.ts`, covered by
   `post-editor.test.ts` and `component-preview.test.ts`.
+
+### 17.8 Testimonials workspace
+
+`/admin/testimonials` is rebuilt from the owner-supplied Stitch screen "Admin Testimonials"
+(`9c9b828f0c7d4ddfb82af27c1e43e7cb`) as one client island (`testimonials-workspace.tsx`) over
+the existing `getAdminTestimonials` read and the `saveTestimonial`, `deleteTestimonial` and
+`setTestimonialPublished` Server Actions. No dependency was added.
+
+- Header: serif "Testimonials" title, the hidden-until-consented line and a "New testimonial"
+  button to `/admin/testimonials/new`.
+- Four KPI cards with real counts and bars: Total Testimonials, Published (only rows that are
+  published AND consented, the public rule), Pending Consent (the rest, pill reads "Needs
+  consent" when any row lacks consent, otherwise "Drafts") and Public Page (Hidden with a
+  pulsing dot, or Live with a `/testimonials` link once a row is public).
+- Toolbar: All / Published / Pending Consent pressed-button filter pills with counts, a search
+  box that matches name or quote and focuses on Ctrl/Cmd+K, and a Newest first / Oldest first /
+  Name A-Z select.
+- Empty state (zero rows): dot-grid panel with an "Empty State" / "Preview Sample" toggle, a
+  wireframe card or synthetic sample card, and the honest copy ("No testimonials yet" / "Add
+  one only when a real quote and consent exist." plus "Add first testimonial"). Search, filter
+  and sort update the copy. The sample card carries no invented person, quote or company and is
+  labelled as an illustration, per the honesty rule (DESIGN 1.3.1 rank 2).
+- With rows: cards show the quote, Consent Verified or No consent yet pill, initials, state
+  line, a `role="switch"` publish toggle (consent is still required to appear publicly), Edit
+  and the shared confirm Delete dialog. A dashed "New testimonial" card closes the grid; a
+  filtered-to-nothing result offers Clear search and filters.
+- Pure helpers live in `src/lib/admin/testimonial-list.ts` (`testimonial-list.test.ts`).
+- The mock's header and footer are omitted because the admin layout already supplies the
+  shell; the mock's invented sample testimonial is replaced as noted above.
+
+### 17.9 Messages workspace
+
+`/admin/messages` is rebuilt from the owner-supplied Stitch screen "Admin Messages" (`8eff523bbc624e2d8a1456652eb039bc`) as one client island (`messages-workspace.tsx`) over the existing `getAdminMessages` read and the `setMessageRead`, `deleteMessage` and new `sendMessageReply` Server Actions. No dependency was added.
+
+- Header: serif "Messages" title, the contact-form line, an "Export CSV" button (real rows only, RFC 4180 escaping via `messagesToCsv`) and a "Compose / Test Form" link to `/contact`.
+- Four KPI cards: Total Messages, Unread ("Needs reply"), Replied ("Archived", the existing `read: true` flag) and Contact Form (Active when `CONTACT_EMAIL`, `CONTACT_FROM` and `RESEND_API_KEY` are all present, otherwise "Needs setup") with the `/contact` link.
+- Toolbar: All / Unread / Replied filter pills with counts, a search box matching sender, email or subject (focuses on Ctrl/Cmd+K), and a Newest first / Oldest first select.
+- Empty state (zero rows): dot-grid panel with an "Empty State" / "Preview Sample" toggle, the "No messages yet" card with "Copy Contact Link" and "Preview Sample Inquiry", and an illustration-only split-pane sample inbox with three synthetic `example.com` inquiries, labelled as sample data. Its quick reply simulates a send; no email leaves the browser.
+- With rows: split-pane inbox workspace — message list on the left (initials, unread dot, sender, email, timestamp, subject), detail on the right (subject, sender line, Mark Replied / Mark Unread, the shared confirm Delete dialog) and a Quick Reply textarea that sends a real Resend email from `CONTACT_FROM` to the sender and archives the message as replied. Email configuration stays server-side; missing variables return an honest "Email is not configured yet." error.
+- Pure helpers live in `src/lib/admin/message-list.ts` (`message-list.test.ts`); the reply body is validated by `messageReplySchema` in `src/lib/schemas/admin.ts`.
+- The mock's header and footer are omitted because the admin layout already supplies the shell; the mock's invented senders, agencies and developer-focused copy are replaced with synthetic analyst-role sample inquiries per the honesty rule (DESIGN 1.3.1 rank 2).
 
 ---
 
@@ -2140,6 +2198,7 @@ plain-words description of the result.
 | 3.20 | 2026-12-16 | `/admin/posts` adopts the owner-supplied posts mockup: KPI strip, counted status pills, search with `Ctrl/⌘K`, sort select, grid/list switch, and the wireframe empty state with template chips that prefill real MDX outlines. The mock's "Blog Sync" claim becomes an honest `Public blog` link, the fake sample tiles are labelled as illustration, and publishing is wired to a new `setPostPublished` action. 17.5 added |
 | 3.21 | 2026-12-16 | The decorative table/bar/line tiles become a real analytics panel once posts exist: views per post, views per day and a recent-posts ledger, all from a new `PostView` table fed by a session-scoped beacon. The mock's 14,820 views, +18.4%, "Real-time" badge, "Peak 1,420/hr", avg read time and engagement percentage are dropped — none had a source. Reading time survives as a labelled 200 wpm estimate. 17.6 added |
 | 3.22 | 2026-12-16 | The post editor adopts the owner-supplied "Interactive MDX Studio" mockup: 8/4 layout, step strip with required meter, slug that follows the title until edited, chip tag input, publish switch, live blog card preview, and a Write / Split Preview toggle with component insert pills. The split preview parses the source locally and renders literal-props snippets with the real DataTable/BarChart/LineChart components; the mock's 420 ms / 1.24M rows / +24% figures are not reproduced. 17.7 added |
+| 3.23 | 2026-12-17 | `/admin/status` rebuilt from the owner-supplied Stitch screen as a two-column studio workspace: header Reset/Save, Card 01 counter, progress bar and four PROFILE.md-only quick-fill chips, Card 02 tone radio cards and visibility switch, sticky live home-cover preview with dot-grid backdrop, real `/` link and full-width Save, plus a polite toast. The mock's `koushikc.dev` domain, unsupported chip/preset claims, shell header and footer are omitted. 17.1 rewritten |
 
 ---
 

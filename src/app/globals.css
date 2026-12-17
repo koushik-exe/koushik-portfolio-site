@@ -809,6 +809,19 @@
 }
 
 /*
+ * Admin status cover preview (2026-12-17). The same dot-grid idea as the case
+ * study figure at 16px for the miniature header plate. Dots mix `--border` with
+ * `--input` so they stay visible in both themes without a second colour.
+ */
+.status-dot-grid {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--border) 55%, var(--input)) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+/*
  * Admin sign-in (2026-12-15). One-off dark plate for the signed-out shell:
  * navy behind the light theme, night behind the dark one, with a masked grid
  * and a single blue bloom. Local token overrides keep every child readable on
