@@ -1,8 +1,9 @@
 import { chromium } from "@playwright/test";
-import fs from "node:fs";
 
-const dir = "docs/stitch-review/2026-12-15-experience";
-fs.mkdirSync(dir, { recursive: true });
+import { resolveBaseUrl, resolveOutDir } from "./lib/qa-paths.mjs";
+
+const baseUrl = resolveBaseUrl();
+const dir = resolveOutDir("experience");
 
 const widths = [
   { label: "375", width: 375, height: 900 },
@@ -22,7 +23,7 @@ async function open(theme, vp, reducedMotion = "no-preference") {
     localStorage.setItem("theme", value);
   }, theme);
   const page = await context.newPage();
-  await page.goto("http://localhost:3000/experience", {
+  await page.goto(`${baseUrl}/experience`, {
     waitUntil: "networkidle",
   });
   await page.addStyleTag({

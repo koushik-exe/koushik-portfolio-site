@@ -1,10 +1,17 @@
 import { chromium } from "@playwright/test";
-import "dotenv/config";
-import fs from "node:fs";
 import { encode } from "next-auth/jwt";
 
-const dir = "docs/stitch-review/2026-12-16-admin-new-post";
-fs.mkdirSync(dir, { recursive: true });
+import {
+  adminSessionCookieSettings,
+  loadRepoEnv,
+  resolveBaseUrl,
+  resolveOutDir,
+} from "./lib/qa-paths.mjs";
+
+loadRepoEnv();
+
+const baseUrl = resolveBaseUrl();
+const cookieSettings = adminSessionCookieSettings(baseUrl);
 
 const secret = process.env.AUTH_SECRET;
 if (!secret) throw new Error("AUTH_SECRET missing");
@@ -16,9 +23,11 @@ const token = await encode({
     githubId: process.env.ADMIN_GITHUB_ID,
   },
   secret,
-  salt: "authjs.session-token",
+  salt: cookieSettings.salt,
   maxAge: 60 * 60,
 });
+
+const dir = resolveOutDir("admin-new-post");
 
 const widths = [
   { label: "375", width: 375, height: 900 },
@@ -36,19 +45,19 @@ async function open(theme, vp, reducedMotion = "no-preference") {
   });
   await context.addCookies([
     {
-      name: "authjs.session-token",
+      name: cookieSettings.name,
       value: token,
-      domain: "localhost",
-      path: "/",
-      httpOnly: true,
-      sameSite: "Lax",
+      url: cookieSettings.url,
+      httpOnly: cookieSettings.httpOnly,
+      sameSite: cookieSettings.sameSite,
+      secure: cookieSettings.secure,
     },
   ]);
   await context.addInitScript((value) => {
     localStorage.setItem("theme", value);
   }, theme);
   const page = await context.newPage();
-  await page.goto("http://localhost:3000/admin/posts/new", {
+  await page.goto(`${baseUrl}/admin/posts/new`, {
     waitUntil: "networkidle",
   });
   await page.addStyleTag({

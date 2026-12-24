@@ -1,8 +1,9 @@
 import { chromium } from "@playwright/test";
-import fs from "node:fs";
 
-const dir = "docs/stitch-review/2026-12-10-contact";
-fs.mkdirSync(dir, { recursive: true });
+import { resolveBaseUrl, resolveOutDir } from "./lib/qa-paths.mjs";
+
+const baseUrl = resolveBaseUrl();
+const dir = resolveOutDir("contact");
 
 const widths = [
   { label: "375", width: 375, height: 900 },
@@ -22,7 +23,7 @@ for (const theme of ["light", "dark"]) {
       localStorage.setItem("theme", value);
     }, theme);
     const page = await context.newPage();
-    await page.goto("http://localhost:3000/contact", {
+    await page.goto(`${baseUrl}/contact`, {
       waitUntil: "networkidle",
     });
     await page.addStyleTag({

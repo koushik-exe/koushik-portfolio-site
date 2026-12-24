@@ -1,5 +1,8 @@
 import { chromium } from "@playwright/test";
 
+import { resolveBaseUrl } from "./lib/qa-paths.mjs";
+
+const baseUrl = resolveBaseUrl();
 const browser = await chromium.launch();
 
 for (const theme of ["light", "dark"]) {
@@ -11,7 +14,7 @@ for (const theme of ["light", "dark"]) {
       localStorage.setItem("theme", value);
     }, theme);
     const page = await context.newPage();
-    await page.goto("http://localhost:3000/experience", {
+    await page.goto(`${baseUrl}/experience`, {
       waitUntil: "networkidle",
     });
 

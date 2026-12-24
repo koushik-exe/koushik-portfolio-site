@@ -1,9 +1,12 @@
 import { chromium } from "@playwright/test";
 
+import { resolveBaseUrl } from "./lib/qa-paths.mjs";
+
+const baseUrl = resolveBaseUrl();
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 const page = await context.newPage();
-await page.goto("http://localhost:3000/contact", { waitUntil: "networkidle" });
+await page.goto(`${baseUrl}/contact`, { waitUntil: "networkidle" });
 
 // Topic chip syncs the subject field.
 await page.getByRole("button", { name: "Data Analyst role" }).click();

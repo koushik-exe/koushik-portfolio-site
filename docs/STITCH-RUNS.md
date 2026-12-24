@@ -5,8 +5,9 @@ memory. See `docs/STITCH-WORKFLOW.md` for the procedure.
 
 > **Review-artifact note (2026-12-24):** The review images and HTML exports previously saved
 > under `docs/stitch-review/` were removed from the tracked repository. Paths to them below are
-> retained as the historical record of the original runs; build screenshots can be regenerated
-> on demand with the QA scripts.
+> retained as the historical record of the original runs. The QA scripts now live under
+> `scripts/qa/` and write screenshots to the OS temp directory (or `QA_OUT_DIR`) by default;
+> they do not recreate `docs/stitch-review/`.
 
 ---
 
@@ -2664,8 +2665,8 @@ bento duty cards and three disclosures; a previous-role card with a service-line
 - Reduced motion: the availability signal's animation duration resolves to 0.00001s (static).
 - Screenshots: `docs/stitch-review/2026-12-15-experience/` (`build-{375,768,1280}-{light,dark}.png`,
   `filter-altruist-1280-light.png`, `tabs-and-disclosure-1280-light.png`,
-  `reduced-motion-1280-light.png`). Re-runnable via `node shots-experience.mjs` and
-  `node check-experience.mjs`.
+  `reduced-motion-1280-light.png`). Re-runnable via `node scripts/qa/shots-experience.mjs` and
+  `node scripts/qa/check-experience.mjs`.
 
 ### Revision (2026-12-15, owner feedback)
 
