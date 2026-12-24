@@ -3,6 +3,11 @@
 One entry per generation. Prompts are copied from the call that was made, never rebuilt from
 memory. See `docs/STITCH-WORKFLOW.md` for the procedure.
 
+> **Review-artifact note (2026-12-24):** The review images and HTML exports previously saved
+> under `docs/stitch-review/` were removed from the tracked repository. Paths to them below are
+> retained as the historical record of the original runs; build screenshots can be regenerated
+> on demand with the QA scripts.
+
 ---
 
 ## 2026-12-07 — Home toolkit section (attached, verified)
