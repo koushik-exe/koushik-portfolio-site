@@ -56,13 +56,26 @@ export function resolveBaseUrl() {
   return parseBaseUrl(raw).origin;
 }
 
+/** True for hostnames that can only refer to the local machine. */
+function isLoopbackHostname(hostname) {
+  const host = hostname.replace(/^\[|\]$/g, "").toLowerCase();
+  return host === "localhost" || host === "127.0.0.1" || host === "::1";
+}
+
 /**
  * Derive the Auth.js admin session cookie from the configured base URL.
  * Auth.js uses the cookie name as the JWT salt and adds the __Secure- prefix
- * for HTTPS cookies.
+ * for HTTPS cookies. Admin QA scripts create admin sessions, so they may only
+ * target a local server. Never print URLs or credential values in errors.
  */
 export function adminSessionCookieSettings(baseUrl = resolveBaseUrl()) {
   const url = parseBaseUrl(baseUrl);
+  if (!isLoopbackHostname(url.hostname)) {
+    throw new Error(
+      "Admin QA requires QA_BASE_URL to resolve to a loopback host " +
+        "(localhost, 127.0.0.1 or ::1).",
+    );
+  }
   const configuredAuthUrl = process.env.AUTH_URL ?? process.env.NEXTAUTH_URL;
   if (configuredAuthUrl) {
     const authUrl = parseBaseUrl(configuredAuthUrl);
@@ -85,6 +98,49 @@ export function adminSessionCookieSettings(baseUrl = resolveBaseUrl()) {
     sameSite: "Lax",
     secure,
   };
+}
+
+/**
+ * Refuse database-backed admin QA runs unless every configured connection
+ * points at a loopback host (an isolated local/test database). Credential
+ * values are never included in error messages or logs.
+ */
+export function assertLocalDatabaseTarget() {
+  const pooled = process.env.DATABASE_URL?.trim();
+  const variables = ["DATABASE_URL", "DATABASE_URL_UNPOOLED"];
+
+  for (const name of variables) {
+    const raw = process.env[name]?.trim();
+    if (!raw) continue;
+    let url;
+    try {
+      url = new URL(raw);
+    } catch {
+      throw new Error(
+        `${name} must be a valid isolated local/test database URL for admin QA.`,
+      );
+    }
+    const isPostgres =
+      url.protocol === "postgres:" ||
+      url.protocol === "postgresql:" ||
+      url.protocol === "prisma+postgres:";
+    if (!isPostgres || !isLoopbackHostname(url.hostname)) {
+      throw new Error(
+        `${name} must point at an isolated local/test database (loopback host) for admin QA.`,
+      );
+    }
+  }
+
+  if (!pooled) {
+    throw new Error(
+      "DATABASE_URL must be set to an isolated local/test database for admin QA.",
+    );
+  }
+}
+
+/** True only when the operator explicitly opts in to admin DB mutations. */
+export function adminMutationAllowed() {
+  return process.env.QA_ALLOW_ADMIN_MUTATION === "1";
 }
 
 function isInside(parent, candidate) {

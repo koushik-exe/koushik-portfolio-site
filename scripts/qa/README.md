@@ -53,14 +53,15 @@ Suites and current output counts:
 | `shots-contact.mjs`     | `contact`         |   10 |
 | `shots-experience.mjs`  | `experience`      |    9 |
 | `shots-admin-new-post.mjs` | `admin-new-post` | 11 |
-| `shots-admin-status.mjs` | `admin-status`   |   12 |
+| `shots-admin-status.mjs` | `admin-status`   | 10 default, 12 with mutation opt-in |
 | `shots-admin-testimonials.mjs` | `admin-testimonials` | 11 |
 
 ## Public checks (safe against a local/test server)
 
 - `check-contact.mjs` — `/contact` client interaction checks.
-- `check-experience.mjs` — `/experience` responsive/theme audit (currently logs
-  findings; it does not assert them yet).
+- `check-experience.mjs` — `/experience` responsive/theme audit; asserts
+  overflow, headings, email-leak, filter target size and focus outline and
+  exits non-zero on failure.
 - `shots-contact.mjs` — `/contact` screenshots across themes and widths.
 - `shots-experience.mjs` — `/experience` screenshots and interaction states.
 
@@ -69,18 +70,25 @@ Suites and current output counts:
 The three admin scripts forge a local admin session from `AUTH_SECRET` and
 `ADMIN_GITHUB_ID` in the environment, with repository-root `.env` loaded for
 unset values (existing shell environment variables win; values are never
-printed). The cookie domain/name and secure flag follow `QA_BASE_URL`; if
-`AUTH_URL` or `NEXTAUTH_URL` is set it must match that origin. A custom HTTPS
-base URL needs a certificate Playwright trusts. Never commit or print these
-values.
+printed). They refuse to run unless `QA_BASE_URL` and every configured database
+connection (`DATABASE_URL`, and `DATABASE_URL_UNPOOLED` when set) point at a
+loopback host. That guard only checks the script's environment: start the
+server with the same isolated local/test database. The cookie domain/name and
+secure flag follow `QA_BASE_URL`; if `AUTH_URL` or `NEXTAUTH_URL` is set it
+must match that origin. A custom HTTPS base URL needs a certificate Playwright
+trusts. Never commit or print these values.
 
 - `shots-admin-new-post.mjs` — fills the post form/previews but does not submit
-  it. Requires a local server with matching admin environment values.
-- `shots-admin-status.mjs` — **mutates the database** by clicking `Save status`
-  (`SiteStatus` upsert). Run only against an isolated throwaway database, and
-  not before the Batch 4 gating work is complete.
-- `shots-admin-testimonials.mjs` — reads testimonial rows and assumes an empty
-  table (the `Preview Sample` control only exists then). It must only ever run
-  against an isolated zero-row test database, never populated/production data.
+  it.
+- `shots-admin-status.mjs` — read-only by default: it never clicks `Save
+  status` (10 screenshots). Set `QA_ALLOW_ADMIN_MUTATION=1` only with an
+  isolated throwaway local database to also test saving unchanged status and
+  empty-label validation (12 screenshots). The mutation path upserts
+  `SiteStatus`.
+- `shots-admin-testimonials.mjs` — checks the page rendered the zero-row empty
+  state before any screenshot and refuses a populated database, so real
+  testimonial data cannot be captured. It also asserts `Ctrl+K` focuses the
+  search input.
 
-No admin script is part of automated validation.
+All scripts close their browser contexts and browser in `finally` blocks. No
+admin script is part of automated validation.

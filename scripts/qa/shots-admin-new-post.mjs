@@ -3,6 +3,7 @@ import { encode } from "next-auth/jwt";
 
 import {
   adminSessionCookieSettings,
+  assertLocalDatabaseTarget,
   loadRepoEnv,
   resolveBaseUrl,
   resolveOutDir,
@@ -12,6 +13,7 @@ loadRepoEnv();
 
 const baseUrl = resolveBaseUrl();
 const cookieSettings = adminSessionCookieSettings(baseUrl);
+assertLocalDatabaseTarget();
 
 const secret = process.env.AUTH_SECRET;
 if (!secret) throw new Error("AUTH_SECRET missing");
