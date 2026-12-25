@@ -90,5 +90,7 @@ trusts. Never commit or print these values.
   testimonial data cannot be captured. It also asserts `Ctrl+K` focuses the
   search input.
 
-All scripts close their browser contexts and browser in `finally` blocks. No
-admin script is part of automated validation.
+`check-experience.mjs`, `shots-admin-status.mjs` and
+`shots-admin-testimonials.mjs` close each context and the browser in `finally`
+blocks; the other scripts close the browser after a successful run. No admin
+script is part of automated validation.

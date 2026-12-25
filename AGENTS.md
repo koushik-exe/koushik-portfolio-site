@@ -48,13 +48,13 @@ Ranked in `DESIGN.md` 1.3.1. A lower rank always wins. There is no fifth rule.
 ## Tech stack (do not add or swap libraries without asking)
 - Next.js App Router + TypeScript (src/ directory, alias @/*)
 - Tailwind CSS + shadcn/ui (Radix, Nova preset) + lucide-react + next-themes
-- Motion (UI animation), GSAP + ScrollTrigger (scroll storytelling), Lenis (smooth scroll)
+- Motion (UI animation), Three.js (home lanyard), Lenis (smooth scroll). GSAP/ScrollTrigger were removed and uninstalled.
 - PostgreSQL (Neon) + Prisma
 - Auth.js (next-auth@beta), admin only
 - Zod + React Hook Form
-- MDX (@next/mdx) for blog and case studies
+- MDX via `@mdx-js/mdx` + `remark-gfm` for the blog; case studies are TSX components
 - Resend (email), Upstash Ratelimit (spam protection)
-- ESLint (jsx-a11y), Prettier, Vitest (logic and Zod schemas), Playwright (browser, accessibility and visual checks)
+- ESLint (jsx-a11y rules via eslint-config-next), Vitest (logic and Zod schemas), Playwright via `@playwright/test` (ad-hoc QA scripts under `scripts/qa/`; no runner config or CI suite)
 - Deploy: GitHub + Vercel + Vercel Analytics
 
 ## Decisions already made (do not reverse)
@@ -81,7 +81,7 @@ What still binds every animation (these are correctness rules, not taste):
 - No animation of layout properties that causes layout shift (CLS stays under 0.1).
 - Custom cursors only as an enhancement on fine-pointer devices; off for touch and reduced motion.
   No animation that delays interaction.
-- Every animation is cleaned up on unmount (Motion `useEffect` cleanup, GSAP `useGSAP`).
+- Every animation is cleaned up on unmount (Motion `useEffect` cleanup, Three.js renderer/RAF/listeners, Lenis, timers and observers).
 - Heavy libraries are imported on demand, never in the shared layout.
 
 **Visual restrictions are also gone (DESIGN.md 3.3 and 3.4).** Gradients, gradient text, neon, glow,
@@ -89,8 +89,8 @@ glassmorphism, 3D scenes, shadows, emoji, any type family, any colour and any la
 Only the ranked rules in DESIGN.md 1.3.1 remain: privacy 1, honesty 2, accessibility and motion
 safety 3. Every remaining visual or interaction choice is rank 4 and free.
 
-Motion lives in small client islands under `src/components/motion/`; Server Components stay the
-default everywhere else.
+Motion lives in small client islands under `src/components/motion/`, `src/components/home/` and
+`src/components/blog/`; Server Components stay the default everywhere else.
 
 ## Content rules
 - Facts come only from PROFILE.md. If something is missing, use a clearly marked TODO placeholder and ask.
@@ -100,15 +100,15 @@ default everywhere else.
 - Leave room for future analysis case studies (SQL analyses, Excel or dashboard work, insight write-ups) in /projects and /blog.
 
 ## Pages
-1. / (Home): hero (name, title, one-line pitch, CTAs for resume and contact), featured projects, skills, CTA
-2. /about: story, timeline, education, skills
-3. /projects: filterable grid; /projects/[slug] case study
-4. /blog and /blog/[slug] (MDX)
-5. /experience (resume view, with PDF download)
-6. /testimonials (hide the page until real testimonials exist)
+1. / (Home): cover with identity copy and 3D lanyard, practical band, proof ledger, selected work, toolkit, record and ink contact card; conditional resume CTA
+2. /about: profile story, experience/skills/education sections, skills matrix and closing contact band
+3. /projects: filter-dock bento archive; /projects/[slug] case study (TSX)
+4. /blog and /blog/[slug] (MDX via @mdx-js/mdx + remark-gfm)
+5. /experience: role cards with filters and summary; conditional resume link when RESUME_URL is set
+6. /testimonials: present at /testimonials but unlinked and noindex until a published+consented quote exists
 7. /contact: validated form that sends email via Resend. No phone number shown.
-8. /admin (protected): manage projects, posts, testimonials, messages
-9. Custom 404 and loading states
+8. /admin (protected): manage projects, posts, testimonials, messages and site status
+9. Custom 404 (global-not-found and public not-found); no loading.tsx files currently
 
 ## Skills, research and snippets (agent decides)
 
@@ -191,7 +191,7 @@ design authority and never a replacement for planning.
 - Use next/image for images and next/font for fonts. Add metadata to every page.
 - Use shadcn/ui components before building custom ones. Other UI libraries are allowed when they clearly help; check the bundle cost first.
 - Icons: lucide-react is the current set. Any icon library or emoji is allowed.
-- Respect prefers-reduced-motion in every animation. Clean up GSAP in useEffect or useGSAP.
+- Respect prefers-reduced-motion in every animation. Clean up effects, timers, observers, Three.js and Lenis instances on unmount (GSAP is not installed).
 - Accessibility: semantic HTML, alt text, visible focus states, keyboard navigation.
 - No secrets in code. Use environment variables. Never commit .env.
 - Before using any Next.js 16 API, check the docs referenced at the top of this file. Do not guess APIs.
@@ -204,7 +204,11 @@ design authority and never a replacement for planning.
 - Do not install new packages without asking.
 - Commit after each approved phase with a clear message.
 
-## Build phases
+## Build phases (historical roadmap; completed)
+
+The list below records the original phase plan; the build has moved past it. Current state is in
+`docs/STATUS.md`.
+
 1. Foundation: design system via ui-ux-pro-max (written into globals.css tokens), fonts, theme provider, Lenis provider, navbar, footer, base layout
 2. Home page (static at first; animation arrives in Phase 9), content from PROFILE.md
 3. About, Experience, Testimonials pages (static)
@@ -213,7 +217,7 @@ design authority and never a replacement for planning.
 6. Prisma schema + Neon connection; move projects, posts, testimonials to the database
 7. Auth.js + admin dashboard (CRUD)
 8. Blog with MDX
-9. Animations: Motion first, then GSAP ScrollTrigger, one section at a time
+9. Animations: Motion first; GSAP ScrollTrigger was later retired from the home page and uninstalled
 10. SEO (metadata, sitemap.ts, robots.ts), Vercel Analytics, accessibility pass, final polish
 
 <!-- BEGIN:nextjs-agent-feedback -->

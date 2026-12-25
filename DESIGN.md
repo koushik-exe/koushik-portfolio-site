@@ -4,8 +4,8 @@ Source of truth for every phase of the build. If this file and the code disagree
 ships — update this file to match. Prefer tokens for anything reused, but a one-off colour, font,
 radius, spacing or motion value is allowed. Record new patterns in section 21.1 when they repeat.
 
-Version: 3.15
-Status: Phase 11 built. Home 3.1 rebuilds both project cards around a shared meta band and figure plate. 3.2 allowed animation site-wide. 3.3 removed every visual restriction. 3.4 ranks what is left: privacy is rank 1, honesty rank 2, accessibility and motion safety rank 3 as technical gates, and every UI/UX choice is free (rank 4). 3.5 replaces the CSS ambient background with a theme-aware Grainient WebGL surface. 3.6 rebuilds the home hero as a copy-led cover with the lanyard as a right-hand artifact, a 3-cell practical band and a flat serif proof ledger. 3.7 sharpens the hero copy: a hand-drawn highlighter on the statement, a split summary with a Background row, and target roles as a ruled ledger. 3.8 turns the proof ledger into a live record plate: four colour-keyed channels, bespoke diagrams, a plotting grid and six reduced-motion-safe loops. 3.9 audits the plate's colour: dedicated OKLCH `--record-*` channels with fixed hue identity across themes, brass instead of muddy ochre, stone instead of invisible navy and no lavender, 1px rules and an honest four-quarter ring. Each channel also gets its own graphic form and motion: a chain that fires, a gauge that sweeps, a ring that orbits and a ruler that draws. 3.10–3.11 explored fixed dark consoles and a compact strip, both rejected; 3.12 is the free Stitch at-a-glance strip, built from two screens that were given only the canvas, background and facts. 3.13 rebuilds the projects index as a filter-dock bento archive with three sample panels. 3.14 rebuilds the FileFlow project page as the owner's explanation layout: hero and four spec tiles, a before/after flow, a five-step inspector with a labelled code sketch, reliability and module cards, and a next-project strip. 3.15 rebuilds the n8n project page the same way: hero and spec tiles, an honest five-stage band, a node graph and payload inspector, a labelled scorer and sheet preview, three architecture notes, and a previous/next strip. Lighthouse is a manual launch check.
+Version: 3.23
+Status: Phase 11 built. Versions 3.16–3.23 cover the lanyard face artwork, About 03, the admin workspaces and editors, post analytics and the admin status studio; see 24. Phase 3 cleanup (2026-12-25) removed unused CSS tokens and dependencies with no visual change; GSAP is not installed. Home 3.1 rebuilds both project cards around a shared meta band and figure plate. 3.2 allowed animation site-wide. 3.3 removed every visual restriction. 3.4 ranks what is left: privacy is rank 1, honesty rank 2, accessibility and motion safety rank 3 as technical gates, and every UI/UX choice is free (rank 4). 3.5 replaces the CSS ambient background with a theme-aware Grainient WebGL surface. 3.6 rebuilds the home hero as a copy-led cover with the lanyard as a right-hand artifact, a 3-cell practical band and a flat serif proof ledger. 3.7 sharpens the hero copy: a hand-drawn highlighter on the statement, a split summary with a Background row, and target roles as a ruled ledger. 3.8 turns the proof ledger into a live record plate: four colour-keyed channels, bespoke diagrams, a plotting grid and six reduced-motion-safe loops. 3.9 audits the plate's colour: dedicated OKLCH `--record-*` channels with fixed hue identity across themes, brass instead of muddy ochre, stone instead of invisible navy and no lavender, 1px rules and an honest four-quarter ring. Each channel also gets its own graphic form and motion: a chain that fires, a gauge that sweeps, a ring that orbits and a ruler that draws. 3.10–3.11 explored fixed dark consoles and a compact strip, both rejected; 3.12 is the free Stitch at-a-glance strip, built from two screens that were given only the canvas, background and facts. 3.13 rebuilds the projects index as a filter-dock bento archive with three sample panels. 3.14 rebuilds the FileFlow project page as the owner's explanation layout: hero and four spec tiles, a before/after flow, a five-step inspector with a labelled code sketch, reliability and module cards, and a next-project strip. 3.15 rebuilds the n8n project page the same way: hero and spec tiles, an honest five-stage band, a node graph and payload inspector, a labelled scorer and sheet preview, three architecture notes, and a previous/next strip. Lighthouse is a manual launch check.
 Owner: Koushik C. Edit this file by hand in VS Code and save it as UTF-8.
 
 ---
@@ -740,9 +740,9 @@ These are the current build's alignment habits. Any alignment is allowed.
 
 ### 6.3 Reduced motion
 
-Every transition and animation must collapse when reduced motion is set. GSAP and Motion
-timelines must render their final state immediately without animating. Test with the system
-setting turned on before any animation phase is accepted.
+Every transition and animation must collapse when reduced motion is set. Motion timelines (and any
+future animation library) must render their final state immediately without animating. Test with
+the system setting turned on before any animation phase is accepted.
 
 ### 6.4 What Phases 1 to 8 shipped (historical)
 
@@ -829,10 +829,11 @@ These are performance suggestions, not caps:
 
 ### 6.8 Pinned exception
 
-CSS `position: sticky` is allowed for section headings and scrollytelling, and section-scoped GSAP
-ScrollTrigger pinning is allowed for one section at a time. Neither may hijack scroll speed, block
-native scrolling, trap keyboard focus or run under reduced motion; the reduced-motion and no-JS
-paths show the same content without pinning.
+CSS `position: sticky` is allowed for section headings and scrollytelling, and section-scoped
+pinning is allowed for one section at a time (historically implemented with GSAP ScrollTrigger,
+which is no longer installed). Neither may hijack scroll speed, block native scrolling, trap
+keyboard focus or run under reduced motion; the reduced-motion and no-JS paths show the same
+content without pinning.
 
 ---
 
@@ -1859,9 +1860,9 @@ the existing `getAdminTestimonials` read and the `saveTestimonial`, `deleteTesti
   `LineDrawIn` remain the base set, and every new effect is its own island under
   `src/components/motion/`. Phase 10 adds `RouteFocus` and `ThemeColorSync` (both render nothing)
   plus Vercel Analytics, which is mounted on the public layout only.
-- Load GSAP and ScrollTrigger only on pages that use them, and dynamically if possible. Phase 9
-  had one GSAP import, `selected-work-motion.tsx`, on the home page. Home 2.0 removed it, so
-  `/` ships no GSAP.
+- GSAP is not installed (removed in Phase 3 cleanup, 2026-12-25). Phase 9 had one GSAP import,
+  `selected-work-motion.tsx`, on the home page. Home 2.0 removed it, so `/` ships no GSAP and no
+  current page imports it.
 - Do not ship unused shadcn components or unused icons.
 - Social images are generated at build time, so the font asset is read once at module scope and
   never ships to the browser.
@@ -1957,10 +1958,10 @@ item by syncing the code and the file, then delete the row.
 | Phase 8 â€” contrast | measured 2026-11-25 | Syntax on `--muted`: keyword 5.82 light / 8.94 dark, comment 6.00 / 7.24, string 4.65 / 11.00, plain 15.26 / 14.58. Dark `chart-4` `#A78BFA` on background 7.00, card 6.66, muted 6.28 |
 | Phase 8 â€” title template | resolved 2026-11-25 | Page-level titles no longer include `| Koushik C`; the public layout template adds it once. `global-not-found` keeps its own full title because it has no public layout |
 | Phase 8 â€” admin preview | new | `/admin/posts/[id]/preview` is admin-only and `noindex`; `savePost` runs `validateMdx`, which compiles with the same guard, GFM and heading-id plugins before writing; preview links on the posts table and edit page |
-| Phase 8 - sample draft | new | One unpublished draft `sample-tables-code-charts` seeded from `prisma/sample-post.mdx`; every number labelled synthetic; never published or listed |
+| Phase 8 - sample draft | historical, not present | The 2026-11-25 unpublished `sample-tables-code-charts` fixture depended on `prisma/sample-post.mdx`; no `.mdx` file exists in the current repository and `prisma/seed.ts` creates no Post rows |
 | Phase 9 - 404 landmark | resolved 2026-11-25 | `src/app/(public)/not-found.tsx` renders a div; the public layout owns the only `<main id="main">` |
 | Phase 9 - reveal | new | `src/lib/motion.ts` (12px, 300ms, 60ms stagger, 3 concurrent) and `src/components/motion/reveal.tsx`; only blocks below the fold are armed, focus reveals an armed block, reduced motion and no-JS keep the final state |
-| Phase 9 - selected work | new | `src/components/motion/selected-work-motion.tsx` dynamically imports GSAP + ScrollTrigger on the home page only; two rows, 60ms stagger, `gsap.matchMedia` reverts under reduced motion, no pinning |
+| Phase 9 - selected work (retired 2026-12-02) | historical | `src/components/motion/selected-work-motion.tsx` dynamically imported GSAP + ScrollTrigger on the home page only; two rows, 60ms stagger, `gsap.matchMedia` reverted under reduced motion, no pinning. GSAP was uninstalled in Phase 3 cleanup (2026-12-25) |
 | Phase 9 - inner pages | new | About Experience/Education/Skills, Experience timeline and Blog list use `Reveal`; the Projects index and every page header stay instant |
 | Phase 9 - reading progress | new | `src/components/blog/reading-progress.tsx`, public `/blog/[slug]` only; 2px `--link`; `useReducedMotion` bypasses the spring |
 | Phase 9 - chart draw-in | new | `src/components/blog/chart-draw-in.tsx`: one 400ms clip per chart, bars upward and lines left-to-right, only below the fold; reduced motion and no-JS show the complete chart; the admin preview passes `animateCharts: false` so `/admin` stays static |
@@ -2170,7 +2171,7 @@ plain-words description of the result.
 | 2.2 | 2026-11-24 | Synced the type scale, section padding, grid and ledger breakpoints, tag spacing and home structure to the built home page; added `--primary-hover`; logged the Phase 2.5 items in section 21 |
 | 2.3 | 2026-11-24 | Header revision: availability line, Contact primary action, hover underline, richer mobile sheet with identity header and footer; Contact moved from the nav row to the action |
 | 2.4 | 2026-11-24 | Home hero action group (Â§8.5): one wrapped row with primary + outline + ruled tertiary, Button scale rebuilt (xs 28 / sm 36 / default 44 / lg 48) and duplicate focus ring removed |
-| 2.5 | 2026-11-25 | Phase 8: blog index and article pages, MDX pipeline and guard, DataTable/BarChart/LineChart, SQL/Python code blocks, admin preview, sample draft; dark chart-4 synced to #A78BFA |
+| 2.5 | 2026-11-25 | Phase 8: blog index and article pages, MDX pipeline and guard, DataTable/BarChart/LineChart, SQL/Python code blocks, admin preview, temporary sample draft (fixture not retained); dark chart-4 synced to #A78BFA |
 | 2.6 | 2026-11-25 | Phase 9: shared Motion reveal, home GSAP ScrollTrigger rows, inner-page reveals, reading progress, chart draw-in, reduced-motion and no-JS rules; 404 landmark fixed |
 | 2.7 | 2026-11-25 | Phase 10: site URL and metadata helper, canonicals, OG/Twitter images, sitemap/robots, Person JSON-LD, favicon, theme-color sync, public-only analytics, conditional resume CTA, route focus, launch runbook; Lighthouse not run |
 | 2.8 | 2026-11-28 | Phase 11: home bento / data-room direction (section 25), home h1 40/48/56, hairline card primitive, single-anchor project cards, terminal, record, toolkit chips, contact card, GSAP removed from home; 1.3, 5.3, 5.6, 5.7, 5.9, 6.5, 15.1, 19.3, 21 and 21.1 updated |
@@ -2564,18 +2565,23 @@ Arbitrary values in use are recorded in 21.1.
 
 ### 25.15 Components and content sources
 
-Components used on the home page, all under `src/components/home/`: `home-board`,
-`hero-copy`, `hero-ledger`, `hero-meta`, `lanyard-stage` (with `lanyard/lanyard`), `status-lamp`,
-`resume-action`, the shared `marker-text` primitive in `src/components/ui/`, `section-opener`,
-`selected-work`, `project-card`, `fileflow-card`, `pipeline`,
-`more-on-github`, `toolkit-section`, `record-section`, `contact-section`, plus the `bento-card`
-primitive. `identity-card`, `current-card`, `quality-loop` and `proof-ledger` are the retired
-Home 2.0 card set and are no longer imported by `/`.
+Components used on the home page, all under `src/components/home/` unless noted: `home-board`,
+`hero-copy`, `hero-ledger`, `glance-motion`, `hero-meta`, `lanyard-stage` (with
+`lanyard/lanyard`), `status-lamp`, `resume-action`, `section-opener`, `selected-work`,
+`project-card`, `fileflow-card`, `project-card-header`, `project-figure`, `more-on-github`,
+`toolkit-section`, `core-tool-card`, `tool-visual`, `inventory-panel`, `workflow-panel`,
+`record-section`, `record-motion`, and `bento-card`. Shared pieces are `marker-text` and `button`
+in `src/components/ui/`, `Reveal` in `src/components/motion/`, and `ClosingCta` in
+`src/components/closing-cta.tsx` (the ink contact band shared with About). `identity-card`,
+`current-card`, `quality-loop` and `proof-ledger` are the retired Home 2.0 card set and are no
+longer imported by `/`. The earlier `pipeline` and `contact-section` component names do not exist
+as files: project flows live inside the card figures, and `ClosingCta` renders the contact band.
 
 `src/lib/home.ts` holds the home copy and imports the facts from `site.ts`, `profile.ts` and
 `skills.ts`, so the page cannot drift from the inner pages. Project cards read the published
-database rows through `getFeaturedProjects()`; `homeProjectConfigs` adds only the pipeline and
-the card framing.
+database rows through `getFeaturedProjects()`; `homeProjectConfigs` adds the stage/config copy
+(pipeline stages, n8n data path, FileFlow phases and spec labels) and the card framing. The
+shared projects intro comes from `src/lib/projects.ts`.
 
 Derived strings, approved 2026-12-02: the eyebrow, the statement, the three current duties, the
 quality loop, the project stage notes and the relocation line. Everything else is verbatim from

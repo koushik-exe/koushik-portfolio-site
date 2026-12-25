@@ -1,52 +1,58 @@
 # Status
 
-Updated 2026-12-02, after Home 2.0 (the working paper board).
+Updated 2026-12-25, after Phase 3 cleanup (Batches 1–5).
 
-## Shipped
+## Built
 
-- Phase 1: tokens, fonts, theme and Lenis providers, header, nav, footer, skip link.
-- Phase 2: home page; accessibility cleanup; header revision; home refinement.
-- Phase 3: `/about` and `/experience` (story, timeline, education, skills).
-- Phase 4: `/projects` index and `/projects/[slug]` case studies; custom 404.
-- Phase 5: `/contact` form, shared Zod schema, Resend, Upstash rate limit; messages saved to Neon.
-- Phase 6: Prisma 7.10.1 + Neon; Project, Post, Testimonial, Message; seed script; public projects read from the database.
-- Phase 7: Auth.js v5 GitHub OAuth, admin root layout, `proxy.ts` + `requireAdmin()`, CRUD, messages, conditional testimonials.
-- Phase 8: `/blog` and `/blog/[slug]` with guarded MDX, GFM, heading ids, DataTable/BarChart/LineChart and a `noindex` admin preview. One unpublished sample draft is seeded.
-- Phase 9: Motion `Reveal` islands, home GSAP ScrollTrigger rows, reading progress, 400ms chart draw-in; reduced motion and no-JS keep the final state.
-- Phase 10: `metadataBase` + canonicals + 120-160 character descriptions, OG/Twitter cards, `sitemap.ts`, `robots.ts`, Person JSON-LD, `icon.svg`, theme-color sync, public-only Vercel Analytics, conditional resume CTA, route-change focus, and `docs/LAUNCH.md`.
-- Home 2.0 (2026-12-02): `/` is the working paper board. Identity (7), current work (5) and a full-width proof ledger, then selected work (FileFlow 7, n8n 5, GitHub row 12), toolkit, record (7 + 5) and the ink contact card. `src/lib/home.ts` holds the home copy and imports `profile.ts`, `skills.ts` and `site.ts`; the old home components and `src/lib/identity.ts` are gone. `Reveal` only, no GSAP on `/`.
+- Next.js 16.4.6 App Router + TypeScript; Tailwind CSS + shadcn/ui (Radix, Nova); next-themes;
+  Motion; Three.js lanyard; Lenis.
+- Public pages: `/`, `/about`, `/projects`, `/projects/[slug]` (FileFlow and n8n case studies as
+  TSX), `/blog`, `/blog/[slug]` (MDX via `@mdx-js/mdx` + `remark-gfm`), `/experience`, `/contact`,
+  `/testimonials` (present at its URL but unlinked and `noindex` until a published+consented quote
+  exists), custom 404.
+- Data: PostgreSQL (Neon) via Prisma 7.10.1 (exact pin) and `@prisma/adapter-neon`; models Message,
+  Project, Post, PostView, Testimonial, SiteStatus; `prisma.config.ts` uses
+  `DATABASE_URL_UNPOOLED` for CLI and pooled `DATABASE_URL` in the app.
+- Auth/admin: Auth.js v5 GitHub OAuth; `/admin` workspaces for projects, posts/editor/analytics,
+  messages, testimonials and site status.
+- Contact: Zod + React Hook Form, Server Action, Resend, Upstash Ratelimit.
+- SEO: metadata helper, canonicals, descriptions capped at 160 characters, OG/Twitter image
+  routes, Person JSON-LD, `sitemap.ts`, `robots.ts`, `icon.svg`, theme-color sync, public-only
+  Vercel Analytics.
+- Phase 3 cleanup: removed unused CSS tokens (`--heat-3`, `--surface-sheen-a/b`); uninstalled
+  `gsap`, `@mdx-js/loader`, `@mdx-js/react`, `@next/mdx`, `prettier` and the redundant direct
+  `eslint-plugin-jsx-a11y` declaration; moved QA scripts to `scripts/qa/` with temp/`QA_OUT_DIR`
+  output and local DB guards; deferred TODO 10.14 (below).
 
-## In progress
+## Deferred / blocked
 
-- Nothing in flight. Home 2.0 is built and verified; it waits for Koushik's review and commit.
+- Batch 6 skill deduplication is **blocked** pending explicit owner confirmation that Cursor and
+  Devin are unused. All eight Prisma skill files (4 directories × 2 skills) are preserved.
+- TODO 10.14 (`src/lib/projects.ts` removal) is deferred: live consumers are `prisma/seed.ts`
+  (`projects`, `featuredProjects`), `src/components/home/selected-work.tsx` (`projectsIntro`)
+  and `src/components/projects/projects-showcase.tsx` (`projectsIntro`).
 
-## Verification
+## Verification (local, 2026-12-25)
 
-- `npx tsc --noEmit`, `npm run lint`, `npm test` (87 tests) and `npm run build`: pass.
-- Production-build smoke test: all public routes 200, missing project and unpublished draft 404, OG/Twitter images 200 PNG 1200x630, sitemap/robots correct, admin redirect + `noindex` + no analytics, privacy scan clean.
-- Draft published temporarily for testing, then reverted: `published=false`, `publishedAt=null`.
-- Lighthouse: not run; manual Chrome run on the deployed URL is in `docs/LAUNCH.md`.
-- Not browser-tested locally: live contact send, manual theme toggle, keyboard route focus.
-- Home 2.0: full-page captures at 320, 375, 768, 1024, 1280 and 1920, light and dark, plus
-  reduced-motion emulation. No horizontal overflow at 320; one `h1`; both case-study links
-  align; every proof number and stage name traces to `PROFILE.md`.
-
-## Vercel setup
-
-Set `DATABASE_URL` (pooled), `DATABASE_URL_UNPOOLED` (direct), `AUTH_SECRET`, `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `ADMIN_GITHUB_ID`, `CONTACT_EMAIL`, `CONTACT_FROM`, `RESEND_API_KEY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, and `NEXT_PUBLIC_SITE_URL` for Production. `RESUME_URL` is optional and hides the resume CTA when unset. The GitHub OAuth callback is `https://<site>/api/auth/callback/github`. Full runbook: `docs/LAUNCH.md`.
+- `npx tsc --noEmit`, `npm run lint`, `npm test` (23 files / 204 tests) and `npm run build`
+  (26 static pages; 32 app-path route entries): pass.
+- Browser regression against a local production build: 23/23 checks pass; public QA scripts pass.
+  Admin QA was validated only against an isolated loopback test DB (status default read-only plus
+  opt-in mutation, testimonials zero-row guard, populated-DB refusal).
+- `docs/stitch-review/` remains absent; screenshots live only in OS temp outside the repo. Active
+  lanyard asset hashes are unchanged.
+- Not verified: production/live database contents, Vercel deployment, live Resend delivery,
+  Lighthouse and the manual deployed accessibility audit. Lighthouse has not been run.
 
 ## Launch blockers
 
-- No real blog posts; the seeded sample stays an unpublished draft.
-- No real consented testimonials; the page is hidden and `noindex`.
-- The resume PDF is out of date and gitignored; host a current copy before setting `RESUME_URL`.
-- `CONTACT_FROM` still uses Resend's test sender until a domain is verified.
-- Lighthouse has not been run, so the 19.2 targets are unverified.
-
-## Not built yet
-
-- Security headers/CSP, PWA manifest, Speed Insights.
-- Real content beyond the sample draft and `PROFILE.md` facts.
+- No blog posts or testimonials are seeded locally; `prisma/seed.ts` seeds projects and site
+  status only and creates no Post rows. `/testimonials` stays unlinked and `noindex` until a
+  published+consented quote exists. Live database contents are unverified.
+- No resume PDF is tracked (`public/Koushik_C_Resume.pdf` is gitignored); host a current copy and
+  set `RESUME_URL` to enable the resume CTAs.
+- `CONTACT_FROM` domain verification and production env values are not verified from this repo.
+- Not built: security headers/CSP, PWA manifest, Speed Insights.
 
 ## Rule
 

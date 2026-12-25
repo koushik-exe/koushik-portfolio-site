@@ -6,7 +6,7 @@ deployed automatically; run the steps in order and record the results.
 ## 1. Content and privacy checklist
 
 - [ ] `PROFILE.md` facts still match the site; no invented metrics, employers or projects.
-- [ ] No published blog post is a draft; the sample draft stays `published=false`, `publishedAt=null`.
+- [ ] No blog post is published from a draft; drafts stay `published=false` and `publishedAt=null` (the local seed creates no Post rows).
 - [ ] Testimonials stay hidden until a real quote has `published=true` and `consent=true`.
 - [ ] No personal email, phone number, `mailto:` or `tel:` in public HTML, metadata, JSON-LD or tracked files. The admin message view may build a `mailto:` from a sender address at runtime.
 - [ ] The contact form fails closed in production when `CONTACT_EMAIL`, `CONTACT_FROM`, `RESEND_API_KEY` or either Upstash variable is missing.
@@ -93,27 +93,32 @@ After the production deployment:
 - [ ] `/icon.svg` returns 200 and the HTML links it; the old Next favicon is gone.
 - [ ] `theme-color` follows light/dark, including a manual theme toggle.
 - [ ] The home page contains valid `Person` JSON-LD with no email or phone.
-- [ ] `/sitemap.xml` includes the six static pages, three published projects and any published posts; it excludes admin, API, drafts and empty testimonials.
+- [ ] `/sitemap.xml` includes the six static pages, the two published projects (FileFlow and n8n) and any published posts; it excludes admin, API, drafts and empty testimonials.
 - [ ] `/robots.txt` allows the public site, disallows `/admin` and `/api`, and points at the absolute sitemap.
 - [ ] `/admin` redirects to `/admin/signin` when signed out; admin HTML is `noindex` and has no public header, footer or analytics.
 - [ ] Contact form validation, success and failure states work; no live email is sent during the smoke test.
 - [ ] No public `mailto:`, `tel:`, personal email or phone number.
 - [ ] Testimonials are hidden from navigation and `noindex` while the table is empty.
-- [ ] The sample draft is still `published=false`, `publishedAt=null` after testing.
+- [ ] Any draft used during testing is back to `published=false`, `publishedAt=null` and is not listed.
 
-### Local pre-deploy verification (2026-11-25)
+### Local pre-deploy verification (2026-11-25; historical)
+
+The 2026-11-25 run predates later cleanup and recorded 87 tests at the time (current suite:
+23 files / 204 tests). Its temporary draft smoke test used a DB fixture that is not present in
+the current repository. Live services and Lighthouse were not verified then and remain
+unverified; repeat this record on the deployed URL.
 
 Recorded on a production build served with `next start`; repeat on the deployed URL.
 
-- `npx tsc --noEmit`, `npm run lint`, `npm test` (87 tests) and `npm run build` pass.
-- `/`, `/about`, `/projects`, the three project pages, `/blog`, `/experience`, `/contact` and `/testimonials` return 200; `/projects/not-real` and the unpublished draft return 404.
+- `npx tsc --noEmit`, `npm run lint`, `npm test` (87 tests at that time; 204 currently) and `npm run build` pass.
+- `/`, `/about`, `/projects`, the project detail pages, `/blog`, `/experience`, `/contact` and `/testimonials` return 200; `/projects/not-real` and the unpublished test draft returned 404.
 - Every public page has a 124-159 character description, an absolute canonical, and `/opengraph-image` plus `/twitter-image` tags.
 - Both image routes return 200 `image/png` at 1200x630; the home title is `Data Analyst | SQL, Excel & Python | Koushik C`.
 - `/icon.svg` is linked and served; the light/dark `theme-color` meta tags are present.
 - Person JSON-LD is valid and contains no email or phone; the public HTML scan found no `mailto:`, `tel:`, email or phone.
-- `/sitemap.xml` lists the six static pages and three projects, excludes the draft and `/testimonials`; `/robots.txt` disallows admin/API and points at the absolute sitemap.
+- `/sitemap.xml` lists the six static pages and published projects and excludes drafts and the empty testimonials page; `/robots.txt` disallows admin/API and points at the absolute sitemap.
 - `/admin` redirects to `/admin/signin`; the sign-in page is `noindex`, has no analytics chunk, and the public layout is not used.
-- Temporarily publishing the sample draft returned 200 with the correct title; after reverting it returned 404 and the database is back to `published=false`, `publishedAt=null`.
+- Temporarily publishing a test draft returned 200 with the correct title; after reverting it returned 404 and the database row was back to `published=false`, `publishedAt=null`. (Historical smoke fixture; no sample-post file exists in the current repo.)
 - Not verified locally: a live contact-form send (no email sent), the manual theme toggle, keyboard route focus and Lighthouse. These need a browser or the deployed environment.
 
 ## 9. Search and analytics
@@ -135,14 +140,14 @@ Targets:
 - SEO 100
 - LCP < 2.5 s, CLS < 0.1, INP < 200 ms
 
-Record the date, URL and scores here. **Status: not run as of 2026-11-25.**
+Record the date, URL and scores here. **Status: not run as of 2026-12-25.**
 
 ## 11. Known blockers and limits
 
-- No real blog posts are published yet; the blog index is intentionally empty.
-- No real consented testimonials exist; the page is hidden and `noindex`.
-- The resume PDF is out of date and not hosted; `RESUME_URL` stays unset.
-- `CONTACT_FROM` may still use a Resend test sender until the domain is verified.
+- No real blog posts are published in the seeded data; `prisma/seed.ts` creates no Post rows and the blog index is empty locally. Live DB contents are unverified.
+- No real consented testimonials exist in the seeded data; the seeded/local page is unlinked and `noindex` without a published+consented row. Live DB contents are unverified.
+- No current resume PDF is tracked in this repo (`public/Koushik_C_Resume.pdf` is gitignored and absent locally); host a current copy and set `RESUME_URL` before enabling the resume CTAs. The deployment environment is unverified.
+- `CONTACT_FROM` and Resend domain verification are not verifiable from the repo; use an address on a verified domain before launch.
 - No security headers/CSP, PWA manifest or Speed Insights in this phase.
 - Sitemap ISR refreshes every 5 minutes; admin mutations also revalidate `/sitemap.xml`.
 

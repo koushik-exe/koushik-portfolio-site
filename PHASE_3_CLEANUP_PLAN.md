@@ -2,13 +2,13 @@
 
 **Date:** 2026-12-24
 
-**Status:** Investigation complete. Only the separately verified Playwright renderer import correction has been applied (`160a6f2`). All other cleanup remains on hold pending owner approval.
+**Status:** Batches 1–5 executed and committed locally on `main` (CSS tokens, unused dependencies, QA relocation, admin QA hardening, documentation sync). Batch 6 (skill deduplication) is **blocked** pending explicit owner confirmation that Cursor and Devin are unused; all four skill directories are preserved. The investigation record below is preserved as historical.
 
-**Branch:** `chore/batch-1-orphan-components`
+**Branch:** `main` (original investigation baseline was `160a6f2` on `chore/batch-1-orphan-components`)
 
-**Starting commit:** `24fe0f3` (`chore: remove obsolete historical planning docs`)  
-**Current HEAD:** `160a6f2` (`fix: use declared Playwright test import in lanyard renderer`)  
-**`main`:** `f2f6eca` — untouched, not merged, nothing pushed
+**Starting commit:** `24fe0f3` (`chore: remove obsolete historical planning docs`)
+**Original applied fix:** `160a6f2` (`fix: use declared Playwright test import in lanyard renderer`)
+**Cleanup commits (local, unpushed):** `9ff5909`, `361efcc`, `95b638b`, `4ca6463` (Batches 1–4); Batch 5 (documentation sync) is committed separately
 
 ---
 
@@ -459,4 +459,4 @@ Each batch should be a separate, focused commit, executed only after owner appro
 
 ## Approval Gate
 
-No actions from Batches 1–6 have been executed. Awaiting owner approval before executing any remaining cleanup. Execute only the approved batches, one at a time, with full validation and a separate commit for each. Do not push or merge.
+Batches 1–5 were approved by the owner and executed locally with full validation and separate commits. Batch 6 was not approved: Option A requires explicit owner confirmation that Cursor and Devin are unused. Do not remove any skill duplication without that confirmation. Do not push or merge. Details of executed batches and deferred items live in `docs/STATUS.md`.
