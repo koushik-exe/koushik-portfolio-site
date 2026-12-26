@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 
 const Lanyard = dynamic(() => import("./lanyard/lanyard"), {
@@ -77,7 +78,9 @@ export function LanyardStage() {
     getCardSizeSnapshot,
     getCardSizeServerSnapshot,
   );
+  const { resolvedTheme } = useTheme();
   const compact = breakpoint === "mobile";
+  const isDark = resolvedTheme === "dark";
 
   return (
     <div
@@ -99,13 +102,13 @@ export function LanyardStage() {
         </div>
 
         {webgl ? (
-          <div className="absolute -inset-x-5 -top-5 -bottom-9 sm:-inset-x-8 sm:-top-6">
+          <div className="absolute -inset-x-5 -top-5 -bottom-9 z-30 sm:-inset-x-8 sm:-top-6">
             <Lanyard
               frontImage="/lanyard/card-front.png"
               backImage="/lanyard/card-back.png"
               strapImage="/lanyard/strap.svg"
               cardColor="#f8fafc"
-              strapColor="#13213c"
+              strapColor={isDark ? "#4a74ae" : "#13213c"}
               finish="matte"
               metal="silver"
               size={CARD_SIZES[breakpoint]}
@@ -123,7 +126,7 @@ export function LanyardStage() {
           </div>
         )}
 
-        <p className="pointer-events-none absolute inset-x-0 -bottom-4 hidden justify-center font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase lg:flex">
+        <p className="pointer-events-none absolute inset-x-0 -bottom-4 hidden justify-center font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase motion-reduce:hidden lg:flex lg:motion-reduce:hidden">
           Drag to swing · click to flip
         </p>
       </div>

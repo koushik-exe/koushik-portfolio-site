@@ -27,11 +27,11 @@ export async function HomeBoard() {
   return (
     <section
       aria-labelledby="identity-heading"
-      className="relative overflow-hidden pt-5 pb-12 sm:pt-7 lg:pt-9"
+      className="relative overflow-x-clip pt-5 pb-12 sm:pt-7 lg:pt-9"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <div className="absolute -top-28 right-[-8rem] h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--link)_11%,transparent),transparent_76%)] blur-2xl" />
         <div className="absolute top-24 left-[38%] h-[26rem] w-[32rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--surface-glow-warm)_38%,transparent),transparent_74%)] blur-3xl" />

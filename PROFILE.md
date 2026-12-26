@@ -18,8 +18,8 @@ clearly marked placeholder and ask.
 ## Summary
 Junior Analyst at ObjectWays, Karur, working on AI data annotation and quality for egocentric
 (first-person image and video) and NLP text projects. MBA graduate specializing in Business
-Analytics, skilled in SQL, Python and Microsoft Excel for turning raw data into business
-insights. Self-driven in building Python automation projects. Strong stakeholder communication,
+Analytics; skilled in SQL, Python and Microsoft Excel for turning raw data into business
+insights. Self-driven in building Python automation projects. Strong stakeholder communication
 built in a customer-facing corporate role. Open to analyst roles and to relocating to Chennai,
 Bengaluru or Coimbatore.
 
@@ -33,7 +33,7 @@ Bengaluru or Coimbatore.
 - Languages: English (professional working), Tamil (native)
 
 ## Experience
-Junior Analyst, ObjectWays, Karur (Aug 2026 - Present), on-site
+### Junior Analyst, ObjectWays, Karur (Aug 2026 - Present), on-site
 - Annotate and review egocentric image and video data and NLP text data for AI training projects,
   following detailed project guidelines and annotation standards.
 - Run quality checks, identify inconsistencies and keep accuracy and consistency high across
@@ -41,7 +41,7 @@ Junior Analyst, ObjectWays, Karur (Aug 2026 - Present), on-site
 - Work to daily quality and productivity targets, coordinating with the team to meet project
   deadlines.
 
-Business Associate, Altruist Technologies Pvt. Ltd. (Aug 2025 - Jan 2026)
+### Business Associate, Altruist Technologies Pvt. Ltd. (Aug 2025 - Jan 2026)
 Client: Airtel, Bengaluru (on-site)
 - Supported Airtel's premium "Airtel Black" customer segment, handling 30 to 100+ inbound calls
   per day depending on call flow.
@@ -51,11 +51,11 @@ Client: Airtel, Bengaluru (on-site)
 
 ## Projects
 1. FileFlow (Python, personal project)
-   - Python tool that organizes files by type and date and detects duplicates using SHA-256 hashing.
+   - Organizes files by type and date and detects duplicates using SHA-256 hashing.
    - EXIF metadata reading for images, two-phase organize-and-verify workflow, error handling,
      automated log and report generation.
 2. n8n AI Career Platform v2 (n8n, Ollama local LLM, Google Sheets, personal project)
-   - End-to-end job search automation: scrapes LinkedIn listings, extracts resume data, scores
+   - End-to-end job search automation: scrapes LinkedIn listings, extracts resume data and scores
      each listing's fit with a locally run AI model.
    - 5-stage pipeline: search parameter generation, job parsing, deduplication, AI match scoring,
      Google Sheets logging.

@@ -23,6 +23,11 @@ const RING_TUBE = 0.0135;
 const EYELET_RADIUS = 0.036;
 const CLAMP_BODY = 0.15;
 const FACE_WIDTH = 1024;
+const FACE_OFFSET = THICKNESS / 2 + BEVEL + 0.0015;
+const MAX_DRAWING_PIXELS = 4_000_000;
+const TETHER_LIMIT = 1.22;
+const ARENA_PAD_X = { min: 260, ratio: 0.92, max: 460 } as const;
+const ARENA_PAD_Y = { min: 280, ratio: 0.78, max: 440 } as const;
 
 type Finish = {
   roughness: number;
@@ -71,7 +76,6 @@ const FINISHES: Record<string, Finish> = {
 const BAND_COLUMNS = [0, 0.07, 0.93, 1];
 const BAND_BEND = [-0.95, -0.28, 0.28, 0.95];
 const FLIP_SPIN = 9;
-const DRAG_RADIUS = 120;
 
 const FOIL_VERTEX_HEAD = `
 varying vec2 vFoilUv;
@@ -623,7 +627,7 @@ type SimBody = {
 };
 
 type Grab = {
-  offset: THREE.Vector3;
+  local: THREE.Vector3;
   rotation: THREE.Quaternion;
   reach: number;
   from: THREE.Vector3;
@@ -704,8 +708,11 @@ const scratch = {
   e: new THREE.Vector3(),
   f: new THREE.Vector3(),
   g: new THREE.Vector3(),
+  j: new THREE.Vector3(),
+  k: new THREE.Vector3(),
+  l: new THREE.Vector3(),
+  m: new THREE.Vector3(),
   pin: new THREE.Vector3(),
-  zero: new THREE.Vector3(),
   q: new THREE.Quaternion(),
   r: new THREE.Quaternion(),
 };
@@ -791,16 +798,38 @@ const solveSegment = (
   else b.addScaledVector(normal, -lambda * wb);
 };
 
-const solvePin = (body: SimBody, grab: Grab, target: THREE.Vector3) => {
-  const delta = scratch.a
-    .copy(target)
-    .sub(grab.offset)
-    .sub(body.position);
+// A lanyard strap is effectively inextensible. When the pointer pulls the card
+// past the strap's reach, clamp the pin target to the reach sphere around the
+// anchor (measured at the ring, the strap's real attachment) instead of letting
+// the pin stretch the simulated strap like a spring: that stored energy and
+// flung the card on release. The card now hangs taut and stops following the
+// pointer until the pointer comes back inside the swing radius.
+const solvePin = (
+  sim: Simulation,
+  grab: Grab,
+  target: THREE.Vector3,
+  maxReach: number,
+) => {
+  const { body, anchor } = sim;
+  const offset = scratch.j
+    .subVectors(grab.local, body.hang)
+    .applyQuaternion(body.quaternion);
+  const hangTarget = scratch.k.copy(target).sub(offset);
+  const reach = scratch.l.subVectors(hangTarget, anchor);
+  const reachDistance = reach.length();
+  if (reachDistance > maxReach) {
+    hangTarget
+      .copy(anchor)
+      .addScaledVector(reach.divideScalar(reachDistance), maxReach);
+    target = scratch.m.copy(hangTarget).add(offset);
+  }
+  const r = scratch.g.copy(grab.local).applyQuaternion(body.quaternion);
+  const delta = scratch.a.copy(target).sub(body.position).sub(r);
   const distance = delta.length();
   if (distance < 1e-9) return;
   const normal = delta.divideScalar(distance);
-  const lambda = distance * body.mass;
-  pushBody(body, scratch.zero, normal.multiplyScalar(lambda));
+  const lambda = distance / bodyWeight(body, r, normal);
+  pushBody(body, r, normal.multiplyScalar(lambda));
 };
 
 const placeHanging = (sim: Simulation, layout: CardLayout, intro: boolean) => {
@@ -932,9 +961,10 @@ const stepSimulation = (
     if (grab) {
       pin.lerpVectors(grab.from, grab.target, (s + 1) / steps);
     }
+    const tetherReach = sim.rest * JOINTS * TETHER_LIMIT;
     for (let iteration = 0; iteration < ITERATIONS; iteration++) {
       for (let i = 0; i < JOINTS; i++) solveSegment(sim, i, h, physics);
-      if (grab) solvePin(body, grab, pin);
+      if (grab) solvePin(sim, grab, pin, tetherReach);
     }
 
     for (let i = 1; i < JOINTS; i++) {
@@ -1044,7 +1074,11 @@ type LanyardSettings = {
  *
  * It is loaded only by the hero, client-side and after hydration. The canvas is
  * decorative (`aria-hidden`); the same facts live in the hero copy, so the
- * object never carries information a keyboard or screen-reader user needs.
+ * object never carries information a keyboard or screen-reader user needs. The
+ * canvas is a larger static arena centred on the stage, so a dragged card and
+ * its strap stay inside it without moving or clipping the bitmap; pointer input
+ * lives on the stage-sized hit layer instead, and the canvas itself ignores
+ * pointer events so it never blocks links or controls.
  */
 export default function Lanyard({
   frontImage,
@@ -1141,8 +1175,11 @@ export default function Lanyard({
     renderer.toneMappingExposure = 1;
     const canvas = renderer.domElement;
     canvas.style.display = "block";
-    canvas.style.width = "100%";
-    canvas.style.height = "100%";
+    canvas.style.position = "absolute";
+    canvas.style.left = "50%";
+    canvas.style.top = "50%";
+    canvas.style.transform = "translate(-50%, -50%)";
+    canvas.style.pointerEvents = "none";
     canvas.dataset.lanyardCanvas = "true";
     canvas.setAttribute("aria-hidden", "true");
     container.appendChild(canvas);
@@ -1151,7 +1188,10 @@ export default function Lanyard({
     const scene = new THREE.Scene();
     const environment = buildEnvironment(renderer);
     scene.environment = environment.texture;
-    const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
+    // The arena camera sits farther back to frame a larger world area with the
+    // same pixel density. A tight 1–100 depth range keeps enough precision for
+    // the thin card faces at that distance.
+    const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 100);
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
     keyLight.position.set(-2.5, 4, 6);
     const fillLight = new THREE.DirectionalLight(0xffffff, 0.35);
@@ -1258,7 +1298,7 @@ export default function Lanyard({
     const tuck = new THREE.Vector3();
     const curve = new THREE.CatmullRomCurve3(controls, false, "centripetal");
     const view = { width: 1, height: 1 };
-    const frame = { halfWidth: 2, halfHeight: 2 };
+    const arena = { width: 1, height: 1, padX: 0, padY: 0 };
     let layout = cardLayout("portrait", 0.3);
     let applied: {
       layoutKey?: string;
@@ -1277,7 +1317,6 @@ export default function Lanyard({
     let alive = true;
     let placed = false;
     let hovering = false;
-    let dragAnchor: { x: number; y: number } | null = null;
     let press: {
       x: number;
       y: number;
@@ -1323,22 +1362,27 @@ export default function Lanyard({
 
     const frameView = () => {
       const s = settingsRef.current;
-      const aspect = view.width / view.height;
+      const stageAspect = view.width / view.height;
+      const arenaAspect = arena.width / arena.height;
       let viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
       const minimumWidth = layout.width / 0.72;
-      if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
-      const viewWidth = viewHeight * aspect;
-      frame.halfWidth = viewWidth / 2;
-      frame.halfHeight = viewHeight / 2;
-      camera.aspect = aspect;
+      if (viewHeight * stageAspect < minimumWidth) {
+        viewHeight = minimumWidth / stageAspect;
+      }
+      // The arena uses the same pixels-per-world as the stage view, centred on
+      // the same world origin, so the rest pose is unchanged while the card has
+      // room to travel without reaching the bitmap edge.
+      const worldHeight = viewHeight * (arena.height / view.height);
+      camera.aspect = arenaAspect;
       camera.position.set(
         0,
         0,
-        viewHeight / 2 / Math.tan((FOV * Math.PI) / 360),
+        worldHeight / 2 / Math.tan((FOV * Math.PI) / 360),
       );
       camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
+      const viewWidth = viewHeight * stageAspect;
       const anchorX =
         ((ANCHORS[s.anchor as keyof typeof ANCHORS] ?? 0.5) - 0.5) * viewWidth;
       const anchorY = viewHeight / 2 + 0.2;
@@ -1375,13 +1419,13 @@ export default function Lanyard({
         bodyMesh.geometry = geometry.body;
         frontMesh.geometry = geometry.face;
         backMesh.geometry = geometry.face.clone();
-        frontMesh.position.z = THICKNESS / 2 + BEVEL + 0.0006;
+        frontMesh.position.z = FACE_OFFSET;
         backMesh.rotation.y = Math.PI;
-        backMesh.position.z = -(THICKNESS / 2 + BEVEL + 0.0006);
+        backMesh.position.z = -FACE_OFFSET;
         ring.position.set(0, layout.ringY, 0);
         applied.framingKey = "";
       }
-      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}`;
+      const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}|${arena.width}|${arena.height}`;
       if (framingKey !== applied.framingKey) {
         frameView();
         if (!placed) {
@@ -1441,7 +1485,7 @@ export default function Lanyard({
         clampMesh.geometry.dispose();
         clampMesh.geometry = buildClampGeometry(strapScale);
       }
-      canvas.style.touchAction = s.interactive ? "pan-y" : "auto";
+      container.style.touchAction = s.interactive ? "pan-y" : "auto";
 
       applied = {
         layoutKey,
@@ -1595,34 +1639,6 @@ export default function Lanyard({
       };
     };
 
-    const confine = () => {
-      const body = sim.body;
-      const maxX = Math.max(0.05, frame.halfWidth - layout.width * 0.66);
-      const marginY = 0.35;
-      const minY = -frame.halfHeight + layout.height * 0.53 + marginY;
-      const maxY = frame.halfHeight - layout.height * 0.53 - marginY;
-      let hit = false;
-      if (body.position.x > maxX) {
-        body.position.x = maxX;
-        body.velocity.x = Math.min(0, body.velocity.x) * 0.35;
-        hit = true;
-      } else if (body.position.x < -maxX) {
-        body.position.x = -maxX;
-        body.velocity.x = Math.max(0, body.velocity.x) * 0.35;
-        hit = true;
-      }
-      if (body.position.y < minY) {
-        body.position.y = minY;
-        body.velocity.y = Math.max(0, body.velocity.y) * 0.35;
-        hit = true;
-      } else if (body.position.y > maxY) {
-        body.position.y = maxY;
-        body.velocity.y = Math.min(0, body.velocity.y) * 0.35;
-        hit = true;
-      }
-      if (hit) body.angular.multiplyScalar(0.82);
-    };
-
     const tick = (now: number) => {
       raf = 0;
       if (!alive || !visible || document.hidden) return;
@@ -1643,7 +1659,6 @@ export default function Lanyard({
         sim.grab = null;
         placeHanging(sim, layout, false);
       }
-      confine();
       render();
       const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
       if (!resting) raf = requestAnimationFrame(tick);
@@ -1656,7 +1671,19 @@ export default function Lanyard({
     };
 
     const start = () => {
-      if (raf || !visible || !alive || document.hidden) return;
+      if (!alive || !visible || document.hidden) return;
+      if (reducedMotion) {
+        // Reduced motion keeps the lanyard as a still illustration: paint the
+        // final rest pose once whenever a texture or layout changes, with no
+        // simulation loop and no idle drift.
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          if (alive) render();
+        });
+        return;
+      }
+      if (raf) return;
       sim.calm = 0;
       last = performance.now();
       raf = requestAnimationFrame(tick);
@@ -1666,6 +1693,8 @@ export default function Lanyard({
     const pointer = new THREE.Vector2();
 
     const toPointer = (clientX: number, clientY: number) => {
+      // The canvas is a static arena larger than the stage hit layer, so its
+      // bounding box (not the container's) is the exact camera viewport.
       const rect = canvas.getBoundingClientRect();
       pointer.set(
         ((clientX - rect.left) / rect.width) * 2 - 1,
@@ -1684,7 +1713,7 @@ export default function Lanyard({
     };
 
     const setCursor = (value: string) => {
-      if (canvas.style.cursor !== value) canvas.style.cursor = value;
+      if (container.style.cursor !== value) container.style.cursor = value;
     };
 
     const flip = (point: THREE.Vector3) => {
@@ -1705,13 +1734,16 @@ export default function Lanyard({
     };
 
     const onPointerDown = (event: PointerEvent) => {
+      if (reducedMotion) return;
       if (!settingsRef.current.interactive || event.button > 0) return;
       toPointer(event.clientX, event.clientY);
       const hit = pickCard();
       if (!hit) return;
-      dragAnchor = { x: event.clientX, y: event.clientY };
       sim.grab = {
-        offset: hit.point.clone().sub(sim.body.position),
+        local: hit.point
+          .clone()
+          .sub(sim.body.position)
+          .applyQuaternion(sim.body.quaternion.clone().invert()),
         rotation: sim.body.quaternion.clone(),
         reach: hit.distance,
         from: hit.point.clone(),
@@ -1723,23 +1755,20 @@ export default function Lanyard({
         time: performance.now(),
         point: hit.point.clone(),
       };
-      canvas.setPointerCapture?.(event.pointerId);
+      container.setPointerCapture?.(event.pointerId);
       setCursor("grabbing");
       event.preventDefault();
+      // A hit can arrive before an IntersectionObserver callback after a
+      // programmatic scroll; the pointer is on the card, so the stage is live.
+      visible = true;
       start();
     };
 
     const onPointerMove = (event: PointerEvent) => {
+      if (reducedMotion) return;
       if (!settingsRef.current.interactive) return;
-      if (sim.grab && dragAnchor) {
-        const dx = event.clientX - dragAnchor.x;
-        const dy = event.clientY - dragAnchor.y;
-        const distance = Math.hypot(dx, dy);
-        const scale = distance > DRAG_RADIUS ? DRAG_RADIUS / distance : 1;
-        toPointer(
-          dragAnchor.x + dx * scale,
-          dragAnchor.y + dy * scale,
-        );
+      toPointer(event.clientX, event.clientY);
+      if (sim.grab) {
         if (
           press &&
           Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6
@@ -1747,10 +1776,10 @@ export default function Lanyard({
           press = null;
         }
         raycaster.ray.at(sim.grab.reach, sim.grab.target);
+        visible = true;
         start();
         return;
       }
-      toPointer(event.clientX, event.clientY);
       if (event.pointerType === "touch") return;
       hovering = Boolean(pickCard());
       setCursor(hovering ? "grab" : "");
@@ -1759,7 +1788,6 @@ export default function Lanyard({
     const onPointerUp = (event: PointerEvent) => {
       if (!sim.grab) return;
       sim.grab = null;
-      dragAnchor = null;
       if (
         press &&
         event.type === "pointerup" &&
@@ -1768,29 +1796,63 @@ export default function Lanyard({
         flip(press.point);
       }
       press = null;
-      canvas.releasePointerCapture?.(event.pointerId);
-      setCursor(hovering && event.pointerType !== "touch" ? "grab" : "");
+      if (container.hasPointerCapture?.(event.pointerId)) {
+        container.releasePointerCapture(event.pointerId);
+      }
+      // The card may swing away under a stationary pointer, so never leave a
+      // stale grab cursor behind after release.
+      hovering = false;
+      setCursor("");
+      visible = true;
       start();
     };
 
+    const onPointerLeave = () => {
+      if (sim.grab) return;
+      hovering = false;
+      setCursor("");
+    };
+
     const onTouchStart = (event: TouchEvent) => {
+      if (reducedMotion) return;
       if (!settingsRef.current.interactive || event.touches.length !== 1) return;
       toPointer(event.touches[0].clientX, event.touches[0].clientY);
       if (pickCard()) event.preventDefault();
     };
 
-    canvas.addEventListener("pointerdown", onPointerDown);
-    canvas.addEventListener("pointermove", onPointerMove);
-    canvas.addEventListener("pointerup", onPointerUp);
-    canvas.addEventListener("pointercancel", onPointerUp);
-    canvas.addEventListener("lostpointercapture", onPointerUp);
-    canvas.addEventListener("touchstart", onTouchStart, { passive: false });
+    container.addEventListener("pointerdown", onPointerDown);
+    container.addEventListener("pointermove", onPointerMove);
+    container.addEventListener("pointerup", onPointerUp);
+    container.addEventListener("pointercancel", onPointerUp);
+    container.addEventListener("lostpointercapture", onPointerUp);
+    container.addEventListener("pointerleave", onPointerLeave);
+    container.addEventListener("touchstart", onTouchStart, { passive: false });
 
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(view.width, view.height, false);
+      arena.padX = clamp(
+        view.width * ARENA_PAD_X.ratio,
+        ARENA_PAD_X.min,
+        ARENA_PAD_X.max,
+      );
+      arena.padY = clamp(
+        view.height * ARENA_PAD_Y.ratio,
+        ARENA_PAD_Y.min,
+        ARENA_PAD_Y.max,
+      );
+      arena.width = view.width + arena.padX * 2;
+      arena.height = view.height + arena.padY * 2;
+      canvas.style.width = `${arena.width}px`;
+      canvas.style.height = `${arena.height}px`;
+      const cssPixels = arena.width * arena.height;
+      const pixelRatio = Math.min(
+        window.devicePixelRatio || 1,
+        2,
+        Math.sqrt(MAX_DRAWING_PIXELS / cssPixels),
+      );
+      renderer.setPixelRatio(Math.max(0.5, pixelRatio));
+      renderer.setSize(arena.width, arena.height, false);
       apply();
       render();
     };
@@ -1819,12 +1881,13 @@ export default function Lanyard({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
-      canvas.removeEventListener("pointerdown", onPointerDown);
-      canvas.removeEventListener("pointermove", onPointerMove);
-      canvas.removeEventListener("pointerup", onPointerUp);
-      canvas.removeEventListener("pointercancel", onPointerUp);
-      canvas.removeEventListener("lostpointercapture", onPointerUp);
-      canvas.removeEventListener("touchstart", onTouchStart);
+      container.removeEventListener("pointerdown", onPointerDown);
+      container.removeEventListener("pointermove", onPointerMove);
+      container.removeEventListener("pointerup", onPointerUp);
+      container.removeEventListener("pointercancel", onPointerUp);
+      container.removeEventListener("lostpointercapture", onPointerUp);
+      container.removeEventListener("pointerleave", onPointerLeave);
+      container.removeEventListener("touchstart", onTouchStart);
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(
         (mesh) => mesh.geometry?.dispose(),
       );
@@ -1847,7 +1910,7 @@ export default function Lanyard({
   return (
     <div
       ref={containerRef}
-      className={["relative h-full w-full overflow-hidden", className]
+      className={["relative h-full w-full", className]
         .filter(Boolean)
         .join(" ")}
       style={style}
