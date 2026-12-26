@@ -7,6 +7,7 @@ import type { ZodError } from "zod";
 import { requireAdmin } from "@/lib/admin";
 import { validateMdx } from "@/lib/blog/validate-mdx";
 import { prisma } from "@/lib/db";
+import { logServerError } from "@/lib/server-errors";
 import {
   dateOrNull,
   emptyToUndefined,
@@ -139,6 +140,7 @@ export async function saveProject(formData: FormData): Promise<AdminActionResult
         errors: { slug: "That slug is already used by another project." },
       };
     }
+    logServerError("admin save project", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 
@@ -168,7 +170,8 @@ export async function deleteProject(formData: FormData): Promise<AdminActionResu
     revalidatePath("/sitemap.xml");
     revalidatePath("/admin/projects");
     return { status: "deleted", message: "Project deleted." };
-  } catch {
+  } catch (error) {
+    logServerError("admin action", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 }
@@ -205,7 +208,8 @@ export async function setProjectPublished(
         ? `"${project.title}" is live.`
         : `"${project.title}" moved to drafts.`,
     };
-  } catch {
+  } catch (error) {
+    logServerError("admin action", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 }
@@ -233,7 +237,8 @@ export async function setProjectFeatured(
         ? `"${project.title}" is featured.`
         : `"${project.title}" removed from featured.`,
     };
-  } catch {
+  } catch (error) {
+    logServerError("admin action", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 }
@@ -288,7 +293,8 @@ export async function moveProject(formData: FormData): Promise<AdminActionResult
 
     revalidateProjectSurfaces(projects[index].slug);
     return { status: "saved", message: "Order updated." };
-  } catch {
+  } catch (error) {
+    logServerError("admin action", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 }
@@ -365,6 +371,7 @@ export async function savePost(formData: FormData): Promise<AdminActionResult> {
         errors: { slug: "That slug is already used by another post." },
       };
     }
+    logServerError("admin save post", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 
@@ -392,7 +399,8 @@ export async function deletePost(formData: FormData): Promise<AdminActionResult>
     revalidatePath("/sitemap.xml");
     revalidatePath("/admin/posts");
     return { status: "deleted", message: "Post deleted." };
-  } catch {
+  } catch (error) {
+    logServerError("admin action", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 }
@@ -431,7 +439,8 @@ export async function setPostPublished(
         ? `"${post.title}" is live on /blog.`
         : `"${post.title}" moved to drafts.`,
     };
-  } catch {
+  } catch (error) {
+    logServerError("admin action", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 }
@@ -472,7 +481,8 @@ export async function saveTestimonial(
     } else {
       await prisma.testimonial.update({ where: { id }, data: parsed.data });
     }
-  } catch {
+  } catch (error) {
+    logServerError("admin action", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 
@@ -492,7 +502,8 @@ export async function deleteTestimonial(
     await prisma.testimonial.delete({ where: { id } });
     revalidateTestimonialSurfaces();
     return { status: "deleted", message: "Testimonial deleted." };
-  } catch {
+  } catch (error) {
+    logServerError("admin action", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 }
@@ -529,7 +540,8 @@ export async function setTestimonialPublished(
         ? `"${testimonial.name}" is live on /testimonials.`
         : `"${testimonial.name}" is marked published, but stays hidden until consent is recorded.`,
     };
-  } catch {
+  } catch (error) {
+    logServerError("admin action", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 }
@@ -549,7 +561,8 @@ export async function setMessageRead(
     await prisma.message.update({ where: { id }, data: { read } });
     revalidatePath("/admin/messages");
     return { status: "saved", message: read ? "Marked as read." : "Marked as unread." };
-  } catch {
+  } catch (error) {
+    logServerError("admin action", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 }
@@ -569,7 +582,8 @@ export async function deleteMessage(formData: FormData): Promise<AdminActionResu
     await prisma.message.delete({ where: { id } });
     revalidatePath("/admin/messages");
     return { status: "deleted", message: "Message deleted." };
-  } catch {
+  } catch (error) {
+    logServerError("admin action", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 }
@@ -626,10 +640,7 @@ export async function sendMessageReply(
     revalidatePath("/admin/messages");
     return { status: "saved", message: `Reply sent to ${message.name}.` };
   } catch (error) {
-    console.error(
-      "admin reply: failed",
-      error instanceof Error ? error.name : typeof error,
-    );
+    logServerError("admin reply", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 }
@@ -657,7 +668,8 @@ export async function saveStatus(formData: FormData): Promise<AdminActionResult>
       create: { id: 1, ...parsed.data },
       update: parsed.data,
     });
-  } catch {
+  } catch (error) {
+    logServerError("admin action", error);
     return { status: "error", message: GENERIC_ERROR };
   }
 

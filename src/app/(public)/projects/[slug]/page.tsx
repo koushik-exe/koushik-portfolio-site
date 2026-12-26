@@ -5,8 +5,11 @@ import { notFound } from "next/navigation";
 import { FileFlowCaseStudy } from "@/components/projects/fileflow/fileflow-case-study";
 import { N8nCaseStudy } from "@/components/projects/n8n/n8n-case-study";
 import { ProjectDetail } from "@/components/projects/project-detail";
-import { prisma } from "@/lib/db";
-import { getProjectBySlug, getPublishedProjects } from "@/lib/data/projects";
+import {
+  getProjectBySlug,
+  getPublishedProjects,
+  getPublishedProjectSlugs,
+} from "@/lib/data/projects";
 import { createPageMetadata } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -14,11 +17,8 @@ type PageProps = { params: Promise<{ slug: string }> };
 export const revalidate = 300;
 
 export async function generateStaticParams() {
-  const projects = await prisma.project.findMany({
-    where: { published: true },
-    select: { slug: true },
-  });
-  return projects.map((project) => ({ slug: project.slug }));
+  const slugs = await getPublishedProjectSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

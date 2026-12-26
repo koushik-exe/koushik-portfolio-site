@@ -1,6 +1,7 @@
 import { dayToDate } from "@/lib/admin/post-analytics";
 import { requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
+import { logServerError, ServerDataError } from "@/lib/server-errors";
 
 /**
  * DESIGN 17.6: aggregate view reads for the admin panel. `PostView` stores one
@@ -76,6 +77,7 @@ export async function getAdminAnalytics(
     if (isMissingTable(error)) {
       return { viewsAvailable: false, total: 0, byPost: [], byDay: [] };
     }
-    throw error;
+    logServerError("admin analytics", error);
+    throw new ServerDataError();
   }
 }

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { readServerData } from "@/lib/server-errors";
 import type { PostModel } from "@/generated/prisma/models";
 
 /**
@@ -6,25 +7,31 @@ import type { PostModel } from "@/generated/prisma/models";
  * has a publication date; drafts and undated rows never appear.
  */
 export async function getPublishedPosts(): Promise<PostModel[]> {
-  return prisma.post.findMany({
-    where: { published: true, publishedAt: { not: null } },
-    orderBy: { publishedAt: "desc" },
-  });
+  return readServerData("posts list", () =>
+    prisma.post.findMany({
+      where: { published: true, publishedAt: { not: null } },
+      orderBy: { publishedAt: "desc" },
+    }),
+  );
 }
 
 /** Slugs for `generateStaticParams`; same public filter as the index. */
 export async function getPublishedPostSlugs(): Promise<string[]> {
-  const posts = await prisma.post.findMany({
-    where: { published: true, publishedAt: { not: null } },
-    select: { slug: true },
-    orderBy: { publishedAt: "desc" },
+  return readServerData("post slugs", async () => {
+    const posts = await prisma.post.findMany({
+      where: { published: true, publishedAt: { not: null } },
+      select: { slug: true },
+      orderBy: { publishedAt: "desc" },
+    });
+    return posts.map((post) => post.slug);
   });
-  return posts.map((post) => post.slug);
 }
 
 /** One public post by slug; drafts and undated rows return null. */
 export async function getPostBySlug(slug: string): Promise<PostModel | null> {
-  return prisma.post.findFirst({
-    where: { slug, published: true, publishedAt: { not: null } },
-  });
+  return readServerData("post by slug", () =>
+    prisma.post.findFirst({
+      where: { slug, published: true, publishedAt: { not: null } },
+    }),
+  );
 }

@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { readServerData } from "@/lib/server-errors";
 import type { ProjectModel } from "@/generated/prisma/models";
 
 /**
@@ -6,10 +7,12 @@ import type { ProjectModel } from "@/generated/prisma/models";
  * read published rows only.
  */
 export async function getPublishedProjects(): Promise<ProjectModel[]> {
-  return prisma.project.findMany({
-    where: { published: true },
-    orderBy: { sortOrder: "asc" },
-  });
+  return readServerData("projects list", () =>
+    prisma.project.findMany({
+      where: { published: true },
+      orderBy: { sortOrder: "asc" },
+    }),
+  );
 }
 
 /**
@@ -17,13 +20,28 @@ export async function getPublishedProjects(): Promise<ProjectModel[]> {
  * `sortOrder` ascending (the home page shows featured rows in the same order).
  */
 export async function getFeaturedProjects(): Promise<ProjectModel[]> {
-  return prisma.project.findMany({
-    where: { published: true, featured: true },
-    orderBy: { sortOrder: "asc" },
-  });
+  return readServerData("featured projects", () =>
+    prisma.project.findMany({
+      where: { published: true, featured: true },
+      orderBy: { sortOrder: "asc" },
+    }),
+  );
 }
 
 /** Phase 6: one project by slug; public pages read published rows only. */
 export async function getProjectBySlug(slug: string): Promise<ProjectModel | null> {
-  return prisma.project.findFirst({ where: { slug, published: true } });
+  return readServerData("project by slug", () =>
+    prisma.project.findFirst({ where: { slug, published: true } }),
+  );
+}
+
+/** Slugs for `generateStaticParams`; same public filter as the index. */
+export async function getPublishedProjectSlugs(): Promise<string[]> {
+  return readServerData("project slugs", async () => {
+    const projects = await prisma.project.findMany({
+      where: { published: true },
+      select: { slug: true },
+    });
+    return projects.map((project) => project.slug);
+  });
 }
