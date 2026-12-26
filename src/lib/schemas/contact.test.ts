@@ -23,6 +23,17 @@ describe("contactSchema", () => {
     expect(result.success).toBe(false);
   });
 
+  it("rejects an email longer than 254 characters", () => {
+    const result = contactSchema.safeParse({
+      ...valid,
+      email: `${"a".repeat(250)}@example.com`,
+    });
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues[0]?.message).toBe("Email is too long.");
+    }
+  });
+
   it("rejects a message shorter than 10 characters", () => {
     const result = contactSchema.safeParse({ ...valid, message: "Short." });
     expect(result.success).toBe(false);

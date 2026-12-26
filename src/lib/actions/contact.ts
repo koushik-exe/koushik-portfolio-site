@@ -12,6 +12,7 @@ import {
   spamProtectionStatus,
   type SpamProtectionMode,
 } from "@/lib/spam-protection";
+import { clientIpFromHeaders } from "@/lib/contact-ip";
 import { prisma } from "@/lib/db";
 import {
   contactSchema,
@@ -61,23 +62,6 @@ function memoryAllow(key: string): boolean {
   }
   entry.count += 1;
   return true;
-}
-
-/**
- * Visitor IP, from headers only: the first comma-separated value of
- * `x-forwarded-for`, then `x-real-ip`, then a fixed fallback.
- */
-function forwardedIp(headers: Headers): string {
-  const forwarded = headers.get("x-forwarded-for");
-  const first = forwarded?.split(",")[0]?.trim();
-  if (first) {
-    return first;
-  }
-  const realIp = headers.get("x-real-ip")?.trim();
-  if (realIp) {
-    return realIp;
-  }
-  return "unknown";
 }
 
 function fieldErrors(error: ZodError): Record<string, string> {
@@ -139,7 +123,7 @@ export async function contactUs(formData: FormData): Promise<ContactResult> {
 
   // (a) Honeypot first: bots get a normal success. Nothing is sent and the
   // rate limiter is not touched, so bots learn nothing.
-  if (isHoneypotFilled(raw)) {
+  if (isHoneypotFilled(raw.honeypot)) {
     return { status: "sent", message: SUCCESS_MESSAGE };
   }
 
@@ -149,8 +133,9 @@ export async function contactUs(formData: FormData): Promise<ContactResult> {
     (name) => !process.env[name],
   );
   const spam = spamProtectionStatus(process.env);
+  const isProduction = process.env.NODE_ENV === "production";
   if (
-    process.env.NODE_ENV === "production" &&
+    isProduction &&
     (missingSend.length > 0 || spam.mode === "fail-closed")
   ) {
     for (const name of [...missingSend, ...spam.missing]) {
@@ -159,19 +144,12 @@ export async function contactUs(formData: FormData): Promise<ContactResult> {
     return { status: "failed", message: FAILED_MESSAGE };
   }
 
-  // (c) Validation, rate limit and send.
+  // (c) Validate before touching the limiter, database or email provider.
   const parsed = contactSchema.safeParse(raw);
   if (!parsed.success) {
     return { status: "invalid", errors: fieldErrors(parsed.error) };
   }
   const data = parsed.data;
-
-  // Phase 6: also save the message to the Message table. Save first: a
-  // failed save must not block the email, and a failed email must not lose
-  // the saved message.
-  await saveMessage(data).catch((error) => {
-    console.error("contact form: Message save failed", errorName(error));
-  });
 
   const contactEmail = process.env.CONTACT_EMAIL;
   const contactFrom = process.env.CONTACT_FROM;
@@ -183,10 +161,18 @@ export async function contactUs(formData: FormData): Promise<ContactResult> {
     return { status: "failed", message: DEV_MESSAGE };
   }
 
-  const ip = forwardedIp(await headers());
+  // (d) Rate limit before persistence or delivery, so rejected submissions
+  // never reach the Message table or Resend.
+  const ip = clientIpFromHeaders(await headers());
   if (await isRateLimited(ip, spam.mode)) {
     return { status: "rate_limited", message: RATE_LIMITED_MESSAGE };
   }
+
+  // (e) Save the message to the Message table. A failed save must not block
+  // the email, and a failed email must not lose the saved message.
+  await saveMessage(data).catch((error) => {
+    console.error("contact form: Message save failed", errorName(error));
+  });
 
   const subject = data.subject || "Contact form message";
   const text = [
@@ -204,16 +190,25 @@ export async function contactUs(formData: FormData): Promise<ContactResult> {
 
   try {
     const resend = new Resend(resendApiKey);
-    await resend.emails.send({
+    const result = await resend.emails.send({
       to: contactEmail,
       from: contactFrom,
       replyTo: data.email,
       subject,
       text,
     });
+    // Resend resolves with `{ data, error }`; an API error must never be
+    // reported to the visitor as success.
+    if (result.error || !result.data?.id) {
+      console.error(
+        "contact form: Resend send failed",
+        result.error?.name ?? "missing response id",
+      );
+      return { status: "failed", message: FAILED_MESSAGE };
+    }
     return { status: "sent", message: SUCCESS_MESSAGE };
   } catch (error) {
-    console.error("contact form: Resend send failed", error);
+    console.error("contact form: Resend send failed", errorName(error));
     return { status: "failed", message: FAILED_MESSAGE };
   }
 }

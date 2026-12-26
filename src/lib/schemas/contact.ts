@@ -6,7 +6,7 @@ import { z } from "zod";
  *
  * Rules (Phase 5):
  * - name: 1–100 chars, trimmed, no line breaks (header-injection guard).
- * - email: valid email, trimmed, no line breaks.
+ * - email: valid email, trimmed, at most 254 chars, no line breaks.
  * - message: 10–2000 chars, trimmed, line breaks allowed.
  * - subject: optional, up to 120 chars, trimmed, no line breaks.
  * - honeypot: must be empty. A filled honeypot marks the submission as spam.
@@ -28,6 +28,7 @@ export const contactSchema = z.object({
     .string()
     .refine(noLineBreaks, { message: "Email cannot contain line breaks." })
     .trim()
+    .max(254, { message: "Email is too long." })
     .email({ message: "Enter an email address like name@example.com." }),
   message: z
     .string()

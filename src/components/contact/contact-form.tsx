@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   AlertCircle,
@@ -67,6 +67,7 @@ export function ContactForm() {
   const [activeTopic, setActiveTopic] = useState<string | null>(null);
   const [mode, setMode] = useState<ContactMode>("message");
   const [preferredWindow, setPreferredWindow] = useState<string>(introWindows[0]);
+  const inFlight = useRef(false);
   const {
     register,
     handleSubmit,
@@ -132,8 +133,25 @@ export function ContactForm() {
         return;
       }
       setAnnouncement(result.message);
+    } catch {
+      setAnnouncement(
+        "Sorry, your message could not be sent. Please try again later.",
+      );
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    // Guard synchronously against double-clicks / repeated Enter before React
+    // has committed the disabled state.
+    if (inFlight.current) return;
+    inFlight.current = true;
+    try {
+      await handleSubmit(onSubmit)(event);
+    } finally {
+      inFlight.current = false;
     }
   };
 
@@ -191,7 +209,7 @@ export function ContactForm() {
   return (
     <form
       id="contact-form"
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleFormSubmit}
       noValidate
       data-testid="contact-form"
       className="flex scroll-mt-24 flex-col gap-5 rounded-2xl border border-border border-t-4 border-t-primary bg-card p-5 shadow-sm sm:p-7 lg:p-8"
@@ -393,6 +411,7 @@ export function ContactForm() {
               type="email"
               inputMode="email"
               placeholder="you@domain.example"
+              maxLength={254}
               disabled={submitting}
               className={cn(
                 fieldBase,
