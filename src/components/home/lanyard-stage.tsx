@@ -159,8 +159,9 @@ function StaticBadge() {
           alt=""
           width={1024}
           height={1440}
-          unoptimized
+          sizes="(min-width: 1024px) 228px, (min-width: 768px) 224px, (min-width: 640px) 213px, 182px"
           loading="eager"
+          fetchPriority="high"
           className="h-auto w-full"
         />
       </div>

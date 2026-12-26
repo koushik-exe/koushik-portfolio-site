@@ -269,7 +269,15 @@ const loadImage = (
   if (cached) return cached;
   const promise = new Promise<HTMLImageElement | null>((resolve) => {
     const image = new Image();
-    image.crossOrigin = "anonymous";
+    // Same-origin textures do not need CORS, and omitting it avoids a second
+    // cache entry when the browser already fetched the same asset for <img>.
+    try {
+      if (new URL(url, window.location.href).origin !== window.location.origin) {
+        image.crossOrigin = "anonymous";
+      }
+    } catch {
+      image.crossOrigin = "anonymous";
+    }
     image.decoding = "async";
     image.onload = () => resolve(image);
     image.onerror = () => resolve(null);
@@ -1617,7 +1625,7 @@ export default function Lanyard({
 
     const tick = (now: number) => {
       raf = 0;
-      if (!alive) return;
+      if (!alive || !visible || document.hidden) return;
       const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
       last = now;
       time += dt;
@@ -1638,11 +1646,17 @@ export default function Lanyard({
       confine();
       render();
       const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
-      if (visible && !resting) raf = requestAnimationFrame(tick);
+      if (!resting) raf = requestAnimationFrame(tick);
+    };
+
+    const halt = () => {
+      if (!raf) return;
+      cancelAnimationFrame(raf);
+      raf = 0;
     };
 
     const start = () => {
-      if (raf || !visible || !alive) return;
+      if (raf || !visible || !alive || document.hidden) return;
       sim.calm = 0;
       last = performance.now();
       raf = requestAnimationFrame(tick);
@@ -1786,10 +1800,12 @@ export default function Lanyard({
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) start();
+      else halt();
     });
     intersectionObserver.observe(container);
     const onVisibility = () => {
-      if (!document.hidden) start();
+      if (document.hidden) halt();
+      else start();
     };
     document.addEventListener("visibilitychange", onVisibility);
 
