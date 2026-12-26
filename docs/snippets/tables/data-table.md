@@ -82,7 +82,7 @@ export const payments: Payment[] = [
     id: "489e1d42",
     amount: 125,
     status: "processing",
-    email: "example@gmail.com",
+    email: "michael.brown@example.com",
   },
   // ...
 ]
