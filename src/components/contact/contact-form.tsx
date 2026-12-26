@@ -37,7 +37,7 @@ import { cn } from "@/lib/utils";
 const MESSAGE_LIMIT = 500;
 
 const fieldBase =
-  "min-h-11 w-full rounded-md border bg-background px-3 py-2 text-sm text-foreground shadow-xs transition-colors outline-none placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60";
+  "min-h-11 w-full rounded-md border bg-background px-3 py-2 text-sm text-foreground shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60";
 
 const iconField = "pl-10";
 
@@ -504,7 +504,7 @@ export function ContactForm() {
           maxLength={MESSAGE_LIMIT}
           placeholder="Share a bit about the role, the project, or your timeline."
           className={cn(
-            "min-h-32 w-full rounded-md border bg-background px-3 py-2 text-sm text-foreground shadow-xs transition-colors outline-none placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60",
+            "min-h-32 w-full rounded-md border bg-background px-3 py-2 text-sm text-foreground shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60",
             errors.message ? "border-destructive" : "border-input",
           )}
           aria-invalid={errors.message ? true : undefined}
@@ -546,7 +546,10 @@ export function ContactForm() {
           className="w-full gap-2 sm:w-auto"
         >
           {submitting ? (
-            <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
+            <LoaderCircle
+              aria-hidden="true"
+              className="size-4 animate-spin motion-reduce:animate-none"
+            />
           ) : mode === "intro" ? (
             <CalendarClock aria-hidden="true" className="size-4" />
           ) : (

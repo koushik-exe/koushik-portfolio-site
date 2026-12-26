@@ -82,7 +82,7 @@ function Identity() {
         <p className="font-mono text-[0.625rem] leading-none tracking-[0.18em] text-[#c2d4ff] uppercase">
           01 / At a glance
         </p>
-        <span className="border border-white/25 px-1.5 py-1 font-mono text-[0.5rem] leading-none tracking-[0.14em] text-[#d8dbe0] uppercase">
+        <span className="border border-white/25 px-1.5 py-1 font-mono text-[0.625rem] leading-none tracking-[0.14em] text-[#d8dbe0] uppercase">
           Verified record
         </span>
       </div>
@@ -103,7 +103,7 @@ function Identity() {
             <dt className="text-[0.875rem] leading-snug text-[#ecedef]">
               {row.label}
             </dt>
-            <dd className="shrink-0 font-mono text-[0.5rem] leading-none tracking-[0.16em] text-[#a3a9b5] uppercase">
+            <dd className="shrink-0 font-mono text-[0.625rem] leading-none tracking-[0.16em] text-[#a3a9b5] uppercase">
               {row.meta}
             </dd>
           </div>
@@ -111,7 +111,7 @@ function Identity() {
       </dl>
 
       <div className="mt-4 flex items-start gap-3 lg:mt-auto lg:pt-6">
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-[3px] border border-white/25 px-1.5 py-1 font-mono text-[0.5rem] leading-none tracking-[0.12em] text-[#d8dbe0] uppercase">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-[3px] border border-white/25 px-1.5 py-1 font-mono text-[0.625rem] leading-none tracking-[0.12em] text-[#d8dbe0] uppercase">
           <CircleDot aria-hidden="true" className="size-2.5 text-[#9dbbff]" />
           From the record
         </span>
@@ -129,10 +129,10 @@ function ProofCluster() {
   return (
     <div className="relative flex min-w-0 flex-col">
       <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-1.5 sm:px-5 lg:px-6">
-        <p className="font-mono text-[0.5625rem] leading-none tracking-[0.18em] text-muted-foreground uppercase">
+        <p className="font-mono text-[0.6875rem] leading-none tracking-[0.18em] text-muted-foreground uppercase">
           Verified metrics
         </p>
-        <p className="font-mono text-[0.5625rem] leading-none tracking-[0.14em] text-muted-foreground uppercase tabular-nums">
+        <p className="font-mono text-[0.6875rem] leading-none tracking-[0.14em] text-muted-foreground uppercase tabular-nums">
           04 facts
         </p>
       </div>
@@ -185,7 +185,7 @@ function PipelineCell({ fact }: { fact: Fact }) {
       />
 
       <div className="relative flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <span className="flex items-center gap-1.5 font-mono text-[0.5625rem] leading-none tracking-[0.14em] uppercase">
+        <span className="flex items-center gap-1.5 font-mono text-[0.6875rem] leading-none tracking-[0.14em] uppercase">
           <FactIcon
             kind={fact.rail.kind}
             className="transition-transform duration-200 ease-out group-hover/cell:-translate-y-0.5 motion-reduce:transition-none"
@@ -198,7 +198,7 @@ function PipelineCell({ fact }: { fact: Fact }) {
         </span>
 
         {rail ? (
-          <span className="font-mono text-[0.5625rem] leading-none tracking-[0.12em] text-muted-foreground uppercase">
+          <span className="font-mono text-[0.6875rem] leading-none tracking-[0.12em] text-muted-foreground uppercase">
             {rail.start} → {rail.end}
           </span>
         ) : null}
@@ -248,7 +248,7 @@ function PipelineDiagram({
               />
               <span
                 className={cn(
-                  "font-mono text-[0.5rem] leading-none tracking-[0.08em] uppercase",
+                  "font-mono text-[0.625rem] leading-none tracking-[0.08em] uppercase",
                   isEdge ? "glance-accent-ink" : "text-muted-foreground"
                 )}
               >
@@ -280,7 +280,7 @@ function FactCell({ fact, index }: { fact: Fact; index: number }) {
       />
 
       <div className="relative flex items-start justify-between gap-2">
-        <span className="flex items-baseline gap-1.5 font-mono text-[0.5rem] leading-none tracking-[0.14em] uppercase">
+        <span className="flex items-baseline gap-1.5 font-mono text-[0.625rem] leading-none tracking-[0.14em] uppercase">
           <span className="glance-accent-ink tabular-nums">{fact.index}</span>
           <span className="text-muted-foreground">
             {"// "}
@@ -289,7 +289,7 @@ function FactCell({ fact, index }: { fact: Fact; index: number }) {
         </span>
 
         <span className="flex items-center gap-1.5">
-          <span className="hidden font-mono text-[0.5rem] leading-none tracking-[0.1em] text-muted-foreground uppercase sm:inline">
+          <span className="hidden font-mono text-[0.625rem] leading-none tracking-[0.1em] text-muted-foreground uppercase sm:inline">
             <FactMeta rail={fact.rail} />
           </span>
           <FactIcon
@@ -420,11 +420,11 @@ function FactDiagram({ rail }: { rail: HomeProofRail }) {
             />
           ))}
         </div>
-        <div className="mt-1 grid grid-cols-4 gap-1">
+        <div className="mt-1 grid grid-cols-2 gap-x-2 gap-y-0.5">
           {rail.items.map((item) => (
             <span
               key={item}
-              className="text-center font-mono text-[0.5rem] leading-none tracking-[0.06em] text-muted-foreground uppercase"
+              className="text-center font-mono text-[0.625rem] leading-none tracking-[0.06em] text-muted-foreground uppercase"
             >
               {item}
             </span>

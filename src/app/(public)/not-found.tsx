@@ -10,16 +10,16 @@ export default function NotFound() {
         <p className="mt-6 text-base leading-relaxed text-pretty text-muted-foreground">
           That page does not exist.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-4">
+        <div className="mt-6 flex flex-wrap justify-center gap-x-3 gap-y-1">
           <Link
             href="/"
-            className="font-mono text-[0.6875rem] tracking-[0.16em] text-muted-foreground uppercase underline underline-offset-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex min-h-11 items-center rounded-md px-2 font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase underline underline-offset-2 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             Home
           </Link>
           <Link
             href="/projects"
-            className="font-mono text-[0.6875rem] tracking-[0.16em] text-muted-foreground uppercase underline underline-offset-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex min-h-11 items-center rounded-md px-2 font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase underline underline-offset-2 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             Projects
           </Link>

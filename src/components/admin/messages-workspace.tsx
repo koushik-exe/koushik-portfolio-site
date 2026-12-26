@@ -470,7 +470,7 @@ export function MessagesWorkspace({
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Filter by sender, subject, or email..."
               aria-keyshortcuts="Control+K Meta+K"
-              className="h-9 w-full rounded-lg border border-border bg-background/60 pr-16 pl-9 text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 focus:border-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+              className="h-9 w-full rounded-lg border border-border bg-background/60 pr-16 pl-9 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
             />
             <kbd className="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 items-center rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[0.625rem] text-muted-foreground sm:inline-flex">
               {shortcut}
@@ -762,7 +762,7 @@ export function MessagesWorkspace({
                           })
                         }
                         placeholder={`Write a reply to ${selected.name}...`}
-                        className="w-full rounded-lg border border-border bg-card p-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 focus:border-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:opacity-60"
+                        className="w-full rounded-lg border border-border bg-card p-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:opacity-60"
                       />
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
                         <p className="font-mono text-[0.625rem] tracking-[0.08em] text-muted-foreground uppercase">

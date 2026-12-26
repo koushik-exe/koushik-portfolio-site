@@ -29,7 +29,8 @@ export function PostArticle({ post, children }: PostArticleProps) {
             <p className="font-mono text-[0.6875rem] tracking-[0.16em] text-muted-foreground uppercase lg:col-span-3 lg:pt-2">
               <Link
                 href="/blog"
-                className="hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                aria-label="Back to blog"
+                className="inline-flex min-h-11 items-center rounded-md hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 Blog
               </Link>

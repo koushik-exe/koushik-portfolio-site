@@ -90,11 +90,11 @@ export function LanyardStage() {
       <div className="pointer-events-none absolute inset-x-5 top-7 h-[78%] opacity-[0.32] [background-image:linear-gradient(to_right,transparent_49.8%,var(--lanyard-grid,rgba(120,130,150,0.15))_50%,transparent_50.2%),linear-gradient(to_bottom,transparent_49.8%,var(--lanyard-grid,rgba(120,130,150,0.15))_50%,transparent_50.2%)] [background-size:42px_42px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_74%)]" />
 
       <div className="relative h-[410px] w-full sm:h-[440px] md:h-[465px] lg:h-[475px]">
-        <div className="pointer-events-none absolute left-2 top-7 z-20 hidden flex-col gap-1 font-mono text-[9px] leading-tight tracking-[0.18em] text-muted-foreground/65 uppercase sm:flex">
+        <div className="pointer-events-none absolute left-2 top-7 z-20 hidden flex-col gap-1 font-mono text-[0.625rem] leading-tight tracking-[0.18em] text-muted-foreground uppercase sm:flex">
           <span>Object</span>
-          <span className="text-foreground/80">01 — ID</span>
+          <span className="text-foreground">01 — ID</span>
         </div>
-        <div className="pointer-events-none absolute right-2 top-7 z-20 hidden font-mono text-[9px] tracking-[0.18em] text-muted-foreground/65 uppercase sm:block [writing-mode:vertical-rl]">
+        <div className="pointer-events-none absolute right-2 top-7 z-20 hidden font-mono text-[0.625rem] tracking-[0.18em] text-muted-foreground uppercase sm:block [writing-mode:vertical-rl]">
           Personal identity system
         </div>
 
@@ -123,7 +123,7 @@ export function LanyardStage() {
           </div>
         )}
 
-        <p className="pointer-events-none absolute inset-x-0 -bottom-4 hidden justify-center font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground/80 uppercase lg:flex">
+        <p className="pointer-events-none absolute inset-x-0 -bottom-4 hidden justify-center font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase lg:flex">
           Drag to swing · click to flip
         </p>
       </div>

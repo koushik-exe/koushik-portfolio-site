@@ -35,6 +35,7 @@ export function MobileNav({ nav }: { nav: NavItem[] }) {
           type="button"
           variant="ghost"
           size="icon"
+          data-mobile-nav-trigger="true"
           className="size-11 lg:hidden"
           aria-label="Open menu"
           aria-haspopup="dialog"

@@ -320,7 +320,7 @@ export function StatusForm({ initial }: { initial: SiteStatusValue }) {
                     ? "status-label-hint status-label-error"
                     : "status-label-hint"
                 }
-                className="min-h-11 w-full rounded-lg border border-border bg-card px-3.5 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground/70 focus:border-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-destructive"
+                className="min-h-11 w-full rounded-lg border border-border bg-card px-3.5 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus:border-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card aria-invalid:border-destructive"
                 {...register("label")}
               />
               <div

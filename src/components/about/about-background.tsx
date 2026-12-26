@@ -314,7 +314,7 @@ function CredentialCard({
             type="button"
             onClick={handleCopy}
             className={cn(
-              "inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 py-1 font-mono text-[0.625rem] leading-none text-muted-foreground transition-colors duration-150 ease-out hover:bg-muted hover:text-foreground",
+              "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 py-1 font-mono text-[0.6875rem] leading-none text-muted-foreground transition-colors duration-150 ease-out hover:bg-muted hover:text-foreground",
               focusRing,
             )}
             aria-label={`Copy ${meta.copyName} summary`}
@@ -355,7 +355,7 @@ function CredentialCard({
             aria-controls={panelId}
             onClick={() => setOpen((value) => !value)}
             className={cn(
-              "inline-flex min-h-9 items-center gap-1.5 rounded-lg font-mono text-[0.6875rem] leading-none text-link transition-colors duration-150 ease-out hover:text-link-hover",
+              "inline-flex min-h-11 items-center gap-1.5 rounded-lg font-mono text-[0.6875rem] leading-none text-link transition-colors duration-150 ease-out hover:text-link-hover",
               focusRing,
             )}
           >
@@ -476,7 +476,7 @@ export function AboutBackground() {
                         aria-pressed={active}
                         onClick={() => setFilter(entry.id)}
                         className={cn(
-                          "inline-flex min-h-9 items-center rounded-lg border px-3 py-1 font-mono text-[0.6875rem] leading-none transition-colors duration-150 ease-out",
+                          "inline-flex min-h-11 items-center rounded-lg border px-3 py-1 font-mono text-[0.6875rem] leading-none transition-colors duration-150 ease-out",
                           active
                             ? "border-border/60 bg-card text-foreground shadow-sm"
                             : "border-transparent text-muted-foreground hover:text-foreground",
@@ -505,7 +505,7 @@ export function AboutBackground() {
                     aria-pressed={view === "bento"}
                     onClick={() => setView("bento")}
                     className={cn(
-                      "inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 py-1 font-mono text-[0.6875rem] leading-none transition-colors duration-150 ease-out",
+                      "inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3 py-1 font-mono text-[0.6875rem] leading-none transition-colors duration-150 ease-out",
                       view === "bento"
                         ? "border-border/60 bg-card text-link shadow-sm"
                         : "border-transparent text-muted-foreground hover:text-foreground",
@@ -520,7 +520,7 @@ export function AboutBackground() {
                     aria-pressed={view === "timeline"}
                     onClick={() => setView("timeline")}
                     className={cn(
-                      "inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 py-1 font-mono text-[0.6875rem] leading-none transition-colors duration-150 ease-out",
+                      "inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3 py-1 font-mono text-[0.6875rem] leading-none transition-colors duration-150 ease-out",
                       view === "timeline"
                         ? "border-border/60 bg-card text-link shadow-sm"
                         : "border-transparent text-muted-foreground hover:text-foreground",

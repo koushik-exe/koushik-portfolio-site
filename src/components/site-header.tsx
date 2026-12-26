@@ -58,6 +58,28 @@ export async function SiteHeader() {
           <MobileNav nav={nav} />
         </div>
       </div>
+      {/*
+       * No-JS fallback (WCAG 4.1.2 / progressive enhancement): the Radix
+       * sheet only works with JavaScript, so a plain link row stays in the
+       * document for scripting-disabled visitors. `globals.css` hides the
+       * sheet trigger under `@media (scripting: none)`.
+       */}
+      <noscript>
+        <nav aria-label="Primary" className="border-t border-border lg:hidden">
+          <ul className="mx-auto flex max-w-content flex-wrap items-center gap-x-1 px-3 py-1 sm:px-6">
+            {[...nav, siteConfig.primaryAction].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-11 items-center rounded-md px-2 text-sm font-medium text-foreground transition-colors hover:text-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </noscript>
     </header>
   );
 }

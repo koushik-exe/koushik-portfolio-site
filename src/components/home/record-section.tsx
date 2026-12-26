@@ -218,7 +218,7 @@ function RoleRow({
 function NowTag() {
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full border px-1.5 py-1 font-mono text-[0.5625rem] leading-none tracking-[0.12em] uppercase"
+      className="inline-flex items-center gap-1.5 rounded-full border px-1.5 py-1 font-mono text-[0.625rem] leading-none tracking-[0.12em] uppercase"
       style={{
         color: "var(--record-1)",
         borderColor:

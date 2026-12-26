@@ -58,7 +58,7 @@ export type PostDefaults = {
 type Mode = "write" | "split";
 
 const fieldClasses =
-  "min-h-11 w-full rounded-lg border border-border bg-card px-3.5 text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 focus:border-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-invalid:border-destructive";
+  "min-h-11 w-full rounded-lg border border-border bg-card px-3.5 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-invalid:border-destructive";
 
 const labelClasses = "block text-sm font-medium text-foreground";
 const hintClasses = "text-xs leading-relaxed text-muted-foreground";
@@ -405,7 +405,7 @@ export function PostForm({
                       slugField.onChange(event);
                       setSlugEdited(event.target.value.trim() !== "");
                     }}
-                    className="min-h-11 w-full border-0 bg-transparent px-3 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground/70"
+                    className="min-h-11 w-full border-0 bg-transparent px-3 font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground"
                     aria-invalid={errors.slug ? true : undefined}
                     aria-describedby="post-hint-slug"
                   />
@@ -579,7 +579,7 @@ export function PostForm({
                     sourceField.ref(element);
                     sourceRef.current = element;
                   }}
-                  className={`mono-scroll min-h-[22rem] w-full resize-y rounded-lg border border-border bg-card p-4 font-mono text-xs leading-relaxed text-foreground transition-colors placeholder:text-muted-foreground/70 focus:border-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-invalid:border-destructive ${
+                  className={`mono-scroll min-h-[22rem] w-full resize-y rounded-lg border border-border bg-card p-4 font-mono text-xs leading-relaxed text-foreground transition-colors placeholder:text-muted-foreground focus:border-link focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-invalid:border-destructive ${
                     mode === "split" ? "lg:max-h-[30rem]" : ""
                   }`}
                   aria-invalid={errors.source ? true : undefined}
@@ -758,7 +758,7 @@ export function PostForm({
                     onBlur={commitTagDraft}
                     placeholder="Add tag..."
                     aria-describedby="post-hint-tags"
-                    className="h-8 min-w-24 flex-1 border-0 bg-transparent px-1.5 text-sm text-foreground outline-none placeholder:text-muted-foreground/70"
+                    className="h-8 min-w-24 flex-1 border-0 bg-transparent px-1.5 text-sm text-foreground outline-none placeholder:text-muted-foreground"
                   />
                 </div>
                 <input type="hidden" {...register("tags")} />

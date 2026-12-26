@@ -13,23 +13,16 @@ import { cn } from "@/lib/utils";
 import { guardMdx } from "./guard-mdx";
 import { rehypeHeadingIds } from "./rehype-heading-ids";
 import { safeHref } from "./safe-href";
+import {
+  deriveTableLabel,
+  markTablePart,
+  textFromChildren,
+} from "./table-label";
 
 /**
  * Phase 8: the fixed MDX component set from DESIGN 16.3. Only these names are
  * available to authors; the guard rejects imports, raw HTML and unknown JSX.
  */
-
-function textFromChildren(children: React.ReactNode): string {
-  if (typeof children === "string") return children;
-  if (typeof children === "number") return String(children);
-  if (Array.isArray(children)) {
-    return children.map((child) => textFromChildren(child)).join("");
-  }
-  if (React.isValidElement<{ children?: React.ReactNode }>(children)) {
-    return textFromChildren(children.props.children);
-  }
-  return "";
-}
 
 function CodePre({ children }: { children?: React.ReactNode }) {
   const child = React.Children.toArray(children)[0];
@@ -45,6 +38,87 @@ function CodePre({ children }: { children?: React.ReactNode }) {
     </pre>
   );
 }
+
+const MdxTable = function MdxTable({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"table">) {
+  return (
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label={deriveTableLabel(children)}
+      className="my-8 overflow-x-auto border-y border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    >
+      <table
+        className={cn("w-full border-collapse text-left text-sm", className)}
+        {...props}
+      >
+        {children}
+      </table>
+    </div>
+  );
+};
+
+const MdxCaption = markTablePart(function MdxCaption({
+  className,
+  ...props
+}: React.ComponentProps<"caption">) {
+  return (
+    <caption
+      className={cn(
+        "caption-top px-4 pt-3 pb-3 text-left text-[0.8125rem] leading-normal font-normal text-muted-foreground",
+        className,
+      )}
+      {...props}
+    />
+  );
+}, "caption");
+
+const MdxThead = markTablePart(function MdxThead({
+  className,
+  ...props
+}: React.ComponentProps<"thead">) {
+  return <thead className={cn("bg-muted", className)} {...props} />;
+}, "thead");
+
+const MdxTr = markTablePart(function MdxTr({
+  className,
+  ...props
+}: React.ComponentProps<"tr">) {
+  return (
+    <tr
+      className={cn("border-t border-border first:border-t-0", className)}
+      {...props}
+    />
+  );
+}, "tr");
+
+const MdxTh = markTablePart(function MdxTh({
+  className,
+  align,
+  style,
+  ...props
+}: React.ComponentProps<"th">) {
+  const textAlign =
+    align ?? (typeof style?.textAlign === "string" ? style.textAlign : undefined);
+  return (
+    <th
+      scope="col"
+      className={cn(
+        "border-b border-border px-4 py-3 font-mono text-[0.6875rem] font-normal tracking-[0.14em] text-muted-foreground uppercase",
+        textAlign === "right"
+          ? "text-right"
+          : textAlign === "center"
+            ? "text-center"
+            : "text-left",
+        className,
+      )}
+      {...props}
+    />
+  );
+}, "th");
 
 const mdxComponents: MDXComponents = {
   h2: ({ className, ...props }) => (
@@ -149,60 +223,11 @@ const mdxComponents: MDXComponents = {
     />
   ),
   pre: CodePre,
-  table: ({ className, ...props }) => (
-    <div
-      tabIndex={0}
-      role="region"
-      aria-label="Data table"
-      className="my-8 overflow-x-auto border-y border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-    >
-      <table
-        className={cn(
-          "w-full border-collapse text-left text-sm",
-          className,
-        )}
-        {...props}
-      />
-    </div>
-  ),
-  caption: ({ className, ...props }) => (
-    <caption
-      className={cn(
-        "caption-top px-4 pt-3 pb-3 text-left text-[0.8125rem] leading-normal font-normal text-muted-foreground",
-        className,
-      )}
-      {...props}
-    />
-  ),
-  thead: ({ className, ...props }) => (
-    <thead className={cn("bg-muted", className)} {...props} />
-  ),
-  tr: ({ className, ...props }) => (
-    <tr
-      className={cn("border-t border-border first:border-t-0", className)}
-      {...props}
-    />
-  ),
-  th: ({ className, align, style, ...props }) => {
-    const textAlign =
-      align ??
-      (typeof style?.textAlign === "string" ? style.textAlign : undefined);
-    return (
-      <th
-        scope="col"
-        className={cn(
-          "border-b border-border px-4 py-3 font-mono text-[0.6875rem] font-normal tracking-[0.14em] text-muted-foreground uppercase",
-          textAlign === "right"
-            ? "text-right"
-            : textAlign === "center"
-              ? "text-center"
-              : "text-left",
-          className,
-        )}
-        {...props}
-      />
-    );
-  },
+  table: MdxTable,
+  caption: MdxCaption,
+  thead: MdxThead,
+  tr: MdxTr,
+  th: MdxTh,
   td: ({ className, align, style, ...props }) => {
     const textAlign =
       align ??

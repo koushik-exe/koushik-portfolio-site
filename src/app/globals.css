@@ -693,6 +693,13 @@
   }
 }
 
+/* The Radix sheet needs JavaScript; hide its trigger when scripting is off. */
+@media (scripting: none) {
+  [data-mobile-nav-trigger] {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glance-sheen {
     display: none;

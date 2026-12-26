@@ -69,10 +69,10 @@ const STATUS_PRESETS: { value: string; icon: LucideIcon }[] = [
 const TYPE_SUGGESTIONS = ["Data Engineering", "Analytics", "ML Pipeline"];
 
 const inputClasses =
-  "h-11 w-full rounded-lg border border-input bg-card px-3.5 text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 focus:border-link focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/20 aria-invalid:border-destructive";
+  "h-11 w-full rounded-lg border border-input bg-card px-3.5 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-link focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/20 aria-invalid:border-destructive";
 
 const textareaClasses =
-  "w-full rounded-lg border border-input bg-card px-3.5 py-3 text-sm leading-relaxed text-foreground transition-colors placeholder:text-muted-foreground/70 focus:border-link focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/20 aria-invalid:border-destructive";
+  "w-full rounded-lg border border-input bg-card px-3.5 py-3 text-sm leading-relaxed text-foreground transition-colors placeholder:text-muted-foreground focus:border-link focus:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/20 aria-invalid:border-destructive";
 
 const hintClasses = "mt-1.5 text-xs leading-relaxed text-muted-foreground";
 const errorClasses = "mt-1.5 text-xs text-destructive";
@@ -376,7 +376,7 @@ export function ProjectForm({ initial }: { initial?: ProjectDefaults }) {
                       onChange: (event) =>
                         setSlugTouched(event.target.value.trim().length > 0),
                     })}
-                    className="h-11 w-full border-0 bg-transparent px-3.5 font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus:ring-0"
+                    className="h-11 w-full border-0 bg-transparent px-3.5 font-mono text-sm text-foreground outline-none placeholder:text-muted-foreground focus:ring-0"
                     placeholder="revenue-forecasting-pipeline"
                     aria-invalid={errors.slug ? true : undefined}
                     aria-describedby={
@@ -526,7 +526,7 @@ export function ProjectForm({ initial }: { initial?: ProjectDefaults }) {
                         commitTools(tools.slice(0, -1));
                       }
                     }}
-                    className="h-8 min-w-36 flex-1 border-0 bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus:ring-0"
+                    className="h-8 min-w-36 flex-1 border-0 bg-transparent p-0 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:ring-0"
                     placeholder="SQL, Excel, Python"
                   />
                   <input type="hidden" {...register("tools")} />

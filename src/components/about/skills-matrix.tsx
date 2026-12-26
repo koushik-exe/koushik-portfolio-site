@@ -386,7 +386,7 @@ function CoreCard({
       <details className="group mt-auto border-t border-border/70 pt-3">
         <summary
           className={cn(
-            "flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-medium text-muted-foreground transition-colors duration-150 ease-out hover:text-link [&::-webkit-details-marker]:hidden",
+            "flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-xs font-medium text-muted-foreground transition-colors duration-150 ease-out hover:text-link [&::-webkit-details-marker]:hidden",
             focusRing,
           )}
         >
@@ -675,7 +675,7 @@ export function SkillsMatrix() {
                 onClick={() => setActiveStage(null)}
                 disabled={activeStage === null}
                 className={cn(
-                  "inline-flex min-h-9 items-center gap-1.5 rounded-md border border-border bg-muted/60 px-2.5 py-1 font-mono text-[0.6875rem] leading-none tracking-[0.04em] text-foreground transition-colors duration-150 ease-out hover:bg-card disabled:cursor-not-allowed disabled:opacity-50",
+                  "inline-flex min-h-11 items-center gap-1.5 rounded-md border border-border bg-muted/60 px-2.5 py-1 font-mono text-[0.6875rem] leading-none tracking-[0.04em] text-foreground transition-colors duration-150 ease-out hover:bg-card disabled:cursor-not-allowed disabled:opacity-50",
                   focusRing,
                 )}
               >
@@ -802,7 +802,7 @@ export function SkillsMatrix() {
                   aria-pressed={active}
                   onClick={() => setFilter(entry.id)}
                   className={cn(
-                    "inline-flex min-h-10 items-center rounded-lg px-3 font-mono text-[0.6875rem] leading-none tracking-[0.04em] transition-colors duration-150 ease-out",
+                    "inline-flex min-h-11 items-center rounded-lg px-3 font-mono text-[0.6875rem] leading-none tracking-[0.04em] transition-colors duration-150 ease-out",
                     active
                       ? "bg-primary text-primary-foreground shadow-sm"
                       : "text-muted-foreground hover:bg-background/60 hover:text-foreground",

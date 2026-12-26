@@ -46,7 +46,7 @@ export function StatusLamp({
       <button
         type="button"
         onClick={() => setPaused((value) => !value)}
-        className="sr-only motion-reduce:hidden focus:not-sr-only focus:mt-px focus:ml-0.5 focus:rounded-sm focus:px-1.5 focus:py-0.5 focus:font-mono focus:text-[0.625rem] focus:tracking-[0.12em] focus:text-muted-foreground focus:uppercase focus:ring-2 focus:ring-ring"
+        className="sr-only motion-reduce:hidden focus:not-sr-only focus:inline-flex focus:min-h-7 focus:items-center focus:rounded-sm focus:px-1.5 focus:font-mono focus:text-[0.6875rem] focus:tracking-[0.12em] focus:text-muted-foreground focus:uppercase focus:ring-2 focus:ring-ring"
       >
         {paused ? "Resume pulse" : "Pause pulse"}
       </button>
