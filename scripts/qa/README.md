@@ -12,6 +12,7 @@ node scripts/qa/check-contact.mjs
 node scripts/qa/check-experience.mjs
 node scripts/qa/shots-contact.mjs
 node scripts/qa/shots-experience.mjs
+node scripts/qa/shots-lanyard.mjs
 ```
 
 The scripts resolve imports and the repository root from their own file
@@ -52,6 +53,7 @@ Suites and current output counts:
 | ----------------------- | ----------------- | ---: |
 | `shots-contact.mjs`     | `contact`         |   10 |
 | `shots-experience.mjs`  | `experience`      |    9 |
+| `shots-lanyard.mjs`     | `lanyard`         |   13 |
 | `shots-admin-new-post.mjs` | `admin-new-post` | 11 |
 | `shots-admin-status.mjs` | `admin-status`   | 10 default, 12 with mutation opt-in |
 | `shots-admin-testimonials.mjs` | `admin-testimonials` | 11 |
@@ -64,6 +66,12 @@ Suites and current output counts:
   exits non-zero on failure.
 - `shots-contact.mjs` — `/contact` screenshots across themes and widths.
 - `shots-experience.mjs` — `/experience` screenshots and interaction states.
+- `shots-lanyard.mjs` — home 3D lanyard stage and hardware close-up
+  (D-carabiner hanger, cap, corner guards, slot liner and shackle) at 375, 768
+  and 1280 in both themes plus one reduced-motion capture. Uses software WebGL
+  (SwiftShader), asserts the canvas mounts, no horizontal overflow and no
+  console/page errors (local `/_vercel/insights/script.js` 404 aside), and
+  exits non-zero on failure.
 
 ## Admin scripts — do not run against production or shared data
 
