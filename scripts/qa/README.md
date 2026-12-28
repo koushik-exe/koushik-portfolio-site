@@ -10,6 +10,7 @@ Run from the repository root:
 ```powershell
 node scripts/qa/check-contact.mjs
 node scripts/qa/check-experience.mjs
+node scripts/qa/check-toolkit.mjs
 node scripts/qa/shots-contact.mjs
 node scripts/qa/shots-experience.mjs
 node scripts/qa/shots-lanyard.mjs
@@ -53,7 +54,7 @@ Suites and current output counts:
 | ----------------------- | ----------------- | ---: |
 | `shots-contact.mjs`     | `contact`         |   10 |
 | `shots-experience.mjs`  | `experience`      |    9 |
-| `shots-lanyard.mjs`     | `lanyard`         |   13 |
+| `shots-lanyard.mjs`     | `lanyard`         |   31 |
 | `shots-admin-new-post.mjs` | `admin-new-post` | 11 |
 | `shots-admin-status.mjs` | `admin-status`   | 10 default, 12 with mutation opt-in |
 | `shots-admin-testimonials.mjs` | `admin-testimonials` | 11 |
@@ -64,13 +65,23 @@ Suites and current output counts:
 - `check-experience.mjs` — `/experience` responsive/theme audit; asserts
   overflow, headings, email-leak, filter target size and focus outline and
   exits non-zero on failure.
+- `check-toolkit.mjs` — `/` Home Toolkit MagicBento audit (90 assertions):
+  both themes × 375/768/1280 columns, overflow, exact card copy, honesty scan,
+  theme surfaces and AA contrast, hover hotspot alignment, reduced-motion
+  freeze, no-JS HTML/layout, keyboard, CLS and console errors; exits non-zero
+  on failure.
 - `shots-contact.mjs` — `/contact` screenshots across themes and widths.
 - `shots-experience.mjs` — `/experience` screenshots and interaction states.
-- `shots-lanyard.mjs` — home 3D lanyard stage and D-carabiner hanger close-up
-  at 375, 768 and 1280 in both themes plus one reduced-motion capture. Uses
-  software WebGL (SwiftShader), asserts the canvas mounts, no horizontal
-  overflow and no console/page errors (local `/_vercel/insights/script.js` 404
-  aside), and exits non-zero on failure.
+- `shots-lanyard.mjs` — home 3D lanyard stage, top ribbon clamp/header-rule
+  crop and D-carabiner hanger close-up at 375, 768 and 1280 in both themes,
+  plus reduced-motion 3D captures at 1280. Also forces the no-WebGL path to
+  capture the static fallback (stage and top crop) at 1280 and 375 in both
+  themes plus reduced motion (`fallback-*`), asserting the canvas is absent,
+  the static ribbon clamp is present at its breakpoint size and stays still,
+  and no horizontal overflow occurs. Uses software WebGL (SwiftShader),
+  asserts the canvas mounts, the static underlay is removed after the first
+  textured frame, and no console/page errors occur (local
+  `/_vercel/insights/script.js` 404 aside); exits non-zero on failure.
 
 ## Admin scripts — do not run against production or shared data
 

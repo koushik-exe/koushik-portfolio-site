@@ -876,3 +876,21 @@
     transparent 82%
   );
 }
+
+/*
+ * Static lanyard ribbon palette (LanyardStage fallback). The 3D strap is
+ * painted with strapColor #13213c in light and #4a74ae in dark; these tokens
+ * mirror those two weaves on the document `.dark` class so the still ribbon
+ * matches the canvas without waiting for React theme state. Static only.
+ */
+.lanyard-static-ribbon {
+  --lanyard-ribbon-edge: #0a1428;
+  --lanyard-ribbon-mid: #1d3159;
+  --lanyard-ribbon-highlight: #2c4576;
+}
+
+.dark .lanyard-static-ribbon {
+  --lanyard-ribbon-edge: #243c63;
+  --lanyard-ribbon-mid: #41679e;
+  --lanyard-ribbon-highlight: #5a86c2;
+}

@@ -4,8 +4,8 @@
 - **Source:** React Bits — <https://reactbits.dev> (component: MagicBento)
 - **Collection:** React Bits (reactbits.dev)
 - **Stored:** 2026-12-05
-- **Dependencies:** `@hugeicons/react`, `@hugeicons/core-free-icons` — **not installed** (optional; can be rebuilt with `lucide-react`)
-- **Status:** reference only — stored, not rebuilt in `src/` yet.
+- **Dependencies:** `@hugeicons/react`, `@hugeicons/core-free-icons` — installed 2026-12-28 for the live component
+- **Status:** integrated 2026-12-28 — live TypeScript/CSS rebuild at `src/components/home/magic-bento/`, wired to the Home Toolkit as `src/components/home/toolkit-bento.tsx` (theme tokens, HTML-first visibility, reduced-motion freeze, custom PROFILE-based scenes). This file stays as the React Bits reference snapshot.
 
 A dense bento grid of glassy cards. A cursor light follows the pointer, spills across neighbouring
 card edges, adds a soft spotlight inside the hovered card, and can drift specks of light. Optional

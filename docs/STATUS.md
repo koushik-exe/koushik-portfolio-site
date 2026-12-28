@@ -52,6 +52,9 @@ Updated 2026-12-26, after production-readiness Phases 4–8.
   PNG social cards, `noindex` on `/testimonials` and `/admin/signin` pass. Security headers present; CSP
   smoke check with local analytics stub shows no violations; theme switching and OAuth form action work.
 - Lanyard: WebGL drag/click change the canvas; no-WebGL fallback image loads; active asset hashes unchanged.
+- Lanyard ribbon clamp (2026-12-28): `npx tsc --noEmit`, `npm run lint`, `npm test` (30 files / 259 tests),
+  `npm run build` and `node scripts/qa/shots-lanyard.mjs` (31 PNGs; all assertions pass) pass against a
+  local production build at 375/768/1280 in both themes, reduced motion and forced no-WebGL fallback.
 - Database-outage simulation: public and blog error boundaries show generic error UI (500) with no server
   details; views API returns generic 503 JSON; cached static pages, social cards and sitemap still return
   200; `/admin/*` still redirects to sign-in.

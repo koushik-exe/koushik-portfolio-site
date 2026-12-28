@@ -1,12 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
-import { CoreToolCard } from "@/components/home/core-tool-card";
 import { InventoryPanel } from "@/components/home/inventory-panel";
 import { SectionOpener } from "@/components/home/section-opener";
+import { ToolkitBento } from "@/components/home/toolkit-bento";
 import { WorkflowPanel } from "@/components/home/workflow-panel";
 import { Reveal } from "@/components/motion/reveal";
-import { coreTools } from "@/lib/toolkit";
 
 /** The analyst stack as a small instrument dashboard, not a chip wall. */
 export function ToolkitSection() {
@@ -26,20 +25,9 @@ export function ToolkitSection() {
           />
 
           <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-12 lg:grid-cols-12 lg:gap-6">
-            {coreTools.map((tool, index) => (
-              <div key={tool.name} className="col-span-1 lg:col-span-3">
-                <CoreToolCard
-                  index={String(index + 1).padStart(2, "0")}
-                  name={tool.name}
-                  detail={tool.detail}
-                  visual={{
-                    category: tool.category,
-                    glyph: tool.glyph,
-                    accent: tool.accent,
-                  }}
-                />
-              </div>
-            ))}
+            <div className="col-span-2 lg:col-span-12">
+              <ToolkitBento />
+            </div>
 
             <div className="col-span-2 lg:col-span-5">
               <WorkflowPanel />

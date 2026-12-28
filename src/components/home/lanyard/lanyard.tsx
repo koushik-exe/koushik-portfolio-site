@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { createHanger, HANGER_FIT } from "./hanger";
+import { createRibbonClamp, type RibbonClampRig } from "./ribbon-clamp";
 
 const CARD_SIZES = {
   portrait: [1.6, 2.25],
@@ -25,6 +26,7 @@ const FACE_WIDTH = 1024;
 const FACE_OFFSET = THICKNESS / 2 + BEVEL + 0.0015;
 const MAX_DRAWING_PIXELS = 4_000_000;
 const TETHER_LIMIT = 1.22;
+const RIBBON_TOP_INSET = 0.004;
 const ARENA_PAD_X = { min: 260, ratio: 0.92, max: 460 } as const;
 const ARENA_PAD_Y = { min: 280, ratio: 0.78, max: 440 } as const;
 
@@ -1015,6 +1017,8 @@ type LanyardProps = {
   breeze?: number;
   interactive?: boolean;
   intro?: boolean;
+  /** Fired once after the first rendered frame with loaded card/strap art. */
+  onReady?: () => void;
   className?: string;
   style?: React.CSSProperties;
 };
@@ -1077,10 +1081,15 @@ export default function Lanyard({
   breeze = 0.5,
   interactive = true,
   intro = true,
+  onReady,
   className = "",
   style,
 }: LanyardProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const onReadyRef = useRef(onReady);
+  useEffect(() => {
+    onReadyRef.current = onReady;
+  }, [onReady]);
   const settingsRef = useRef<LanyardSettings>({
     frontImage,
     backImage,
@@ -1263,8 +1272,8 @@ export default function Lanyard({
     const clampGroup = new THREE.Group();
     scene.add(clampGroup);
 
-    // The hanger and the tag top borrow the card's metal and accent materials,
-    // so rebuilding either part disposes its geometries only.
+    // The hanger and the ribbon clamp borrow the card's metal and accent
+    // materials, so rebuilding either part disposes its own geometries only.
     let hangerGroup: THREE.Group | null = null;
     let hangerStrapScale: number | null = null;
     let hangerFit: { reach: number; tuck: number } = { ...HANGER_FIT };
@@ -1300,10 +1309,29 @@ export default function Lanyard({
       };
     };
 
+    let ribbonClamp: RibbonClampRig | null = null;
+    let clampStrapScale: number | null = null;
+    const disposeRibbonClamp = (rig: RibbonClampRig) => {
+      rig.dispose();
+      scene.remove(rig.group);
+    };
+    const buildRibbonClamp = (width: number) => {
+      if (ribbonClamp) disposeRibbonClamp(ribbonClamp);
+      const next = createRibbonClamp(THREE, {
+        metal: metalMaterial,
+        accent: accentMaterial,
+        strapWidth: width,
+      });
+      scene.add(next.group);
+      ribbonClamp = next;
+      clampStrapScale = width;
+    };
+
     const sim = createSimulation();
     const controls: THREE.Vector3[] = [];
     const mouth = new THREE.Vector3();
     const tuck = new THREE.Vector3();
+    const exit = new THREE.Vector3();
     const curve = new THREE.CatmullRomCurve3(controls, false, "centripetal");
     const view = { width: 1, height: 1 };
     const arena = { width: 1, height: 1, padX: 0, padY: 0 };
@@ -1323,6 +1351,8 @@ export default function Lanyard({
     let time = 0;
     let visible = true;
     let alive = true;
+    let assetsReady = false;
+    let readyFired = false;
     let placed = false;
     let hovering = false;
     let press: {
@@ -1393,7 +1423,11 @@ export default function Lanyard({
       const viewWidth = viewHeight * stageAspect;
       const anchorX =
         ((ANCHORS[s.anchor as keyof typeof ANCHORS] ?? 0.5) - 0.5) * viewWidth;
-      const anchorY = viewHeight / 2 + 0.2;
+      // Anchor the ribbon top on the header rule (the stage wrapper top),
+      // inset by half a pixel's worth of world space so the clamp's top roll
+      // is tangent to the rule. cardTop/hangTop stay unchanged, so the card
+      // and D-carabiner rest pose is identical; only the ribbon shortens.
+      const anchorY = viewHeight / 2 - RIBBON_TOP_INSET;
       const cardTop =
         viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
       const hangTop = cardTop + (layout.hangY - layout.height / 2);
@@ -1456,6 +1490,7 @@ export default function Lanyard({
           images.front = front;
           images.back = back;
           images.strap = strap;
+          assetsReady = true;
           paintFaces();
           repaintStrap();
         });
@@ -1490,8 +1525,9 @@ export default function Lanyard({
       metalMaterial.roughness = metalLook.roughness;
       strapScale = STRAP_WIDTH * clamp(s.strapWidth, 0.4, 2);
       // Build on first apply and rebuild when the strap width changes, because
-      // the crown roller is sized to carry the ribbon.
+      // the crown roller and the ribbon clamp are sized to carry the ribbon.
       if (strapScale !== hangerStrapScale) buildHanger(strapScale);
+      if (strapScale !== clampStrapScale) buildRibbonClamp(strapScale);
       container.style.touchAction = s.interactive ? "pan-y" : "auto";
 
       applied = {
@@ -1535,7 +1571,16 @@ export default function Lanyard({
       mouth.copy(hang).addScaledVector(axis, reach);
       tuck.copy(hang).addScaledVector(axis, tuckHeight);
       controls.length = 0;
-      for (let i = 0; i <= guide; i++) controls.push(sim.nodes[i]);
+      controls.push(sim.nodes[0]);
+      if (ribbonClamp) {
+        // Guide the ribbon straight through the clamp mouth before it bends
+        // toward the first physics node. Skip it during an extreme drag when
+        // it would collide with that node.
+        exit.copy(sim.nodes[0]);
+        exit.y -= ribbonClamp.metrics.mouthDepth;
+        if (exit.distanceTo(sim.nodes[1]) > 0.02) controls.push(exit);
+      }
+      for (let i = 1; i <= guide; i++) controls.push(sim.nodes[i]);
       controls.push(mouth, tuck);
       curve.updateArcLengths();
       for (let i = 0; i < SAMPLES; i++) {
@@ -1614,11 +1659,33 @@ export default function Lanyard({
       clampGroup.position.copy(hang);
     };
 
+    const updateRibbonClamp = () => {
+      if (!ribbonClamp) return;
+      const anchor = sim.nodes[0];
+      const next = sim.nodes[1];
+      // The clamp is fixed at the rule and rocks slightly under load, like a
+      // fitting hung over a rail. At rest the first chord is vertical, so the
+      // tilt is zero; reduced motion renders that same still pose.
+      const tilt = clamp(
+        Math.atan2(next.x - anchor.x, Math.max(1e-5, anchor.y - next.y)) *
+          0.07,
+        -0.04,
+        0.04,
+      );
+      ribbonClamp.group.position.set(anchor.x, anchor.y, 0);
+      ribbonClamp.group.rotation.set(0, 0, tilt);
+    };
+
     const render = () => {
       cardGroup.position.copy(sim.body.position);
       cardGroup.quaternion.copy(sim.body.quaternion);
       updateBand();
+      updateRibbonClamp();
       renderer.render(scene, camera);
+      if (assetsReady && !readyFired) {
+        readyFired = true;
+        onReadyRef.current?.();
+      }
     };
 
     const physics = (): Physics => {
@@ -1902,6 +1969,8 @@ export default function Lanyard({
       );
       if (hangerGroup) disposeHanger(hangerGroup);
       hangerGroup = null;
+      if (ribbonClamp) disposeRibbonClamp(ribbonClamp);
+      ribbonClamp = null;
       [
         frontMaterial,
         backMaterial,
