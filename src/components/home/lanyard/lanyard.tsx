@@ -2,8 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { createHanger, HANGER_FIT } from "./hanger";
-import { createTagTop } from "./tag-top";
 
 const CARD_SIZES = {
   portrait: [1.6, 2.25],
@@ -22,6 +20,8 @@ const FOV = 24;
 const STRAP_WIDTH = 0.36;
 const RING_RADIUS = 0.095;
 const RING_TUBE = 0.0135;
+const EYELET_RADIUS = 0.036;
+const CLAMP_BODY = 0.15;
 const FACE_WIDTH = 1024;
 const FACE_OFFSET = THICKNESS / 2 + BEVEL + 0.0015;
 const MAX_DRAWING_PIXELS = 4_000_000;
@@ -357,6 +357,29 @@ const buildCardGeometry = (layout: CardLayout) => {
   }
   uv.needsUpdate = true;
   return { body, face };
+};
+
+const buildClampGeometry = (width: number) => {
+  const shape = new THREE.Shape();
+  const w = width * 1.16;
+  traceRoundedRect(
+    shape,
+    -w / 2 + 0.014,
+    -CLAMP_BODY / 2 + 0.014,
+    w - 0.028,
+    CLAMP_BODY - 0.028,
+    0.024,
+  );
+  const geometry = new THREE.ExtrudeGeometry(shape, {
+    depth: 0.02,
+    bevelEnabled: true,
+    bevelThickness: 0.014,
+    bevelSize: 0.014,
+    bevelSegments: 6,
+    curveSegments: 10,
+  });
+  geometry.translate(0, 0, -0.01);
+  return geometry;
 };
 
 const buildBandGeometry = (count: number) => {
@@ -1044,8 +1067,8 @@ type LanyardSettings = {
 };
 
 /**
- * A real three.js lanyard: a Verlet strap, a physical card body, a metal hanger,
- * rendered from the code supplied by the developer (React Bits
+ * A real three.js lanyard: a Verlet strap, a physical card body, a metal clamp
+ * and an eyelet, rendered from the code supplied by the developer (React Bits
  * Lanyard, adapted to TypeScript). The card faces are local SVG artwork, so the
  * facts are true to PROFILE.md and the artwork ships with the repo.
  *
@@ -1228,11 +1251,6 @@ export default function Lanyard({
     backMaterial.onBeforeCompile = injectFoil;
     const edgeMaterial = new THREE.MeshPhysicalMaterial();
     const metalMaterial = new THREE.MeshStandardMaterial({ metalness: 1 });
-    const accentMaterial = new THREE.MeshStandardMaterial({
-      color: "#15171c",
-      metalness: 0.55,
-      roughness: 0.36,
-    });
     const bandMaterial = new THREE.MeshPhysicalMaterial({
       map: strapTexture,
       normalMap: weave,
@@ -1262,83 +1280,17 @@ export default function Lanyard({
     scene.add(band);
 
     const clampGroup = new THREE.Group();
+    const clampMesh = new THREE.Mesh(
+      buildClampGeometry(STRAP_WIDTH),
+      metalMaterial,
+    );
+    clampMesh.position.y = EYELET_RADIUS + CLAMP_BODY / 2 - 0.004;
+    const eyelet = new THREE.Mesh(
+      new THREE.TorusGeometry(EYELET_RADIUS, 0.0105, 14, 40),
+      metalMaterial,
+    );
+    clampGroup.add(clampMesh, eyelet);
     scene.add(clampGroup);
-
-    // The hanger and the tag top borrow the card's metal and accent materials,
-    // so rebuilding either part disposes its geometries only.
-    let hangerGroup: THREE.Group | null = null;
-    let hangerStrapScale: number | null = null;
-    let hangerFit: { reach: number; tuck: number } = { ...HANGER_FIT };
-    const disposeHanger = (group: THREE.Group) => {
-      group.traverse((object) => {
-        if (object instanceof THREE.Mesh) object.geometry.dispose();
-      });
-      clampGroup.remove(group);
-    };
-    const buildHanger = (width: number) => {
-      if (hangerGroup) disposeHanger(hangerGroup);
-      const next = createHanger(THREE, {
-        metal: metalMaterial,
-        accent: accentMaterial,
-        strapWidth: width,
-        ring: { radius: RING_RADIUS, tube: RING_TUBE },
-      });
-      clampGroup.add(next);
-      hangerGroup = next;
-      hangerStrapScale = width;
-      const fit = next.userData.hanger as
-        | { reach?: unknown; tuck?: unknown }
-        | undefined;
-      hangerFit = {
-        reach:
-          typeof fit?.reach === "number" && Number.isFinite(fit.reach)
-            ? fit.reach
-            : HANGER_FIT.reach,
-        tuck:
-          typeof fit?.tuck === "number" && Number.isFinite(fit.tuck)
-            ? fit.tuck
-            : HANGER_FIT.tuck,
-      };
-    };
-
-    let tagTopGroup: THREE.Group | null = null;
-    const disposeTagTop = () => {
-      if (!tagTopGroup) return;
-      const release = tagTopGroup.userData.dispose;
-      if (typeof release === "function") release();
-      else {
-        tagTopGroup.traverse((object) => {
-          if (object instanceof THREE.Mesh) object.geometry.dispose();
-        });
-      }
-      cardGroup.remove(tagTopGroup);
-      tagTopGroup = null;
-    };
-    const buildTagTop = () => {
-      disposeTagTop();
-      const next = createTagTop(THREE, {
-        metal: metalMaterial,
-        accent: accentMaterial,
-        slot: {
-          x: 0,
-          y: layout.slot.y,
-          w: layout.slot.width,
-          h: layout.slot.height,
-        },
-        width: layout.width,
-        height: layout.height,
-        thickness: THICKNESS,
-        bevel: BEVEL,
-        cornerRadius: layout.radius,
-        faceOffset: FACE_OFFSET,
-        ring: { radius: RING_RADIUS, tube: RING_TUBE, y: layout.ringY },
-      });
-      cardGroup.add(next);
-      tagTopGroup = next;
-      // The dossier top carries its own shackle through the slot, so the plain
-      // hanging torus stays out of the scene when the top replaces it.
-      ring.visible = next.userData.replaceRing !== true;
-    };
 
     const sim = createSimulation();
     const controls: THREE.Vector3[] = [];
@@ -1471,7 +1423,6 @@ export default function Lanyard({
         backMesh.rotation.y = Math.PI;
         backMesh.position.z = -FACE_OFFSET;
         ring.position.set(0, layout.ringY, 0);
-        buildTagTop();
         applied.framingKey = "";
       }
       const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}|${arena.width}|${arena.height}`;
@@ -1530,9 +1481,10 @@ export default function Lanyard({
       metalMaterial.color.set(metalLook.color);
       metalMaterial.roughness = metalLook.roughness;
       strapScale = STRAP_WIDTH * clamp(s.strapWidth, 0.4, 2);
-      // Build on first apply and rebuild when the strap width changes, because
-      // the crown roller is sized to carry the ribbon.
-      if (strapScale !== hangerStrapScale) buildHanger(strapScale);
+      if (strapScale !== applied.strapScale) {
+        clampMesh.geometry.dispose();
+        clampMesh.geometry = buildClampGeometry(strapScale);
+      }
       container.style.touchAction = s.interactive ? "pan-y" : "auto";
 
       applied = {
@@ -1561,9 +1513,7 @@ export default function Lanyard({
 
     const updateBand = () => {
       const hang = sim.nodes[JOINTS];
-      // The band enters the hanger crown at reach and its hidden end sits at tuck.
-      const reach = hangerFit.reach;
-      const tuckHeight = hangerFit.tuck;
+      const reach = EYELET_RADIUS + CLAMP_BODY + 0.05;
       let guide = JOINTS - 1;
       while (guide > 0 && sim.nodes[guide].distanceTo(hang) < reach * 1.1) {
         guide--;
@@ -1574,7 +1524,7 @@ export default function Lanyard({
       }
       axis.normalize();
       mouth.copy(hang).addScaledVector(axis, reach);
-      tuck.copy(hang).addScaledVector(axis, tuckHeight);
+      tuck.copy(hang).addScaledVector(axis, EYELET_RADIUS + CLAMP_BODY * 0.35);
       controls.length = 0;
       for (let i = 0; i <= guide; i++) controls.push(sim.nodes[i]);
       controls.push(mouth, tuck);
@@ -1938,18 +1888,14 @@ export default function Lanyard({
       container.removeEventListener("lostpointercapture", onPointerUp);
       container.removeEventListener("pointerleave", onPointerLeave);
       container.removeEventListener("touchstart", onTouchStart);
-      [bodyMesh, frontMesh, backMesh, ring, band].forEach((mesh) =>
-        mesh.geometry?.dispose(),
+      [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(
+        (mesh) => mesh.geometry?.dispose(),
       );
-      disposeTagTop();
-      if (hangerGroup) disposeHanger(hangerGroup);
-      hangerGroup = null;
       [
         frontMaterial,
         backMaterial,
         edgeMaterial,
         metalMaterial,
-        accentMaterial,
         bandMaterial,
       ].forEach((material) => material.dispose());
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(
