@@ -18,7 +18,7 @@
         "check": "npx tsc --noEmit && npm run lint && npm run build"
     },
     "dependencies": {
-        "@hookform/resolvers": "^7.0.8",
+        "@hookform/resolvers": "^7.0.29",
         "@hugeicons/core-free-icons": "^4.5.2",
         "@hugeicons/react": "^1.1.11",
         "@mdx-js/mdx": "^3.1.1",
