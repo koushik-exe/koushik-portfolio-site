@@ -41,6 +41,9 @@ const FACES = [
   },
 ];
 
+// Die-cut slot clear zone on the 440 x 618.75 artboard, in CSS art pixels.
+const SLOT_BAND = { x1: 173, y1: 26, x2: 267, y2: 45 };
+
 const REQUIRED_FONTS = [
   '800 42px "Syne"',
   '600 19px "Inter"',
@@ -130,6 +133,39 @@ for (const face of FACES) {
   }
   if (layout.topBarY < 48) {
     throw new Error(`${face.file} top bar enters the die-cut slot band`);
+  }
+
+  // Nothing in the dossier band or top bar may sit inside the clear slot band.
+  const band = await page.evaluate((slot) => {
+    const card = document.querySelector("#card");
+    if (!card) return { ok: false, hits: ["missing #card"] };
+    const hits = [];
+    const cardBox = card.getBoundingClientRect();
+    const scale = cardBox.width / 440;
+    for (const selector of [".dossier-band > *", ".top-bar"]) {
+      for (const element of card.querySelectorAll(selector)) {
+        const box = element.getBoundingClientRect();
+        const x1 = (box.left - cardBox.left) / scale;
+        const y1 = (box.top - cardBox.top) / scale;
+        const x2 = (box.right - cardBox.left) / scale;
+        const y2 = (box.bottom - cardBox.top) / scale;
+        const overlapX = Math.min(x2, slot.x2) - Math.max(x1, slot.x1);
+        const overlapY = Math.min(y2, slot.y2) - Math.max(y1, slot.y1);
+        if (overlapX > 0.5 && overlapY > 0.5) {
+          hits.push(
+            `${selector} (${element.className || element.tagName}) overlaps slot band ` +
+              `[x ${x1.toFixed(1)}–${x2.toFixed(1)}, y ${y1.toFixed(1)}–${y2.toFixed(1)}]`,
+          );
+        }
+      }
+    }
+    return { ok: hits.length === 0, hits };
+  }, SLOT_BAND);
+  console.log(face.out, "slot band", JSON.stringify(band));
+  if (!band.ok) {
+    throw new Error(
+      `${face.file} covers the die-cut slot band: ${band.hits.join("; ")}`,
+    );
   }
 
   await page.screenshot({

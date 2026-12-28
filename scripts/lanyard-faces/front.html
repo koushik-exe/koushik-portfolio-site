@@ -46,8 +46,9 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        /* The 3D card cuts its die-cut slot at 26–45px; keep this band empty. */
-        padding: 54px 28px 26px;
+        /* The 3D card cuts its die-cut slot at 26–45px; the dossier band flanks
+           that clear zone and the ruled metadata row starts below it at 62px. */
+        padding: 62px 28px 26px;
         font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
         color: #0b1220;
       }
@@ -78,46 +79,180 @@
         z-index: 0;
       }
 
-      /* Top bar: brand mark and card number, with the die-cut band left clear. */
+      /* Archival dossier cap. The ledger band flanks the 3D slot clear zone
+         (x 160–280, y 16–56 art px) so nothing critical sits under the liner.
+         Column margins are 28px: left block 28–154, right block 286–412. */
+      .dossier-band {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 56px;
+        z-index: 4;
+        pointer-events: none;
+      }
+
+      /* Double ledger rule above the tabs, hairline shelf below them. */
+      .rule {
+        position: absolute;
+      }
+
+      .rule-heavy {
+        top: 13px;
+        height: 1.5px;
+        background: #0b1220;
+      }
+
+      .rule-fine {
+        top: 17.5px;
+        height: 1px;
+        background: #475569;
+      }
+
+      .rule-shelf {
+        top: 53px;
+        height: 1px;
+        background: rgba(15, 23, 42, 0.16);
+      }
+
+      .rule-left {
+        left: 28px;
+        width: 126px;
+      }
+
+      .rule-right {
+        right: 28px;
+        width: 126px;
+      }
+
+      /* Blue cut guides pointing at the slot gap. */
+      .slot-tick {
+        position: absolute;
+        top: 24px;
+        width: 1.5px;
+        height: 22px;
+        background: #1d4ed8;
+      }
+
+      .slot-tick-left {
+        left: 156px;
+      }
+
+      .slot-tick-right {
+        right: 156px;
+      }
+
+      /* Left file tab: navy index tab with a chamfered top-right corner. */
+      .file-tab {
+        position: absolute;
+        left: 28px;
+        top: 21px;
+        height: 29px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 0 10px 0 8px;
+        background: #0b1220;
+        color: #ffffff;
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 10px;
+        line-height: 1;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+      }
+
+      .tab-mark {
+        width: 5px;
+        height: 5px;
+        background: #38bdf8;
+        flex: none;
+      }
+
+      /* Right index block: micro label plus a boxed file number. */
+      .index-block {
+        position: absolute;
+        right: 28px;
+        top: 21px;
+        height: 29px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .index-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        color: #475569;
+        white-space: nowrap;
+      }
+
+      .index-box {
+        position: relative;
+        width: 34px;
+        height: 29px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1.5px solid #0b1220;
+        background: rgba(255, 255, 255, 0.72);
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 14px;
+        line-height: 1;
+        letter-spacing: 0.02em;
+        color: #0b1220;
+      }
+
+      .index-box::before {
+        content: "";
+        position: absolute;
+        left: -2.5px;
+        top: -2.5px;
+        width: 5px;
+        height: 5px;
+        background: #1d4ed8;
+      }
+
+      /* Ledger metadata row, starting below the slot clearance at 62px. */
       .top-bar {
         position: relative;
         z-index: 3;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        height: 26px;
+        gap: 12px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.1);
       }
 
-      .brand-pill {
+      .meta-left,
+      .meta-right {
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        padding: 5px 11px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.9);
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-        font-family: "Syne", sans-serif;
-        font-weight: 800;
-        font-size: 13px;
-        letter-spacing: -0.02em;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: 0.035em;
+        white-space: nowrap;
+      }
+
+      .meta-left {
+        color: #475569;
+      }
+
+      .meta-right {
         color: #0b1220;
       }
 
-      .brand-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
+      .meta-mark {
+        width: 4px;
+        height: 4px;
         background: #1d4ed8;
-        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
-      }
-
-      .id-tag {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        color: #475569;
+        flex: none;
       }
 
       /* Sculptural arch portrait. The frame is exactly 1:1. */
@@ -305,12 +440,31 @@
         <div class="bg-mesh"></div>
         <div class="bg-grid"></div>
 
-        <div class="top-bar">
-          <div class="brand-pill">
-            <span class="brand-dot"></span>
-            <span>KC</span>
+        <div class="dossier-band" aria-hidden="true">
+          <span class="rule rule-heavy rule-left"></span>
+          <span class="rule rule-fine rule-left"></span>
+          <span class="rule rule-heavy rule-right"></span>
+          <span class="rule rule-fine rule-right"></span>
+          <span class="rule rule-shelf rule-left"></span>
+          <span class="rule rule-shelf rule-right"></span>
+          <span class="slot-tick slot-tick-left"></span>
+          <span class="slot-tick slot-tick-right"></span>
+          <div class="file-tab">
+            <span class="tab-mark"></span>
+            <span>KOUSHIK C</span>
           </div>
-          <div class="id-tag">ID / 01</div>
+          <div class="index-block">
+            <span class="index-label">ANALYST FILE</span>
+            <span class="index-box">01</span>
+          </div>
+        </div>
+
+        <div class="top-bar">
+          <div class="meta-left">
+            <span class="meta-mark"></span>
+            <span>DATA ANALYST · MBA, BUSINESS ANALYTICS</span>
+          </div>
+          <div class="meta-right">ENTRY-LEVEL</div>
         </div>
 
         <div class="stage">
