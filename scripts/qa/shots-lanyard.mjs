@@ -1,5 +1,5 @@
-// Screenshot capture for the home page 3D lanyard stage and its hardware close-up
-// (hanger, cap, guards, slot liner and shackle at the top of the card).
+// Screenshot capture for the home page 3D lanyard stage and its hanger
+// close-up (locked D-carabiner above the card).
 //
 // Optional env:
 //   QA_OUT_DIR               absolute base dir (suite "lanyard" appended)

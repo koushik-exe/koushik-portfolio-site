@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { createHanger, HANGER_FIT } from "./hanger";
-import { createTagTop } from "./tag-top";
 
 const CARD_SIZES = {
   portrait: [1.6, 2.25],
@@ -1301,45 +1300,6 @@ export default function Lanyard({
       };
     };
 
-    let tagTopGroup: THREE.Group | null = null;
-    const disposeTagTop = () => {
-      if (!tagTopGroup) return;
-      const release = tagTopGroup.userData.dispose;
-      if (typeof release === "function") release();
-      else {
-        tagTopGroup.traverse((object) => {
-          if (object instanceof THREE.Mesh) object.geometry.dispose();
-        });
-      }
-      cardGroup.remove(tagTopGroup);
-      tagTopGroup = null;
-    };
-    const buildTagTop = () => {
-      disposeTagTop();
-      const next = createTagTop(THREE, {
-        metal: metalMaterial,
-        accent: accentMaterial,
-        slot: {
-          x: 0,
-          y: layout.slot.y,
-          w: layout.slot.width,
-          h: layout.slot.height,
-        },
-        width: layout.width,
-        height: layout.height,
-        thickness: THICKNESS,
-        bevel: BEVEL,
-        cornerRadius: layout.radius,
-        faceOffset: FACE_OFFSET,
-        ring: { radius: RING_RADIUS, tube: RING_TUBE, y: layout.ringY },
-      });
-      cardGroup.add(next);
-      tagTopGroup = next;
-      // The dossier top carries its own shackle through the slot, so the plain
-      // hanging torus stays out of the scene when the top replaces it.
-      ring.visible = next.userData.replaceRing !== true;
-    };
-
     const sim = createSimulation();
     const controls: THREE.Vector3[] = [];
     const mouth = new THREE.Vector3();
@@ -1471,7 +1431,6 @@ export default function Lanyard({
         backMesh.rotation.y = Math.PI;
         backMesh.position.z = -FACE_OFFSET;
         ring.position.set(0, layout.ringY, 0);
-        buildTagTop();
         applied.framingKey = "";
       }
       const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}|${arena.width}|${arena.height}`;
@@ -1941,7 +1900,6 @@ export default function Lanyard({
       [bodyMesh, frontMesh, backMesh, ring, band].forEach((mesh) =>
         mesh.geometry?.dispose(),
       );
-      disposeTagTop();
       if (hangerGroup) disposeHanger(hangerGroup);
       hangerGroup = null;
       [

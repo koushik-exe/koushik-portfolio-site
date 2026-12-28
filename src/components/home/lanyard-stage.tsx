@@ -136,9 +136,9 @@ export function LanyardStage() {
 
 /**
  * The pre-hydration and no-WebGL state: the same card as a flat SVG. The
- * hardware silhouettes mirror the 3D object (locked D-carabiner hanger,
- * capped dossier top, corner guards, slot liner and shackle) so the swap to
- * the canvas does not change the shape of the card.
+ * hanger silhouette mirrors the 3D hanger (locked D-carabiner with ribbed crown
+ * roller, saddle, D frame, gate collar and quick-link eye) so the swap to the
+ * canvas does not change the shape above the card.
  */
 function StaticBadge() {
   return (
@@ -169,7 +169,7 @@ function StaticBadge() {
             <stop offset="1" stopColor="#12141a" />
           </linearGradient>
         </defs>
-        {/* Quick-link eye around the tag shackle, then swivel stem and drum. */}
+        {/* Quick-link eye around the card ring, then swivel stem and drum. */}
         <ellipse
           cx="36"
           cy="66"
@@ -223,106 +223,17 @@ function StaticBadge() {
           />
         ))}
       </svg>
-      <div className="relative -mt-[6px] w-[182px] sm:w-[213px] md:w-[224px] lg:w-[228px]">
-        <div className="overflow-hidden rounded-[18px] border border-border bg-[#f8fafc] shadow-[0_30px_60px_-24px_rgb(19_33_60/0.45)] dark:shadow-[0_30px_60px_-20px_rgb(0_0_0/0.85)]">
-          <Image
-            src="/lanyard/card-front.png"
-            alt=""
-            width={1024}
-            height={1440}
-            sizes="(min-width: 1024px) 228px, (min-width: 768px) 224px, (min-width: 640px) 213px, 182px"
-            loading="eager"
-            fetchPriority="high"
-            className="h-auto w-full"
-          />
-        </div>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 440 618.75"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          fill="none"
-        >
-          <defs>
-            <linearGradient id="static-badge-cap" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#f7f9fb" />
-              <stop offset="0.45" stopColor="#c5cad3" />
-              <stop offset="0.7" stopColor="#8a919c" />
-              <stop offset="1" stopColor="#e8ebf0" />
-            </linearGradient>
-            <linearGradient id="static-badge-guard" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#2c3039" />
-              <stop offset="1" stopColor="#12141a" />
-            </linearGradient>
-          </defs>
-          {/* Metal top cap following the rounded card outline. */}
-          <path
-            d="M8 46 L8 32.2 A24.2 24.2 0 0 1 32.2 8 L407.8 8 A24.2 24.2 0 0 1 432 32.2 L432 46"
-            stroke="url(#static-badge-cap)"
-            strokeWidth="10.5"
-          />
-          <path d="M36 5.4 L404 5.4" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="1.6" />
-          {/* Dark corner guards clamped over both top corners. */}
-          <path
-            d="M9 53 L9 32.5 A23.5 23.5 0 0 1 32.5 9 L57 9"
-            stroke="url(#static-badge-guard)"
-            strokeWidth="13"
-            strokeLinecap="round"
-          />
-          <path
-            d="M431 53 L431 32.5 A23.5 23.5 0 0 0 407.5 9 L383 9"
-            stroke="url(#static-badge-guard)"
-            strokeWidth="13"
-            strokeLinecap="round"
-          />
-          {/* Slot liner: raised collar, bevel and dark cut. */}
-          <rect
-            x="159"
-            y="11.8"
-            width="122"
-            height="47.8"
-            rx="17"
-            fill="url(#static-badge-cap)"
-            stroke="#0b1220"
-            strokeOpacity="0.28"
-            strokeWidth="1.4"
-          />
-          <rect
-            x="163"
-            y="15.8"
-            width="114"
-            height="39.8"
-            rx="14"
-            stroke="#ffffff"
-            strokeOpacity="0.6"
-            strokeWidth="1.8"
-          />
-          <rect
-            x="173.2"
-            y="26.1"
-            width="93.6"
-            height="19.3"
-            rx="4"
-            fill="#10141d"
-            stroke="#0b1220"
-            strokeOpacity="0.65"
-            strokeWidth="2"
-          />
-          {/* D-ring shackle seated through the slot. */}
-          <path
-            d="M206.5 36 L206.5 15 Q206.5 5 220 5 Q233.5 5 233.5 15 L233.5 36"
-            stroke="url(#static-badge-cap)"
-            strokeWidth="7.4"
-            strokeLinejoin="round"
-            strokeLinecap="round"
-          />
-          <path
-            d="M207.2 35 L207.2 15 Q207.2 6 220 6 Q232.8 6 232.8 15 L232.8 35"
-            stroke="#ffffff"
-            strokeOpacity="0.5"
-            strokeWidth="1.4"
-            strokeLinejoin="round"
-          />
-        </svg>
+      <div className="relative -mt-[6px] w-[182px] overflow-hidden rounded-[18px] border border-border bg-[#f8fafc] shadow-[0_30px_60px_-24px_rgb(19_33_60/0.45)] sm:w-[213px] md:w-[224px] lg:w-[228px] dark:shadow-[0_30px_60px_-20px_rgb(0_0_0/0.85)]">
+        <Image
+          src="/lanyard/card-front.png"
+          alt=""
+          width={1024}
+          height={1440}
+          sizes="(min-width: 1024px) 228px, (min-width: 768px) 224px, (min-width: 640px) 213px, 182px"
+          loading="eager"
+          fetchPriority="high"
+          className="h-auto w-full"
+        />
       </div>
     </div>
   );

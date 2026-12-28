@@ -46,9 +46,8 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        /* The 3D card cuts its die-cut slot at 26–45px; the dossier band flanks
-           that clear zone and the ruled metadata row starts below it at 62px. */
-        padding: 62px 28px 26px;
+        /* The 3D card cuts its die-cut slot at 26–45px; keep this band empty. */
+        padding: 54px 28px 26px;
         font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
         color: #f8fafc;
       }
@@ -79,182 +78,44 @@
         z-index: 0;
       }
 
-      /* Archival dossier cap, navy inverse of the front. The ledger band flanks
-         the 3D slot clear zone (x 160–280, y 16–56 art px) so nothing critical
-         sits under the liner. Columns: left 28–154, right 286–412. */
-      .dossier-band {
-        position: absolute;
-        inset: 0 0 auto 0;
-        height: 56px;
-        z-index: 4;
-        pointer-events: none;
-      }
-
-      /* Double ledger rule above the tabs, hairline shelf below them. */
-      .rule {
-        position: absolute;
-      }
-
-      .rule-heavy {
-        top: 13px;
-        height: 1.5px;
-        background: #94a3b8;
-      }
-
-      .rule-fine {
-        top: 17.5px;
-        height: 1px;
-        background: rgba(148, 163, 184, 0.62);
-      }
-
-      .rule-shelf {
-        top: 53px;
-        height: 1px;
-        background: rgba(148, 163, 184, 0.26);
-      }
-
-      .rule-left {
-        left: 28px;
-        width: 126px;
-      }
-
-      .rule-right {
-        right: 28px;
-        width: 126px;
-      }
-
-      /* Sky cut guides pointing at the slot gap. */
-      .slot-tick {
-        position: absolute;
-        top: 24px;
-        width: 1.5px;
-        height: 22px;
-        background: #38bdf8;
-      }
-
-      .slot-tick-left {
-        left: 156px;
-      }
-
-      .slot-tick-right {
-        right: 156px;
-      }
-
-      /* Left file tab: pale index tab with a chamfered top-right corner. */
-      .file-tab {
-        position: absolute;
-        left: 28px;
-        top: 21px;
-        height: 29px;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        padding: 0 10px 0 8px;
-        background: #e0f2fe;
-        color: #0b1220;
-        font-family: "Syne", sans-serif;
-        font-weight: 800;
-        font-size: 10px;
-        line-height: 1;
-        letter-spacing: 0.04em;
-        white-space: nowrap;
-        clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
-      }
-
-      .tab-mark {
-        width: 5px;
-        height: 5px;
-        background: #1d4ed8;
-        flex: none;
-      }
-
-      /* Right index block: micro label plus a boxed file number. */
-      .index-block {
-        position: absolute;
-        right: 28px;
-        top: 21px;
-        height: 29px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .index-label {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 9.5px;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        color: #94a3b8;
-        white-space: nowrap;
-      }
-
-      .index-box {
-        position: relative;
-        width: 34px;
-        height: 29px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border: 1.5px solid #7dd3fc;
-        background: rgba(15, 23, 42, 0.6);
-        font-family: "Syne", sans-serif;
-        font-weight: 800;
-        font-size: 14px;
-        line-height: 1;
-        letter-spacing: 0.02em;
-        color: #7dd3fc;
-      }
-
-      .index-box::before {
-        content: "";
-        position: absolute;
-        left: -2.5px;
-        top: -2.5px;
-        width: 5px;
-        height: 5px;
-        background: #38bdf8;
-      }
-
-      /* Ledger metadata row: live status at left, level at right. */
       .top-bar {
         position: relative;
         z-index: 3;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        padding-bottom: 7px;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        height: 26px;
       }
 
-      .meta-left,
-      .meta-right {
+      .status-pill {
         display: inline-flex;
         align-items: center;
         gap: 7px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(56, 189, 248, 0.34);
         font-family: "IBM Plex Mono", monospace;
-        font-size: 11px;
+        font-size: 11.5px;
         font-weight: 600;
-        line-height: 1.2;
-        letter-spacing: 0.035em;
-        white-space: nowrap;
-      }
-
-      .meta-left {
+        letter-spacing: 0.05em;
         color: #7dd3fc;
-        letter-spacing: 0.08em;
       }
 
-      .meta-right {
-        color: #cbd5e1;
-      }
-
-      .meta-mark {
-        width: 6px;
-        height: 6px;
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
         background: #38bdf8;
-        box-shadow: 0 0 7px #38bdf8;
-        flex: none;
+        box-shadow: 0 0 8px #38bdf8;
+      }
+
+      .id-tag {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: #94a3b8;
       }
 
       .hero-copy {
@@ -483,31 +344,12 @@
         <div class="bg-mesh"></div>
         <div class="bg-grid"></div>
 
-        <div class="dossier-band" aria-hidden="true">
-          <span class="rule rule-heavy rule-left"></span>
-          <span class="rule rule-fine rule-left"></span>
-          <span class="rule rule-heavy rule-right"></span>
-          <span class="rule rule-fine rule-right"></span>
-          <span class="rule rule-shelf rule-left"></span>
-          <span class="rule rule-shelf rule-right"></span>
-          <span class="slot-tick slot-tick-left"></span>
-          <span class="slot-tick slot-tick-right"></span>
-          <div class="file-tab">
-            <span class="tab-mark"></span>
-            <span>LINKS</span>
-          </div>
-          <div class="index-block">
-            <span class="index-label">FILE NO.</span>
-            <span class="index-box">02</span>
-          </div>
-        </div>
-
         <div class="top-bar">
-          <div class="meta-left">
-            <span class="meta-mark"></span>
+          <div class="status-pill">
+            <span class="status-dot"></span>
             <span>OPEN TO ROLES</span>
           </div>
-          <div class="meta-right">ENTRY-LEVEL</div>
+          <div class="id-tag">ID / 02</div>
         </div>
 
         <div class="hero-copy">
