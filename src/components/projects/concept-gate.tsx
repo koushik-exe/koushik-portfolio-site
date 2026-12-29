@@ -65,7 +65,7 @@ export function ConceptGate({
             reversible={true}
             surfaceColor="var(--muted)"
             color="var(--foreground)"
-            folderColor="var(--warning)"
+            folderColor="#ffbf4a"
             duration={320}
             width={348}
             radius={22}
