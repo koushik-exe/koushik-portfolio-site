@@ -136,21 +136,12 @@ General rule for any task in any repo. Project rules still override this section
 - **Phase 3 — Code Quality & Security (7):** 14 Code Reviewer — correctness and implementation quality · 15 Security Expert — vulnerabilities and security risks · 16 Performance Expert — load speed and runtime performance · 17 Code Simplifier — unnecessary complexity and duplication · 18 Refactoring Specialist — cleaner structure without changing behaviour · 19 Type Safety Expert — TypeScript types and unsafe patterns · 20 Error Handling Specialist — failures, exceptions, fallbacks.
 - **Phase 4 — Testing & Verification (6):** 21 QA Engineer — tests and functionality · 22 Browser Tester — browsers, devices, screen sizes · 23 Regression Tester — existing features still work · 24 Test Automation Engineer — creates and maintains automated tests · 25 Build Validation Agent — build, lint, compilation · 26 Final Auditor — requirements and quality gates satisfied.
 - **Phase 5 — Delivery & Maintenance (4):** 27 Documentation Agent — technical and project docs · 28 DevOps Agent — deployment, CI/CD, infrastructure · 29 Git & Version Control Specialist — safe changes, commits, repository integrity · 30 Cleanup Specialist — unused files, assets, dependencies (only when proven unused).
-- **Task Coordinator:** the main agent plays this role by default — it writes the to-do list and ledger, picks the tier, briefs agents, relays reports and closes phases. If the environment has no subagent tool, one agent plays the roles in order and states which roles it covered.
+- **Task Coordinator:** the main agent plays this role by default — it writes the to-do list and ledger, fills the 30-agent roster across the five phases, briefs agents, relays reports and closes phases. If the environment has no subagent tool, one agent plays the roles in order and states which roles it covered.
 
-### How many phases and agents to use (size the task first)
-State the tier at the start of the task. Keep only the roles that apply, never run an agent for ceremony, never skip a check the task actually touches.
+### How many phases and agents to use (always all 30)
+Run the full 30-agent roster across all five phases (Phase 1 → Phase 5) for every task. Do not sort tasks into tiers, do not choose a smaller agent count, and do not drop roles: the agent never overrides the roster. A role with nothing to change reports that and closes.
 
-| Tier | Typical task | Phases | Agents (subagent sessions) |
-|---|---|---|---|
-| 0 — Trivial | typo, copy tweak, single-line fix, version bump | none | 0 — do it directly and run the quick relevant check |
-| 1 — Small | one file or section, docs or config change, small bug fix | 1 → 3 → 4 | 3–5: Planner (short) or Skills Checker, Code Reviewer, Build Validation; add Browser Tester when it renders |
-| 2 — Medium | new component or section, page work, one API or schema change, several files in one area | 1 → 2 → 3 → 4 | 10–16: Phase 1 Planner, Architect, Skills Checker, Dependency Analyst; Phase 2 Producer plus the matching developers, designer and accessibility expert; Phase 3 Code Reviewer, Type Safety Expert and one relevant specialist; Phase 4 QA Engineer, Browser Tester when UI, Build Validation, Final Auditor |
-| 3 — Large / full-stack | feature across database, server and UI; integration; auth; migration; release | all 5 | up to all 30 — run every role that applies; drop only clearly irrelevant roles and state why |
-
-- **Always on (Tier ≥ 1):** a plan, Skills Checker, an independent Code Reviewer (a writer never approves its own work), Build Validation, and the project's verification gates.
-- **Trigger roles:** Architect, Researcher and Dependency Analyst for multi-part or unfamiliar work; Frontend, Backend, Database, UI/UX, Accessibility and Integration only when the task touches those layers; Security when auth, input, secrets, env, uploads or external calls are involved; Performance when motion, images, bundles, queries or heavy rendering are involved; Test Automation when behaviour changes; Documentation when commands, APIs, setup or user-visible behaviour change; DevOps when deploy, CI or env changes; Cleanup only with proof of non-use.
-- **Tier ≥ 1 always ends with Phase 5:** Git & Version Control commits approved phases with clear messages, Documentation covers anything user- or dev-facing that changed, Cleanup removes leftovers, then the Final Auditor signs off.
+- **Every task ends with Phase 5:** Git & Version Control commits approved work with clear messages, Documentation covers anything user- or dev-facing that changed, Cleanup removes leftovers (only when proven unused), then the Final Auditor signs off.
 
 ### How the agents work (low-context chat protocol)
 - **Scoped briefs:** each agent gets role + one goal, only the files or doc ranges it needs, the constraints that bind it, and the exact report format. No repo dumps, no "read everything".

@@ -5,12 +5,12 @@
 **How to use this file:** read this TOC first, then open only the line range you need (`Read` with `offset`/`limit`, or an equivalent) instead of loading a whole document. Rules live in `AGENTS.md`, facts live in `PROFILE.md`; open `DESIGN.md` ranges only as the task requires.
 
 ## AGENTS.md — agent rules and project spec
-`AGENTS.md` · **205 lines** · 25,274 bytes — Binding workflow, rules, stack and content spec for AI agents; read before any change. Every heading, including the two auto-inserted `next dev` blocks, is listed.
+`AGENTS.md` · **197 lines** · 23,625 bytes — Binding workflow, rules, stack and content spec for AI agents; read before any change. Every heading, including the two auto-inserted `next dev` blocks, is listed.
 
 | Lines | Section | What it covers |
 |---|---|---|
 | 3-10 | This is NOT the Next.js you know | Auto-generated `next dev` block: read bundled Next.js docs before coding |
-| 11-203 | PROJECT SPEC: Koushik C Portfolio | Document title (H1) for the project spec; scope runs to EOF |
+| 11-195 | PROJECT SPEC: Koushik C Portfolio | Document title (H1) for the project spec; scope runs to EOF |
 | 13-17 | Overview | Portfolio purpose, audience, PROFILE.md facts, DESIGN.md freedom |
 | 18-25 | Rule priority (do not reorder) | Ranked rules 1-4: privacy, honesty, accessibility/motion safety, free |
 | 26-35 | Tech stack (do not add or swap libraries without asking) | Approved stack and libraries; ask before adding or swapping |
@@ -24,13 +24,13 @@
 | 104-108 | Review gate and massive briefs (owner instruction, 2026-12-07) | Review gate: design review only, owner picks candidate, then log and implement |
 | 109-120 | Coding rules | Coding rules: server-first, Zod validation, Server Actions, shadcn, accessibility, secrets |
 | 121-129 | To-do list rule (every task, owner instruction) | Every task: two synced lists (file `task-todo.md` + OpenCode CLI `todowrite`), tick items one by one, reset both to empty when done |
-| 130-164 | Agent team workflow (owner instruction, 2026-12-29) | General 30-agent / 5-phase roster, task tiers (how many phases and agents to use), low-context chat protocol, ledger and exit gates |
-| 133-139 | The 30-agent roster (5 phases) | Phase 1-5 agent numbers, names and responsibilities |
-| 141-153 | How many phases and agents to use (size the task first) | Tier 0-3 sizing table (0 / 3-5 / 10-16 / up to 30 agents), always-on and trigger roles |
-| 155-163 | How the agents work (low-context chat protocol) | Scoped briefs, short reports, session reuse, writers vs readers, waves, severity loops, ledger, exit gates |
-| 165-171 | Workflow rules | Workflow: phases, tsc/lint/build checks, no screenshots, dependency permission, commits |
-| 172-187 | Build phases (historical roadmap; completed) | Original 10-phase roadmap, kept as history; current state in STATUS.md |
-| 188-205 | Report Next.js feedback | Auto-inserted `next dev` feedback pass instructions |
+| 130-155 | Agent team workflow (owner instruction, 2026-12-29) | General 30-agent / 5-phase roster, always-all-30 rule (no tiers), low-context chat protocol, ledger and exit gates |
+| 133-140 | The 30-agent roster (5 phases) | Phase 1-5 agent numbers, names and responsibilities |
+| 141-144 | How many phases and agents to use (always all 30) | Every task runs all 30 roles across all five phases; no tiers, smaller counts or dropped roles |
+| 146-154 | How the agents work (low-context chat protocol) | Scoped briefs, short reports, session reuse, writers vs readers, waves, severity loops, ledger, exit gates |
+| 156-162 | Workflow rules | Workflow: phases, tsc/lint/build checks, no screenshots, dependency permission, commits |
+| 163-178 | Build phases (historical roadmap; completed) | Original 10-phase roadmap, kept as history; current state in STATUS.md |
+| 179-197 | Report Next.js feedback | Auto-inserted `next dev` feedback pass instructions |
 
 ## DESIGN.md — design system and decisions
 `DESIGN.md` · **723 lines** · 118,484 bytes — Current design system, binding rules in 1.3.1 and dated decision record; tokens live in `src/app/globals.css`.
