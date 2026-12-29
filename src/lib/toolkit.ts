@@ -106,6 +106,18 @@ export const workflowSteps: readonly {
   },
 ];
 
+/**
+ * Home workflow card, adapted from the React Bits AgentRelay. The relay is an
+ * illustration: the caption says so, and real analysis usually passes through
+ * several steps rather than one.
+ */
+export const workflowRelay = {
+  hubLabel: "Raw data",
+  groupLabel: "Workflow stages",
+  caption:
+    "Illustration only: the signal marks the step you pick. Real analysis usually passes through several of these steps.",
+} as const;
+
 /** Icons for the three inventory groups on the home page. */
 export const groupIcons: Record<string, LucideIcon> = {
   "Data and spreadsheets": Table2,

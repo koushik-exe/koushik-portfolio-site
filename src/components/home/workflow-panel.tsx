@@ -1,10 +1,26 @@
 import { BentoCard, CardLabel } from "@/components/home/bento-card";
-import { workflowSteps } from "@/lib/toolkit";
+import AgentRelay from "@/components/motion/agent-relay/agent-relay";
+import type { RelayOption } from "@/components/motion/agent-relay/agent-relay";
+import { workflowRelay, workflowSteps } from "@/lib/toolkit";
+
+const noteId = "workflow-relay-note";
 
 /**
- * The four verbs from the section intro, drawn as a ruled vertical rail. The
- * tool lists restate the published inventory; they do not add a new claim.
+ * The four published workflow verbs as an interactive relay from raw data.
+ * The signal is an illustration (the caption says so). Every tool line and
+ * stage name repeats `workflowSteps`, a grouping of the published inventory.
  */
+const agents: readonly RelayOption[] = workflowSteps.map((step) => {
+  const Icon = step.icon;
+  return {
+    id: step.title.toLowerCase(),
+    name: step.title,
+    task: step.tools,
+    color: step.accent,
+    icon: <Icon aria-hidden="true" strokeWidth={1.8} />,
+  };
+});
+
 export function WorkflowPanel() {
   return (
     <BentoCard className="gap-5">
@@ -12,53 +28,18 @@ export function WorkflowPanel() {
         Workflow
       </CardLabel>
 
-      <ol
-        aria-label="Data workflow"
-        className="relative flex flex-1 flex-col"
-      >
-        {workflowSteps.map((step, index) => {
-          const Icon = step.icon;
+      <div className="flex flex-1 flex-col justify-center">
+        <AgentRelay
+          agents={agents}
+          label={workflowRelay.hubLabel}
+          groupLabel={workflowRelay.groupLabel}
+          describedBy={noteId}
+        />
+      </div>
 
-          return (
-            <li
-              key={step.title}
-              className="relative grid flex-1 grid-cols-[2.5rem_1fr] items-start gap-3 pb-4 last:pb-0"
-            >
-              {index < workflowSteps.length - 1 ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-10 bottom-0 left-5 w-px bg-border"
-                />
-              ) : null}
-
-              <span
-                aria-hidden="true"
-                className="relative z-10 flex size-10 items-center justify-center rounded-full border bg-card"
-                style={{
-                  color: step.accent,
-                  borderColor: `color-mix(in oklab, ${step.accent} 38%, var(--border))`,
-                }}
-              >
-                <Icon className="size-4" strokeWidth={1.5} />
-              </span>
-
-              <div className="min-w-0 pt-0.5">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h4 className="text-sm font-medium text-foreground">
-                    {step.title}
-                  </h4>
-                  <span className="font-mono text-[0.625rem] leading-none text-muted-foreground tabular-nums">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <p className="mt-1 font-mono text-[0.625rem] leading-snug text-muted-foreground">
-                  {step.tools}
-                </p>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+      <p id={noteId} className="text-xs leading-relaxed text-muted-foreground">
+        {workflowRelay.caption}
+      </p>
     </BentoCard>
   );
 }

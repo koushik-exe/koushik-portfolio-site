@@ -1,0 +1,323 @@
+.agent-relay {
+  /*
+   * Theme bridge: every colour resolves from the site tokens, so the relay
+   * follows next-themes light/dark without the upstream light-dark() literals.
+   */
+  --ar-card: var(--card);
+  --ar-fg: var(--foreground);
+  --ar-mute: var(--muted-foreground);
+  --ar-muted: var(--muted);
+  --ar-border: var(--border);
+  --ar-ring: var(--ring);
+  --ar-tint: var(--record-1);
+  --ar-tint-strong: color-mix(in oklab, var(--ar-tint) 78%, var(--ar-fg));
+  --ar-shadow: 0 0 0 1px var(--ar-border), 0 1px 2px rgb(0 0 0 / 0.04);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  color: var(--ar-fg);
+  container-type: inline-size;
+  font-size: 0.875rem;
+  letter-spacing: -0.02em;
+}
+
+.agent-relay__diagram {
+  display: grid;
+  grid-template-columns: auto minmax(1.5rem, 1fr) minmax(0, 70%);
+  align-items: center;
+  width: 100%;
+  padding-bottom: 1.375rem;
+}
+
+.agent-relay__source {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.agent-relay__hub {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 20px;
+  background: var(--ar-card);
+  box-shadow: var(--ar-shadow);
+  color: color-mix(in oklab, var(--ar-tint) 78%, var(--ar-fg));
+}
+
+.agent-relay__hub svg {
+  display: block;
+}
+
+.agent-relay__label {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  max-width: 5.5rem;
+  overflow: hidden;
+  color: var(--ar-mute);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.agent-relay__wires {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.agent-relay__list {
+  display: grid;
+  gap: var(--ar-gap, 12px);
+  min-width: 0;
+}
+
+.agent-relay__option {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+  height: var(--ar-option-height, 56px);
+  margin: 0;
+  padding: 4px 10px 4px 5px;
+  border: 0;
+  border-radius: 17px;
+  background: var(--ar-card);
+  box-shadow: var(--ar-shadow);
+  color: var(--ar-fg);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .agent-relay__option:not(:disabled):not([aria-checked="true"]):hover {
+    background: color-mix(in oklab, var(--ar-card) 94%, var(--ar-fg));
+  }
+}
+
+.agent-relay__option[aria-checked="true"] {
+  background: color-mix(in oklab, var(--ar-tint) 11%, var(--ar-card));
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--ar-tint) 46%, var(--ar-border)),
+    0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+.agent-relay__option:focus-visible {
+  outline: 2px solid var(--ar-ring);
+  outline-offset: 2px;
+}
+
+.agent-relay__option:disabled {
+  background: var(--ar-muted);
+  box-shadow: 0 0 0 1px var(--ar-border);
+  color: var(--ar-mute);
+  cursor: default;
+}
+
+.agent-relay__mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  height: calc(100% - 2px);
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--ar-tint) 13%, var(--ar-card));
+  color: color-mix(in oklab, var(--ar-tint) 68%, var(--ar-fg));
+}
+
+.agent-relay__mark > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.agent-relay__option[aria-checked="true"] .agent-relay__mark {
+  background: color-mix(in oklab, var(--ar-tint) 26%, var(--ar-card));
+  color: color-mix(in oklab, var(--ar-tint) 72%, var(--ar-fg));
+}
+
+.agent-relay__option:disabled .agent-relay__mark {
+  background: var(--ar-muted);
+  color: var(--ar-mute);
+}
+
+.agent-relay__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.agent-relay__name {
+  display: block;
+  overflow: hidden;
+  font-weight: 500;
+  line-height: 1.125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-relay__task {
+  display: block;
+  margin-top: 1px;
+  overflow: hidden;
+  color: var(--ar-mute);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-relay__indicator {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  color: color-mix(in oklab, var(--ar-tint) 70%, var(--ar-fg));
+  opacity: 0;
+  scale: 0.5;
+}
+
+.agent-relay__indicator svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  stroke-width: 2.8;
+}
+
+.agent-relay__option[aria-checked="true"] .agent-relay__indicator {
+  opacity: 1;
+  scale: 1;
+}
+
+/*
+ * The site-wide reduced-motion reset shortens transition-duration but leaves
+ * transition-property at its initial "all", so any property change on these
+ * elements would still start a tiny transition. Turn transitions off inside
+ * the relay entirely so the final state is immediate.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .agent-relay,
+  .agent-relay *,
+  .agent-relay *::before,
+  .agent-relay *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-relay__hub,
+  .agent-relay__mark,
+  .agent-relay__option,
+  .agent-relay__indicator {
+    transition:
+      background-color 0.24s,
+      color 0.24s,
+      box-shadow 0.24s,
+      scale 0.25s cubic-bezier(0.15, 0.8, 0.2, 1.3),
+      opacity 0.2s;
+  }
+
+  .agent-relay__option:not(:disabled):active {
+    scale: 0.975;
+  }
+}
+
+/*
+ * Narrow cards stack the hub above a full-width list so every stage keeps its
+ * readable name and tool line. In this mode the tool line may wrap and the
+ * option grows with it, instead of truncating; the wires are decorative and
+ * hidden.
+ */
+@container (max-width: 379px) {
+  .agent-relay__diagram {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.875rem;
+    padding-bottom: 0;
+  }
+
+  .agent-relay__source {
+    justify-content: flex-start;
+    gap: 0.625rem;
+  }
+
+  .agent-relay__hub {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  .agent-relay__label {
+    position: static;
+    max-width: none;
+    transform: none;
+  }
+
+  .agent-relay__wires {
+    display: none;
+  }
+
+  .agent-relay__option {
+    height: auto;
+    min-height: var(--ar-option-height, 56px);
+  }
+
+  .agent-relay__mark {
+    width: 2.75rem;
+    height: 2.75rem;
+    aspect-ratio: auto;
+  }
+
+  .agent-relay__task {
+    white-space: normal;
+  }
+}
+
+@media (forced-colors: active) {
+  .agent-relay__hub,
+  .agent-relay__option {
+    border: 1px solid CanvasText;
+  }
+
+  .agent-relay__option[aria-checked="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .agent-relay__option:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .agent-relay__indicator {
+    color: Highlight;
+  }
+}
+
+.agent-relay__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

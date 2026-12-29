@@ -12,6 +12,7 @@ node scripts/qa/check-contact.mjs
 node scripts/qa/check-experience.mjs
 node scripts/qa/check-toolkit.mjs
 node scripts/qa/check-agent-gate.mjs
+node scripts/qa/check-agent-relay.mjs
 node scripts/qa/shots-contact.mjs
 node scripts/qa/shots-experience.mjs
 node scripts/qa/shots-lanyard.mjs
@@ -72,6 +73,12 @@ Suites and current output counts:
   stability, text contrast, scope toggle, allow/deny/undo receipts, focus
   move and outline, keyboard scope switch, reduced motion and no-JS HTML;
   exits non-zero on failure.
+- `check-agent-relay.mjs` — `/` Home Toolkit workflow relay (AgentRelay): both
+  themes × 320/375/768/1024/1280 layout, stacked/horizontal container modes,
+  text clipping, contrast, radio-group/keyboard/roving tabindex, focus ring,
+  selection + WAAPI pulse, reduced motion and live preference change, no-JS
+  HTML/layout, caption stability and console errors (294 assertions); exits
+  non-zero on failure.
 - `check-toolkit.mjs` — `/` Home Toolkit MagicBento audit (90 assertions):
   both themes × 375/768/1280 columns, overflow, exact card copy, honesty scan,
   theme surfaces and AA contrast, hover hotspot alignment, reduced-motion
