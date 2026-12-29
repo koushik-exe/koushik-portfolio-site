@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-29, after the AgentRelay home Toolkit workflow card and the AgentGate concept-prompt integration on both project case studies.
+Updated 2026-12-29, after the AgentRelay home Toolkit workflow card (with auto-play), its follow-up and the AgentGate concept-prompt integration on both project case studies.
 
 ## Built
 
@@ -35,11 +35,13 @@ Updated 2026-12-29, after the AgentRelay home Toolkit workflow card and the Agen
 - Home workflow relay (2026-12-29): React Bits AgentRelay (JS + CSS variant, typed) in
   `src/components/motion/agent-relay/`, replacing the static Workflow rail in the home Toolkit card
   (`workflow-panel.tsx`, now a Server Component). PROFILE-backed stages Query, Clean, Automate, Explain
-  under a `Raw data` hub; caption labels the signal as an illustration; stacked under a 380px container
-  with wrapped tool lines; bridged theme tokens, 2px ring focus, roving-tabindex radio group and a
-  permanent polite status region; pulse runs only after a user choice, starts when visible, cancels
-  offscreen, on hidden tabs and on live reduced-motion changes. Checked by
-  `scripts/qa/check-agent-relay.mjs`.
+  under a `Raw data` hub; caption labels the signal as an illustration (it cycles on its own or follows a
+  picked stage); stacked under a 380px container with wrapped tool lines; bridged theme tokens, 2px ring
+  focus, roving-tabindex radio group and a permanent polite status region. Auto-play cycles the four
+  stages while visible with a Play/Pause control; it pauses on hover, keyboard focus in the radio group,
+  offscreen, hidden tab and reduced motion, and any stage pick pauses it until Play. Pulse runs on user
+  picks and auto-play steps, cancels offscreen, on hidden tabs and live reduced-motion changes; reduced
+  motion keeps the final state static with no auto-play. Checked by `scripts/qa/check-agent-relay.mjs`.
 
 ## Deferred / blocked
 
@@ -67,8 +69,9 @@ Updated 2026-12-29, after the AgentRelay home Toolkit workflow card and the Agen
 - Lanyard: WebGL drag/click change the canvas; no-WebGL fallback image loads; active asset hashes unchanged.
 - AgentRelay workflow card (2026-12-29): `npx tsc --noEmit`, `npm run lint`, `npm test` (30 files / 259
   tests), `npm run build` (26 static pages) and browser QA against the local production build pass:
-  `check-agent-relay.mjs` 294/294 checks (both themes × 320/375/768/1024/1280, layout, keyboard, motion,
-  reduced motion, no-JS, contrast) and `check-toolkit.mjs` 90/90 regression checks.
+  `check-agent-relay.mjs` 328/328 checks (both themes × 320/375/768/1024/1280, layout, keyboard, motion,
+  auto-play cycle and Play/Pause control, hover/keyboard-focus pause, reduced motion, no-JS, contrast) and
+  `check-toolkit.mjs` 90/90 regression checks.
 - Lanyard ribbon clamp (2026-12-28): `npx tsc --noEmit`, `npm run lint`, `npm test` (30 files / 259 tests),
   `npm run build` and `node scripts/qa/shots-lanyard.mjs` (31 PNGs; all assertions pass) pass against a
   local production build at 375/768/1280 in both themes, reduced motion and forced no-WebGL fallback.

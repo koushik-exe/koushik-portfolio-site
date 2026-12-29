@@ -7,8 +7,10 @@ const noteId = "workflow-relay-note";
 
 /**
  * The four published workflow verbs as an interactive relay from raw data.
- * The signal is an illustration (the caption says so). Every tool line and
- * stage name repeats `workflowSteps`, a grouping of the published inventory.
+ * The signal cycles through the stages on its own and can be paused, played,
+ * or overridden by picking a stage. It is an illustration (the caption says
+ * so). Every tool line and stage name repeats `workflowSteps`, a grouping of
+ * the published inventory.
  */
 const agents: readonly RelayOption[] = workflowSteps.map((step) => {
   const Icon = step.icon;
@@ -34,6 +36,7 @@ export function WorkflowPanel() {
           label={workflowRelay.hubLabel}
           groupLabel={workflowRelay.groupLabel}
           describedBy={noteId}
+          autoPlay
         />
       </div>
 

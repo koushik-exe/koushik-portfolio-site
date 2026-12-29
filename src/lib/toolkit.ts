@@ -115,7 +115,7 @@ export const workflowRelay = {
   hubLabel: "Raw data",
   groupLabel: "Workflow stages",
   caption:
-    "Illustration only: the signal marks the step you pick. Real analysis usually passes through several of these steps.",
+    "Illustration only: the signal cycles through the steps on its own or marks the step you pick. Real analysis usually passes through several of these steps.",
 } as const;
 
 /** Icons for the three inventory groups on the home page. */

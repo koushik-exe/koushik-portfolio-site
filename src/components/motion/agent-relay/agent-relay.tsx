@@ -1,6 +1,6 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Check, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
 
@@ -46,6 +46,10 @@ export type AgentRelayProps = {
   showTasks?: boolean;
   colored?: boolean;
   disabled?: boolean;
+  /** Cycle through the options automatically while the relay is visible. */
+  autoPlay?: boolean;
+  /** Time each stage stays selected before auto-play advances, in ms. */
+  autoPlayInterval?: number;
   className?: string;
   style?: CSSProperties;
 };
@@ -93,9 +97,14 @@ function DefaultMark({ index }: { index: number }) {
  * A source hub sends a signal along one wire to the selected recipient. The
  * project rewrite adds typed options, bridged theme tokens, a 2px focus ring,
  * a labelled radio group, a stacked layout for narrow containers, and a pulse
- * that runs only after a user choice (never on mount), skips offscreen starts,
+ * that runs after a user choice or an auto-play step, skips offscreen starts,
  * and cleans up on unmount, selection change, leaving the viewport, hidden tab
  * or reduced motion.
+ *
+ * Auto-play is opt-in. While enabled it advances through the options when the
+ * relay is visible, pauses on pointer hover, keyboard focus inside the radio
+ * group, hidden tabs, offscreen positions and reduced motion, and stops when
+ * the user picks a stage until they press the visible Play control.
  */
 export default function AgentRelay({
   agents,
@@ -110,11 +119,26 @@ export default function AgentRelay({
   showTasks = true,
   colored = true,
   disabled = false,
+  autoPlay = false,
+  autoPlayInterval = 2800,
   className = "",
   style,
 }: AgentRelayProps) {
   const [local, setLocal] = useState<string | undefined>(defaultValue);
   const [interacted, setInteracted] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+  const [autoPaused, setAutoPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [keyboardPaused, setKeyboardPaused] = useState(false);
+  const [inView, setInView] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
+  const [pageVisible, setPageVisible] = useState(true);
+  const [motionReduced, setMotionReduced] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const rootRef = useRef<HTMLDivElement>(null);
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const pulseRef = useRef<SVGGElement>(null);
@@ -136,7 +160,7 @@ export default function AgentRelay({
 
   useEffect(() => {
     stopAnimations();
-    if (!interacted || !selectedId || duration <= 0) return;
+    if ((!interacted && !autoPlay) || !selectedId || duration <= 0) return;
     const root = rootRef.current;
     const pulse = pulseRef.current;
     const hub = hubRef.current;
@@ -222,14 +246,94 @@ export default function AgentRelay({
       document.removeEventListener("visibilitychange", cancelIfHidden);
       stopAnimations();
     };
-  }, [selectedId, interacted, duration, stopAnimations]);
+  }, [selectedId, interacted, autoPlay, duration, stopAnimations]);
+
+  useEffect(() => {
+    const update = () => setPageVisible(!document.hidden);
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setMotionReduced(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) setInView(entry.isIntersecting);
+      },
+      { threshold: 0 },
+    );
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (
+      !autoPlay ||
+      autoPaused ||
+      hovered ||
+      keyboardPaused ||
+      !inView ||
+      !pageVisible ||
+      motionReduced ||
+      disabled ||
+      duration <= 0
+    ) {
+      return;
+    }
+    const options = agents.filter((agent) => !agent.disabled);
+    if (options.length < 2) return;
+    const interval = Math.max(1200, autoPlayInterval);
+    const id = window.setInterval(() => {
+      if (
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        document.hidden
+      ) {
+        return;
+      }
+      const current = options.findIndex((agent) => agent.id === requested);
+      const next =
+        options[current < 0 ? 0 : (current + 1) % options.length];
+      if (!next) return;
+      setAnnouncement("");
+      if (value === undefined) setLocal(next.id);
+      onChange?.(next.id);
+    }, interval);
+    return () => window.clearInterval(id);
+  }, [
+    autoPlay,
+    autoPaused,
+    hovered,
+    keyboardPaused,
+    inView,
+    pageVisible,
+    motionReduced,
+    disabled,
+    duration,
+    autoPlayInterval,
+    agents,
+    requested,
+    value,
+    onChange,
+  ]);
 
   if (agents.length === 0 || !selected) return null;
 
   const choose = (agent: RelayOption) => {
-    if (disabled || agent.disabled || selected.id === agent.id) return;
+    if (disabled || agent.disabled) return;
+    // Any deliberate pick takes control, even when it is the stage already shown.
+    if (autoPlay) setAutoPaused(true);
+    if (selected.id === agent.id) return;
     if (value === undefined) setLocal(agent.id);
     setInteracted(true);
+    setAnnouncement(`${agent.name} selected.`);
     onChange?.(agent.id);
   };
 
@@ -287,6 +391,22 @@ export default function AgentRelay({
       ref={rootRef}
       className={`agent-relay ${className}`.trim()}
       style={rootStyle}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocusCapture={(event) => {
+        const target = event.target;
+        setKeyboardPaused(
+          target instanceof Element &&
+            target.matches(".agent-relay__option:focus-visible"),
+        );
+      }}
+      onBlurCapture={(event) => {
+        const next = event.relatedTarget;
+        setKeyboardPaused(
+          next instanceof Element &&
+            next.matches(".agent-relay__option:focus-visible"),
+        );
+      }}
     >
       <div
         className="agent-relay__diagram"
@@ -412,13 +532,35 @@ export default function AgentRelay({
         </div>
       </div>
 
+      {/*
+        Toggles the user's auto-play setting; hover, keyboard focus inside the
+        radio group, viewport, tab visibility and reduced motion pause on top.
+      */}
+      {autoPlay && usable.length > 1 ? (
+        <div className="agent-relay__controls">
+          <button
+            type="button"
+            className="agent-relay__autoplay"
+            disabled={disabled}
+            onClick={() => setAutoPaused((paused) => !paused)}
+          >
+            {autoPaused ? (
+              <Play aria-hidden="true" strokeWidth={2} />
+            ) : (
+              <Pause aria-hidden="true" strokeWidth={2} />
+            )}
+            <span>{autoPaused ? "Play animation" : "Pause animation"}</span>
+          </button>
+        </div>
+      ) : null}
+
       <span
         className="agent-relay__sr"
         role="status"
         aria-live="polite"
         aria-atomic="true"
       >
-        {interacted && selected ? `${selected.name} selected.` : ""}
+        {announcement}
       </span>
     </div>
   );

@@ -76,8 +76,9 @@ Suites and current output counts:
 - `check-agent-relay.mjs` — `/` Home Toolkit workflow relay (AgentRelay): both
   themes × 320/375/768/1024/1280 layout, stacked/horizontal container modes,
   text clipping, contrast, radio-group/keyboard/roving tabindex, focus ring,
-  selection + WAAPI pulse, reduced motion and live preference change, no-JS
-  HTML/layout, caption stability and console errors (294 assertions); exits
+  selection + WAAPI pulse, auto-play cycle, Play/Pause control with hover and
+  keyboard-focus pausing, reduced motion and live preference change, no-JS
+  HTML/layout, caption stability and console errors (328 assertions); exits
   non-zero on failure.
 - `check-toolkit.mjs` — `/` Home Toolkit MagicBento audit (90 assertions):
   both themes × 375/768/1280 columns, overflow, exact card copy, honesty scan,

@@ -205,11 +205,62 @@
   scale: 1;
 }
 
+.agent-relay__controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.25rem;
+}
+
+.agent-relay__autoplay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ar-mute);
+  font: inherit;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.agent-relay__autoplay svg {
+  flex-shrink: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+@media (hover: hover) {
+  .agent-relay__autoplay:not(:disabled):hover {
+    background: color-mix(in oklab, var(--ar-card) 94%, var(--ar-fg));
+    color: var(--ar-fg);
+  }
+}
+
+.agent-relay__autoplay:focus-visible {
+  outline: 2px solid var(--ar-ring);
+  outline-offset: 2px;
+}
+
+.agent-relay__autoplay:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 /*
  * The site-wide reduced-motion reset shortens transition-duration but leaves
  * transition-property at its initial "all", so any property change on these
  * elements would still start a tiny transition. Turn transitions off inside
- * the relay entirely so the final state is immediate.
+ * the relay entirely so the final state is immediate. Auto-play is off under
+ * reduced motion, so its control is hidden rather than left inert.
  */
 @media (prefers-reduced-motion: reduce) {
   .agent-relay,
@@ -218,6 +269,10 @@
   .agent-relay *::after {
     transition: none !important;
     animation: none !important;
+  }
+
+  .agent-relay__controls {
+    display: none;
   }
 }
 
@@ -300,7 +355,8 @@
     outline-offset: -2px;
   }
 
-  .agent-relay__option:focus-visible {
+  .agent-relay__option:focus-visible,
+  .agent-relay__autoplay:focus-visible {
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }

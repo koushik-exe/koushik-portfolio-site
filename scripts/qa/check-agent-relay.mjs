@@ -1,9 +1,10 @@
 /**
  * QA: Home Toolkit "Workflow" relay (adapted React Bits AgentRelay).
  * Checks both themes at 320/375/768/1024/1280, stacked vs horizontal layout,
- * contrast, keyboard and roving tabindex, selection + signal pulse, reduced
- * motion (including a live preference change), no-JS HTML/layout, layout
- * stability, honesty copy and console errors.
+ * contrast, keyboard and roving tabindex, selection + signal pulse, auto-play
+ * (cycling, hover pause, user-choice pause, Play/Pause control), reduced motion
+ * (including a live preference change), no-JS HTML/layout, layout stability,
+ * honesty copy and console errors.
  *
  * Usage (PowerShell):
  *   $env:QA_BASE_URL="http://localhost:3123"; node scripts/qa/check-agent-relay.mjs
@@ -28,7 +29,7 @@ const TASKS = [
 const HUB_LABEL = "Raw data";
 const GROUP_LABEL = "Workflow stages";
 const CAPTION =
-  "Illustration only: the signal marks the step you pick. Real analysis usually passes through several of these steps.";
+  "Illustration only: the signal cycles through the steps on its own or marks the step you pick. Real analysis usually passes through several of these steps.";
 const BANNED = ["Scout", "Studio", "Forge", "Assign to agent", "Router", "AgentRelay"];
 const WIDTHS = [320, 375, 768, 1024, 1280];
 
@@ -186,6 +187,14 @@ function probeRelay() {
     );
   const status = relay.querySelector('[role="status"]');
   const radios = Array.from(relay.querySelectorAll('[role="radio"]'));
+  const autoplay = relay.querySelector(".agent-relay__autoplay");
+  const autoplayStyle = autoplay ? getComputedStyle(autoplay) : null;
+  const autoplayRect = autoplay ? autoplay.getBoundingClientRect() : null;
+  const selectedName =
+    options
+      .find((el) => el.getAttribute("aria-checked") === "true")
+      ?.querySelector(".agent-relay__name")
+      ?.textContent?.trim() ?? null;
   return {
     missing: null,
     overflow: document.documentElement.scrollWidth - window.innerWidth,
@@ -228,6 +237,22 @@ function probeRelay() {
     pulseRunning: runningCount(pulsePaths),
     hubRunning: runningCount(hubSvg ? [hubSvg] : []),
     animations: relay.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length,
+    selectedName,
+    autoplay:
+      autoplay && autoplayStyle && autoplayRect
+        ? {
+            text: autoplay.textContent?.trim() ?? "",
+            visible:
+              autoplayStyle.display !== "none" &&
+              autoplayRect.width > 0 &&
+              autoplayRect.height > 0,
+            display: autoplayStyle.display,
+            width: autoplayRect.width,
+            height: autoplayRect.height,
+            disabled: autoplay.disabled,
+            contrast: ratio(autoplayStyle.color, cardBg),
+          }
+        : null,
     statusCount: relay.querySelectorAll('[role="status"]').length,
     statusText: status ? status.textContent.trim() : null,
     statusLive: status?.getAttribute("aria-live") ?? null,
@@ -337,7 +362,8 @@ async function run() {
         record(tag + " no demo copy", BANNED.every((word) => !p.relayText.includes(word)), BANNED.filter((word) => p.relayText.includes(word)).join(", "));
         record(tag + " status region mounted empty at rest", p.statusCount === 1 && p.statusText === "" && p.statusLive === "polite" && p.statusAtomic === "true", JSON.stringify({ count: p.statusCount, text: p.statusText, live: p.statusLive, atomic: p.statusAtomic }));
         record(tag + " selected wire + indicator", p.baseWires.indexOf(p.activeWire) === 0 && p.pulseCount === 4 && p.optionInfo[0].indicatorOpacity === "1" && p.optionInfo.slice(1).every((o) => o.indicatorOpacity === "0"), JSON.stringify({ wire: p.baseWires.indexOf(p.activeWire), pulse: p.pulseCount, ind: p.optionInfo.map((o) => o.indicatorOpacity) }));
-        record(tag + " pulse idle at rest", p.animations === 0 && p.pulseRunning === 0 && p.hubRunning === 0 && p.pulseOpacity.every((v) => v === "0"), JSON.stringify({ animations: p.animations, pulse: p.pulseRunning, hub: p.hubRunning, opacity: p.pulseOpacity }));
+        record(tag + " autoplay control visible with Pause label", p.autoplay !== null && p.autoplay.visible && p.autoplay.text === "Pause animation" && !p.autoplay.disabled && p.autoplay.height >= 24, JSON.stringify(p.autoplay));
+        record(tag + " autoplay control contrast AA", p.autoplay?.contrast !== null && p.autoplay.contrast >= 4.5, p.autoplay?.contrast?.toFixed(2));
         record(tag + " name contrast AA", p.optionInfo.every((o) => o.nameContrast !== null && o.nameContrast >= 4.5), p.optionInfo.map((o) => o.nameContrast?.toFixed(2)).join(", "));
         record(tag + " task contrast AA", p.optionInfo.every((o) => o.taskContrast !== null && o.taskContrast >= 4.5), p.optionInfo.map((o) => o.taskContrast?.toFixed(2)).join(", "));
         record(tag + " hub label contrast AA", p.hubLabel?.contrast !== null && p.hubLabel.contrast >= 4.5, p.hubLabel?.contrast?.toFixed(2));
@@ -367,7 +393,7 @@ async function run() {
     await page.waitForTimeout(600);
     const tag = "interact/" + cfg.theme + "/" + cfg.width;
     const before = await page.evaluate(probeRelay);
-    record(tag + " idle before click", before.animations === 0 && before.pulseRunning === 0 && before.hubRunning === 0, JSON.stringify({ animations: before.animations, pulse: before.pulseRunning, hub: before.hubRunning }));
+    record(tag + " autoplay active before interaction", before.selectedName === "Query" && before.autoplay?.visible === true && before.autoplay?.text === "Pause animation", JSON.stringify({ selected: before.selectedName, autoplay: before.autoplay?.text }));
     record(tag + " status empty before click", before.statusCount === 1 && before.statusText === "", JSON.stringify({ count: before.statusCount, text: before.statusText }));
 
     await page.getByRole("radio", { name: /^Clean/ }).click();
@@ -383,6 +409,7 @@ async function run() {
     record(tag + " animations finish + clean up", after.animations === 0 && after.pulseRunning === 0 && after.hubRunning === 0 && after.pulseOpacity.every((v) => v === "0"), JSON.stringify({ animations: after.animations, pulse: after.pulseRunning, hub: after.hubRunning, opacity: after.pulseOpacity }));
     record(tag + " selected indicator visible", after.optionInfo[1].indicatorOpacity === "1" && after.optionInfo[0].indicatorOpacity === "0", JSON.stringify(after.optionInfo.map((o) => o.indicatorOpacity)));
     record(tag + " status region announces selection", after.statusText === "Clean selected.", JSON.stringify({ text: after.statusText, live: after.statusLive, atomic: after.statusAtomic }));
+    record(tag + " user choice pauses autoplay with Play label", after.autoplay?.visible === true && after.autoplay?.text === "Play animation" && after.selectedName === "Clean", JSON.stringify({ text: after.autoplay?.text, selected: after.selectedName }));
     record(tag + " name contrast AA after selection", after.optionInfo.every((o) => o.nameContrast !== null && o.nameContrast >= 4.5), after.optionInfo.map((o) => o.nameContrast?.toFixed(2)).join(", "));
     record(tag + " task contrast AA after selection", after.optionInfo.every((o) => o.taskContrast !== null && o.taskContrast >= 4.5), after.optionInfo.map((o) => o.taskContrast?.toFixed(2)).join(", "));
     record(tag + " selected mark + check contrast after selection", after.optionInfo[1].markContrast !== null && after.optionInfo[1].markContrast >= 3 && after.optionInfo[1].indicatorContrast !== null && after.optionInfo[1].indicatorContrast >= 3, JSON.stringify({ mark: after.optionInfo[1].markContrast?.toFixed(2), check: after.optionInfo[1].indicatorContrast?.toFixed(2) }));
@@ -417,7 +444,101 @@ async function run() {
     await context.close();
   }
 
-  // 3. Reduced motion: no pulse, final state immediate, caption stable.
+  // 2b. Auto-play: cycles stages, pauses on hover and on a user pick, and the
+  // visible Play/Pause control resumes or stops the cycle.
+  {
+    const { context, page } = await newPage({ width: 1280, theme: "light" });
+    await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
+    const relay = page.locator(SECTION + " .agent-relay");
+    await relay.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(150);
+    const initial = await page.evaluate(probeRelay);
+    record("autoplay starts on Query with Pause label", initial.selectedName === "Query" && initial.autoplay?.text === "Pause animation", JSON.stringify({ selected: initial.selectedName, autoplay: initial.autoplay?.text }));
+
+    const seen = [initial.selectedName];
+    let pulseSeen = false;
+    const deadline = Date.now() + 14000;
+    while (seen.length < 4 && Date.now() < deadline) {
+      await page.waitForTimeout(200);
+      const p = await page.evaluate(probeRelay);
+      if (p.pulseRunning > 0 && p.hubRunning > 0) pulseSeen = true;
+      if (p.selectedName && p.selectedName !== seen[seen.length - 1]) seen.push(p.selectedName);
+    }
+    record("autoplay cycles Query, Clean, Automate, Explain", seen.join(",") === NAMES.join(","), seen.join(","));
+    record("autoplay steps run pulse + hub spin", pulseSeen, String(pulseSeen));
+    const autoStatus = await page.evaluate(probeRelay);
+    record("autoplay does not announce steps", autoStatus.statusText === "", JSON.stringify(autoStatus.statusText));
+
+    const box = await relay.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + Math.min(box.height / 2, 40));
+    await page.waitForTimeout(150);
+    const hover1 = await page.evaluate(probeRelay);
+    await page.waitForTimeout(3300);
+    const hover2 = await page.evaluate(probeRelay);
+    record("hover pauses autoplay", hover1.selectedName === hover2.selectedName, JSON.stringify({ before: hover1.selectedName, after: hover2.selectedName }));
+    await page.mouse.move(4, 4);
+    await page.waitForTimeout(3300);
+    const resumed = await page.evaluate(probeRelay);
+    record("leaving hover resumes autoplay", resumed.selectedName !== hover2.selectedName, JSON.stringify({ before: hover2.selectedName, after: resumed.selectedName }));
+
+    await page.getByRole("radio", { name: /^Clean/ }).click();
+    await page.waitForTimeout(150);
+    const picked = await page.evaluate(probeRelay);
+    record("click picks stage and pauses with Play label", picked.selectedName === "Clean" && picked.autoplay?.text === "Play animation" && picked.autoplay?.visible === true, JSON.stringify({ selected: picked.selectedName, autoplay: picked.autoplay?.text }));
+    await page.waitForTimeout(3300);
+    const held = await page.evaluate(probeRelay);
+    record("picked stage holds past the interval", held.selectedName === "Clean", held.selectedName);
+
+    await page.getByRole("button", { name: "Play animation" }).click();
+    await page.mouse.move(4, 4);
+    await page.waitForTimeout(3300);
+    const played = await page.evaluate(probeRelay);
+    record("Play control resumes autoplay", played.selectedName === "Automate" && played.autoplay?.text === "Pause animation", JSON.stringify({ selected: played.selectedName, autoplay: played.autoplay?.text }));
+    await page.getByRole("button", { name: "Pause animation" }).click();
+    await page.mouse.move(4, 4);
+    await page.waitForTimeout(3300);
+    const paused = await page.evaluate(probeRelay);
+    record("Pause control stops autoplay", paused.selectedName === "Automate" && paused.autoplay?.text === "Play animation", JSON.stringify({ selected: paused.selectedName, autoplay: paused.autoplay?.text }));
+
+    await page.getByRole("radio", { name: /^Automate/ }).focus();
+    await page.keyboard.press("Tab");
+    const controlFocus = await page.evaluate(probeFocus);
+    record("autoplay control focus ring 2px + visible", controlFocus?.focusVisible === true && controlFocus?.outlineStyle === "solid" && controlFocus?.outlineWidth === "2px", JSON.stringify(controlFocus));
+    record("autoplay control focus ring contrast >= 3:1", controlFocus?.outlineContrast !== null && controlFocus.outlineContrast >= 3, controlFocus?.outlineContrast?.toFixed(2));
+
+    // Keyboard activation of Play must clear the radio-focus pause.
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(3300);
+    const keyboardPlayed = await page.evaluate(probeRelay);
+    record("keyboard Enter on Play resumes autoplay", keyboardPlayed.selectedName === "Explain" && keyboardPlayed.autoplay?.text === "Pause animation", JSON.stringify({ selected: keyboardPlayed.selectedName, autoplay: keyboardPlayed.autoplay?.text }));
+
+    // Keyboard focus inside the radio group pauses the cycle.
+    await page.keyboard.press("Shift+Tab");
+    await page.waitForTimeout(3300);
+    const keyboardHeld = await page.evaluate(probeRelay);
+    record("keyboard focus in radio group pauses autoplay", keyboardHeld.selectedName === "Explain", keyboardHeld.selectedName);
+
+    // Moving focus from the radio group to the control clears the pause.
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(3300);
+    const keyboardResumed = await page.evaluate(probeRelay);
+    record("focus on control clears radio-focus pause", keyboardResumed.selectedName === "Query", keyboardResumed.selectedName);
+
+    // Clicking the stage already shown still hands control to the user.
+    await page.getByRole("radio", { name: /^Query/ }).click();
+    await page.waitForTimeout(150);
+    const samePick = await page.evaluate(probeRelay);
+    record("clicking selected stage pauses with Play label", samePick.selectedName === "Query" && samePick.autoplay?.text === "Play animation", JSON.stringify({ selected: samePick.selectedName, autoplay: samePick.autoplay?.text }));
+    await page.mouse.move(4, 4);
+    await page.waitForTimeout(3300);
+    const sameHeld = await page.evaluate(probeRelay);
+    record("selected-stage click holds past the interval", sameHeld.selectedName === "Query", sameHeld.selectedName);
+
+    await page.locator(SECTION + " .agent-relay").screenshot({ path: path.join(outDir, "relay-light-1280-autoplay-paused.png") });
+    await context.close();
+  }
+
+  // 3. Reduced motion: no auto-play, no pulse, final state immediate, caption stable.
   for (const cfg of [
     { theme: "light", width: 1280 },
     { theme: "dark", width: 1280 },
@@ -430,6 +551,12 @@ async function run() {
     await page.waitForTimeout(500);
     const tag = "reduced/" + cfg.theme + "/" + cfg.width;
     const before = await page.evaluate(probeRelay);
+    record(tag + " autoplay control hidden", before.autoplay === null || before.autoplay.visible === false, JSON.stringify({ display: before.autoplay?.display, visible: before.autoplay?.visible }));
+    if (cfg.theme === "light" && cfg.width === 1280) {
+      await page.waitForTimeout(3300);
+      const still = await page.evaluate(probeRelay);
+      record("reduced autoplay stays on Query past interval", still.selectedName === "Query" && still.animations === 0 && still.pulseRunning === 0, JSON.stringify({ selected: still.selectedName, animations: still.animations }));
+    }
     await page.getByRole("radio", { name: /^Automate/ }).click();
     await page.waitForTimeout(80);
     const p = await page.evaluate(probeRelay);
