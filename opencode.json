@@ -1,7 +1,33 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "experimental": {
-    "todo": true
+    "all_flags": true,
+    "todo": true,
+    "model_speeds": true,
+    "media_blob": true,
+    "session_asset": true,
+    "artifacts": true,
+    "console_watches": true,
+    "model_promotions": true,
+    "full_codemode": true,
+    "subagent_join": true,
+    "codemode_repl": true,
+    "codemode_shell_timeout": true,
+    "codemode_agents": true,
+    "machines": true,
+    "home_memory": true,
+    "project_overlay": true,
+    "opencode_api": true,
+    "compaction_jobs": true,
+    "sqlite_fts": true,
+    "litellm_gateways": true,
+    "portkey": true,
+    "bifrost": true,
+    "browser_stream_tunnel": true,
+    "rich_media": true,
+    "mcp_apps": true,
+    "no_project": true,
+    "sidebar_multi_select": true
   },
   "mcp": {
     "servers": {
