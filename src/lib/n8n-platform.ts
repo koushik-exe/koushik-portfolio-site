@@ -330,6 +330,28 @@ export const n8nRibbonNote =
 export const n8nSheetNote =
   "Illustrative sheet preview with synthetic rows.";
 
+/** Concept permission prompt band on the n8n case study. */
+export const n8nGate = {
+  id: "n8n-permission",
+  heading: "Let the local model read the resume?",
+  body: "Ollama reads each listing against the resume on the same machine, so that text stays local. This concept prompt shows how a local AI tool can ask first: allow or deny the read, choose once or for the session, and undo the decision.",
+  title: "Let Ollama read the resume?",
+  description: "Ollama scores each listing against the resume on this machine.",
+  labels: {
+    scopeGroup: "Read duration",
+    scopes: { once: "This run", session: "This session" },
+    allow: "Allow locally",
+    deny: "Deny",
+    undo: "Undo decision",
+    allowedTitle: "Local read allowed",
+    deniedTitle: "Local read denied",
+    allowedOnce: "For this run only",
+    allowedSession: "Until this session ends",
+    deniedDescription: "No resume data read",
+  },
+  note: "Illustration only: this permission prompt is a concept, not a screen from the n8n workflow. No resume data is read here.",
+} as const;
+
 /** Visible under the before/after card. */
 export const n8nBeforeAfterNote =
   "Illustrative comparison of the manual routine and the pipeline, not a measured time saving.";

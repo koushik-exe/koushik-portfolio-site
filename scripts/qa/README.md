@@ -11,6 +11,7 @@ Run from the repository root:
 node scripts/qa/check-contact.mjs
 node scripts/qa/check-experience.mjs
 node scripts/qa/check-toolkit.mjs
+node scripts/qa/check-agent-gate.mjs
 node scripts/qa/shots-contact.mjs
 node scripts/qa/shots-experience.mjs
 node scripts/qa/shots-lanyard.mjs
@@ -64,6 +65,12 @@ Suites and current output counts:
 - `check-contact.mjs` — `/contact` client interaction checks.
 - `check-experience.mjs` — `/experience` responsive/theme audit; asserts
   overflow, headings, email-leak, filter target size and focus outline and
+  exits non-zero on failure.
+- `check-agent-gate.mjs` — AgentGate concept prompts on
+  `/projects/n8n-ai-career-platform` and `/projects/fileflow`: both themes ×
+  320/375/768/1280 layout, overflow, reserved slot height and caption
+  stability, text contrast, scope toggle, allow/deny/undo receipts, focus
+  move and outline, keyboard scope switch, reduced motion and no-JS HTML;
   exits non-zero on failure.
 - `check-toolkit.mjs` — `/` Home Toolkit MagicBento audit (90 assertions):
   both themes × 375/768/1280 columns, overflow, exact card copy, honesty scan,

@@ -1,3 +1,6 @@
+import { n8nGate } from "@/lib/n8n-platform";
+
+import { ConceptGate } from "../concept-gate";
 import { ProjectNav } from "../project-nav";
 import { EngineeringNotes } from "./engineering-notes";
 import { FitScoreRibbon } from "./fit-score-ribbon";
@@ -39,6 +42,7 @@ export function N8nCaseStudy({
       </section>
       <FitScoreRibbon />
       <EngineeringNotes />
+      <ConceptGate {...n8nGate} />
       <ProjectNav
         headingId="n8n-nav"
         previousProject={previousProject}

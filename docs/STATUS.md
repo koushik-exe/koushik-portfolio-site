@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-26, after production-readiness Phases 4–8.
+Updated 2026-12-29, after the AgentGate concept-prompt integration on both project case studies.
 
 ## Built
 
@@ -27,6 +27,11 @@ Updated 2026-12-26, after production-readiness Phases 4–8.
   navigation and 404 theme fixes; public/admin/global error boundaries with safe server-data wrapping/logging.
 - Performance: lanyard badge uses `next/image` and pauses when hidden/offscreen; Lenis and mobile nav
   sheet deferred; `docs/` excluded from Tailwind scanning.
+- Concept prompts (2026-12-29): React Bits AgentGate (JS + CSS variant, typed) in
+  `src/components/motion/agent-gate/`, with optional wording overrides, a stable undo focus target, ring focus
+  styles and a reserved display slot. A shared `ConceptGate` band renders on `/projects/n8n-ai-career-platform`
+  (`Let Ollama read the resume?`) and `/projects/fileflow` (`Organize this folder?`); both are labelled
+  illustrations, not shipped product screens. Checked by `scripts/qa/check-agent-gate.mjs`.
 
 ## Deferred / blocked
 

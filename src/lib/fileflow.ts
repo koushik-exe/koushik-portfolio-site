@@ -241,3 +241,21 @@ export const sketchNote =
 /** Visible under the flow diagram. */
 export const flowNote =
   "Sample folder with synthetic names. No real paths, sizes or counts are shown.";
+
+/** Concept permission prompt band on the FileFlow case study. */
+export const fileFlowGate = {
+  id: "fileflow-permission",
+  heading: "Ask before a folder is touched",
+  body: "FileFlow stages each move and verifies it before the original is removed, so a failed step leaves the original in place. This concept prompt shows how a local file tool can ask first: allow or deny the pass, choose once or for the session, and undo the decision.",
+  title: "Organize this folder?",
+  description:
+    "FileFlow sorts files by type and date, and flags duplicates with SHA-256.",
+  labels: {
+    allowedTitle: "Folder access allowed",
+    deniedTitle: "Folder access denied",
+    allowedOnce: "For this run only",
+    allowedSession: "Until this session ends",
+    deniedDescription: "No folder access granted",
+  },
+  note: "Illustration only: this permission prompt is a concept, not a screen FileFlow ships today. No files are read or touched.",
+} as const;

@@ -1,3 +1,6 @@
+import { fileFlowGate } from "@/lib/fileflow";
+
+import { ConceptGate } from "../concept-gate";
 import { ProjectNav } from "../project-nav";
 import { EngineeringBento } from "./engineering-bento";
 import { FileFlowHero, type FileFlowFacts } from "./fileflow-hero";
@@ -24,6 +27,7 @@ export function FileFlowCaseStudy({
       <FlowDiagram />
       <StageInspector />
       <EngineeringBento />
+      <ConceptGate {...fileFlowGate} />
       <ProjectNav
         headingId="fileflow-nav"
         previousProject={null}
