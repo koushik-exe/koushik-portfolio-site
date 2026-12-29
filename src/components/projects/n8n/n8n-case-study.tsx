@@ -1,5 +1,6 @@
 import { ProjectNav } from "../project-nav";
 import { EngineeringNotes } from "./engineering-notes";
+import { FitScoreRibbon } from "./fit-score-ribbon";
 import { ListingScorer } from "./listing-scorer";
 import { N8nHero, type N8nFacts } from "./n8n-hero";
 import { PipelineBento } from "./pipeline-bento";
@@ -36,6 +37,7 @@ export function N8nCaseStudy({
         <ListingScorer />
         <SheetsPreview />
       </section>
+      <FitScoreRibbon />
       <EngineeringNotes />
       <ProjectNav
         headingId="n8n-nav"

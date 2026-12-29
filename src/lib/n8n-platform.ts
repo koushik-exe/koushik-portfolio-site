@@ -322,6 +322,10 @@ export const n8nFunnelNote =
 export const n8nSampleNote =
   "Sample listings and scores are synthetic. No measured results are shown.";
 
+/** Visible under the illustrative fit-score ribbon in the case study. */
+export const n8nRibbonNote =
+  "Illustration only: the scores reuse the same synthetic sample listings as the scorer above.";
+
 /** Visible under the sheet preview. */
 export const n8nSheetNote =
   "Illustrative sheet preview with synthetic rows.";
