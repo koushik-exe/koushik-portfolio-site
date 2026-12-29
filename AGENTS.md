@@ -125,6 +125,41 @@ Applies to every task in any repo: code, design, docs, research, reviews and bug
 - **Reset when done.** After the last item is ticked (or the task is closed or dropped), clear the list so it is empty before the next task starts. Never carry a finished list into a new task.
 - Keep items short, specific and outcome-based (for example "Fix X", "Run lint"), not vague phases. The list tracks progress; it is not part of the deliverable.
 
+## Agent team workflow (owner instruction, 2026-12-29)
+General rule for any task in any repo. Project rules still override this section (rank order, privacy, no-new-deps, approval gates); this section only says how the work is organised.
+
+### The 30-agent roster (5 phases)
+- **Phase 1 — Planning & Intelligence (6):** 1 Planner — understands requirements, writes the execution plan · 2 Architect — system architecture and technical approach · 3 Skills Checker — project instructions, available skills, dependencies · 4 Researcher — investigates technical options when needed · 5 Task Coordinator — assigns tasks and coordinates agents · 6 Dependency Analyst — affected files, imports, packages, dependencies.
+- **Phase 2 — Development & Implementation (7):** 7 Producer — primary implementation · 8 Frontend Developer — React, Next.js and UI components · 9 Backend Developer — APIs, server logic, integrations · 10 Database Engineer — schemas, queries, migrations · 11 UI/UX Designer — polished, responsive interface · 12 Accessibility Expert — keyboard, screen reader, accessibility · 13 Integration Engineer — connects components, APIs and external services.
+- **Phase 3 — Code Quality & Security (7):** 14 Code Reviewer — correctness and implementation quality · 15 Security Expert — vulnerabilities and security risks · 16 Performance Expert — load speed and runtime performance · 17 Code Simplifier — unnecessary complexity and duplication · 18 Refactoring Specialist — cleaner structure without changing behaviour · 19 Type Safety Expert — TypeScript types and unsafe patterns · 20 Error Handling Specialist — failures, exceptions, fallbacks.
+- **Phase 4 — Testing & Verification (6):** 21 QA Engineer — tests and functionality · 22 Browser Tester — browsers, devices, screen sizes · 23 Regression Tester — existing features still work · 24 Test Automation Engineer — creates and maintains automated tests · 25 Build Validation Agent — build, lint, compilation · 26 Final Auditor — requirements and quality gates satisfied.
+- **Phase 5 — Delivery & Maintenance (4):** 27 Documentation Agent — technical and project docs · 28 DevOps Agent — deployment, CI/CD, infrastructure · 29 Git & Version Control Specialist — safe changes, commits, repository integrity · 30 Cleanup Specialist — unused files, assets, dependencies (only when proven unused).
+- **Task Coordinator:** the main agent plays this role by default — it writes the to-do list and ledger, picks the tier, briefs agents, relays reports and closes phases. If the environment has no subagent tool, one agent plays the roles in order and states which roles it covered.
+
+### How many phases and agents to use (size the task first)
+State the tier at the start of the task. Keep only the roles that apply, never run an agent for ceremony, never skip a check the task actually touches.
+
+| Tier | Typical task | Phases | Agents (subagent sessions) |
+|---|---|---|---|
+| 0 — Trivial | typo, copy tweak, single-line fix, version bump | none | 0 — do it directly and run the quick relevant check |
+| 1 — Small | one file or section, docs or config change, small bug fix | 1 → 3 → 4 | 3–5: Planner (short) or Skills Checker, Code Reviewer, Build Validation; add Browser Tester when it renders |
+| 2 — Medium | new component or section, page work, one API or schema change, several files in one area | 1 → 2 → 3 → 4 | 10–16: Phase 1 Planner, Architect, Skills Checker, Dependency Analyst; Phase 2 Producer plus the matching developers, designer and accessibility expert; Phase 3 Code Reviewer, Type Safety Expert and one relevant specialist; Phase 4 QA Engineer, Browser Tester when UI, Build Validation, Final Auditor |
+| 3 — Large / full-stack | feature across database, server and UI; integration; auth; migration; release | all 5 | up to all 30 — run every role that applies; drop only clearly irrelevant roles and state why |
+
+- **Always on (Tier ≥ 1):** a plan, Skills Checker, an independent Code Reviewer (a writer never approves its own work), Build Validation, and the project's verification gates.
+- **Trigger roles:** Architect, Researcher and Dependency Analyst for multi-part or unfamiliar work; Frontend, Backend, Database, UI/UX, Accessibility and Integration only when the task touches those layers; Security when auth, input, secrets, env, uploads or external calls are involved; Performance when motion, images, bundles, queries or heavy rendering are involved; Test Automation when behaviour changes; Documentation when commands, APIs, setup or user-visible behaviour change; DevOps when deploy, CI or env changes; Cleanup only with proof of non-use.
+- **Tier ≥ 1 always ends with Phase 5:** Git & Version Control commits approved phases with clear messages, Documentation covers anything user- or dev-facing that changed, Cleanup removes leftovers, then the Final Auditor signs off.
+
+### How the agents work (low-context chat protocol)
+- **Scoped briefs:** each agent gets role + one goal, only the files or doc ranges it needs, the constraints that bind it, and the exact report format. No repo dumps, no "read everything".
+- **Short structured reports:** status · findings or edits (bullets) · files touched · checks run · open questions — around 250 words max, no code dumps unless asked. The main thread keeps only these reports.
+- **Reuse sessions:** follow-up rounds go back to the same agent by session ID so it keeps its own context; start a fresh agent only when the task changes shape.
+- **Writers vs readers:** planning, review and verification roles are read-only (explore agents); only implementation roles edit files. Two writers never edit the same file at once — sequence them or split by file.
+- **Waves:** run independent roles in parallel (for example the Phase 3 reviewers, or QA + browser + build + regression); run dependent steps in order (plan → owner approval where required → build → review → fix → verify). Pause for owner approval wherever the project rules demand it.
+- **Findings carry severity** (BLOCKER / MAJOR / MINOR / NIT) with file:line and a concrete fix. Fix blockers and majors; send the fix back to the same writer, then re-check with the same reviewer. If two rounds on the same finding make no progress, stop and ask the owner.
+- **Ledger (multi-agent tasks):** one line per agent — role · status · session ID · last update · next. Update it after every report; close every entry at the end.
+- **Exit gates:** to-do list fully ticked then reset, reviewer PASS, required checks green (types, lint, tests, build, browser as applicable), cross-check (only intended files, no new dependencies, no leftovers), commit via the Git specialist, cleanup done, plain-words summary to the owner.
+
 ## Workflow rules
 - Work in small phases. Do one phase at a time and stop for review.
 - After each phase run `npx tsc --noEmit`, `npm run lint` and `npm run build`. Fix all errors before finishing.
