@@ -5,7 +5,7 @@
 **How to use this file:** read this TOC first, then open only the line range you need (`Read` with `offset`/`limit`, or an equivalent) instead of loading a whole document. Rules live in `AGENTS.md`, facts live in `PROFILE.md`; open `DESIGN.md` ranges only as the task requires.
 
 ## AGENTS.md — agent rules and project spec
-`AGENTS.md` · **205 lines** · 25,646 bytes — Binding workflow, rules, stack and content spec for AI agents; read before any change. Every heading, including the two auto-inserted `next dev` blocks, is listed.
+`AGENTS.md` · **205 lines** · 25,274 bytes — Binding workflow, rules, stack and content spec for AI agents; read before any change. Every heading, including the two auto-inserted `next dev` blocks, is listed.
 
 | Lines | Section | What it covers |
 |---|---|---|

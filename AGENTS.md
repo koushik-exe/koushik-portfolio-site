@@ -120,11 +120,11 @@ Stitch (Google Stitch MCP, `scripts/stitch-mcp-bridge.mjs`) is a **reference sou
 
 ## To-do list rule (every task, owner instruction)
 Applies to every task in any repo: code, design, docs, research, reviews and bug fixes.
-- **Use two lists, in sync (owner instruction).** Before doing the work, write a short To-do list of concrete, verifiable steps in **both** places, one item per step:
-  1. **File list** — `task-todo.md` in the OpenCode temp folder (`%TEMP%\opencode\task-todo.md` on Windows; use the environment's equivalent temp/opencode folder elsewhere), rewritten at the start of each task.
-  2. **OpenCode CLI list** — the built-in `todowrite` tool (`experimental.todo: true` in `opencode.json`), so the list shows in the CLI. If `todowrite` is not exposed in a session, say so and keep the file list as the only list.
-- **Tick items one by one.** Mark each item complete in both lists the moment it is actually finished, in order — not in a batch at the end. If scope changes, add, edit or remove items in both lists so they still match the work.
-- **Reset when done.** After the last item is ticked (or the task is closed or dropped), clear both lists (file emptied, `todowrite` called with an empty list) so both are empty before the next task starts. Never carry a finished list into a new task.
+- **Plan first.** Before starting, write a short list of concrete, verifiable steps — one item per step — in both places:
+  1. **Task file** — `task-todo.md` in the OpenCode temp folder (`%TEMP%\opencode\task-todo.md` on Windows), rewritten for each task.
+  2. **OpenCode CLI** — the built-in `todowrite` tool, so the list is visible in the CLI. If `todowrite` is not available in a session, note it and use the task file alone.
+- **Update as you go.** Mark each item complete in both lists the moment it is finished, in order. Adjust both lists whenever scope changes.
+- **Clear when done.** When the task is finished or dropped, empty both lists before starting the next task. Never carry over a completed list.
 - Keep items short, specific and outcome-based (for example "Fix X", "Run lint"), not vague phases. The list tracks progress; it is not part of the deliverable.
 
 ## Agent team workflow (owner instruction, 2026-12-29)
