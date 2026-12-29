@@ -118,6 +118,13 @@ Stitch (Google Stitch MCP, `scripts/stitch-mcp-bridge.mjs`) is a **reference sou
 - No secrets in code. Use environment variables. Never commit `.env`.
 - Before using any Next.js 16 API, check the docs referenced at the top of this file. Do not guess APIs.
 
+## To-do list rule (every task, owner instruction)
+Applies to every task in any repo: code, design, docs, research, reviews and bug fixes.
+- **Start with a list.** Before doing the work, write a short To-do list of concrete, verifiable steps. Use the OpenCode to-do list when the tool is available; if it is not exposed in the session, keep the same checklist in the task notes. One list per task, one item per step.
+- **Tick items one by one.** Mark each item complete the moment it is actually finished, in order — not in a batch at the end. If scope changes, add, edit or remove items so the list still matches the work.
+- **Reset when done.** After the last item is ticked (or the task is closed or dropped), clear the list so it is empty before the next task starts. Never carry a finished list into a new task.
+- Keep items short, specific and outcome-based (for example "Fix X", "Run lint"), not vague phases. The list tracks progress; it is not part of the deliverable.
+
 ## Workflow rules
 - Work in small phases. Do one phase at a time and stop for review.
 - After each phase run `npx tsc --noEmit`, `npm run lint` and `npm run build`. Fix all errors before finishing.
