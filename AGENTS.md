@@ -138,9 +138,12 @@ General rule for any task in any repo. Project rules still override this section
 - **Phase 5 — Delivery & Maintenance (4):** 27 Documentation Agent — technical and project docs · 28 DevOps Agent — deployment, CI/CD, infrastructure · 29 Git & Version Control Specialist — safe changes, commits, repository integrity · 30 Cleanup Specialist — unused files, assets, dependencies (only when proven unused).
 - **Task Coordinator:** the main agent plays this role by default — it writes the to-do list and ledger, fills the 30-agent roster across the five phases, briefs agents, relays reports and closes phases. If the environment has no subagent tool, one agent plays the roles in order and states which roles it covered.
 
-### How many phases and agents to use (always all 30)
+### How many phases and agents to use (always all 30, split big tasks)
 Run the full 30-agent roster across all five phases (Phase 1 → Phase 5) for every task. Do not sort tasks into tiers, do not choose a smaller agent count, and do not drop roles: the agent never overrides the roster. A role with nothing to change reports that and closes.
 
+- **Planning is never one agent:** never collapse Phase 1 planning into a single planner subagent. Every part of the task gets its own planning pass; when the task is big, split it into several concrete parts (by module, file group, layer or behaviour) and brief separate planning agents for each part.
+- **Split big tasks before editing:** for a large task, break the work into several parts and give each part its own planning and editing agents. Sequence writers so two editors never touch the same file at once, then integrate the parts.
+- **Review and verify each part:** Phase 3 reviewers and Phase 4 testers cover every part plus the integrated result, and Phase 5 closes documentation, Git, cleanup and Final Auditor.
 - **Every task ends with Phase 5:** Git & Version Control commits approved work with clear messages, Documentation covers anything user- or dev-facing that changed, Cleanup removes leftovers (only when proven unused), then the Final Auditor signs off.
 
 ### How the agents work (low-context chat protocol)
