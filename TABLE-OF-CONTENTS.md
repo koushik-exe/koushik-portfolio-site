@@ -5,7 +5,7 @@
 **How to use this file:** read this TOC first, then open only the line range you need (`Read` with `offset`/`limit`, or an equivalent) instead of loading a whole document. Rules live in `AGENTS.md`, facts live in `PROFILE.md`; open `DESIGN.md` ranges only as the task requires.
 
 ## AGENTS.md — agent rules and project spec
-`AGENTS.md` · **203 lines** · 25,230 bytes — Binding workflow, rules, stack and content spec for AI agents; read before any change. Every heading, including the two auto-inserted `next dev` blocks, is listed.
+`AGENTS.md` · **205 lines** · 25,646 bytes — Binding workflow, rules, stack and content spec for AI agents; read before any change. Every heading, including the two auto-inserted `next dev` blocks, is listed.
 
 | Lines | Section | What it covers |
 |---|---|---|
@@ -23,14 +23,14 @@
 | 94-108 | Stitch and design comparison (standing rule from 2026-12-05) | Stitch is reference only: plan, massive brief, compare, attach/verify, log runs |
 | 104-108 | Review gate and massive briefs (owner instruction, 2026-12-07) | Review gate: design review only, owner picks candidate, then log and implement |
 | 109-120 | Coding rules | Coding rules: server-first, Zod validation, Server Actions, shadcn, accessibility, secrets |
-| 121-127 | To-do list rule (every task, owner instruction) | Every task: write a to-do list, tick items one by one, reset it to empty when the task is done |
-| 128-162 | Agent team workflow (owner instruction, 2026-12-29) | General 30-agent / 5-phase roster, task tiers (how many phases and agents to use), low-context chat protocol, ledger and exit gates |
-| 131-137 | The 30-agent roster (5 phases) | Phase 1-5 agent numbers, names and responsibilities |
-| 139-151 | How many phases and agents to use (size the task first) | Tier 0-3 sizing table (0 / 3-5 / 10-16 / up to 30 agents), always-on and trigger roles |
-| 153-161 | How the agents work (low-context chat protocol) | Scoped briefs, short reports, session reuse, writers vs readers, waves, severity loops, ledger, exit gates |
-| 163-169 | Workflow rules | Workflow: phases, tsc/lint/build checks, no screenshots, dependency permission, commits |
-| 170-185 | Build phases (historical roadmap; completed) | Original 10-phase roadmap, kept as history; current state in STATUS.md |
-| 186-203 | Report Next.js feedback | Auto-inserted `next dev` feedback pass instructions |
+| 121-129 | To-do list rule (every task, owner instruction) | Every task: two synced lists (file `task-todo.md` + OpenCode CLI `todowrite`), tick items one by one, reset both to empty when done |
+| 130-164 | Agent team workflow (owner instruction, 2026-12-29) | General 30-agent / 5-phase roster, task tiers (how many phases and agents to use), low-context chat protocol, ledger and exit gates |
+| 133-139 | The 30-agent roster (5 phases) | Phase 1-5 agent numbers, names and responsibilities |
+| 141-153 | How many phases and agents to use (size the task first) | Tier 0-3 sizing table (0 / 3-5 / 10-16 / up to 30 agents), always-on and trigger roles |
+| 155-163 | How the agents work (low-context chat protocol) | Scoped briefs, short reports, session reuse, writers vs readers, waves, severity loops, ledger, exit gates |
+| 165-171 | Workflow rules | Workflow: phases, tsc/lint/build checks, no screenshots, dependency permission, commits |
+| 172-187 | Build phases (historical roadmap; completed) | Original 10-phase roadmap, kept as history; current state in STATUS.md |
+| 188-205 | Report Next.js feedback | Auto-inserted `next dev` feedback pass instructions |
 
 ## DESIGN.md — design system and decisions
 `DESIGN.md` · **723 lines** · 118,484 bytes — Current design system, binding rules in 1.3.1 and dated decision record; tokens live in `src/app/globals.css`.

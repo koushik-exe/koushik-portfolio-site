@@ -120,9 +120,11 @@ Stitch (Google Stitch MCP, `scripts/stitch-mcp-bridge.mjs`) is a **reference sou
 
 ## To-do list rule (every task, owner instruction)
 Applies to every task in any repo: code, design, docs, research, reviews and bug fixes.
-- **Start with a list.** Before doing the work, write a short To-do list of concrete, verifiable steps. Use the OpenCode to-do list when the tool is available; if it is not exposed in the session, keep the same checklist in the task notes. One list per task, one item per step.
-- **Tick items one by one.** Mark each item complete the moment it is actually finished, in order — not in a batch at the end. If scope changes, add, edit or remove items so the list still matches the work.
-- **Reset when done.** After the last item is ticked (or the task is closed or dropped), clear the list so it is empty before the next task starts. Never carry a finished list into a new task.
+- **Use two lists, in sync (owner instruction).** Before doing the work, write a short To-do list of concrete, verifiable steps in **both** places, one item per step:
+  1. **File list** — `task-todo.md` in the OpenCode temp folder (`%TEMP%\opencode\task-todo.md` on Windows; use the environment's equivalent temp/opencode folder elsewhere), rewritten at the start of each task.
+  2. **OpenCode CLI list** — the built-in `todowrite` tool (`experimental.todo: true` in `opencode.json`), so the list shows in the CLI. If `todowrite` is not exposed in a session, say so and keep the file list as the only list.
+- **Tick items one by one.** Mark each item complete in both lists the moment it is actually finished, in order — not in a batch at the end. If scope changes, add, edit or remove items in both lists so they still match the work.
+- **Reset when done.** After the last item is ticked (or the task is closed or dropped), clear both lists (file emptied, `todowrite` called with an empty list) so both are empty before the next task starts. Never carry a finished list into a new task.
 - Keep items short, specific and outcome-based (for example "Fix X", "Run lint"), not vague phases. The list tracks progress; it is not part of the deliverable.
 
 ## Agent team workflow (owner instruction, 2026-12-29)
