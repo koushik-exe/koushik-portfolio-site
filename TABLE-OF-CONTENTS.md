@@ -5,12 +5,12 @@
 **How to use this file:** read this TOC first, then open only the line range you need (`Read` with `offset`/`limit`, or an equivalent) instead of loading a whole document. Rules live in `AGENTS.md`, facts live in `PROFILE.md`; open `DESIGN.md` ranges only as the task requires.
 
 ## AGENTS.md — agent rules and project spec
-`AGENTS.md` · **207 lines** · 25,838 bytes — Binding workflow, rules, stack and content spec for AI agents; read before any change. Every heading, including the two auto-inserted `next dev` blocks, is listed.
+`AGENTS.md` · **209 lines** · 26,787 bytes — Binding workflow, rules, stack and content spec for AI agents; read before any change. Every heading, including the two auto-inserted `next dev` blocks, is listed.
 
 | Lines | Section | What it covers |
 |---|---|---|
 | 3-10 | This is NOT the Next.js you know | Auto-generated `next dev` block: read bundled Next.js docs before coding |
-| 11-205 | PROJECT SPEC: Koushik C Portfolio | Document title (H1) for the project spec; scope runs to EOF |
+| 11-207 | PROJECT SPEC: Koushik C Portfolio | Document title (H1) for the project spec; scope runs to EOF |
 | 13-17 | Overview | Portfolio purpose, audience, PROFILE.md facts, DESIGN.md freedom |
 | 18-25 | Rule priority (do not reorder) | Ranked rules 1-4: privacy, honesty, accessibility/motion safety, free |
 | 26-35 | Tech stack (do not add or swap libraries without asking) | Approved stack and libraries; ask before adding or swapping |
@@ -24,14 +24,14 @@
 | 104-108 | Review gate and massive briefs (owner instruction, 2026-12-07) | Review gate: design review only, owner picks candidate, then log and implement |
 | 109-120 | Coding rules | Coding rules: server-first, Zod validation, Server Actions, shadcn, accessibility, secrets |
 | 121-129 | To-do list rule (every task, owner instruction) | Every task: two synced lists (file `task-todo.md` + OpenCode CLI `todowrite`), tick items one by one, reset both to empty when done |
-| 130-165 | Agent team workflow (owner instruction, 2026-12-29) | General 30-agent / 5-phase roster, main-agent-as-CEO operating model, always-all-30 rule (no tiers), split-big-task planning/editing, low-context chat protocol, ledger and exit gates |
+| 130-167 | Agent team workflow (owner instruction, 2026-12-29) | General 30-agent / 5-phase roster, main-agent-as-CEO operating model, ongoing subagent chat and same-session follow-ups, always-all-30 rule (no tiers), split-big-task planning/editing, low-context chat protocol, ledger and exit gates |
 | 133-140 | The 30-agent roster (5 phases) | Phase 1-5 agent numbers, names and responsibilities |
-| 141-147 | Operating model: main agent is CEO, subagents do all the work | Main agent monitors, delegates and owns gates; never executes; subagents carry all planning, implementation, review, testing, docs, Git and audit work |
-| 148-155 | How many phases and agents to use (always all 30, split big tasks) | Every task runs all 30 roles across all five phases; no tiers or dropped roles; never one planner — big tasks split into several parts with separate planning, editing, review and verification agents |
-| 156-164 | How the agents work (low-context chat protocol) | Scoped briefs, short reports, session reuse, writers vs readers, waves, severity loops, ledger, exit gates |
-| 166-172 | Workflow rules | Workflow: phases, tsc/lint/build checks, no screenshots, dependency permission, commits |
-| 173-188 | Build phases (historical roadmap; completed) | Original 10-phase roadmap, kept as history; current state in STATUS.md |
-| 189-207 | Report Next.js feedback | Auto-inserted `next dev` feedback pass instructions |
+| 141-149 | Operating model: main agent is CEO, subagents do all the work | Main agent monitors, delegates, chats with subagents and owns gates; never executes; follow-ups go to the same subagent/session; subagents carry all planning, implementation, review, testing, docs, Git and audit work |
+| 150-157 | How many phases and agents to use (always all 30, split big tasks) | Every task runs all 30 roles across all five phases; no tiers or dropped roles; never one planner — big tasks split into several parts with separate planning, editing, review and verification agents |
+| 158-166 | How the agents work (low-context chat protocol) | Scoped briefs, short reports, session reuse, writers vs readers, waves, severity loops, ledger, exit gates |
+| 168-174 | Workflow rules | Workflow: phases, tsc/lint/build checks, no screenshots, dependency permission, commits |
+| 175-190 | Build phases (historical roadmap; completed) | Original 10-phase roadmap, kept as history; current state in STATUS.md |
+| 191-209 | Report Next.js feedback | Auto-inserted `next dev` feedback pass instructions |
 
 ## DESIGN.md — design system and decisions
 `DESIGN.md` · **723 lines** · 118,484 bytes — Current design system, binding rules in 1.3.1 and dated decision record; tokens live in `src/app/globals.css`.
