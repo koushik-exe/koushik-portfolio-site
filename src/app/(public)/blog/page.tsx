@@ -1,7 +1,7 @@
 import { BlogClose } from "@/components/blog/blog-close";
 import { BlogTopics } from "@/components/blog/blog-topics";
 import { PostList } from "@/components/blog/post-list";
-import { Reveal } from "@/components/motion/reveal";
+import { AnimatedContent } from "@/components/motion/animated-content";
 import { getPublishedPosts } from "@/lib/data/posts";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -58,13 +58,15 @@ export default async function Blog() {
           <Spine />
 
           <div className="min-w-0">
-            <Reveal>
-              <div className="space-y-12 sm:space-y-14">
+            <div className="space-y-12 sm:space-y-14">
+              <AnimatedContent distance={16} blur={6} duration={0.4}>
                 <BlogTopics />
-                <PostList posts={posts} />
+              </AnimatedContent>
+              <PostList posts={posts} />
+              <AnimatedContent distance={16} blur={6} duration={0.4}>
                 <BlogClose />
-              </div>
-            </Reveal>
+              </AnimatedContent>
+            </div>
           </div>
         </div>
       </div>

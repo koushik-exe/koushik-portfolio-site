@@ -653,28 +653,6 @@
 }
 
 /*
- * Education entrance (About 03). A single settle on the section container,
- * completed before the section usually reaches the viewport. Motion is opt-in
- * and the reduced-motion query below renders the final state immediately.
- */
-@keyframes edu-settle {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .edu-settle {
-    animation: edu-settle 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-}
-
-/*
  * Contact entrance (Contact 01). Both columns settle once on first paint,
  * mirroring the owner-supplied design. Content is already in the HTML; the
  * animation only moves and fades it, and reduced motion renders it final.

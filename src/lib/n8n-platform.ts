@@ -352,6 +352,51 @@ export const n8nGate = {
   note: "Illustration only: this permission prompt is a concept, not a screen from the n8n workflow. No resume data is read here.",
 } as const;
 
+/**
+ * Concept context-budget band on the n8n case study. The basis is PROFILE.md:
+ * "Ollama reads each listing against the resume skills locally". The token
+ * counts below are a synthetic illustration budget, not the model's limit or
+ * captured usage.
+ */
+export const n8nContextBudget = {
+  id: "n8n-context-budget",
+  eyebrow: "Illustration · concept context budget",
+  heading: "How a resume and listing could share a context window",
+  body: "In the scoring stage, Ollama reads each listing against the resume locally. This concept shows how a prompt, a resume extract, a job listing and scoring instructions could share one fixed token budget; the counts are synthetic and it is not a screen from the workflow.",
+  title: "Illustration context window",
+  limit: 10000,
+  segments: 48,
+  defaultOpen: true,
+  showRemaining: true,
+  duration: 360,
+  width: 320,
+  radius: 22,
+  items: [
+    { label: "Prompt rules", tokens: 1200, color: "var(--record-1)" },
+    { label: "Resume extract", tokens: 2400, color: "var(--record-2)" },
+    { label: "Job listing", tokens: 3100, color: "var(--record-3)" },
+    { label: "Scoring instructions", tokens: 1100, color: "var(--record-4)" },
+  ],
+  note: "Synthetic token counts for a 10,000-token illustration budget. Not the model's limit or captured usage.",
+} as const;
+
 /** Visible under the before/after card. */
 export const n8nBeforeAfterNote =
   "Illustrative comparison of the manual routine and the pipeline, not a measured time saving.";
+
+/**
+ * Concept keyword review band on the n8n case study. The basis is PROFILE.md:
+ * "Prompt engineering and code-level filtering to make AI keyword extraction
+ * more consistent." The sample keyword line below is synthetic and
+ * illustrative, not real resume data or captured model output.
+ */
+export const n8nKeywordReview = {
+  id: "n8n-keyword-review",
+  eyebrow: "Illustration · concept keyword review",
+  heading: "Reviewing extracted keywords",
+  body: "The workflow uses prompt engineering and code-level filtering to make AI keyword extraction more consistent. This concept shows a reviewer accepting or rejecting a suggested keyword cleanup; it is not a screen from the workflow.",
+  title: "Suggested keyword edit",
+  original: "ms excel / advanced excel, sql",
+  suggestion: "Microsoft Excel, SQL",
+  note: "Synthetic keyword line, not resume data or captured model output. Illustration only.",
+} as const;

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
+import { AnimatedContent } from "@/components/motion/animated-content";
 import { cn } from "cn";
 import { education } from "@/lib/profile";
 import { skillGroups } from "@/lib/skills";
@@ -436,7 +437,12 @@ export function AboutBackground() {
       aria-labelledby="about-education-heading"
       className="border-t border-border py-14 sm:py-16 lg:py-20"
     >
-      <div className="edu-settle mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12">
+      <AnimatedContent
+        className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12"
+        distance={16}
+        blur={6}
+        duration={0.4}
+      >
         <header className="border-t border-border pt-6 lg:pt-8">
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="flex items-center gap-2 lg:col-span-4">
@@ -698,7 +704,7 @@ export function AboutBackground() {
             {toast}
           </span>
         </footer>
-      </div>
+      </AnimatedContent>
     </section>
   );
 }

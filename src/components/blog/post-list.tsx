@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
+import { AnimatedContent } from "@/components/motion/animated-content";
+
 import type { PostModel } from "@/generated/prisma/models";
 import { formatPostDate } from "@/lib/blog/format";
 import { readingTimeLabel } from "@/lib/blog/reading-time";
@@ -178,9 +180,15 @@ export function PostList({ posts }: { posts: readonly PostModel[] }) {
       ) : (
         <ol>
           {posts.map((post, index) => (
-            <li key={post.slug}>
+            <AnimatedContent
+              key={post.slug}
+              as="li"
+              distance={16}
+              blur={6}
+              duration={0.4}
+            >
               <PostRow post={post} index={index + 1} />
-            </li>
+            </AnimatedContent>
           ))}
         </ol>
       )}

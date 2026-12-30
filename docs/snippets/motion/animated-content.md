@@ -4,8 +4,8 @@
 - **Source:** React Bits — <https://reactbits.dev> (component: AnimatedContent)
 - **Collection:** React Bits (reactbits.dev)
 - **Stored:** 2026-12-05
-- **Dependencies:** `gsap` (installed), GSAP `ScrollTrigger`
-- **Status:** reference only — stored, not rebuilt in `src/` yet.
+- **Dependencies:** `motion` (`motion/react` `animate`); GSAP replaced — `gsap` is not installed
+- **Status:** adapted and shipped — `src/components/motion/animated-content.tsx` (Motion-based safe subset, no GSAP). The reference below is kept for comparison.
 
 Scroll-reveal wrapper for any block. Slides, scales, blurs, rotates or tilts its content into place,
 can stagger its direct children, wipe it in behind a moving mask, scrub it to the scroll, or play it
@@ -271,36 +271,43 @@ None — the wrapper is styled entirely by inline styles and the inline mask gra
 
 ## Notes for this project
 
-Dependencies: `gsap` is installed; `ScrollTrigger` ships with GSAP 3.15. No `@gsap/react` needed.
+Status: **adapted and shipped** at `src/components/motion/animated-content.tsx` and used across the
+portfolio. The upstream GSAP source above is kept only for comparison; `gsap` is not installed.
 
-Good fits: section intros, a single feature row, or a project card grid played once on enter. For a
-quiet page use `distance={24}`, `duration={0.6}` and no blur. Not the hero `h1` and not body text a
-visitor may land in the middle of.
+What the local rebuild does differently:
 
-Before it could ship here:
+1. **Content first.** No `visibility: hidden` wrapper in server HTML. After mount, only blocks whose
+   top starts fully below the viewport are armed; above-fold blocks and no-JS output stay visible on
+   first load. A revealed block re-arms only after it has fully left the viewport and replays on its
+   next entry from either direction (no reverse scrub). A block with focus inside is never armed or
+   re-armed, so keyboard focus can never land in hidden content.
+2. **Motion, not GSAP.** `animate` from `motion/react`; GSAP, ScrollTrigger and the Lenis bridge are
+   not needed. The shared scheduler in `src/components/motion/reveal-budget.ts` reserves each
+   animation's actual start and end (including the real `duration` and stagger offsets) so at most
+   `maxConcurrentReveals` (6) reveal animations run at once across `Reveal`, `RevealGroup` and
+   `AnimatedContent`.
+3. **Reduced motion.** The effect skips arming when `prefers-reduced-motion: reduce` matches and
+   listens for live preference changes to stop running controls, clear styles and render the final
+   state immediately (CSS transitions are suppressed during the clear so the global reduced-motion
+   `0.01ms` transition rule cannot hold hidden values).
+4. **Stagger.** `stagger > 0` animates direct `HTMLElement` children in DOM order (capped at twice the
+   concurrent budget); `as` keeps list semantics (`div`/`ul`/`ol`/`dl`/`li`). Stagger order uses
+   `start`, `end`, `center`, `edges` or `random`. `hidden` hides a filterable wrapper and skips
+   arming it.
+5. **Wipe.** `wipe` sets the inline `mask-image` / `-webkit-mask-image` gradient and animates
+   `--ac-wipe`; the gradient is cleared on completion or cleanup so focus rings and shadows are not
+   clipped.
+6. **Cleanup and focus.** Entry and full-exit IntersectionObservers, `focusin`, the reduced-motion
+   listener and every Motion control are disposed on unmount; inline opacity, transform, filter,
+   will-change, mask and `--ac-wipe` are removed after completion or cleanup. `focusin` reveals the
+   final state synchronously with no delay, stagger or animation, and focus inside a block prevents it
+   from re-arming while focused, so keyboard focus is never hidden.
+7. **Omitted upstream options.** The `once` toggle (reveals always replay on viewport re-entry
+   instead of reversing on scroll-out), `scrub`, `container`, `disappearAfter`, `disappearDuration`,
+   `disappearEase`, `onDisappearanceComplete`, `trigger="mount"`, `onStart` and `onComplete` are
+   intentionally not supported.
+8. **Semantics.** The wrapper is a `div` by default; pass `as="ul"` (or `ol`/`dl`/`li`) when it owns
+   list children. Do not wrap body text a reader may land in the middle of.
 
-1. **Rank 3 — content is hidden until JS runs.** The wrapper is rendered with `visibility: hidden`
-   and only `gsap.set(el, { visibility: 'visible' })` inside the layout effect reveals it. No-JS and
-   crawler output is therefore invisible, and a slow bundle leaves a blank block. A rebuild must
-   render the content visible by default and only apply the from-state once the effect is armed
-   (or keep a `.js` / `@media (scripting: none)` guard).
-2. **Reduced motion.** The `reduce` branch makes the wrapper visible and calls `onComplete` without
-   any animation. That is the correct final state — keep it, and keep `disappearAfter` off under
-   reduce so content cannot vanish.
-3. **Lenis.** The project uses Lenis (`src/components/providers/smooth-scroll.tsx`) with no
-   ScrollTrigger bridge. Add `lenis.on('scroll', ScrollTrigger.update)` and drive `gsap.ticker` from
-   the same loop before using `scrub` or `trigger="scroll"`, or the reveal trails the smooth scroll.
-4. **Stagger targets direct children.** `stagger > 0` animates `el.children`, so the wrapper must own
-   the list/grid it staggers. Any child that is itself a scroll container or a sticky element should
-   not be staggered.
-5. **Wipe mask.** `maskImage` is set inline with a gradient that reads `--ac-wipe`, and `settle()`
-   clears it after the run. Keep that cleanup; a leftover mask clips focus rings and shadows.
-6. **Semantics.** The root is a `<div>` with `...props`, so pass `role` / `aria-*` if the block is
-   more than a wrapper. Do not wrap a heading level that changes the document outline without
-   keeping the tag.
-7. **`container`.** `container` accepts a selector, an element or `window`, and defaults to
-   `#snap-main-container` if present. This project has no such element; leave it unset or pass the
-   real scroll root explicitly.
-8. **Cleanup.** `gsap.context(...).revert()` on the effect return reverts the timeline, ScrollTrigger
-   and inline styles. Keep it, and do not register plugins in the shared layout.
-9. **Copy.** No demo copy is built in; `children` is the only content. Use real `PROFILE.md` text.
+Usage: `<AnimatedContent distance={16} blur={6} duration={0.4}>` around a below-fold section block;
+add `stagger={0.06} staggerFrom="start"` for card lists and `wipe="up"` for the closing contact band.

@@ -12,7 +12,6 @@ import Link from "next/link";
 
 import { RecordMotion } from "@/components/home/record-motion";
 import { SectionOpener } from "@/components/home/section-opener";
-import { Reveal } from "@/components/motion/reveal";
 import { education, experience } from "@/lib/profile";
 
 const degrees = education.filter(
@@ -55,33 +54,31 @@ export function RecordSection() {
       aria-labelledby="record-heading"
       className="py-14 sm:py-16 lg:py-20"
     >
-      <Reveal>
-        <div className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12">
-          <SectionOpener
-            id="record-heading"
-            index="03"
-            label="Record"
-            title="Work and study"
-            intro="Two roles, two degrees and one certification, newest first."
-          />
+      <div className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12">
+        <SectionOpener
+          id="record-heading"
+          index="03"
+          label="Record"
+          title="Work and study"
+          intro="Two roles, two degrees and one certification, newest first."
+        />
 
-          <RecordMotion>
-            <div
-              data-record-root
-              className="mt-10 overflow-hidden rounded-[1.125rem] border border-border bg-card/80 lg:mt-12"
-            >
-              <RecordBar />
+        <RecordMotion>
+          <div
+            data-record-root
+            className="mt-10 overflow-hidden rounded-[1.125rem] border border-border bg-card/80 lg:mt-12"
+          >
+            <RecordBar />
 
-              <div className="grid lg:grid-cols-[2fr_1fr]">
-                <ExperiencePane />
-                <EducationPane />
-              </div>
-
-              <RecordFooter />
+            <div className="grid lg:grid-cols-[2fr_1fr]">
+              <ExperiencePane />
+              <EducationPane />
             </div>
-          </RecordMotion>
-        </div>
-      </Reveal>
+
+            <RecordFooter />
+          </div>
+        </RecordMotion>
+      </div>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-29, after the AgentRelay home Toolkit workflow card (with auto-play), its follow-up and the AgentGate concept-prompt integration on both project case studies.
+Updated 2026-12-30, after the AgentRelay home Toolkit workflow card (with auto-play), its follow-up, the AgentGate concept-prompt integration on both project case studies, the RewriteDiff KeywordReview band, the ContextMeter ContextBudget band on the n8n case study and the whole-portfolio AnimatedContent scroll-reveal rollout.
 
 ## Built
 
@@ -42,6 +42,63 @@ Updated 2026-12-29, after the AgentRelay home Toolkit workflow card (with auto-p
   offscreen, hidden tab and reduced motion, and any stage pick pauses it until Play. Pulse runs on user
   picks and auto-play steps, cancels offscreen, on hidden tabs and live reduced-motion changes; reduced
   motion keeps the final state static with no auto-play. Checked by `scripts/qa/check-agent-relay.mjs`.
+- Scroll reveals (2026-12-30): React Bits AnimatedContent adapted on Motion in
+  `src/components/motion/animated-content.tsx` (safe subset: rise, scale, blur, rotate, tilt, wipe and
+  stagger; optional `as` for `ul`/`ol`/`dl`/`li` and `hidden` for filterable bands; no
+  `trigger="mount"` or lifecycle callbacks; shared scheduler in
+  `src/components/motion/reveal-budget.ts` reserves each animation's actual start/end including duration
+  and stagger and caps concurrent reveal animations at six; `Reveal`/`RevealGroup` use the same
+  scheduler). Content-first below-fold arming; a revealed block re-arms after fully leaving the viewport and replays on its
+  next entry from either direction, without reverse scrub; focus inside prevents arming/re-arming and focusin
+  reveals immediately with no delay/animation; reduced motion (initial and live) renders the final state
+  immediately; full cleanup; inline styles cleared
+  on the frame after Motion's final write with CSS transitions briefly disabled; no GSAP.
+  Whole-portfolio rollout: home Selected work, Toolkit section opener and ClosingCta (`wipe="up"`);
+  Record and the Toolkit grid/relay keep their own motion as sole owner; About sections and project cards
+  (`as="ul"`, `stagger={0.06}`); Projects archive per card; FileFlow/n8n case-study bands; Blog index
+  topics/close plus post rows (`as="li"`); Experience per role (`hidden` when filtered). Blog article
+  body, contact, testimonials, admin and error pages unchanged. Attribution in `THIRD-PARTY-NOTICES.md`
+  and `DESIGN.md` 6.5. Checked by `scripts/qa/check-animated-content.mjs` (plus
+  `src/components/motion/reveal-budget.test.ts`).
+- Keyword review band (2026-12-29): React Bits RewriteDiff (JS + CSS variant, typed) adapted at
+  `src/components/motion/rewrite-diff/` (`rewrite-diff.tsx`/`.css`, `compare.ts` + `compare.test.ts` with
+  9 tests) and mounted on `/projects/n8n-ai-career-platform` as the `KeywordReview` band
+  (`src/components/projects/n8n/keyword-review.tsx`, copy `n8nKeywordReview` in
+  `src/lib/n8n-platform.ts`), rendered between `StageWorkspace` and the scoring/Sheets grid. Eyebrow
+  "Illustration · concept keyword review", heading "Reviewing extracted keywords"; body restates the
+  PROFILE.md prompt-engineering and code-level filtering fact; synthetic keyword line "ms excel /
+  advanced excel, sql" → "Microsoft Excel, SQL"; visible caption "Synthetic keyword line, not resume data
+  or captured model output. Illustration only." Theme tokens (`--muted` outer, `--card` panel, `--success`
+  added, `--destructive` removed, `--ring` focus); roving tabindex plus ArrowLeft/Right move the active
+  edit and focus; focus hands off to the header Undo on complete or Accept otherwise; 44px controls;
+  reserved `.rewrite-diff-slot`; reduced motion instant; SSR text and no-JS readable; hydration mismatch
+  fixed by keeping word-span markup stable under reduced motion. Attribution in a header comment and
+  `THIRD-PARTY-NOTICES.md` (MIT + Commons Clause, Copyright (c) 2026 David Haz; also covers AgentGate and
+  AgentRelay). `DESIGN.md` §15.7 records the band. Checked by `scripts/qa/check-rewrite-diff.mjs`.
+- Context budget band (2026-12-30): React Bits ContextMeter (JS + CSS variant, typed) adapted at
+  `src/components/motion/context-meter/` (`context-meter.tsx`/`.css`) and mounted on
+  `/projects/n8n-ai-career-platform` as the `ContextBudget` band
+  (`src/components/projects/n8n/context-budget.tsx`, copy `n8nContextBudget` in
+  `src/lib/n8n-platform.ts`), rendered between `EngineeringNotes` and `ConceptGate` in
+  `n8n-case-study.tsx`. Eyebrow "Illustration · concept context budget", heading "How a resume and
+  listing could share a context window", body restating the PROFILE.md local fit-scoring fact and
+  saying the counts are synthetic and not a workflow screen. Shown open by default: title/aria-label
+  "Illustration context window", 10,000-token limit, 48 segments, radius 22, width 320, duration 360,
+  showRemaining; items Prompt rules 1,200 / Resume extract 2,400 / Job listing 3,100 / Scoring
+  instructions 1,100 (7,800 total, 78% used, Available 2,200 tokens); note "Synthetic token counts for a
+  10,000-token illustration budget. Not the model's limit or captured usage." Theme tokens from
+  `globals.css` (`--record-1..4`, `--muted`, `--foreground`, `--destructive`, `--card`, `--border`,
+  `--ring`); 44px rows, 2px `--ring` focus rings, Escape closes/unpins and returns focus to the toggle,
+  role=group + token-unit aria-labels, `aria-describedby` on toggle and group links to the visible note,
+  inert + `aria-hidden` collapsed clip, `onSelect` normalized item, and reduced motion uses duration 0
+  with Motion. The ContextMeter root renders at its natural height (no 22.5rem stage/min-height and
+  no external slot wrapper); the right column wrapper in `context-budget.tsx` reserves the expanded
+  height (`min-h-[27.5rem] min-[360px]:min-h-[25rem] min-[390px]:min-h-[26rem]`, `gap-3`, `lg:col-span-5`),
+  keeping the caption 12px under the card in both states with slack below so content below the
+  section never shifts on toggle; row bars hide at <=300px container width, and at <=310px the open
+  heading/caption wrap with `text-wrap: balance` (at 320px viewport "7,800 / 10,000 tokens" balances
+  onto two lines). Attribution in `THIRD-PARTY-NOTICES.md`; `DESIGN.md` §15.7 records the band.
+  Checked by `scripts/qa/check-context-meter.mjs`.
 
 ## Deferred / blocked
 
@@ -72,6 +129,34 @@ Updated 2026-12-29, after the AgentRelay home Toolkit workflow card (with auto-p
   `check-agent-relay.mjs` 328/328 checks (both themes × 320/375/768/1024/1280, layout, keyboard, motion,
   auto-play cycle and Play/Pause control, hover/keyboard-focus pause, reduced motion, no-JS, contrast) and
   `check-toolkit.mjs` 90/90 regression checks.
+- RewriteDiff keyword review (2026-12-29): `npx tsc --noEmit`, `npm run lint`, `npm test` (31 files / 268
+  tests) and `npm run build` (26 static pages) pass; browser QA on a local production build passes
+  `check-rewrite-diff.mjs` 335/335 checks (both themes × 320/375/768/1024/1280, SSR/no-JS, copy,
+  keyboard/roving tabindex, focus handoff, Accept/Reject/Undo, reduced motion including live change,
+  target sizes, contrast, caption stability, console/hydration errors) and regressions
+  `check-agent-gate.mjs` 200/200, `check-agent-relay.mjs` 328/328, `check-toolkit.mjs` 90/90. Screenshots
+  live in OS temp only (`koushik-portfolio-qa/rewrite-diff`); QA server stopped.
+- ContextMeter context budget (2026-12-30): `npx tsc --noEmit`, `npm run lint` (0 errors/warnings),
+  `npm test` (31 files / 268 tests; run earlier in the session before the final layout polish, code
+  paths unchanged) and `npm run build` (Next.js 16.4.6) pass; browser QA against the final rebuilt local
+  production server on port 3123 passes `node scripts/qa/check-context-meter.mjs` 228/228 checks (both
+  themes × 320/375/768/1024/1280, SSR/no-JS at 320/375/1280, raw HTML, default-open, collapse/reopen,
+  column reservation, 12px caption-under-card gap and stable caption/column/below-content, hover/focus/pin,
+  Escape focus return, focus rings, 44px targets, AA contrast, reduced motion including live preference
+  change, console/hydration errors). Screenshots live in OS temp only (`koushik-portfolio-qa/context-meter`).
+- AnimatedContent scroll reveals (2026-12-30): `npx tsc --noEmit`, `npm run lint`, `npm test`
+  (32 files / 271 tests) and `npm run build` pass; browser QA against a freshly built local production
+  server on port 3123 passes `node scripts/qa/check-animated-content.mjs` 256/256 checks (both themes ×
+  320/375/768/1280 across `/`, `/about`, `/projects`, `/projects/fileflow`,
+  `/projects/n8n-ai-career-platform`, `/blog` and `/experience`; raw HTML/no-JS, per-card/per-row
+  below-fold arming only on load, re-arming and replay on re-entry from below and above, immediate
+  focusin reveal with no delay/animation or scroll, sequential all-wrapper scroll with inline-style
+  cleanup including staggered children and wipe masks, reduced motion on load and live preference
+  change, CLS < 0.1, console/hydration errors), plus regressions
+  `check-toolkit.mjs` 90/90, `check-agent-gate.mjs` 200/200, `check-agent-relay.mjs` 328/328,
+  `check-rewrite-diff.mjs` 335/335, `check-context-meter.mjs` 228/228, `check-experience.mjs` and
+  `check-contact.mjs` (pass). Screenshots live in OS temp only (`koushik-portfolio-qa/...`); QA server
+  stopped.
 - Lanyard ribbon clamp (2026-12-28): `npx tsc --noEmit`, `npm run lint`, `npm test` (30 files / 259 tests),
   `npm run build` and `node scripts/qa/shots-lanyard.mjs` (31 PNGs; all assertions pass) pass against a
   local production build at 375/768/1280 in both themes, reduced motion and forced no-WebGL fallback.

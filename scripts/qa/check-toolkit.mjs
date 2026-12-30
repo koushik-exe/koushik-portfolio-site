@@ -377,14 +377,25 @@ async function settleToolkit(page, timeoutMs = 4000) {
       const grid = section?.querySelector(".magic-bento");
       const cells = grid ? Array.from(grid.querySelectorAll(".magic-bento__cell")) : [];
       const ops = cells.map((c) => Number(getComputedStyle(c).opacity));
-      const revealEl = section?.querySelector(":scope > div") ?? null;
-      let revealSettled = true;
-      if (revealEl) {
-        const rs = getComputedStyle(revealEl);
+      const wrappers = section
+        ? Array.from(section.querySelectorAll("[data-animated-content]")).filter((el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.bottom > 0 && rect.top < window.innerHeight;
+          })
+        : [];
+      let revealSettled = wrappers.every((el) => {
+        const rs = getComputedStyle(el);
         const t = rs.transform;
         const identity = t === "none" || t === "matrix(1, 0, 0, 1, 0, 0)";
-        revealSettled = Number(rs.opacity) >= 0.999 && identity;
-      }
+        const filterOk = rs.filter === "none" || rs.filter === "";
+        return (
+          el.style.opacity === "" &&
+          el.style.filter === "" &&
+          Number(rs.opacity) >= 0.999 &&
+          identity &&
+          filterOk
+        );
+      });
       return { count: cells.length, ops, revealSettled, timedOut: false };
     });
     if (state.count === 4 && state.ops.every((o) => o >= 0.999) && state.revealSettled) {

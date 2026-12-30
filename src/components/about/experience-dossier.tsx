@@ -21,6 +21,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import { AboutSectionHeader } from "@/components/about/section-header";
+import { AnimatedContent } from "@/components/motion/animated-content";
 import { cn } from "cn";
 import { experience } from "@/lib/profile";
 
@@ -299,7 +300,12 @@ export function ExperienceDossier() {
       aria-labelledby="about-experience-heading"
       className="border-t border-border py-14 sm:py-16 lg:py-20"
     >
-      <div className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12">
+      <AnimatedContent
+        className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12"
+        distance={16}
+        blur={6}
+        duration={0.4}
+      >
         <AboutSectionHeader
           id="about-experience-heading"
           index="01"
@@ -535,7 +541,7 @@ export function ExperienceDossier() {
             />
           </Link>
         </div>
-      </div>
+      </AnimatedContent>
     </section>
   );
 }

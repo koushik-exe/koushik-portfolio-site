@@ -66,6 +66,35 @@ async function newPage({ width, theme, reducedMotion = "no-preference", js = tru
   return { context, page };
 }
 
+/** Waits for any intersecting AnimatedContent wrapper in the Toolkit section. */
+async function settleToolkitWrappers(page, timeoutMs = 10000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    const settled = await page.evaluate((selector) => {
+      const section = document.querySelector(selector);
+      if (!section) return true;
+      const wrappers = Array.from(section.querySelectorAll("[data-animated-content]")).filter((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.bottom > 0 && rect.top < window.innerHeight;
+      });
+      return wrappers.every((el) => {
+        const cs = getComputedStyle(el);
+        const t = cs.transform;
+        const identity = t === "none" || t === "matrix(1, 0, 0, 1, 0, 0)";
+        return (
+          el.style.opacity === "" &&
+          el.style.filter === "" &&
+          Number(cs.opacity) >= 0.999 &&
+          identity &&
+          (cs.filter === "none" || cs.filter === "")
+        );
+      });
+    }, SECTION);
+    if (settled) return;
+    await page.waitForTimeout(80);
+  }
+}
+
 async function waitForServer() {
   let last;
   for (let i = 0; i < 20; i += 1) {
@@ -343,7 +372,7 @@ async function run() {
       await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
       const section = page.locator(SECTION);
       await section.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(600);
+      await settleToolkitWrappers(page);
       const p = await page.evaluate(probeRelay);
       const tag = "layout/" + theme + "/" + width;
       record(tag + " relay present", Boolean(p && !p.missing), summarize(p));
@@ -390,7 +419,7 @@ async function run() {
     await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
     const relay = page.locator(SECTION + " .agent-relay");
     await relay.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(600);
+    await settleToolkitWrappers(page);
     const tag = "interact/" + cfg.theme + "/" + cfg.width;
     const before = await page.evaluate(probeRelay);
     record(tag + " autoplay active before interaction", before.selectedName === "Query" && before.autoplay?.visible === true && before.autoplay?.text === "Pause animation", JSON.stringify({ selected: before.selectedName, autoplay: before.autoplay?.text }));
@@ -451,6 +480,7 @@ async function run() {
     await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
     const relay = page.locator(SECTION + " .agent-relay");
     await relay.scrollIntoViewIfNeeded();
+    await settleToolkitWrappers(page);
     await page.waitForTimeout(150);
     const initial = await page.evaluate(probeRelay);
     record("autoplay starts on Query with Pause label", initial.selectedName === "Query" && initial.autoplay?.text === "Pause animation", JSON.stringify({ selected: initial.selectedName, autoplay: initial.autoplay?.text }));
@@ -548,7 +578,8 @@ async function run() {
     await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
     const relay = page.locator(SECTION + " .agent-relay");
     await relay.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(500);
+    await settleToolkitWrappers(page);
+    await page.waitForTimeout(300);
     const tag = "reduced/" + cfg.theme + "/" + cfg.width;
     const before = await page.evaluate(probeRelay);
     record(tag + " autoplay control hidden", before.autoplay === null || before.autoplay.visible === false, JSON.stringify({ display: before.autoplay?.display, visible: before.autoplay?.visible }));
@@ -575,7 +606,7 @@ async function run() {
     await page.goto(baseUrl + "/", { waitUntil: "networkidle" });
     const relay = page.locator(SECTION + " .agent-relay");
     await relay.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(600);
+    await settleToolkitWrappers(page);
     await page.getByRole("radio", { name: /^Explain/ }).click();
     await page.waitForTimeout(60);
     const running = await page.evaluate(probeRelay);

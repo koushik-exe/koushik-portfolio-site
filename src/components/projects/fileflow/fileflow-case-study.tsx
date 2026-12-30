@@ -1,3 +1,4 @@
+import { AnimatedContent } from "@/components/motion/animated-content";
 import { fileFlowGate } from "@/lib/fileflow";
 
 import { ConceptGate } from "../concept-gate";
@@ -24,15 +25,25 @@ export function FileFlowCaseStudy({
   return (
     <div className="flex flex-col gap-10 pt-8">
       <FileFlowHero project={project} titleId={titleId} />
-      <FlowDiagram />
-      <StageInspector />
-      <EngineeringBento />
-      <ConceptGate {...fileFlowGate} />
-      <ProjectNav
-        headingId="fileflow-nav"
-        previousProject={null}
-        nextProject={nextProject}
-      />
+      <AnimatedContent distance={16} blur={6} duration={0.4}>
+        <FlowDiagram />
+      </AnimatedContent>
+      <AnimatedContent distance={16} blur={6} duration={0.4}>
+        <StageInspector />
+      </AnimatedContent>
+      <AnimatedContent distance={16} blur={6} duration={0.4}>
+        <EngineeringBento />
+      </AnimatedContent>
+      <AnimatedContent distance={16} blur={6} duration={0.4}>
+        <ConceptGate {...fileFlowGate} />
+      </AnimatedContent>
+      <AnimatedContent distance={16} blur={6} duration={0.4}>
+        <ProjectNav
+          headingId="fileflow-nav"
+          previousProject={null}
+          nextProject={nextProject}
+        />
+      </AnimatedContent>
     </div>
   );
 }

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { BentoCard } from "@/components/home/bento-card";
 import { ResumeAction } from "@/components/home/resume-action";
-import { Reveal } from "@/components/motion/reveal";
+import { AnimatedContent } from "@/components/motion/animated-content";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site";
 
@@ -37,7 +37,7 @@ export function ClosingCta({
 }: ClosingCtaProps) {
   return (
     <section aria-labelledby={headingId} className="pb-14 sm:pb-20 lg:pb-24">
-      <Reveal>
+      <AnimatedContent distance={16} duration={0.4} wipe="up">
         <div className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12">
           <BentoCard className="border-transparent bg-primary text-primary-foreground [--ring:var(--primary-foreground)]">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
@@ -96,7 +96,7 @@ export function ClosingCta({
             </div>
           </BentoCard>
         </div>
-      </Reveal>
+      </AnimatedContent>
     </section>
   );
 }

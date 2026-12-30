@@ -13,6 +13,9 @@ node scripts/qa/check-experience.mjs
 node scripts/qa/check-toolkit.mjs
 node scripts/qa/check-agent-gate.mjs
 node scripts/qa/check-agent-relay.mjs
+node scripts/qa/check-context-meter.mjs
+node scripts/qa/check-rewrite-diff.mjs
+node scripts/qa/check-animated-content.mjs
 node scripts/qa/shots-contact.mjs
 node scripts/qa/shots-experience.mjs
 node scripts/qa/shots-lanyard.mjs
@@ -80,6 +83,36 @@ Suites and current output counts:
   keyboard-focus pausing, reduced motion and live preference change, no-JS
   HTML/layout, caption stability and console errors (328 assertions); exits
   non-zero on failure.
+- `check-context-meter.mjs` — `/projects/n8n-ai-career-platform` concept
+  context-budget band (adapted React Bits ContextMeter, 228 assertions): both
+  themes × 320/375/768/1024/1280 layout, overflow, caption-under-card gap and
+  column reservation (expanded height reserved on the wrapper holding meter
+  and caption) with caption/column/below-content stability across
+  collapse/reopen, SSR/no-JS at 320/375/1280 and raw HTML, default-open state,
+  hover/focus/pin breakdown, Escape focus return, keyboard focus rings, 44px
+  targets, AA contrast, reduced motion (including live preference change) and
+  console/hydration errors; screenshots go to OS temp only
+  (`koushik-portfolio-qa/context-meter`); exits non-zero on failure.
+- `check-rewrite-diff.mjs` — `/projects/n8n-ai-career-platform` concept
+  keyword-review band (adapted React Bits RewriteDiff, 335 assertions): both
+  themes × 320/375/768/1024/1280 layout and reserved slot/caption stability,
+  SSR/no-JS copy, roving-tabindex keyboard editing (arrows, Accept/Reject,
+  Undo and completion), focus-visible rings, target sizes, AA contrast,
+  reduced motion including live preference change, honesty copy and console
+  errors; screenshots go to OS temp only (`koushik-portfolio-qa/rewrite-diff`);
+  exits non-zero on failure.
+- `check-animated-content.mjs` — whole-portfolio adapted React Bits
+  AnimatedContent scroll-reveal audit (256 assertions): `/`, `/about`,
+  `/projects`, `/projects/fileflow`, `/projects/n8n-ai-career-platform`, `/blog`
+  and `/experience`; both themes at 375/768/1280 plus 320 overflow, raw HTML
+  and no-JS visibility, per-card/per-row below-fold arming only on load,
+  re-arming and replay on re-entry from below and above, scroll settle and
+  inline-style cleanup (including staggered list children and wipe masks),
+  reduced motion on load and live preference change, focusin immediate reveal
+  with no delay/animation and no scroll, sequential all-wrapper reveal with
+  CLS < 0.1, console/hydration errors; exits non-zero on failure. The shared
+  scheduler's concurrent-animation cap is unit-tested in
+  `src/components/motion/reveal-budget.test.ts`.
 - `check-toolkit.mjs` — `/` Home Toolkit MagicBento audit (90 assertions):
   both themes × 375/768/1280 columns, overflow, exact card copy, honesty scan,
   theme surfaces and AA contrast, hover hotspot alignment, reduced-motion

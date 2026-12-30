@@ -21,6 +21,7 @@ import {
   Video,
 } from "lucide-react";
 
+import { AnimatedContent } from "@/components/motion/animated-content";
 import { cn } from "@/lib/utils";
 import { experience } from "@/lib/profile";
 
@@ -272,248 +273,260 @@ export function ExperienceRoles() {
         </div>
 
         <div className="mt-6 space-y-8">
-          <article
-            aria-labelledby="role-current-heading"
+          <AnimatedContent
             hidden={filter !== "all" && filter !== "objectways"}
-            className="rounded-2xl border border-border bg-card/85 p-6 shadow-sm backdrop-blur-sm sm:p-8"
+            distance={16}
+            blur={6}
+            duration={0.4}
           >
-            <header className="flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-start md:justify-between">
-              <div className="space-y-2">
-                <p className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-accent-foreground">
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 rounded-full bg-link"
-                  />
-                  Current role
-                </p>
-                <h3
-                  id="role-current-heading"
-                  className="text-2xl leading-tight font-semibold tracking-tight text-foreground"
-                >
-                  {current.title}
-                </h3>
-                <p className="text-sm leading-relaxed font-medium text-muted-foreground">
-                  ObjectWays · Karur, Tamil Nadu (on-site)
-                </p>
+            <article
+              aria-labelledby="role-current-heading"
+              className="rounded-2xl border border-border bg-card/85 p-6 shadow-sm backdrop-blur-sm sm:p-8"
+            >
+              <header className="flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-start md:justify-between">
+                <div className="space-y-2">
+                  <p className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-accent-foreground">
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 rounded-full bg-link"
+                    />
+                    Current role
+                  </p>
+                  <h3
+                    id="role-current-heading"
+                    className="text-2xl leading-tight font-semibold tracking-tight text-foreground"
+                  >
+                    {current.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed font-medium text-muted-foreground">
+                    ObjectWays · Karur, Tamil Nadu (on-site)
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 md:shrink-0">
+                  <span className="rounded-full bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground">
+                    {current.dateRange}
+                  </span>
+                  <span className="rounded-full border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium text-muted-foreground">
+                    On-site
+                  </span>
+                </div>
+              </header>
+
+              <div className="mt-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h4 className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted-foreground uppercase">
+                    AI data quality pipeline
+                  </h4>
+                  <p className="font-mono text-xs text-muted-foreground">
+                    End-to-end workflow
+                  </p>
+                </div>
+
+                <ol className="mt-3 grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {pipeline.map((step, index) => {
+                    const Icon = step.icon;
+                    const isFinal = index === pipeline.length - 1;
+                    return (
+                      <li
+                        key={step.title}
+                        className={cn(
+                          "rounded-xl border p-4",
+                          isFinal
+                            ? "border-link/30 bg-accent/60"
+                            : "border-border bg-muted/40",
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={cn(
+                              "rounded px-2 py-0.5 font-mono text-[0.6875rem] font-semibold tabular-nums",
+                              isFinal
+                                ? "bg-primary text-primary-foreground"
+                                : "bg-accent text-accent-foreground",
+                            )}
+                          >
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <Icon
+                            aria-hidden="true"
+                            className="size-4 text-link"
+                          />
+                        </div>
+                        <p className="mt-3 text-sm leading-snug font-semibold text-foreground">
+                          {step.title}
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                          {step.detail}
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ol>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 md:shrink-0">
-                <span className="rounded-full bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground">
-                  {current.dateRange}
-                </span>
-                <span className="rounded-full border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium text-muted-foreground">
-                  On-site
-                </span>
-              </div>
-            </header>
-
-            <div className="mt-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h4 className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted-foreground uppercase">
-                  AI data quality pipeline
-                </h4>
-                <p className="font-mono text-xs text-muted-foreground">
-                  End-to-end workflow
-                </p>
-              </div>
-
-              <ol className="mt-3 grid list-none gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {pipeline.map((step, index) => {
-                  const Icon = step.icon;
-                  const isFinal = index === pipeline.length - 1;
+              <div className="mt-4 grid gap-4 md:grid-cols-3">
+                {dutyCards.map((card) => {
+                  const Icon = card.icon;
                   return (
-                    <li
-                      key={step.title}
-                      className={cn(
-                        "rounded-xl border p-4",
-                        isFinal
-                          ? "border-link/30 bg-accent/60"
-                          : "border-border bg-muted/40",
-                      )}
+                    <div
+                      key={card.title}
+                      className="rounded-xl border border-border bg-card p-4"
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={cn(
-                            "rounded px-2 py-0.5 font-mono text-[0.6875rem] font-semibold tabular-nums",
-                            isFinal
-                              ? "bg-primary text-primary-foreground"
-                              : "bg-accent text-accent-foreground",
-                          )}
-                        >
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <Icon
-                          aria-hidden="true"
-                          className="size-4 text-link"
-                        />
+                      <div className="flex items-center gap-2 text-link">
+                        <Icon aria-hidden="true" className="size-4" />
+                        <h4 className="text-sm font-semibold text-foreground">
+                          {card.title}
+                        </h4>
                       </div>
-                      <p className="mt-3 text-sm leading-snug font-semibold text-foreground">
-                        {step.title}
+                      <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                        {card.body}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                        {step.detail}
-                      </p>
-                    </li>
+                    </div>
                   );
                 })}
-              </ol>
-            </div>
-
-            <div className="mt-4 grid gap-4 md:grid-cols-3">
-              {dutyCards.map((card) => {
-                const Icon = card.icon;
-                return (
-                  <div
-                    key={card.title}
-                    className="rounded-xl border border-border bg-card p-4"
-                  >
-                    <div className="flex items-center gap-2 text-link">
-                      <Icon aria-hidden="true" className="size-4" />
-                      <h4 className="text-sm font-semibold text-foreground">
-                        {card.title}
-                      </h4>
-                    </div>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                      {card.body}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="mt-4 space-y-2">
-              {currentNotes.map((note) => (
-                <Disclosure
-                  key={note.title}
-                  title={note.title}
-                  body={note.body}
-                />
-              ))}
-            </div>
-          </article>
-
-          <article
-            aria-labelledby="role-previous-heading"
-            hidden={filter !== "all" && filter !== "altruist"}
-            className="rounded-2xl border border-border bg-card/85 p-6 shadow-sm backdrop-blur-sm sm:p-8"
-          >
-            <header className="flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-start md:justify-between">
-              <div className="space-y-2">
-                <p className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/50 px-2.5 py-1 text-xs font-medium text-muted-foreground">
-                  Customer operations
-                </p>
-                <h3
-                  id="role-previous-heading"
-                  className="text-2xl leading-tight font-semibold tracking-tight text-foreground"
-                >
-                  {previous.title}
-                </h3>
-                <p className="text-sm leading-relaxed font-medium text-muted-foreground">
-                  Altruist Technologies Pvt. Ltd. · Client: Airtel, Bengaluru
-                  (on-site)
-                </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 md:shrink-0">
-                <span className="rounded-full border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium text-muted-foreground tabular-nums">
-                  {previous.dateRange}
-                </span>
-                <span className="rounded-full bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground">
-                  Airtel Black
-                </span>
-              </div>
-            </header>
-
-            <div className="mt-6 rounded-xl border border-border bg-muted/30 p-5">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h4 className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted-foreground uppercase">
-                    Service line explorer
-                  </h4>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Select a service line to view the published focus.
-                  </p>
-                </div>
-                <p className="inline-flex items-center gap-2 self-start rounded-full bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground">
-                  <Phone aria-hidden="true" className="size-3.5" />
-                  30–100+ inbound calls a day
-                </p>
-              </div>
-
-              <div
-                role="tablist"
-                aria-label="Airtel service lines"
-                className="mt-4 flex flex-wrap gap-2"
-              >
-                {serviceLines.map((line, index) => (
-                  <button
-                    key={line.id}
-                    ref={(element) => {
-                      tabRefs.current[index] = element;
-                    }}
-                    type="button"
-                    role="tab"
-                    id={`service-tab-${line.id}`}
-                    aria-selected={activeTab === index}
-                    aria-controls="service-line-panel"
-                    tabIndex={activeTab === index ? 0 : -1}
-                    onClick={() => setActiveTab(index)}
-                    onKeyDown={(event) => onTabKeyDown(event, index)}
-                    className={cn(
-                      "inline-flex min-h-11 items-center justify-center rounded-lg border px-3.5 text-xs font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none",
-                      activeTab === index
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-card text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    {line.label}
-                  </button>
+              <div className="mt-4 space-y-2">
+                {currentNotes.map((note) => (
+                  <Disclosure
+                    key={note.title}
+                    title={note.title}
+                    body={note.body}
+                  />
                 ))}
               </div>
+            </article>
+          </AnimatedContent>
 
-              <div
-                id="service-line-panel"
-                role="tabpanel"
-                aria-labelledby={`service-tab-${activeLine.id}`}
-                tabIndex={0}
-                className="mt-3 grid items-center gap-4 rounded-xl border border-border bg-card p-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none md:grid-cols-3"
-              >
-                <div className="space-y-1.5 md:col-span-2">
-                  <div className="flex items-center gap-2">
-                    <ActiveIcon
-                      aria-hidden="true"
-                      className="size-4 text-link"
-                    />
-                    <h4 className="text-sm font-semibold text-foreground">
-                      {activeLine.title}
-                    </h4>
-                  </div>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {activeLine.body}
+          <AnimatedContent
+            hidden={filter !== "all" && filter !== "altruist"}
+            distance={16}
+            blur={6}
+            duration={0.4}
+          >
+            <article
+              aria-labelledby="role-previous-heading"
+              className="rounded-2xl border border-border bg-card/85 p-6 shadow-sm backdrop-blur-sm sm:p-8"
+            >
+              <header className="flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-start md:justify-between">
+                <div className="space-y-2">
+                  <p className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/50 px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                    Customer operations
+                  </p>
+                  <h3
+                    id="role-previous-heading"
+                    className="text-2xl leading-tight font-semibold tracking-tight text-foreground"
+                  >
+                    {previous.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed font-medium text-muted-foreground">
+                    Altruist Technologies Pvt. Ltd. · Client: Airtel, Bengaluru
+                    (on-site)
                   </p>
                 </div>
 
-                <div className="rounded-lg border border-border/70 bg-muted/40 p-3">
-                  <p className="font-mono text-[0.625rem] tracking-[0.12em] text-muted-foreground uppercase">
-                    Primary focus
+                <div className="flex flex-wrap items-center gap-2 md:shrink-0">
+                  <span className="rounded-full border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium text-muted-foreground tabular-nums">
+                    {previous.dateRange}
+                  </span>
+                  <span className="rounded-full bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground">
+                    Airtel Black
+                  </span>
+                </div>
+              </header>
+
+              <div className="mt-6 rounded-xl border border-border bg-muted/30 p-5">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h4 className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted-foreground uppercase">
+                      Service line explorer
+                    </h4>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Select a service line to view the published focus.
+                    </p>
+                  </div>
+                  <p className="inline-flex items-center gap-2 self-start rounded-full bg-accent px-3 py-1.5 text-xs font-medium text-accent-foreground">
+                    <Phone aria-hidden="true" className="size-3.5" />
+                    30–100+ inbound calls a day
                   </p>
-                  <p className="mt-1 text-xs font-semibold text-foreground">
-                    Queries &amp; complaints
-                  </p>
+                </div>
+
+                <div
+                  role="tablist"
+                  aria-label="Airtel service lines"
+                  className="mt-4 flex flex-wrap gap-2"
+                >
+                  {serviceLines.map((line, index) => (
+                    <button
+                      key={line.id}
+                      ref={(element) => {
+                        tabRefs.current[index] = element;
+                      }}
+                      type="button"
+                      role="tab"
+                      id={`service-tab-${line.id}`}
+                      aria-selected={activeTab === index}
+                      aria-controls="service-line-panel"
+                      tabIndex={activeTab === index ? 0 : -1}
+                      onClick={() => setActiveTab(index)}
+                      onKeyDown={(event) => onTabKeyDown(event, index)}
+                      className={cn(
+                        "inline-flex min-h-11 items-center justify-center rounded-lg border px-3.5 text-xs font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none",
+                        activeTab === index
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-card text-muted-foreground hover:text-foreground",
+                      )}
+                    >
+                      {line.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div
+                  id="service-line-panel"
+                  role="tabpanel"
+                  aria-labelledby={`service-tab-${activeLine.id}`}
+                  tabIndex={0}
+                  className="mt-3 grid items-center gap-4 rounded-xl border border-border bg-card p-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none md:grid-cols-3"
+                >
+                  <div className="space-y-1.5 md:col-span-2">
+                    <div className="flex items-center gap-2">
+                      <ActiveIcon
+                        aria-hidden="true"
+                        className="size-4 text-link"
+                      />
+                      <h4 className="text-sm font-semibold text-foreground">
+                        {activeLine.title}
+                      </h4>
+                    </div>
+                    <p className="text-xs leading-relaxed text-muted-foreground">
+                      {activeLine.body}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg border border-border/70 bg-muted/40 p-3">
+                    <p className="font-mono text-[0.625rem] tracking-[0.12em] text-muted-foreground uppercase">
+                      Primary focus
+                    </p>
+                    <p className="mt-1 text-xs font-semibold text-foreground">
+                      Queries &amp; complaints
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="mt-4 space-y-2">
-              {previousNotes.map((note) => (
-                <Disclosure
-                  key={note.title}
-                  title={note.title}
-                  body={note.body}
-                />
-              ))}
-            </div>
-          </article>
+              <div className="mt-4 space-y-2">
+                {previousNotes.map((note) => (
+                  <Disclosure
+                    key={note.title}
+                    title={note.title}
+                    body={note.body}
+                  />
+                ))}
+              </div>
+            </article>
+          </AnimatedContent>
         </div>
       </div>
     </section>

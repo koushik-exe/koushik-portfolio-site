@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { AnimatedContent } from "@/components/motion/animated-content";
 import { projectsIntro } from "@/lib/projects";
 import type { ProjectCardData } from "@/lib/project-tools";
 
@@ -73,13 +74,19 @@ export function ProjectsShowcase({
 
       <div className="flex flex-col gap-8">
         {projects.map((project, index) => (
-          <ProjectBento
+          <AnimatedContent
             key={project.slug}
-            project={project}
-            index={index + 1}
-            activeTool={activeTool}
-            onFilter={selectTool}
-          />
+            distance={16}
+            blur={6}
+            duration={0.4}
+          >
+            <ProjectBento
+              project={project}
+              index={index + 1}
+              activeTool={activeTool}
+              onFilter={selectTool}
+            />
+          </AnimatedContent>
         ))}
       </div>
 

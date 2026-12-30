@@ -149,6 +149,33 @@ function contrast(fgStr, bgStr) {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
+/* --------------------------- reveal settle ----------------------------- */
+/** Waits for an enclosing AnimatedContent scroll-reveal wrapper to settle. */
+async function settleReveal(page, sectionSelector, timeoutMs = 6000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    const settled = await page.evaluate((sel) => {
+      const section = document.querySelector(sel);
+      const wrap = section?.closest("[data-animated-content]");
+      if (!wrap) return true;
+      const cs = getComputedStyle(wrap);
+      const identity = cs.transform === "none" || cs.transform === "matrix(1, 0, 0, 1, 0, 0)";
+      return (
+        wrap.style.opacity === "" &&
+        wrap.style.transform === "" &&
+        wrap.style.filter === "" &&
+        wrap.style.maskImage === "" &&
+        wrap.style.getPropertyValue("--ac-wipe") === "" &&
+        Number(cs.opacity) >= 0.999 &&
+        identity
+      );
+    }, sectionSelector);
+    if (settled) return true;
+    await page.waitForTimeout(80);
+  }
+  return false;
+}
+
 /* ------------------------------- main run ------------------------------- */
 async function run() {
   await mkdir(outDir, { recursive: true });
@@ -164,6 +191,7 @@ async function run() {
         const section = page.locator(cfg.section);
         await section.scrollIntoViewIfNeeded();
         await section.waitFor({ state: "visible" });
+        await settleReveal(page, cfg.section);
         const snap = await page.evaluate((sel) => {
           const s = document.querySelector(sel);
           const gate = s?.querySelector(".agent-gate");
@@ -207,6 +235,7 @@ async function run() {
       await page.goto(baseUrl + cfg.path, { waitUntil: "networkidle" });
       const gate = page.locator(cfg.section + " .agent-gate");
       await gate.scrollIntoViewIfNeeded();
+      await settleReveal(page, cfg.section);
       const caption = page.locator(cfg.section + " .agent-gate-slot + p");
       const title = gate.locator(".agent-gate__title");
       const desc = gate.locator(".agent-gate__description");

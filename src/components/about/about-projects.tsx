@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { AboutSectionHeader } from "@/components/about/section-header";
+import { AnimatedContent } from "@/components/motion/animated-content";
 import { aboutProjects, aboutLinks } from "@/lib/about";
 
 /**
@@ -31,7 +32,15 @@ export function AboutProjects() {
           </Link>
         </AboutSectionHeader>
 
-        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12">
+        <AnimatedContent
+          as="ul"
+          className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12"
+          distance={16}
+          blur={6}
+          duration={0.4}
+          stagger={0.06}
+          staggerFrom="start"
+        >
           {aboutProjects.map((project) => (
             <li key={project.title} className="min-w-0">
               <Link
@@ -140,7 +149,7 @@ export function AboutProjects() {
               </Link>
             </li>
           ))}
-        </ul>
+        </AnimatedContent>
 
         <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.6875rem] leading-relaxed text-muted-foreground">
           <span>More Python practice projects on</span>

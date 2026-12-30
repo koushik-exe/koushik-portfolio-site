@@ -1,7 +1,7 @@
 import { MoreOnGithub } from "@/components/home/more-on-github";
 import { ProjectCard } from "@/components/home/project-card";
 import { SectionOpener } from "@/components/home/section-opener";
-import { Reveal } from "@/components/motion/reveal";
+import { AnimatedContent } from "@/components/motion/animated-content";
 import { getFeaturedProjects } from "@/lib/data/projects";
 import { homeProjectConfigs } from "@/lib/home";
 import { projectsIntro } from "@/lib/projects";
@@ -22,7 +22,7 @@ export async function SelectedWork() {
       aria-labelledby="work-heading"
       className="py-14 sm:py-16 lg:py-20"
     >
-      <Reveal>
+      <AnimatedContent distance={16} blur={6} duration={0.4}>
         <div className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12">
           <SectionOpener
             id="work-heading"
@@ -51,7 +51,7 @@ export async function SelectedWork() {
             </div>
           </div>
         </div>
-      </Reveal>
+      </AnimatedContent>
     </section>
   );
 }

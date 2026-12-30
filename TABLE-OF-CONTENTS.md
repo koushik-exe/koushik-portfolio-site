@@ -1,46 +1,43 @@
 # Table of Contents — Koushik C Portfolio
 
-> **Snapshot: 2026-12-26.** Line numbers and byte sizes below were computed from the files on this date, after the six-file condensing pass. Line numbers **drift** whenever a file is edited; heading titles are the stable anchors. If a line looks off, re-check with search (for example `Select-String '^#{1,6} ' DESIGN.md` or grep for the heading text) before trusting it.
+> **Snapshot: 2026-12-26** (AGENTS.md, DESIGN.md, docs/STATUS.md and scripts/qa/README.md refreshed **2026-12-30**). Line numbers and byte sizes below were computed from the current files after the six-file condensing pass and the 2026-12-30 doc updates. Line numbers **drift** whenever a file is edited; heading titles are the stable anchors. If a line looks off, re-check with search (for example `Select-String '^#{1,6} ' DESIGN.md` or grep for the heading text) before trusting it.
 
 **How to use this file:** read this TOC first, then open only the line range you need (`Read` with `offset`/`limit`, or an equivalent) instead of loading a whole document. Rules live in `AGENTS.md`, facts live in `PROFILE.md`; open `DESIGN.md` ranges only as the task requires.
 
 ## AGENTS.md — agent rules and project spec
-`AGENTS.md` · **209 lines** · 26,787 bytes — Binding workflow, rules, stack and content spec for AI agents; read before any change. Every heading, including the two auto-inserted `next dev` blocks, is listed.
+`AGENTS.md` · **274 lines** · 21,890 bytes — Binding workflow, rules, stack and content spec for AI agents; read before any change. Every heading, including the two auto-inserted `next dev` blocks, is listed.
 
 | Lines | Section | What it covers |
 |---|---|---|
-| 3-10 | This is NOT the Next.js you know | Auto-generated `next dev` block: read bundled Next.js docs before coding |
-| 11-207 | PROJECT SPEC: Koushik C Portfolio | Document title (H1) for the project spec; scope runs to EOF |
-| 13-17 | Overview | Portfolio purpose, audience, PROFILE.md facts, DESIGN.md freedom |
-| 18-25 | Rule priority (do not reorder) | Ranked rules 1-4: privacy, honesty, accessibility/motion safety, free |
-| 26-35 | Tech stack (do not add or swap libraries without asking) | Approved stack and libraries; ask before adding or swapping |
-| 36-43 | Decisions already made (do not reverse) | Fixed decisions: no Cache Components, Prisma 7.10.1 pin, no React Compiler, research allowed |
-| 44-58 | Animation policy (changed 2026-12-03, DESIGN.md 3.2 and 3.3; rank 3.4) | Animation allowed site-wide; correctness gates for reduced motion, HTML-first, cleanup |
-| 59-65 | Content rules | Content rules: PROFILE facts only, analyst identity, entry-level honesty, case-study order |
-| 66-76 | Pages | Route list: home, about, projects, blog, experience, testimonials, contact, admin, 404 |
-| 77-86 | Skills, research and snippets (agent decides) | Read TABLE-OF-CONTENTS.md first; agent picks docs/skills/snippets; toolbox not checklist; compaction guidance |
-| 87-93 | UI/UX change rule | Agent-driven UI decisions, verification gates, shadcn audit references |
-| 94-108 | Stitch and design comparison (standing rule from 2026-12-05) | Stitch is reference only: plan, massive brief, compare, attach/verify, log runs |
-| 104-108 | Review gate and massive briefs (owner instruction, 2026-12-07) | Review gate: design review only, owner picks candidate, then log and implement |
-| 109-120 | Coding rules | Coding rules: server-first, Zod validation, Server Actions, shadcn, accessibility, secrets |
-| 121-129 | To-do list rule (every task, owner instruction) | Every task: two synced lists (file `task-todo.md` + OpenCode CLI `todowrite`), tick items one by one, reset both to empty when done |
-| 130-167 | Agent team workflow (owner instruction, 2026-12-29) | General 30-agent / 5-phase roster, main-agent-as-CEO operating model, ongoing subagent chat and same-session follow-ups, always-all-30 rule (no tiers), split-big-task planning/editing, low-context chat protocol, ledger and exit gates |
-| 133-140 | The 30-agent roster (5 phases) | Phase 1-5 agent numbers, names and responsibilities |
-| 141-149 | Operating model: main agent is CEO, subagents do all the work | Main agent monitors, delegates, chats with subagents and owns gates; never executes; follow-ups go to the same subagent/session; subagents carry all planning, implementation, review, testing, docs, Git and audit work |
-| 150-157 | How many phases and agents to use (always all 30, split big tasks) | Every task runs all 30 roles across all five phases; no tiers or dropped roles; never one planner — big tasks split into several parts with separate planning, editing, review and verification agents |
-| 158-166 | How the agents work (low-context chat protocol) | Scoped briefs, short reports, session reuse, writers vs readers, waves, severity loops, ledger, exit gates |
-| 168-174 | Workflow rules | Workflow: phases, tsc/lint/build checks, no screenshots, dependency permission, commits |
-| 175-190 | Build phases (historical roadmap; completed) | Original 10-phase roadmap, kept as history; current state in STATUS.md |
-| 191-209 | Report Next.js feedback | Auto-inserted `next dev` feedback pass instructions |
+| 1-9 | This is NOT the Next.js you know | Auto-generated `next dev` block: read bundled Next.js docs before coding |
+| 11-274 | AGENTS.md — Koushik C Portfolio | Document title (H1) for the agent rules; scope runs to EOF |
+| 13-26 | 1. Project Overview | Purpose, entry-level analyst identity, PROFILE.md facts, DESIGN.md, tokens |
+| 27-35 | 2. Rule Priority | Binding ranks 1-4: privacy/security, honesty, accessibility/motion safety, free |
+| 36-59 | 3. Technology Stack | Approved stack and libraries, fixed decisions (Prisma pin, no Cache Components, no React Compiler, no GSAP), dependency rules |
+| 60-75 | 4. Project Information | Route list with page requirements (home, about, projects, blog, experience, testimonials, contact, admin, 404) |
+| 76-85 | 5. Content Rules | PROFILE facts only, analyst identity, entry-level honesty, case-study order, future case studies, synthetic data |
+| 86-100 | 6. Design and UI/UX Standards | Design is rank 4 and free; quality aims and design reference |
+| 101-117 | 7. Accessibility and Motion | Animation allowed site-wide; correctness gates for reduced motion, HTML-first content, cleanup, client islands |
+| 118-140 | 8. Planning and Execution | Plan sized to task complexity; architectural changes need approval |
+| 141-151 | 9. Skills and Research | Load only relevant skills; TABLE-OF-CONTENTS.md reading, toolbox lists, official docs, compaction guidance |
+| 152-166 | 10. UI/UX Development Workflow | Substantial UI steps; verification gates (UI-REFERENCES section 7) and shadcn audit (section 8) |
+| 167-179 | 11. Google Stitch Workflow | Stitch as reference only: massive brief, compare, review gate (owner picks), log run, attach/verify mechanics |
+| 180-193 | 12. Coding Standards | Server-first, Zod validation, Server Actions, images/fonts/metadata, shadcn first, cleanup, no guessing Next.js APIs |
+| 194-203 | 13. Security | Secrets and env vars, input validation and rate limiting, admin authorization, privacy review, no real private data, .gitignore |
+| 204-215 | 14. Testing and Verification | Checks: tsc, lint, build, Vitest, Playwright QA; significant-change verification; honest reporting |
+| 216-224 | 15. Git and Change Management | Owner commits and pushes manually; read-only git commands; preserve user changes; no destructive git without approval |
+| 225-240 | 16. Documentation | Which docs to keep accurate and what each covers; no ARCHITECTURE.md currently; STATUS.md is current state |
+| 241-252 | 17. Communication and Delivery | Plan communication, blockers, scope, and completion report format |
+| 255-274 | Report Next.js feedback | Auto-inserted `next dev` feedback pass instructions |
 
 ## DESIGN.md — design system and decisions
-`DESIGN.md` · **723 lines** · 118,484 bytes — Current design system, binding rules in 1.3.1 and dated decision record; tokens live in `src/app/globals.css`.
+`DESIGN.md` · **728 lines** · 131,326 bytes — Current design system, binding rules in 1.3.1 and dated decision record; tokens live in `src/app/globals.css`.
 
 All 26 `##` sections are listed. `###` subsections are itemised for sections 0–6, 17, 19, 20.1, 21.1 and 25 (the long or dense sections); sections 7–16 and 18 have only one-to-three-line subsections, so read the whole `##` range and use the row summary. Sections 22–24 have no subsections.
 
 | Lines | Section | What it covers |
 |---|---|---|
-| 1-723 | Design System: Koushik C Portfolio | Document title; summary, version 4.0, version-ID note (old 3.x refs are history IDs) |
+| 1-728 | Design System: Koushik C Portfolio | Document title; summary, version 4.0, version-ID note (old 3.x refs are history IDs) |
 | 9-37 | 0. How to use this file | Reading guide for developer/agent, file map, order of authority |
 | 10-11 | 0.1 For the developer (Koushik) | For Koushik: read sections 1-2, update file when patterns settle |
 | 12-13 | 0.2 For the coding agent | For the agent: choose what to read; only 1.3.1 binds; describe visuals |
@@ -90,7 +87,7 @@ All 26 `##` sections are listed. `###` subsections are itemised for sections 0�
 | 277-278 | 6.2 Lenis | Lenis smooth-scroll setup, anchors, reduced-motion skip |
 | 279-280 | 6.3 Reduced motion | Reduced motion must render final state with no waiting |
 | 281-282 | 6.4 What Phases 1 to 8 shipped (historical) | Historical pre-3.2 motion limits (retired) |
-| 283-288 | 6.5 Allowed from 3.2 (2026-12-03) | Allowed motion effects, correctness rules, current Reveal/chart implementation |
+| 283-288 | 6.5 Allowed from 3.2 (2026-12-03) | Allowed motion effects, correctness rules, current Reveal/AnimatedContent/chart implementation |
 | 289-299 | 6.6 Never allowed | Rank-3 motion hazards that remain banned |
 | 300-301 | 6.7 Motion budget | Performance suggestions, shared motion constants, concurrency ceiling |
 | 302-304 | 6.8 Pinned exception | Sticky and section-scoped pinning conditions |
@@ -121,27 +118,27 @@ All 26 `##` sections are listed. `###` subsections are itemised for sections 0�
 | 501-503 | 19.3 Performance rules | Performance rules: fonts, images, motion islands, analytics, no GSAP, no Cache Components |
 | 504-516 | 20. Content voice and copy rules | Content voice and copy rules: first person, honesty, banned words, TODOs |
 | 506-516 | 20.1 Words to prefer | Prefer/over word table |
-| 517-538 | 21. Open decisions and code differences log | Open decisions and code-vs-doc differences log (resolved rows deleted) |
-| 530-538 | 21.1 Recorded arbitrary values | Recorded arbitrary type, tracking, measure, layout and effect values |
-| 539-551 | 22. Verification checklist | Verification checklist for every phase or substantial UI change |
-| 552-564 | 23. Prompt snippets for the agent | Reusable prompt snippets/brief shapes for common task types |
-| 565-587 | 24. History (dated decisions; not current constraints) | Dated decision history 1.0-4.0; version IDs referenced by old 3.2/3.3/3.4 notes |
-| 588-723 | 25. Home page, the working paper board | Home page working paper board: current build, layout, cards, copy, motion |
-| 592-595 | 25.1 The card board | The card board: hairline bento cards plus one filled primary card |
-| 596-599 | 25.2 Card primitive | Card primitive `BentoCard`/`CardLabel`: surface, padding, nesting, link rules |
-| 600-603 | 25.3 Board grid | Board grid: responsive column spans, gaps, section rhythm |
-| 604-617 | 25.4 Identity copy | Identity copy: hero header, h1, role line, statement, summary, roles, actions, lanyard, card faces |
-| 618-621 | 25.5 Current post | Current post card under the lanyard: role, dates, action link |
-| 622-637 | 25.6 At a glance, the ink ledger | At a glance ink ledger: four facts, surfaces, diagrams, motion, accessibility |
-| 638-651 | 25.7 Project cards | Project cards: meta band, title, figure plates, FileFlow/n8n diagrams, footer |
-| 652-655 | 25.8 GitHub row | GitHub row: practice-projects link, handle, external-link handling |
-| 656-666 | 25.9 Toolkit section ("The analyst stack") | Toolkit section 'The analyst stack': core tool cards, drawings, workflow rail, inventory |
-| 667-672 | 25.10 Record section | Record section: experience and education summary cards |
-| 673-676 | 25.11 Contact card | Contact card: filled ink band shared with About as ClosingCta |
-| 677-680 | 25.12 Motion | Home motion: reveals, hover timings, islands, cleanup, reduced motion |
-| 681-704 | 25.13 Type steps used on `/` | Type steps used on home: element, desktop, mobile, family table |
-| 705-714 | 25.14 Content rules for the home page | Home content rules: charts, project counts, honesty, actions, blog, contact |
-| 715-723 | 25.15 Components and content sources | Home components and content sources; retired Home 2.0 components |
+| 517-539 | 21. Open decisions and code differences log | Open decisions and code-vs-doc differences log (resolved rows deleted) |
+| 530-539 | 21.1 Recorded arbitrary values | Recorded arbitrary type, tracking, measure, layout and effect values |
+| 540-552 | 22. Verification checklist | Verification checklist for every phase or substantial UI change |
+| 553-565 | 23. Prompt snippets for the agent | Reusable prompt snippets/brief shapes for common task types |
+| 566-590 | 24. History (dated decisions; not current constraints) | Dated decision history 1.0-4.0; version IDs referenced by old 3.2/3.3/3.4 notes |
+| 591-728 | 25. Home page, the working paper board | Home page working paper board: current build, layout, cards, copy, motion |
+| 595-598 | 25.1 The card board | The card board: hairline bento cards plus one filled primary card |
+| 599-602 | 25.2 Card primitive | Card primitive `BentoCard`/`CardLabel`: surface, padding, nesting, link rules |
+| 603-606 | 25.3 Board grid | Board grid: responsive column spans, gaps, section rhythm |
+| 607-620 | 25.4 Identity copy | Identity copy: hero header, h1, role line, statement, summary, roles, actions, lanyard, card faces |
+| 621-624 | 25.5 Current post | Current post card under the lanyard: role, dates, action link |
+| 625-640 | 25.6 At a glance, the ink ledger | At a glance ink ledger: four facts, surfaces, diagrams, motion, accessibility |
+| 641-654 | 25.7 Project cards | Project cards: meta band, title, figure plates, FileFlow/n8n diagrams, footer |
+| 655-658 | 25.8 GitHub row | GitHub row: practice-projects link, handle, external-link handling |
+| 659-671 | 25.9 Toolkit section ("The analyst stack") | Toolkit section 'The analyst stack': core tool cards, drawings, workflow rail, inventory |
+| 672-677 | 25.10 Record section | Record section: experience and education summary cards |
+| 678-681 | 25.11 Contact card | Contact card: filled ink band shared with About as ClosingCta |
+| 682-685 | 25.12 Motion | Home motion: reveals, hover timings, islands, cleanup, reduced motion |
+| 686-709 | 25.13 Type steps used on `/` | Type steps used on home: element, desktop, mobile, family table |
+| 710-719 | 25.14 Content rules for the home page | Home content rules: charts, project counts, honesty, actions, blog, contact |
+| 720-728 | 25.15 Components and content sources | Home components and content sources; retired Home 2.0 components |
 
 ## PROFILE.md — facts and copy source
 `PROFILE.md` · **80 lines** · 4,537 bytes — The only source of facts for site copy; never invent anything beyond this file. Every heading is listed.
@@ -173,16 +170,16 @@ All 26 `##` sections are listed. `###` subsections are itemised for sections 0�
 | 50-52 | Contact | GitHub and LinkedIn links only |
 
 ## docs/STATUS.md — current state and blockers
-`docs/STATUS.md` · **75 lines** · 5,156 bytes — Verified build state, local verification results, launch blockers and the deploy rule. Every heading is listed.
+`docs/STATUS.md` · **183 lines** · 15,815 bytes — Verified build state, local verification results, launch blockers and the deploy rule. Every heading is listed.
 
 | Lines | Section | What it covers |
 |---|---|---|
-| 1-75 | Status | Title and last-updated date (2026-12-26, after production-readiness Phases 4-8) |
-| 5-30 | Built | Built: stack, pages, data/Prisma, auth/admin, contact, SEO, cleanup, hardening, performance |
-| 31-40 | Deferred / blocked | Deferred/blocked: skill dedup blocked, projects.ts removal refactor deferred, perf follow-ups |
-| 41-62 | Verification (local, 2026-12-26) | Local verification results 2026-12-26 and what remains unverified |
-| 63-72 | Launch blockers | Launch blockers: no posts/testimonials, no hosted resume, email env, unbuilt extras |
-| 73-75 | Rule | Rule: do not deploy until nav targets exist and launch checklist passes |
+| 1-183 | Status | Title and last-updated date (2026-12-30, after the ContextMeter ContextBudget band and whole-portfolio AnimatedContent scroll-reveal rollout) |
+| 5-102 | Built | Built: stack, pages, data/Prisma, auth/admin, contact, SEO, cleanup, hardening, performance, concept prompts, workflow relay, scroll reveals, keyword review and context budget bands |
+| 103-112 | Deferred / blocked | Deferred/blocked: skill dedup blocked, projects.ts removal refactor deferred, perf follow-ups |
+| 113-170 | Verification (local, 2026-12-26) | Local verification results through 2026-12-30 and what remains unverified |
+| 171-180 | Launch blockers | Launch blockers: no posts/testimonials, no hosted resume, email env, unbuilt extras |
+| 181-183 | Rule | Rule: do not deploy until nav targets exist and launch checklist passes |
 
 ## Other active docs
 
@@ -194,12 +191,12 @@ All 26 `##` sections are listed. `###` subsections are itemised for sections 0�
 | `docs/MCP-STITCH.md` | 181 | Audited Google Stitch MCP setup: corrected config, auth/quota notes, secret setup, verification, troubleshooting |
 | `docs/STITCH-RUNS.md` | 3048 | Stitch generation log: verbatim prompts, screen resources, attach/verify results; earlier review paths are historical |
 | `docs/snippets/README.md` | 209 | Snippet shelf rules, categories, naming, rejected patterns and index; optional reference, not a component library |
-| `scripts/qa/README.md` | 96 | Manual Playwright QA scripts: commands, screenshot output rules, public checks, admin-only warnings |
+| `scripts/qa/README.md` | 162 | Manual Playwright QA scripts: commands, screenshot output rules, public checks, admin-only warnings |
 | `scripts/lanyard-faces/README.md` | 45 | How lanyard card-face PNGs are rendered from HTML, portrait rules, face constraints |
 
 ## Cross-file notes (2026-12-26)
 
-- **Paths.** All doc paths named in the five files exist. `docs/stitch-review/` is intentionally absent (STATUS line 58; removed per the STITCH-RUNS note) and `public/Koushik_C_Resume.pdf` is intentionally untracked (STATUS line 68).
-- **Historical references only.** `src/lib/identity.ts` is mentioned only as replaced by `src/lib/home.ts` (DESIGN.md 24, line 574). Deleted planning docs (`docs/TODO.md`, `docs/superpowers/plans/...`) exist only in git history, and STATUS.md no longer cites their item IDs.
+- **Paths.** All doc paths named in the five files exist. `docs/stitch-review/` is intentionally absent (STATUS line 166; removed per the STITCH-RUNS note) and `public/Koushik_C_Resume.pdf` is intentionally untracked (STATUS line 176).
+- **Historical references only.** `src/lib/identity.ts` is mentioned only as replaced by `src/lib/home.ts` (DESIGN.md 24, line 575). Deleted planning docs (`docs/TODO.md`, `docs/superpowers/plans/...`) exist only in git history, and STATUS.md no longer cites their item IDs.
 - **Consistent claims.** Prisma 7.10.1 exact pin, Next.js 16.4.6, Auth.js v5 beta, GSAP removal, Cache Components off and `/testimonials` unlinked + `noindex` agree across the five files and `package.json`.
-- **Fixed after the first snapshot.** DESIGN.md 25.6–25.10 PROFILE line refs now match PROFILE.md, and STATUS.md's old "TODO 10.14" / "Batch 6" labels are now self-explanatory. Only STATUS.md's byte size changed (5,151 → 5,156); no heading lines moved.
+- **Fixed after the first snapshot.** DESIGN.md 25.6–25.10 PROFILE line refs now match PROFILE.md, and STATUS.md's old "TODO 10.14" / "Batch 6" labels are now self-explanatory. The 2026-12-30 refresh recomputed line counts, byte sizes and heading ranges for AGENTS.md, DESIGN.md, docs/STATUS.md and scripts/qa/README.md.

@@ -157,7 +157,7 @@ technical defects found, so the same idea is answered once instead of re-argued 
 | [Scrambled Text](text/scrambled-text.md) | text | React Bits (reactbits.dev) | reference only — GSAP SplitText + ScrambleTextPlugin (bundled); still scrambles under reduced motion |
 | [Rotating Text](text/rotating-text.md) | text | React Bits (reactbits.dev) | reference only — rotation keeps running under reduced motion; stop on reduce |
 | [Count Up](text/count-up.md) | text | React Bits (reactbits.dev) | reference only — honesty risk: animate real `PROFILE.md` numbers only; starts at 0 pre-JS |
-| [Animated Content](motion/animated-content.md) | motion | React Bits (reactbits.dev) | reference only — GSAP ScrollTrigger; wrapper starts `visibility: hidden`; needs a Lenis bridge |
+| [Animated Content](motion/animated-content.md) | motion | React Bits (reactbits.dev) | adapted — `src/components/motion/animated-content.tsx`; Motion-based safe subset (no GSAP), content-first below-fold arming, re-entry replay, reduced motion, immediate focusin reveal, shared concurrent-reveal scheduler, full cleanup |
 | [Click Spark](motion/click-spark.md) | motion | React Bits (reactbits.dev) | reference only — still plays a shortened burst under reduced motion; decoration only, never feedback |
 | [Specular Button](buttons/specular-button.md) | buttons | React Bits (reactbits.dev) | reference only — WebGL2 edge light keeps following the cursor under reduced motion; one per view |
 | [Option Wheel](forms/option-wheel.md) | forms | React Bits (reactbits.dev) | reference only — non-passive wheel + `preventDefault` traps page scroll; no reduced-motion path; incomplete listbox |

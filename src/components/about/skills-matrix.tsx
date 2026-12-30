@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+import { AnimatedContent } from "@/components/motion/animated-content";
 import { cn } from "cn";
 import { skillGroups, type SkillGroup, type SkillItem } from "@/lib/skills";
 
@@ -612,7 +613,12 @@ export function SkillsMatrix() {
       aria-labelledby="about-skills-heading"
       className="border-t border-border py-14 sm:py-16 lg:py-20"
     >
-      <div className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12">
+      <AnimatedContent
+        className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12"
+        distance={16}
+        blur={6}
+        duration={0.4}
+      >
         <header className="about-bento-card p-6 sm:p-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
@@ -877,7 +883,7 @@ export function SkillsMatrix() {
             </p>
           </div>
         </footer>
-      </div>
+      </AnimatedContent>
     </section>
   );
 }
