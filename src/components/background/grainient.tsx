@@ -7,6 +7,9 @@ import {
   type HTMLAttributes,
 } from "react";
 
+import { subscribeScrollActivity } from "@/lib/scroll-activity";
+import { isSoftwareRenderer } from "@/lib/webgl-capability";
+
 /**
  * Grainient — adapted from React Bits (https://reactbits.dev/backgrounds/grainient).
  * The original source is stored in `docs/snippets/backgrounds/grainient.md`.
@@ -464,9 +467,11 @@ export function Grainient({
     };
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let reduce = motionQuery.matches;
+    const software = isSoftwareRenderer(gl);
+    let reduce = motionQuery.matches || software;
     let contextLost = false;
     const view = { width: 1, height: 1, ratio: 1 };
+    const rect = { left: 0, top: 0, width: 1, height: 1 };
     const ramp = new Float32Array(MAX_COLORS * 3);
     const stirs = new Float32Array(MAX_STIRS * 4);
     const stirWeights = new Float32Array(MAX_STIRS);
@@ -491,6 +496,7 @@ export function Grainient({
     let last = 0;
     let lastPaint = 0;
     let visible = true;
+    let scrolling = false;
 
     const syncPalette = () => {
       const s = settingsRef.current;
@@ -562,7 +568,15 @@ export function Grainient({
       const s = settingsRef.current;
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      // A soft drifting gradient does not need a HiDPI backing store; 1x cuts
+      // the full-screen fragment work while the half-res field is upscaled
+      // linearly anyway. The grain still reads at this resolution.
+      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 1);
+      const bounds = container.getBoundingClientRect();
+      rect.left = bounds.left;
+      rect.top = bounds.top;
+      rect.width = Math.max(1, bounds.width);
+      rect.height = Math.max(1, bounds.height);
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));
       const width = Math.max(1, Math.round(canvas.width / 2));
@@ -686,7 +700,7 @@ export function Grainient({
 
     const frame = (now: number) => {
       raf = 0;
-      if (!visible || document.hidden || contextLost) return;
+      if (!visible || document.hidden || contextLost || scrolling) return;
       // The surface drifts slowly, so 30fps is indistinguishable from 60fps
       // and halves the full-screen fragment cost on laptops and phones.
       if (now - lastPaint < FRAME_MS) {
@@ -718,13 +732,12 @@ export function Grainient({
     };
 
     function wake() {
-      if (!raf && visible && !document.hidden && !contextLost) {
+      if (!raf && visible && !document.hidden && !contextLost && !scrolling) {
         raf = requestAnimationFrame(frame);
       }
     }
 
     const locate = (event: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
       const x = (event.clientX - rect.left) / Math.max(1, rect.width);
       const y = 1 - (event.clientY - rect.top) / Math.max(1, rect.height);
       pointer.inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
@@ -738,11 +751,13 @@ export function Grainient({
     };
 
     const onPointerMove = (event: PointerEvent) => {
+      if (scrolling) return;
       locate(event);
       if (pointer.inside || trail.length) wake();
     };
 
     const onPointerDown = (event: PointerEvent) => {
+      if (scrolling) return;
       locate(event);
       const s = settingsRef.current;
       if (!pointer.inside || !s.clickSwirl || reduce) return;
@@ -766,7 +781,7 @@ export function Grainient({
     };
 
     const onMotionChange = () => {
-      reduce = motionQuery.matches;
+      reduce = motionQuery.matches || software;
       if (reduce) {
         introClock = 1;
         trail.length = 0;
@@ -784,6 +799,19 @@ export function Grainient({
       raf = 0;
       canvas.style.display = "none";
     };
+
+    // Sleep while the viewport is moving so the browser owns the frame budget
+    // during scroll; resume the slow drift shortly after motion settles.
+    const unsubscribeScroll = subscribeScrollActivity((active) => {
+      scrolling = active;
+      if (active) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else {
+        last = 0;
+        wake();
+      }
+    });
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
@@ -806,6 +834,7 @@ export function Grainient({
 
     return () => {
       cancelAnimationFrame(raf);
+      unsubscribeScroll();
       wakeRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();

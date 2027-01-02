@@ -326,7 +326,19 @@ async function runReducedMotion() {
     const armedBefore = before.filter(isArmed).length;
     record("reduced", "live change starts with armed wrappers", armedBefore > 0, armedBefore);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.waitForTimeout(200);
+    // Media-change events can trail the emulation call by over 200ms while
+    // software rendering or prior contexts settle; wait for the cleared state
+    // instead of racing a fixed delay.
+    await page
+      .waitForFunction(
+        () => {
+          const list = Array.from(document.querySelectorAll("[data-animated-content]"));
+          return list.length > 0 && list.every((el) => el.style.opacity === "" && el.style.transform === "");
+        },
+        null,
+        { timeout: 2000 }
+      )
+      .catch(() => {});
     const after = await snapshot(page);
     record("reduced", "live change clears armed wrappers", after.every(isSettled), after.filter(isSettled).length + "/" + after.length);
     await context.close();

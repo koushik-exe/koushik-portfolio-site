@@ -25,19 +25,19 @@ export function FileFlowCaseStudy({
   return (
     <div className="flex flex-col gap-10 pt-8">
       <FileFlowHero project={project} titleId={titleId} />
-      <AnimatedContent distance={16} blur={6} duration={0.4}>
+      <AnimatedContent distance={16} duration={0.4}>
         <FlowDiagram />
       </AnimatedContent>
-      <AnimatedContent distance={16} blur={6} duration={0.4}>
+      <AnimatedContent distance={16} duration={0.4}>
         <StageInspector />
       </AnimatedContent>
-      <AnimatedContent distance={16} blur={6} duration={0.4}>
+      <AnimatedContent distance={16} duration={0.4}>
         <EngineeringBento />
       </AnimatedContent>
-      <AnimatedContent distance={16} blur={6} duration={0.4}>
+      <AnimatedContent distance={16} duration={0.4}>
         <ConceptGate {...fileFlowGate} />
       </AnimatedContent>
-      <AnimatedContent distance={16} blur={6} duration={0.4}>
+      <AnimatedContent distance={16} duration={0.4}>
         <ProjectNav
           headingId="fileflow-nav"
           previousProject={null}

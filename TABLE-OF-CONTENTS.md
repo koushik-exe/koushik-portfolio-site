@@ -1,6 +1,6 @@
 # Table of Contents — Koushik C Portfolio
 
-> **Snapshot: 2026-12-26** (AGENTS.md, DESIGN.md, docs/STATUS.md and scripts/qa/README.md refreshed **2026-12-30**). Line numbers and byte sizes below were computed from the current files after the six-file condensing pass and the 2026-12-30 doc updates. Line numbers **drift** whenever a file is edited; heading titles are the stable anchors. If a line looks off, re-check with search (for example `Select-String '^#{1,6} ' DESIGN.md` or grep for the heading text) before trusting it.
+> **Snapshot: 2026-12-26** (AGENTS.md, DESIGN.md, docs/STATUS.md and scripts/qa/README.md refreshed **2027-01-02**). Line numbers and byte sizes below were computed from the current files after the six-file condensing pass and the 2027-01-02 doc updates. Line numbers **drift** whenever a file is edited; heading titles are the stable anchors. If a line looks off, re-check with search (for example `Select-String '^#{1,6} ' DESIGN.md` or grep for the heading text) before trusting it.
 
 **How to use this file:** read this TOC first, then open only the line range you need (`Read` with `offset`/`limit`, or an equivalent) instead of loading a whole document. Rules live in `AGENTS.md`, facts live in `PROFILE.md`; open `DESIGN.md` ranges only as the task requires.
 
@@ -31,13 +31,13 @@
 | 255-274 | Report Next.js feedback | Auto-inserted `next dev` feedback pass instructions |
 
 ## DESIGN.md — design system and decisions
-`DESIGN.md` · **728 lines** · 131,326 bytes — Current design system, binding rules in 1.3.1 and dated decision record; tokens live in `src/app/globals.css`.
+`DESIGN.md` · **729 lines** · 133,288 bytes — Current design system, binding rules in 1.3.1 and dated decision record; tokens live in `src/app/globals.css`.
 
 All 26 `##` sections are listed. `###` subsections are itemised for sections 0–6, 17, 19, 20.1, 21.1 and 25 (the long or dense sections); sections 7–16 and 18 have only one-to-three-line subsections, so read the whole `##` range and use the row summary. Sections 22–24 have no subsections.
 
 | Lines | Section | What it covers |
 |---|---|---|
-| 1-728 | Design System: Koushik C Portfolio | Document title; summary, version 4.0, version-ID note (old 3.x refs are history IDs) |
+| 1-729 | Design System: Koushik C Portfolio | Document title; summary, version 4.0, version-ID note (old 3.x refs are history IDs) |
 | 9-37 | 0. How to use this file | Reading guide for developer/agent, file map, order of authority |
 | 10-11 | 0.1 For the developer (Koushik) | For Koushik: read sections 1-2, update file when patterns settle |
 | 12-13 | 0.2 For the coding agent | For the agent: choose what to read; only 1.3.1 binds; describe visuals |
@@ -122,23 +122,23 @@ All 26 `##` sections are listed. `###` subsections are itemised for sections 0�
 | 530-539 | 21.1 Recorded arbitrary values | Recorded arbitrary type, tracking, measure, layout and effect values |
 | 540-552 | 22. Verification checklist | Verification checklist for every phase or substantial UI change |
 | 553-565 | 23. Prompt snippets for the agent | Reusable prompt snippets/brief shapes for common task types |
-| 566-590 | 24. History (dated decisions; not current constraints) | Dated decision history 1.0-4.0; version IDs referenced by old 3.2/3.3/3.4 notes |
-| 591-728 | 25. Home page, the working paper board | Home page working paper board: current build, layout, cards, copy, motion |
-| 595-598 | 25.1 The card board | The card board: hairline bento cards plus one filled primary card |
-| 599-602 | 25.2 Card primitive | Card primitive `BentoCard`/`CardLabel`: surface, padding, nesting, link rules |
-| 603-606 | 25.3 Board grid | Board grid: responsive column spans, gaps, section rhythm |
-| 607-620 | 25.4 Identity copy | Identity copy: hero header, h1, role line, statement, summary, roles, actions, lanyard, card faces |
-| 621-624 | 25.5 Current post | Current post card under the lanyard: role, dates, action link |
-| 625-640 | 25.6 At a glance, the ink ledger | At a glance ink ledger: four facts, surfaces, diagrams, motion, accessibility |
-| 641-654 | 25.7 Project cards | Project cards: meta band, title, figure plates, FileFlow/n8n diagrams, footer |
-| 655-658 | 25.8 GitHub row | GitHub row: practice-projects link, handle, external-link handling |
-| 659-671 | 25.9 Toolkit section ("The analyst stack") | Toolkit section 'The analyst stack': core tool cards, drawings, workflow rail, inventory |
-| 672-677 | 25.10 Record section | Record section: experience and education summary cards |
-| 678-681 | 25.11 Contact card | Contact card: filled ink band shared with About as ClosingCta |
-| 682-685 | 25.12 Motion | Home motion: reveals, hover timings, islands, cleanup, reduced motion |
-| 686-709 | 25.13 Type steps used on `/` | Type steps used on home: element, desktop, mobile, family table |
-| 710-719 | 25.14 Content rules for the home page | Home content rules: charts, project counts, honesty, actions, blog, contact |
-| 720-728 | 25.15 Components and content sources | Home components and content sources; retired Home 2.0 components |
+| 566-591 | 24. History (dated decisions; not current constraints) | Dated decision history 1.0-4.0; version IDs referenced by old 3.2/3.3/3.4 notes |
+| 592-729 | 25. Home page, the working paper board | Home page working paper board: current build, layout, cards, copy, motion |
+| 596-599 | 25.1 The card board | The card board: hairline bento cards plus one filled primary card |
+| 600-603 | 25.2 Card primitive | Card primitive `BentoCard`/`CardLabel`: surface, padding, nesting, link rules |
+| 604-607 | 25.3 Board grid | Board grid: responsive column spans, gaps, section rhythm |
+| 608-621 | 25.4 Identity copy | Identity copy: hero header, h1, role line, statement, summary, roles, actions, lanyard, card faces |
+| 622-625 | 25.5 Current post | Current post card under the lanyard: role, dates, action link |
+| 626-641 | 25.6 At a glance, the ink ledger | At a glance ink ledger: four facts, surfaces, diagrams, motion, accessibility |
+| 642-655 | 25.7 Project cards | Project cards: meta band, title, figure plates, FileFlow/n8n diagrams, footer |
+| 656-659 | 25.8 GitHub row | GitHub row: practice-projects link, handle, external-link handling |
+| 660-672 | 25.9 Toolkit section ("The analyst stack") | Toolkit section 'The analyst stack': core tool cards, drawings, workflow rail, inventory |
+| 673-678 | 25.10 Record section | Record section: experience and education summary cards |
+| 679-682 | 25.11 Contact card | Contact card: filled ink band shared with About as ClosingCta |
+| 683-686 | 25.12 Motion | Home motion: reveals, hover timings, islands, cleanup, reduced motion |
+| 687-710 | 25.13 Type steps used on `/` | Type steps used on home: element, desktop, mobile, family table |
+| 711-720 | 25.14 Content rules for the home page | Home content rules: charts, project counts, honesty, actions, blog, contact |
+| 721-729 | 25.15 Components and content sources | Home components and content sources; retired Home 2.0 components |
 
 ## PROFILE.md — facts and copy source
 `PROFILE.md` · **80 lines** · 4,537 bytes — The only source of facts for site copy; never invent anything beyond this file. Every heading is listed.
@@ -170,16 +170,16 @@ All 26 `##` sections are listed. `###` subsections are itemised for sections 0�
 | 50-52 | Contact | GitHub and LinkedIn links only |
 
 ## docs/STATUS.md — current state and blockers
-`docs/STATUS.md` · **183 lines** · 15,815 bytes — Verified build state, local verification results, launch blockers and the deploy rule. Every heading is listed.
+`docs/STATUS.md` · **205 lines** · 17,988 bytes — Verified build state, local verification results, launch blockers and the deploy rule. Every heading is listed.
 
 | Lines | Section | What it covers |
 |---|---|---|
-| 1-183 | Status | Title and last-updated date (2026-12-30, after the ContextMeter ContextBudget band and whole-portfolio AnimatedContent scroll-reveal rollout) |
-| 5-102 | Built | Built: stack, pages, data/Prisma, auth/admin, contact, SEO, cleanup, hardening, performance, concept prompts, workflow relay, scroll reveals, keyword review and context budget bands |
-| 103-112 | Deferred / blocked | Deferred/blocked: skill dedup blocked, projects.ts removal refactor deferred, perf follow-ups |
-| 113-170 | Verification (local, 2026-12-26) | Local verification results through 2026-12-30 and what remains unverified |
-| 171-180 | Launch blockers | Launch blockers: no posts/testimonials, no hosted resume, email env, unbuilt extras |
-| 181-183 | Rule | Rule: do not deploy until nav targets exist and launch checklist passes |
+| 1-205 | Status | Title and last-updated date (2027-01-02, after the all-pages scroll-performance pass) |
+| 5-112 | Built | Built: stack, pages, data/Prisma, auth/admin, contact, SEO, cleanup, hardening, performance + scroll pass, concept prompts, workflow relay, scroll reveals, keyword review and context budget bands |
+| 113-122 | Deferred / blocked | Deferred/blocked: skill dedup blocked, projects.ts removal refactor deferred, perf follow-ups |
+| 123-192 | Verification (local, 2026-12-26) | Local verification results through 2027-01-02 and what remains unverified |
+| 193-202 | Launch blockers | Launch blockers: no posts/testimonials, no hosted resume, email env, unbuilt extras |
+| 203-205 | Rule | Rule: do not deploy until nav targets exist and launch checklist passes |
 
 ## Other active docs
 

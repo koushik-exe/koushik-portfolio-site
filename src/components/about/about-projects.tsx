@@ -36,7 +36,6 @@ export function AboutProjects() {
           as="ul"
           className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12"
           distance={16}
-          blur={6}
           duration={0.4}
           stagger={0.06}
           staggerFrom="start"

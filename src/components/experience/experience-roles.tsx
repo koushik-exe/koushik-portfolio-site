@@ -223,7 +223,7 @@ export function ExperienceRoles() {
           Roles
         </h2>
 
-        <div className="rounded-2xl border border-border bg-card/85 p-4 shadow-sm backdrop-blur-sm sm:p-5">
+        <div className="rounded-2xl border border-border bg-card/95 p-4 shadow-sm sm:p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div
               role="group"
@@ -276,12 +276,11 @@ export function ExperienceRoles() {
           <AnimatedContent
             hidden={filter !== "all" && filter !== "objectways"}
             distance={16}
-            blur={6}
             duration={0.4}
           >
             <article
               aria-labelledby="role-current-heading"
-              className="rounded-2xl border border-border bg-card/85 p-6 shadow-sm backdrop-blur-sm sm:p-8"
+              className="rounded-2xl border border-border bg-card/95 p-6 shadow-sm sm:p-8"
             >
               <header className="flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-start md:justify-between">
                 <div className="space-y-2">
@@ -402,12 +401,11 @@ export function ExperienceRoles() {
           <AnimatedContent
             hidden={filter !== "all" && filter !== "altruist"}
             distance={16}
-            blur={6}
             duration={0.4}
           >
             <article
               aria-labelledby="role-previous-heading"
-              className="rounded-2xl border border-border bg-card/85 p-6 shadow-sm backdrop-blur-sm sm:p-8"
+              className="rounded-2xl border border-border bg-card/95 p-6 shadow-sm sm:p-8"
             >
               <header className="flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-start md:justify-between">
                 <div className="space-y-2">

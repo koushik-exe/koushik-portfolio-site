@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-30, after the AgentRelay home Toolkit workflow card (with auto-play), its follow-up, the AgentGate concept-prompt integration on both project case studies, the RewriteDiff KeywordReview band, the ContextMeter ContextBudget band on the n8n case study and the whole-portfolio AnimatedContent scroll-reveal rollout.
+Updated 2027-01-02, after the all-pages scroll-performance pass (pause decorative WebGL during scroll, remove blur over the canvas, fix Lenis lifecycle/route sync, reveal and MagicBento scroll costs).
 
 ## Built
 
@@ -25,8 +25,18 @@ Updated 2026-12-30, after the AgentRelay home Toolkit workflow card (with auto-p
   off); view API per-client throttling with generic JSON errors; MDX guard rejects executable expressions,
   spreads and unknown props; tracked personal email removed from docs; contrast, target-size, no-JS
   navigation and 404 theme fixes; public/admin/global error boundaries with safe server-data wrapping/logging.
-- Performance: lanyard badge uses `next/image` and pauses when hidden/offscreen; Lenis and mobile nav
-  sheet deferred; `docs/` excluded from Tailwind scanning.
+- Performance: lanyard badge uses `next/image` and pauses when hidden/offscreen; mobile nav sheet
+  deferred; `docs/` excluded from Tailwind scanning. Scroll-performance pass (2027-01-02): shared
+  `src/lib/scroll-activity.ts` signal pauses Grainient and the home lanyard ~140ms after the last scroll
+  event (they resume after motion settles); Grainient renders at DPR 1 and caches pointer bounds on
+  resize; public header is solid (no backdrop blur over the animated canvas) and experience cards are
+  translucent without blur; body gradient wash moved to a fixed `body::before` layer (no
+  `background-attachment: fixed`); on software WebGL rasterizers (SwiftShader/llvmpipe) Grainient
+  draws one static frame and the lanyard uses the single still-frame path (no loop, no drag/flip),
+  detected via `src/lib/webgl-capability.ts`; Lenis loads on mount for fine
+  pointers (never under reduced motion),
+  resets to top on push navigation, resizes on route change and stops inertia on navigate;
+  AnimatedContent `blur={6}` reveals removed; MagicBento no longer measures on scroll events.
 - Concept prompts (2026-12-29): React Bits AgentGate (JS + CSS variant, typed) in
   `src/components/motion/agent-gate/`, with optional wording overrides, a stable undo focus target, ring focus
   styles and a reserved display slot. A shared `ConceptGate` band renders on `/projects/n8n-ai-career-platform`
@@ -157,6 +167,18 @@ Updated 2026-12-30, after the AgentRelay home Toolkit workflow card (with auto-p
   `check-rewrite-diff.mjs` 335/335, `check-context-meter.mjs` 228/228, `check-experience.mjs` and
   `check-contact.mjs` (pass). Screenshots live in OS temp only (`koushik-portfolio-qa/...`); QA server
   stopped.
+- Scroll performance (2027-01-02): `npx tsc --noEmit`, `npm run lint`, `npm test` (33 files / 274 tests)
+  and `npm run build` pass; browser QA against a rebuilt local production server on port 3123:
+  `check-toolkit.mjs` 90/90, `check-animated-content.mjs` 256/256 (its live reduced-motion check now
+  waits for cleared styles instead of racing a fixed 200ms delay). Playwright wheel-scroll probes
+  (1440×900, 40×120px wheel steps) on `/`, `/about`, `/projects`, `/projects/fileflow`, `/experience`
+  and `/blog`: p95 frame time 16.7–16.8ms everywhere, 0–5 frames over 33ms per route; on `/` baseline
+  avg 20.5ms / p95 33.3ms / max 300ms improved to avg 17.3–17.6ms / p95 16.7ms / max 67–133ms, with
+  zero WebGL draws during active scroll and animation resuming after settle; home p95 also matched `/`
+  baseline without a background. Software WebGL rasterizers (SwiftShader) draw 0 WebGL calls/s at rest
+  with Grainient and the lanyard on static frames. Route push navigations reset to top and history back
+  restores scroll; reduced motion and touch skip Lenis; no-WebGL fallback gradients render. Screenshots
+  in OS temp only; QA servers stopped.
 - Lanyard ribbon clamp (2026-12-28): `npx tsc --noEmit`, `npm run lint`, `npm test` (30 files / 259 tests),
   `npm run build` and `node scripts/qa/shots-lanyard.mjs` (31 PNGs; all assertions pass) pass against a
   local production build at 375/768/1280 in both themes, reduced motion and forced no-WebGL fallback.

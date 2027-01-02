@@ -184,7 +184,6 @@ export function PostList({ posts }: { posts: readonly PostModel[] }) {
               key={post.slug}
               as="li"
               distance={16}
-              blur={6}
               duration={0.4}
             >
               <PostRow post={post} index={index + 1} />

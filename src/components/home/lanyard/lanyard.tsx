@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { subscribeScrollActivity } from "@/lib/scroll-activity";
+import { isSoftwareRenderer } from "@/lib/webgl-capability";
 import { createHanger, HANGER_FIT } from "./hanger";
 import { createRibbonClamp, type RibbonClampRig } from "./ribbon-clamp";
 
@@ -24,7 +26,7 @@ const RING_RADIUS = 0.095;
 const RING_TUBE = 0.0135;
 const FACE_WIDTH = 1024;
 const FACE_OFFSET = THICKNESS / 2 + BEVEL + 0.0015;
-const MAX_DRAWING_PIXELS = 4_000_000;
+const MAX_DRAWING_PIXELS = 2_400_000;
 const TETHER_LIMIT = 1.22;
 const RIBBON_TOP_INSET = 0.004;
 const ARENA_PAD_X = { min: 260, ratio: 0.92, max: 460 } as const;
@@ -1169,6 +1171,9 @@ export default function Lanyard({
     canvas.setAttribute("aria-hidden", "true");
     container.appendChild(canvas);
 
+    // A CPU rasterizer (SwiftShader, llvmpipe) cannot carry the live lanyard
+    // without starving the page; reuse the single still-frame path instead.
+    const softwareRenderer = isSoftwareRenderer(renderer.getContext());
     const anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
     const scene = new THREE.Scene();
     const environment = buildEnvironment(renderer);
@@ -1351,6 +1356,7 @@ export default function Lanyard({
     let time = 0;
     let visible = true;
     let alive = true;
+    let scrollPaused = false;
     let assetsReady = false;
     let readyFired = false;
     let placed = false;
@@ -1364,6 +1370,7 @@ export default function Lanyard({
     let imageToken = 0;
     const reducedMotion =
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const stillFrame = reducedMotion || softwareRenderer;
 
     const paintFaces = () => {
       const s = settingsRef.current;
@@ -1471,7 +1478,7 @@ export default function Lanyard({
       if (framingKey !== applied.framingKey) {
         frameView();
         if (!placed) {
-          placeHanging(sim, layout, s.intro && !reducedMotion);
+          placeHanging(sim, layout, s.intro && !stillFrame);
           placed = true;
         } else if (layoutKey !== applied.layoutKey) {
           placeHanging(sim, layout, false);
@@ -1711,13 +1718,13 @@ export default function Lanyard({
         twistDamping: 3,
         grip: 40,
         gripDamping: 6,
-        breeze: reducedMotion ? 0 : clamp(s.breeze, 0, 1),
+        breeze: stillFrame ? 0 : clamp(s.breeze, 0, 1),
       };
     };
 
     const tick = (now: number) => {
       raf = 0;
-      if (!alive || !visible || document.hidden) return;
+      if (!alive || !visible || document.hidden || scrollPaused) return;
       const dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
       last = now;
       time += dt;
@@ -1747,11 +1754,11 @@ export default function Lanyard({
     };
 
     const start = () => {
-      if (!alive || !visible || document.hidden) return;
-      if (reducedMotion) {
-        // Reduced motion keeps the lanyard as a still illustration: paint the
-        // final rest pose once whenever a texture or layout changes, with no
-        // simulation loop and no idle drift.
+      if (!alive || !visible || document.hidden || scrollPaused) return;
+      if (stillFrame) {
+        // Reduced motion and software rasterizers keep the lanyard as a still
+        // illustration: paint the rest pose once whenever a texture or layout
+        // changes, with no simulation loop and no idle drift.
         if (raf) return;
         raf = requestAnimationFrame(() => {
           raf = 0;
@@ -1810,7 +1817,7 @@ export default function Lanyard({
     };
 
     const onPointerDown = (event: PointerEvent) => {
-      if (reducedMotion) return;
+      if (stillFrame) return;
       if (!settingsRef.current.interactive || event.button > 0) return;
       toPointer(event.clientX, event.clientY);
       const hit = pickCard();
@@ -1841,7 +1848,7 @@ export default function Lanyard({
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      if (reducedMotion) return;
+      if (stillFrame) return;
       if (!settingsRef.current.interactive) return;
       toPointer(event.clientX, event.clientY);
       if (sim.grab) {
@@ -1890,7 +1897,7 @@ export default function Lanyard({
     };
 
     const onTouchStart = (event: TouchEvent) => {
-      if (reducedMotion) return;
+      if (stillFrame) return;
       if (!settingsRef.current.interactive || event.touches.length !== 1) return;
       toPointer(event.touches[0].clientX, event.touches[0].clientY);
       if (pickCard()) event.preventDefault();
@@ -1924,7 +1931,7 @@ export default function Lanyard({
       const cssPixels = arena.width * arena.height;
       const pixelRatio = Math.min(
         window.devicePixelRatio || 1,
-        2,
+        softwareRenderer ? 1 : 1.5,
         Math.sqrt(MAX_DRAWING_PIXELS / cssPixels),
       );
       renderer.setPixelRatio(Math.max(0.5, pixelRatio));
@@ -1946,6 +1953,11 @@ export default function Lanyard({
       else start();
     };
     document.addEventListener("visibilitychange", onVisibility);
+    const unsubscribeScroll = subscribeScrollActivity((active) => {
+      scrollPaused = active;
+      if (active) halt();
+      else start();
+    });
 
     applyRef.current = apply;
     resize();
@@ -1957,6 +1969,7 @@ export default function Lanyard({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
+      unsubscribeScroll();
       container.removeEventListener("pointerdown", onPointerDown);
       container.removeEventListener("pointermove", onPointerMove);
       container.removeEventListener("pointerup", onPointerUp);

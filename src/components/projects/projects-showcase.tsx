@@ -77,7 +77,6 @@ export function ProjectsShowcase({
           <AnimatedContent
             key={project.slug}
             distance={16}
-            blur={6}
             duration={0.4}
           >
             <ProjectBento

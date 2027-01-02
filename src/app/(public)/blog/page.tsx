@@ -59,11 +59,11 @@ export default async function Blog() {
 
           <div className="min-w-0">
             <div className="space-y-12 sm:space-y-14">
-              <AnimatedContent distance={16} blur={6} duration={0.4}>
+              <AnimatedContent distance={16} duration={0.4}>
                 <BlogTopics />
               </AnimatedContent>
               <PostList posts={posts} />
-              <AnimatedContent distance={16} blur={6} duration={0.4}>
+              <AnimatedContent distance={16} duration={0.4}>
                 <BlogClose />
               </AnimatedContent>
             </div>

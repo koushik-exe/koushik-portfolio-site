@@ -1063,7 +1063,14 @@ const MagicBento = ({
       card.click();
     };
 
+    // Scrolling only invalidates cached card rects; it must not wake the
+    // hover-tracking frame loop (which would re-measure every card on each
+    // scroll event). The next pointer event measures lazily.
     const onScroll = () => {
+      dirty = true;
+    };
+
+    const onResize = () => {
       dirty = true;
       wake();
     };
@@ -1167,7 +1174,7 @@ const MagicBento = ({
       document.addEventListener("pointerout", onPointerOut);
     }
     window.addEventListener("scroll", onScroll, { passive: true, capture: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
     root.addEventListener("pointerenter", invalidate);
     root.addEventListener("transitionend", onTransitionEnd);
     root.addEventListener("click", onClick);
@@ -1199,7 +1206,7 @@ const MagicBento = ({
       window.removeEventListener("pointerup", release);
       window.removeEventListener("pointercancel", release);
       window.removeEventListener("scroll", onScroll, { capture: true });
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       document.removeEventListener("pointerout", onPointerOut);
       root.removeEventListener("pointerenter", invalidate);
       root.removeEventListener("transitionend", onTransitionEnd);

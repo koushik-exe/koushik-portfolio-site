@@ -21,7 +21,7 @@ export function ExperienceHero() {
   return (
     <section id="overview" className="scroll-mt-24 pt-8 sm:pt-10">
       <div className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12">
-        <div className="rounded-2xl border border-border bg-card/85 p-6 shadow-sm backdrop-blur-sm sm:p-8 lg:p-10">
+        <div className="rounded-2xl border border-border bg-card/95 p-6 shadow-sm sm:p-8 lg:p-10">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
             <div className="max-w-2xl">
               <p className="inline-flex min-h-8 items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium text-muted-foreground">

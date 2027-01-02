@@ -293,10 +293,28 @@
     @apply bg-background text-foreground antialiased;
     position: relative;
     isolation: isolate;
-    /*
-     * Layer order, top to bottom: light beam, edge vignette, reading
-     * spotlight, then daylight, champagne, floor and a warm accent.
-     */
+  }
+
+  /*
+   * Page-surface atmosphere (background only). This is the static fallback
+   * under the Grainient canvas: no-JS, no-WebGL2 and the first paint before
+   * hydration. A smooth, composed field of light: cool daylight from the left,
+   * a warm champagne corner, a pale spotlight over the reading column, a cool
+   * floor and a whisper of edge depth. No textures, no patterns - only
+   * gradients.
+   *
+   * Painted on a fixed pseudo-element instead of `background-attachment: fixed`
+   * on body so the wash lives on its own compositor layer and scrolls without
+   * repainting the gradient stack every frame. `z-index: -20` keeps it beneath
+   * the WebGL SiteBackground (-10) inside body's isolated stacking context.
+   * Layer order, top to bottom: light beam, edge vignette, reading spotlight,
+   * then daylight, champagne, floor and a warm accent.
+   */
+  body::before {
+    position: fixed;
+    inset: 0;
+    z-index: -20;
+    pointer-events: none;
     background-image:
       linear-gradient(
         112deg,
@@ -335,19 +353,7 @@
         transparent 70%
       );
     background-repeat: no-repeat;
-    background-attachment: fixed;
-  }
-
-  /*
-   * Mobile Safari mishandles fixed-attachment layer stacks (wrong scale and
-   * heavy repaint while scrolling). On coarse pointers the washes travel with
-   * the document instead: the two blooms sit at the document top, the floor
-   * wash at the document bottom, so the page keeps its atmosphere either way.
-   */
-  @media (hover: none) and (pointer: coarse) {
-    body {
-      background-attachment: scroll;
-    }
+    content: "";
   }
 
   ::selection {

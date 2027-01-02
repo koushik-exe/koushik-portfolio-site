@@ -440,7 +440,6 @@ export function AboutBackground() {
       <AnimatedContent
         className="mx-auto w-full max-w-content px-5 sm:px-8 lg:px-12"
         distance={16}
-        blur={6}
         duration={0.4}
       >
         <header className="border-t border-border pt-6 lg:pt-8">
